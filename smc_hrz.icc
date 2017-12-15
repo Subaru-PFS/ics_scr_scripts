@@ -1,0 +1,158 @@
+#ifndef SMC_HRZ_ICC_
+#define SMC_HRZ_ICC_
+
+#include <string>
+#include <vector>
+#include <cmath>
+#include <cstdint>
+#include "smc_modbus.hh"
+
+namespace SMC
+{
+
+inline
+HRZThermoChiller::HRZThermoChiller(
+    const std::string& host, const std::string& port, std::uint8_t slave)
+    : modbus_(host, port), slave_(slave)
+{
+}
+
+inline std::int16_t
+HRZThermoChiller::discharge_temperature()
+{
+    return static_cast<std::int16_t>(read_register_(0x0000));
+}
+
+inline std::int16_t
+HRZThermoChiller::discharge_flow_rate()
+{
+    return static_cast<std::int16_t>(read_register_(0x0001));
+}
+
+inline std::int16_t
+HRZThermoChiller::discharge_pressure()
+{
+    return static_cast<std::int16_t>(read_register_(0x0002));
+}
+
+inline std::int16_t
+HRZThermoChiller::electrical_resistance()
+{
+    return static_cast<std::int16_t>(read_register_(0x0003));
+}
+
+inline std::uint16_t
+HRZThermoChiller::status_flag()
+{
+    return read_register_(0x0004);
+}
+
+inline std::uint16_t
+HRZThermoChiller::alarm_flag_1()
+{
+    return read_register_(0x0005);
+}
+
+inline std::uint16_t
+HRZThermoChiller::alarm_flag_2()
+{
+    return read_register_(0x0006);
+}
+
+inline void
+HRZThermoChiller::set_temperature(std::int16_t temperature)
+{
+    write_register_(0x000b, static_cast<std::uint16_t>(temperature));
+}
+
+inline std::int16_t
+HRZThermoChiller::set_temperature()
+{
+    return static_cast<std::int16_t>(read_register_(0x000b));
+}
+
+inline void
+HRZThermoChiller::set_flow_rate(std::int16_t flow_rate)
+{
+    write_register_(0x000d, static_cast<std::uint16_t>(flow_rate));
+}
+
+inline std::int16_t
+HRZThermoChiller::set_flow_rate()
+{
+    return static_cast<std::int16_t>(read_register_(0x000d));
+}
+
+inline bool
+HRZThermoChiller::run_state()
+{
+    return read_register_(0x0004) & 0x1;
+}
+
+inline void
+HRZThermoChiller::run_start()
+{
+    write_register_(0x000c, read_register_(0x0004) & 0x80 ? 0x0003 : 0x0001);
+}
+
+inline void
+HRZThermoChiller::run_stop()
+{
+    write_register_(0x000c, read_register_(0x0004) & 0x80 ? 0x0002 : 0x0000);
+}
+
+inline bool
+HRZThermoChiller::auto_purge_state()
+{
+    return read_register_(0x0004) & 0x80;
+}
+
+inline void
+HRZThermoChiller::auto_purge_start()
+{
+    write_register_(0x000c, read_register_(0x0004) & 0x1 ? 0x0003 : 0x0002);
+}
+
+inline void
+HRZThermoChiller::auto_purge_stop()
+{
+    write_register_(0x000c, read_register_(0x0004) & 0x1 ? 0x0001 : 0x0000);
+}
+
+// HRS (not HRZ) returns the error code 2 unless at least one register is written to.
+// For testing purposes, a dummy write is requested on one of the reserved RW registers
+// (address 0x000f).
+
+inline std::vector<std::uint16_t>
+HRZThermoChiller::read_registers(std::uint16_t address, std::vector<std::uint16_t>::size_type quantity)
+{
+    //return modbus_.read_write_registers(slave_, address, quantity, 0x0000, {});
+    return modbus_.read_write_registers(slave_, address, quantity, 0x000f, { 0x0000 });
+}
+
+inline std::uint16_t
+HRZThermoChiller::read_register_(std::uint16_t address)
+{
+    //return modbus_.read_write_registers(slave_, address, 1, 0x0000, {})[0];
+    return modbus_.read_write_registers(slave_, address, 1, 0x000f, { 0x0000 })[0];
+}
+
+inline void
+HRZThermoChiller::write_register_(std::uint16_t address, std::uint16_t data)
+{
+    //modbus_.read_write_registers(slave_, 0x0000, 0, address, { data });
+    modbus_.read_write_registers(slave_, 0x0000, 1, address, { data });
+}
+
+#if 0
+inline void
+HRZThermoChiller::write_registers_(std::uint16_t address, const std::vector<std::uint16_t>& data)
+{
+    //modbus_.read_write_registers(slave_, 0x0000, 0, address, data);
+    modbus_.read_write_registers(slave_, 0x0000, 1, address, data);
+}
+#endif
+
+}       // namespace SMC
+
+#endif  // !SMC_HRZ_ICC_

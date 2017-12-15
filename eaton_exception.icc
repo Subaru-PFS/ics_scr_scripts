@@ -1,0 +1,34 @@
+#ifndef EATON_EXCEPTION_ICC_
+#define EATON_EXCEPTION_ICC_
+
+#include <string>
+#include "eaton_exception.hh"
+
+namespace Eaton
+{
+
+inline
+Exception::Exception()
+{
+}
+
+inline
+Exception::Exception(const std::string& s)
+    : s_(s)
+{
+}
+
+inline
+Exception::~Exception() throw()
+{
+}
+
+inline const char*
+Exception::what() const throw()
+{
+    return s_.c_str();
+}
+
+}       // namespace Eaton
+
+#endif  // !EATON_EXCEPTION_ICC_

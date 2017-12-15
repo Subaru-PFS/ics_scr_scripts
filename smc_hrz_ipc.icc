@@ -1,0 +1,95 @@
+#ifndef SMC_HRZ_IPC_ICC_
+#define SMC_HRZ_IPC_ICC_
+
+#ifdef PYTHON_BINDING
+#  include <algorithm>
+#  include <array>
+#  include <iterator>
+#endif
+#include <iostream>
+#include <string>
+#include <cstdint>
+#include "boost/interprocess/ipc/message_queue.hpp"
+#include "boost/interprocess/managed_shared_memory.hpp"
+#include "smc_hrz_ipc.hh"
+
+namespace SMC
+{
+#if 0
+}
+#endif
+
+inline std::ostream&
+operator<<(std::ostream& os, HRZCommandId id)
+{
+    switch (id)
+    {
+    case HRZCommandId::SET_TEMPERATURE:
+        os << "set_temperature";
+        break;
+    case HRZCommandId::SET_FLOW_RATE:
+        os << "set_flow_rate";
+        break;
+    case HRZCommandId::RUN_START:
+        os << "run_start";
+        break;
+    case HRZCommandId::RUN_STOP:
+        os << "run_stop";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline
+HRZIPC::HRZIPC(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (HRZCommand)),
+      p_(m_.find_or_construct<HRZData>(name.c_str())())
+{
+}
+
+inline bool
+HRZIPC::enqueue_command(const HRZCommand& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+HRZIPC::dequeue_command(HRZCommand& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline PyHRZData
+HRZIPC::copy_data() const
+{
+    PyHRZData data;
+    data.timestamp = p_->timestamp;
+    std::copy(std::begin(p_->registers), std::end(p_->registers), std::begin(data.registers));
+    return data;
+}
+
+#else
+
+inline HRZData&
+HRZIPC::ref_data()
+{
+    return *p_;
+}
+
+inline const HRZData&
+HRZIPC::ref_data() const
+{
+    return *p_;
+}
+
+#endif
+
+}       // namespace SMC
+
+#endif  // !SMC_HRZ_IPC_ICC_

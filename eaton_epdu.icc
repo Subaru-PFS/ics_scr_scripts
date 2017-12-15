@@ -1,0 +1,198 @@
+#ifndef EATON_EPDU_ICC_
+#define EATON_EPDU_ICC_
+
+#include <sstream>
+#include <string>
+#include <type_traits>
+#include <cstddef>
+#include <cstdint>
+#include <ctime>
+#include "eaton_exception.hh"
+#include "eaton_epdu.hh"
+
+namespace Eaton
+{
+
+template<std::size_t N>
+template<typename /* = typename std::enable_if<1 <= N && N <= 32>::type */>
+inline
+EPDU<N>::EPDU(const std::string& host, const std::string& port, std::time_t timeout /* = TIMEOUT */)
+    : a_(host.c_str(), port.c_str())
+{
+    s_.connect(a_);
+    const struct ::timeval tv = { timeout, 0 };
+    s_.setsockopt(SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof (tv));
+    skip_("Login: ");
+    send_("admin");
+    skip_("Password: ");
+    send_("admin");
+    receive_();
+}
+
+template<std::size_t N>
+inline bool
+EPDU<N>::get_state(std::size_t outlet)
+{
+    if (outlet < 1 || N < outlet)
+        throw Exception("EPDU::get_state: Invalid outlet id " + std::to_string(outlet));
+    send_("get PDU.OutletSystem.Outlet[" + std::to_string(outlet) + "].PresentStatus.SwitchOnOff");
+    const std::vector<std::string> response = receive_();
+    if (response.empty())
+        throw Exception("EPDU::get_state: empty response");
+    std::istringstream ss(response[response.size() - 1]);
+    int value;
+    ss >> value;
+    if (!ss)
+        throw Exception("EPDU::get_state: response[-1] = \"" + response[response.size() - 1] + "\"");
+    return !!value;
+}
+
+#if 0
+template<std::size_t N>
+inline std::uint32_t
+EPDU<N>::get_state()
+{
+    std::uint32_t state = 0;
+    for (std::size_t outlet = 1; outlet <= N; ++outlet)
+        if (get_state(outlet))
+            state |= 1 << (outlet - 1);
+    return state;
+}
+#endif
+
+template<std::size_t N>
+inline std::uint32_t
+EPDU<N>::get_state()
+{
+    send_("get PDU.OutletSystem.Outlet[x].PresentStatus.SwitchOnOff");
+    const std::vector<std::string> response = receive_();
+    if (response.empty())
+        throw Exception("EPDU::get_state: empty response");
+    std::istringstream ss(response[response.size() - 1]);
+    std::uint32_t state = 0;
+    for (std::size_t outlet = 1; outlet <= N; ++outlet)
+    {
+        int value;
+        ss >> value;
+        if (!ss)
+            throw Exception("EPDU::get_state: response[-1] = \"" + response[response.size() - 1] + "\"");
+        if (value)
+            state |= 1 << (outlet - 1);
+        ss.ignore(1, '|');
+    }
+    return state;
+}
+
+template<std::size_t N>
+inline void
+EPDU<N>::turn_on(std::size_t outlet, std::int32_t delay /* = 0 */)
+{
+    if (outlet < 1 || N < outlet)
+        throw Exception("EPDU::turn_on: Invalid outlet id " + std::to_string(outlet));
+    send_("set PDU.OutletSystem.Outlet[" + std::to_string(outlet) + "].DelayBeforeStartup " + std::to_string(delay));
+    receive_();
+}
+
+template<std::size_t N>
+inline void
+EPDU<N>::turn_off(std::size_t outlet, std::int16_t delay /* = 0 */)
+{
+    if (outlet < 1 || N < outlet)
+        throw Exception("EPDU::turn_off: Invalid outlet id " + std::to_string(outlet));
+    send_("set PDU.OutletSystem.Outlet[" + std::to_string(outlet) + "].DelayBeforeShutdown " + std::to_string(delay));
+    receive_();
+}
+
+template<std::size_t N>
+inline void
+EPDU<N>::set_state(std::size_t outlet, bool state)
+{
+    state ? turn_on(outlet) : turn_off(outlet);
+}
+
+template<std::size_t N>
+inline void
+EPDU<N>::set_state(std::uint32_t state)
+{
+    for (std::size_t outlet = 1; outlet <= N; ++outlet)
+        set_state(outlet, !!(state & (1 << (outlet - 1))));
+}
+
+template<std::size_t N>
+inline void
+EPDU<N>::send_(std::string /*copy*/ command)
+{
+    command += "\r\n";
+    s_.sendn(command.c_str(), command.size(), MSG_NOSIGNAL);
+}
+
+template<std::size_t N>
+inline std::vector<std::string>
+EPDU<N>::receive_()
+{
+    std::vector<std::string> response;
+    std::string line;
+    const char* eom = "pdu#0>";
+    std::size_t m = 0;  // number of characters matched with EOM marker so far
+    for (;;)
+        try
+        {
+            char c;
+            // read() instead of readn() to propagate net::exception()s to the caller
+            const std::size_t n = s_.read(&c, 1);
+            if (n == 0)
+                throw net::connection_closed_by_peer();
+            else if (c == eom[m])
+            {
+                ++m;
+                if (!eom[m])
+                    break;
+            }
+            else if (c == '\n')
+            {
+                m = 0;
+                if (line.size() > 0 && line[line.size() - 1] == '\r')
+                    line.erase(line.size() - 1);
+                response.push_back(line);
+                line.erase();
+            }
+            else
+            {
+                m = 0;
+                line.push_back(c);
+            }
+        }
+        catch (const net::interrupted_system_call&)
+        {
+        }
+    return response;
+}
+
+template<std::size_t N>
+inline void
+EPDU<N>::skip_(const char* eom)
+{
+    if (!eom || !*eom)
+        return;
+    std::size_t m = 0;  // number of characters matched with EOM marker so far
+    for (;;)
+    {
+        char c;
+        // read() instead of readn() to propagate net::exception()s to the caller
+        const std::size_t n = s_.read(&c, 1);
+        if (n == 0)
+            throw net::connection_closed_by_peer();
+        else if (c == eom[m])
+        {
+            ++m;
+            if (!eom[m])
+                break;
+        }
+        else
+            m = 0;
+    }
+}
+
+}       // namespace Eaton
+
+#endif  // !EATON_EPDU_ICC_

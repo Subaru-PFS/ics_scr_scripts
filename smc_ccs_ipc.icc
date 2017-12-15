@@ -1,0 +1,132 @@
+#ifndef SMC_CCS_IPC_ICC_
+#define SMC_CCS_IPC_ICC_
+
+#ifdef PYTHON_BINDING
+#  include <algorithm>
+#  include <array>
+#  include <iterator>
+#endif
+#include <iostream>
+#include <string>
+#include "boost/interprocess/ipc/message_queue.hpp"
+#include "boost/interprocess/managed_shared_memory.hpp"
+#include "smc_ccs_ipc.hh"
+
+namespace SMC
+{
+#if 0
+}
+#endif
+
+inline std::ostream&
+operator<<(std::ostream& os, CCSStateId id)
+{
+    switch (id)
+    {
+    case CCSStateId::OPEN_LOOP:
+        os << "open_loop";
+        break;
+    case CCSStateId::CLOSED_LOOP:
+        os << "closed_loop";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, CCSCommandId id)
+{
+    switch (id)
+    {
+    case CCSCommandId::SETPOINT_VALUE:
+        os << "setpoint_value";
+        break;
+    case CCSCommandId::OFFSET_VALUE:
+        os << "offset_value";
+        break;
+    case CCSCommandId::PROPORTIONAL_GAIN:
+        os << "proportional_gain";
+        break;
+    case CCSCommandId::INTEGRAL_GAIN:
+        os << "integral_gain";
+        break;
+    case CCSCommandId::DERIVATIVE_GAIN:
+        os << "derivative_gain";
+        break;
+    case CCSCommandId::INTEGRAL_LIMIT:
+        os << "integral_limit";
+        break;
+    case CCSCommandId::BACK_CALCULATION_GAIN:
+        os << "back_calculation_gain";
+        break;
+    case CCSCommandId::CONTROL_LIMIT:
+        os << "control_limit";
+        break;
+    case CCSCommandId::CONTROL_HYSTERESIS:
+        os << "control_hysteresis";
+        break;
+    case CCSCommandId::SAMPLING_INTERVAL:
+        os << "sampling_interval";
+        break;
+    case CCSCommandId::RUN_START:
+        os << "run_start";
+        break;
+    case CCSCommandId::RUN_STOP:
+        os << "run_stop";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline
+CCSIPC::CCSIPC(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (CCSCommand)),
+      p_(m_.find_or_construct<CCSData>(name.c_str())())
+{
+}
+
+inline bool
+CCSIPC::enqueue_command(const CCSCommand& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+CCSIPC::dequeue_command(CCSCommand& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline PyCCSData
+CCSIPC::copy_data() const
+{
+    return *reinterpret_cast<PyCCSData*>(p_);
+}
+
+#else
+
+inline CCSData&
+CCSIPC::ref_data()
+{
+    return *p_;
+}
+
+inline const CCSData&
+CCSIPC::ref_data() const
+{
+    return *p_;
+}
+
+#endif
+
+}       // namespace SMC
+
+#endif  // !SMC_CCS_IPC_ICC_

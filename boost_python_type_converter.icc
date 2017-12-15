@@ -1,0 +1,17 @@
+#ifndef BOOST_PYTHON_TYPE_CONVERTER_ICC_
+#define BOOST_PYTHON_TYPE_CONVERTER_ICC_
+
+#include <vector>
+#include "boost/python.hpp"
+
+template<typename T>
+inline PyObject*
+vector_to_list<T>::convert(const std::vector<T>& v)
+{
+    auto* l = new boost::python::list();
+    for (const auto& e: v)
+        l->append(e);
+    return l->ptr();
+}
+
+#endif  // !BOOST_PYTHON_TYPE_CONVERTER_ICC_

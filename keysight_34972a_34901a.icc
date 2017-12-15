@@ -1,0 +1,70 @@
+#ifndef KEYSIGHT_34972A_34901A_ICC_
+#define KEYSIGHT_34972A_34901A_ICC_
+
+#include <string>
+#include <vector>
+#include <cstddef>
+#include <ctime>
+#include "keysight_34972a_34901a.hh"
+
+namespace Keysight
+{
+#if 0
+}
+#endif
+
+inline
+DAQ::DAQ(const std::string& host, const std::string& port, std::time_t timeout /* = TIMEOUT */)
+    : scpi_(host, port, timeout)
+{
+}
+
+inline void
+DAQ::trigger(std::size_t count /* = 1 */)
+{
+    scpi_.execute("TRIGGER:COUNT " + std::to_string(count));
+}
+
+inline std::vector<double>
+DAQ::read()
+{
+    return scpi_.query<std::vector<double> >("READ?");
+}
+
+/// Overload for std::string.
+inline void
+DAQ::query(const std::string& command, std::string& value)
+{
+    scpi_.query(command, value);
+}
+
+template<typename T>
+inline void
+DAQ::query(const std::string& command, T& value)
+{
+    scpi_.query<T>(command, value);
+}
+
+template<typename T>
+inline T
+DAQ::query(const std::string& command)
+{
+    return scpi_.query<T>(command);
+}
+
+template<typename T>
+inline void
+DAQ::query(const std::string& command, std::vector<T>& value_seq)
+{
+    scpi_.query<T>(command, value_seq);
+}
+
+inline void
+DAQ::execute(const std::string& command)
+{
+    scpi_.execute(command);
+}
+
+}       // namespace Keysight
+
+#endif  // !KEYSIGHT_34972A_34901A_ICC_

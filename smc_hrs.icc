@@ -1,0 +1,107 @@
+#ifndef SMC_HRS_ICC_
+#define SMC_HRS_ICC_
+
+#include <string>
+#include <vector>
+#include <cmath>
+#include <cstdint>
+#include "smc_modbus.hh"
+
+namespace SMC
+{
+
+inline
+HRSThermoChiller::HRSThermoChiller(
+    const std::string& host, const std::string& port, std::uint8_t slave)
+    : modbus_(host, port), slave_(slave)
+{
+}
+
+inline std::int16_t
+HRSThermoChiller::discharge_temperature()
+{
+    return static_cast<std::int16_t>(modbus_.read_register(slave_, 0x0000));
+}
+
+inline std::int16_t
+HRSThermoChiller::discharge_pressure()
+{
+    return static_cast<std::int16_t>(modbus_.read_register(slave_, 0x0002));
+}
+
+inline std::int16_t
+HRSThermoChiller::electrical_resistivity()
+{
+    return static_cast<std::int16_t>(modbus_.read_register(slave_, 0x0003));
+}
+
+inline std::uint16_t
+HRSThermoChiller::status_flag_1()
+{
+    return modbus_.read_register(slave_, 0x0004);
+}
+
+inline std::uint16_t
+HRSThermoChiller::status_flag_2()
+{
+    return modbus_.read_register(slave_, 0x0009);
+}
+
+inline std::uint16_t
+HRSThermoChiller::alarm_flag_1()
+{
+    return modbus_.read_register(slave_, 0x0005);
+}
+
+inline std::uint16_t
+HRSThermoChiller::alarm_flag_2()
+{
+    return modbus_.read_register(slave_, 0x0006);
+}
+
+inline std::uint16_t
+HRSThermoChiller::alarm_flag_3()
+{
+    return modbus_.read_register(slave_, 0x0007);
+}
+
+inline void
+HRSThermoChiller::set_temperature(std::int16_t temperature)
+{
+    modbus_.write_register(
+        slave_, 0x000b, static_cast<std::uint16_t>(temperature));
+}
+
+inline std::int16_t
+HRSThermoChiller::set_temperature()
+{
+    return static_cast<std::int16_t>(modbus_.read_register(slave_, 0x000b));
+}
+
+inline bool
+HRSThermoChiller::run_state()
+{
+    return modbus_.read_register(slave_, 0x0004) & 0x1;
+}
+
+inline void
+HRSThermoChiller::run_start()
+{
+    modbus_.write_register(slave_, 0x000c, 0x0001);
+}
+
+inline void
+HRSThermoChiller::run_stop()
+{
+    modbus_.write_register(slave_, 0x000c, 0x0000);
+}
+
+inline std::vector<std::uint16_t>
+HRSThermoChiller::read_registers(std::uint16_t address, std::vector<std::uint16_t>::size_type quantity)
+{
+    return modbus_.read_registers(slave_, address, quantity);
+}
+
+}       // namespace SMC
+
+#endif  // !SMC_HRS_ICC_

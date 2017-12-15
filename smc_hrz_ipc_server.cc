@@ -1,0 +1,103 @@
+#include <exception>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <cstddef>
+#include <cstdint>
+#include <ctime>
+
+#include "smc_hrz_ipc.hh"
+
+#include "signal_exception.hh"
+#include "socket_exception.hh"
+#include "command_line.hh"
+#include "ini_parser.hh"
+#include "smc_exception.hh"
+#include "smc_hrz.hh"
+
+int
+main(int argc, char** argv)
+{
+    CommandLine cl(argc, argv);
+    try
+    {
+        // System configuration
+        std::unique_ptr<IniParser> system_ini(
+            new IniParser(cl.get("--configuration", "system.ini").c_str()));
+        const auto period = cl.get<std::time_t>("--period", 5);
+        const auto device = cl.get("--device", "smc1");
+        const auto address = system_ini->get<std::string>(device, "address");
+        const auto port = system_ini->get<std::string>(device, "port");
+        const auto slave = system_ini->get<std::uint8_t>(device, "slave");
+        // System configuration file is no longer needed
+        system_ini.reset();
+        SMC::HRZIPC ipc(device);
+        for (;;)
+        {
+            try
+            {
+                SMC::HRZThermoChiller smc(address, port, slave);
+                __BeginSignalExceptionTryContext1(SIGINT)
+                const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
+                const std::size_t nquanta = period > 0 ? 10 * period : 1;
+                std::size_t quantum = 0;
+                for (;;)
+                {
+                    if (quantum == 0)
+                    {
+                        struct ::timespec sample_time;
+                        ::clock_gettime(CLOCK_REALTIME, &sample_time);
+                        const auto registers = smc.read_registers(0x0000, 16);
+                        for (auto i = 0; i != 16; ++i)
+                            ipc.ref_data().registers[i] = registers[i];
+                        ipc.ref_data().timestamp = sample_time.tv_sec;
+                        std::cerr << sample_time.tv_sec << ' ' << sample_time.tv_nsec
+                                  << ' ' << registers[0x0000] << ' ' << registers[0x0001]
+                                  << ' ' << registers[0x0002] << ' ' << registers[0x0003]
+                                  << ' ' << registers[0x0004] << ' ' << registers[0x0005]
+                                  << ' ' << registers[0x0006] << ' ' << registers[0x000b]
+                                  << ' ' << registers[0x000c] << ' ' << registers[0x000d] << std::endl;
+                    }
+                    ++quantum;
+                    if (quantum == nquanta)
+                        quantum = 0;
+                    SMC::HRZCommand command;
+                    unsigned int priority;
+                    while (ipc.dequeue_command(command, priority))
+                    {
+                        std::cerr << "command = (" << command.id << ", " << command.data << ")" << std::endl;
+                        if (command.id == SMC::HRZCommandId::SET_TEMPERATURE)
+                            smc.set_temperature(static_cast<std::int16_t>(command.data));
+                        else if (command.id == SMC::HRZCommandId::SET_FLOW_RATE)
+                            smc.set_flow_rate(static_cast<std::int16_t>(command.data));
+                        else if (command.id == SMC::HRZCommandId::RUN_START)
+                            smc.run_start();
+                        else if (command.id == SMC::HRZCommandId::RUN_STOP)
+                            smc.run_stop();
+                    }
+                    ::nanosleep(&delay, 0);
+                }
+            }
+            catch (const SMC::Exception& e)
+            {
+                std::cerr << e.what() << std::endl;
+            }
+            catch (const net::exception& e)
+            {
+                std::cerr << e.what() << std::endl;
+            }
+            catch (const Signal::Interrupt& e)
+            {
+                std::cerr << e.what() << std::endl;
+                break;
+            }
+            const struct ::timespec restart_delay = { period, 0 };
+            ::nanosleep(&restart_delay, 0);
+        }
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << e.what() << std::endl;
+    }
+    return 0;
+}

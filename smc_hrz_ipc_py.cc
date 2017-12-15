@@ -1,0 +1,32 @@
+#include <string>
+#include <cstdint>
+#include "pybind11/pybind11.h"
+#include "pybind11/stl.h"
+#include "smc_hrz_ipc.hh"
+
+PYBIND11_MODULE(smc_hrz_ipc, m)
+{
+    pybind11::enum_<SMC::HRZCommandId>(m, "HRZCommandId")
+        .value("SET_TEMPERATURE", SMC::HRZCommandId::SET_TEMPERATURE)
+        .value("SET_FLOW_RATE", SMC::HRZCommandId::SET_FLOW_RATE)
+        .value("RUN_START", SMC::HRZCommandId::RUN_START)
+        .value("RUN_STOP", SMC::HRZCommandId::RUN_STOP)
+        .export_values()
+        ;
+    pybind11::class_<SMC::HRZCommand>(m, "HRZCommand")
+        .def(pybind11::init<enum SMC::HRZCommandId, std::int32_t>())
+        .def_readwrite("id", &SMC::HRZCommand::id)
+        .def_readwrite("data", &SMC::HRZCommand::data)
+        ;
+    pybind11::class_<SMC::PyHRZData>(m, "HRZData")
+        .def(pybind11::init<>())
+        .def_readonly("timestamp", &SMC::PyHRZData::timestamp)
+        .def_readonly("registers", &SMC::PyHRZData::registers)
+        ;
+    pybind11::class_<SMC::HRZIPC>(m, "HRZIPC")
+        .def(pybind11::init<const std::string&>())
+        .def("enqueue_command", &SMC::HRZIPC::enqueue_command)
+        .def("dequeue_command", &SMC::HRZIPC::dequeue_command)
+        .def("copy_data", &SMC::HRZIPC::copy_data)
+        ;
+}

@@ -1,0 +1,34 @@
+#ifndef SMC_EXCEPTION_ICC_
+#define SMC_EXCEPTION_ICC_
+
+#include <string>
+#include "smc_exception.hh"
+
+namespace SMC
+{
+
+inline
+Exception::Exception()
+{
+}
+
+inline
+Exception::Exception(const std::string& s)
+    : s_(s)
+{
+}
+
+inline
+Exception::~Exception() throw()
+{
+}
+
+inline const char*
+Exception::what() const throw()
+{
+    return s_.c_str();
+}
+
+}       // namespace SMC
+
+#endif  // !SMC_EXCEPTION_ICC_

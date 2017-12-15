@@ -1,0 +1,54 @@
+#ifndef PID_CONTROLLER_HH_
+#define PID_CONTROLLER_HH_
+
+#include <ctime>
+#include "boost/circular_buffer.hpp"
+
+class PIDController
+{
+public:
+    PIDController();
+    //PIDController(const PIDController&);
+    //PIDController& operator=(const PIDController&);
+    //~PIDController();
+    void process_value(double value, const struct ::timespec& sample_time);
+    void process_value(double value);
+    void setpoint_value(double value);
+    void sleep(std::time_t value);
+    // Setters
+    void offset_value(double value);
+    void proportional_gain(double value);
+    void integral_gain(double value);
+    void derivative_gain(double value);
+    void integral_limit(double value);
+    void back_calculation_gain(double value);
+    void control_limit(double value);
+    // Getters
+    double setpoint_value() const;
+    double offset_value() const;
+    double control_value() const;
+    double proportional_gain() const;
+    double integral_gain() const;
+    double derivative_gain() const;
+    double integral_limit() const;
+    double back_calculation_gain() const;
+    double control_limit() const;
+private:
+    double setpoint_value_;
+    double offset_value_;
+    double control_value_;
+    double proportional_gain_;
+    double integral_gain_;
+    double derivative_gain_;
+    double integral_limit_;
+    double back_calculation_gain_;
+    double control_limit_;
+    double integral_;
+    boost::circular_buffer<struct ::timespec> sample_time_;
+    boost::circular_buffer<double> process_value_;
+    boost::circular_buffer<double> error_;
+};
+
+#include "pid_controller.icc"
+
+#endif  // !PID_CONTROLLER_HH_

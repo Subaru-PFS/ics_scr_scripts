@@ -1,0 +1,110 @@
+#ifndef SMC_MODBUS_ICC_
+#define SMC_MODBUS_ICC_
+
+#ifndef NDEBUG
+#  include <iostream>
+#endif
+#include <numeric>
+#include <string>
+#include <vector>
+#include <cerrno>
+#include <cstdint>
+#include <ctime>
+#include "socket_exception.hh"
+#include "smc_exception.hh"
+#include "smc_modbus.hh"
+
+namespace SMC
+{
+
+inline
+MODBUS::MODBUS(const std::string& host, const std::string& port, std::time_t timeout /* = TIMEOUT */)
+    : a_(host.c_str(), port.c_str())
+{
+    s_.connect(a_);
+    const struct ::timeval tv = { timeout, 0 };
+    s_.setsockopt(SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof (tv));
+}
+
+// read from a single register
+inline std::uint16_t
+MODBUS::read_register(std::uint8_t slave, std::uint16_t address)
+{
+    return read_registers(slave, address, 1)[0];
+}
+
+// write to a single register
+inline void
+MODBUS::write_register(
+    std::uint8_t slave, std::uint16_t address, std::uint16_t data)
+{
+    write_registers(slave, address, {data});
+}
+
+inline void
+MODBUS::send_(const std::vector<std::uint8_t>& srtu)
+{
+    const std::string message = encode_srtu_(srtu);
+#ifndef NDEBUG
+    std::cerr << "MODBUS::send_: message = \"" << message.substr(0, message.find_first_of("\r\n")) << "\"+CR+LF" << std::endl;
+#endif
+    //s_.write(message);
+    s_.sendn(message.c_str(), message.size(), MSG_NOSIGNAL);
+}
+
+inline std::vector<std::uint8_t>
+MODBUS::recv_()
+{
+    std::string message;
+    for (;;)
+        try
+        {
+            char c;
+            const std::size_t n = s_.read(&c, 1);
+            if (n == 0)
+                throw net::connection_closed_by_peer();
+            message.push_back(c);
+            if (c == '\n')
+                break;
+        }
+        catch (const net::interrupted_system_call&)
+        {
+        }
+#ifndef NDEBUG
+    std::cerr << "MODBUS::recv_: message = \"" << message.substr(0, message.find_first_of("\r\n")) << "\"+CR+LF" << std::endl;
+#endif
+    return decode_srtu_(message);
+}
+
+inline char
+MODBUS::hex2asc_(std::uint8_t hex)
+{
+    if (hex <= 9)
+        return '0' + hex;
+    else if (hex <= 15)
+        return 'A' + (hex - 10);
+    throw Exception("MODBUS::hex2asc_: Argument out of range");
+}
+
+inline std::uint8_t
+MODBUS::asc2hex_(char asc)
+{
+    if ('0' <= asc && asc <= '9')
+        return asc - '0';
+    else if ('A' <= asc && asc <= 'F')
+        return 10 + (asc - 'A');
+    else if ('a' <= asc && asc <= 'f')
+        return 10 + (asc - 'a');
+    throw Exception("MODBUS::asc2hex_: Invalid character");
+}
+
+inline std::uint8_t
+MODBUS::lrc_(const std::uint8_t* begin, const std::uint8_t* end)
+{
+    return static_cast<std::uint8_t>(
+        - static_cast<std::uintmax_t>(std::accumulate(begin, end, 0)));
+}
+
+}       // namespace SMC
+
+#endif  // !SMC_MODBUS_ICC_

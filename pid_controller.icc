@@ -1,0 +1,54 @@
+#ifndef PID_CONTROLLER_ICC_
+#define PID_CONTROLLER_ICC_
+
+#include <limits>
+#include <cmath>
+#include <ctime>
+#include "pid_controller.hh"
+
+inline
+PIDController::PIDController()
+    : setpoint_value_(0.0),
+      offset_value_(0.0),
+      control_value_(0.0),
+      proportional_gain_(0.0),
+      integral_gain_(0.0),
+      derivative_gain_(0.0),
+      integral_limit_(0.0),
+      back_calculation_gain_(0.0),
+      control_limit_(std::numeric_limits<double>::infinity()),
+      integral_(0.0),
+      sample_time_(2),
+      process_value_(2),
+      error_(2)
+{
+}
+
+inline void
+PIDController::sleep(std::time_t value)
+{
+    const struct ::timespec delay = { value > 0 ? value - 1 : 0, value > 0 ? 700000000 : 0 };
+    ::nanosleep(&delay, 0);
+}
+
+// Setters
+inline void PIDController::offset_value(double value) { offset_value_ = value; }
+inline void PIDController::proportional_gain(double value) { proportional_gain_ = std::max(0.0, value); }
+inline void PIDController::integral_gain(double value) { integral_gain_ = std::max(0.0, value); }
+inline void PIDController::derivative_gain(double value) { derivative_gain_ = std::max(0.0, value); }
+inline void PIDController::integral_limit(double value) { integral_limit_ = std::max(0.0, value); }
+inline void PIDController::back_calculation_gain(double value) { back_calculation_gain_ = std::max(0.0, value); }
+inline void PIDController::control_limit(double value) { control_limit_ = std::max(0.0, value); }
+
+// Getters
+inline double PIDController::setpoint_value() const { return setpoint_value_; }
+inline double PIDController::offset_value() const { return offset_value_; }
+inline double PIDController::control_value() const { return control_value_; }
+inline double PIDController::proportional_gain() const { return proportional_gain_; }
+inline double PIDController::integral_gain() const { return integral_gain_; }
+inline double PIDController::derivative_gain() const { return derivative_gain_; }
+inline double PIDController::integral_limit() const { return integral_limit_; }
+inline double PIDController::back_calculation_gain() const { return back_calculation_gain_; }
+inline double PIDController::control_limit() const { return control_limit_; }
+
+#endif  // !PID_CONTROLLER_ICC_

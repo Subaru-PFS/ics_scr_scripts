@@ -1,0 +1,75 @@
+#ifndef ASSURED_AUTOMATION_ACTUATED_VALVE_ICC_
+#define ASSURED_AUTOMATION_ACTUATED_VALVE_ICC_
+
+#include <string>
+#include <tuple>
+#include <cstddef>
+#include <ctime>
+#include "eaton_epdu.hh"
+#include "aa_actuated_valve.hh"
+
+namespace AssuredAutomation
+{
+
+template<std::size_t N>
+template<typename /* = typename std::enable_if<1 <= N && N <= 16>::type */>
+inline
+ActuatedValve<N>::ActuatedValve(const std::string& host, const std::string& port, std::time_t timeout /* = TIMEOUT */)
+    : epdu_(host, port, timeout)
+{
+}
+
+template<std::size_t N>
+inline bool
+ActuatedValve<N>::get_valve_state(std::size_t valve)
+{
+    return epdu_.get_state((valve << 1) - 1);
+}
+
+template<std::size_t N>
+inline bool
+ActuatedValve<N>::get_power_state(std::size_t valve)
+{
+    return epdu_.get_state(valve << 1);
+}
+
+template<std::size_t N>
+inline std::tuple<bool, bool>
+ActuatedValve<N>::get_state(std::size_t valve)
+{
+    return std::make_tuple(get_valve_state(valve), get_power_state(valve));
+}
+
+template<std::size_t N>
+inline void
+ActuatedValve<N>::set_valve_state(std::size_t valve, bool state)
+{
+    epdu_.set_state((valve << 1) - 1, state);
+}
+
+template<std::size_t N>
+inline void
+ActuatedValve<N>::set_power_state(std::size_t valve, bool state)
+{
+    epdu_.set_state(valve << 1, state);
+}
+
+template<std::size_t N>
+inline void
+ActuatedValve<N>::set_state(std::size_t valve, const std::tuple<bool, bool>& state)
+{
+    if(std::get<1>(state))
+    {
+        set_valve_state(valve, std::get<0>(state));
+        set_power_state(valve, std::get<1>(state));
+    }
+    else
+    {
+        set_power_state(valve, std::get<1>(state));
+        set_valve_state(valve, std::get<0>(state));
+    }
+}
+
+}       // namespace AssuredAutomation
+
+#endif  // !ASSURED_AUTOMATION_ACTUATED_VALVE_ICC_

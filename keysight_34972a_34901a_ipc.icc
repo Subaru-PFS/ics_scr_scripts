@@ -1,0 +1,86 @@
+#ifndef KEYSIGHT_34972A_34901A_IPC_ICC_
+#define KEYSIGHT_34972A_34901A_IPC_ICC_
+
+#ifdef PYTHON_BINDING
+#  include <algorithm>
+#  include <array>
+#  include <iterator>
+#endif
+#include <iostream>
+#include <string>
+#include <cstdint>
+#include "boost/interprocess/ipc/message_queue.hpp"
+#include "boost/interprocess/managed_shared_memory.hpp"
+#include "keysight_34972a_34901a_ipc.hh"
+
+namespace Keysight
+{
+#if 0
+}
+#endif
+
+inline std::ostream&
+operator<<(std::ostream& os, DAQCommandId id)
+{
+    switch (id)
+    {
+    case DAQCommandId::TRIGGER:
+        os << "trigger";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline
+DAQIPC::DAQIPC(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (DAQCommand)),
+      p_(m_.find_or_construct<DAQData>(name.c_str())())
+{
+}
+
+inline bool
+DAQIPC::enqueue_command(const DAQCommand& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+DAQIPC::dequeue_command(DAQCommand& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline PyDAQData
+DAQIPC::copy_data() const
+{
+    PyDAQData data;
+    data.timestamp = p_->timestamp;
+    std::copy(std::begin(p_->readings), std::end(p_->readings), std::begin(data.readings));
+    return data;
+}
+
+#else
+
+inline DAQData&
+DAQIPC::ref_data()
+{
+    return *p_;
+}
+
+inline const DAQData&
+DAQIPC::ref_data() const
+{
+    return *p_;
+}
+
+#endif
+
+}       // namespace Keysight
+
+#endif  // !KEYSIGHT_34972A_34901A_IPC_ICC_

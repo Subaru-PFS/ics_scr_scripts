@@ -1,0 +1,142 @@
+#ifndef KEYSIGHT_SCPI_ICC_
+#define KEYSIGHT_SCPI_ICC_
+
+#include <sstream>
+#include <string>
+#include <vector>
+#include <ctime>
+#include "socket_exception.hh"
+#include "keysight_exception.hh"
+#include "keysight_scpi.hh"
+
+namespace Keysight
+{
+
+inline
+SCPI::SCPI(const std::string& host, const std::string& port, std::time_t timeout /* = TIMEOUT */)
+    : a_(host.c_str(), port.c_str())
+{
+    s_.connect(a_);
+    const struct ::timeval tv = { timeout, 0 };
+    s_.setsockopt(SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof (tv));
+}
+
+/// Overload for std::string.
+inline void
+SCPI::query(const std::string& command, std::string& value)
+{
+    send_(command);
+    value = receive_();
+}
+
+template<typename T>
+inline void
+SCPI::query(const std::string& command, T& value)
+{
+    std::string s;
+    query(command, s);
+    std::istringstream ss(s);
+    ss >> value;
+    if (!ss)
+        throw Exception("Keysight::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
+}
+
+template<typename T>
+inline T
+SCPI::query(const std::string& command)
+{
+    T value;
+    query(command, value);
+    return value;
+}
+
+template<typename T>
+inline void
+SCPI::query(const std::string& command, std::vector<T>& value_seq)
+{
+    std::string s;
+    query(command, s);
+    std::istringstream ss(s);
+    value_seq.clear();
+    for (;;)
+    {
+        T value;
+        ss >> value;
+        // FIX ME!!!
+        if (!ss)
+            throw Exception("Keysight::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
+        value_seq.push_back(value);
+        if (ss.eof())
+            return;
+        char comma;
+        ss >> comma;
+        if (!ss || comma != ',' || ss.eof())
+            throw Exception("Keysight::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
+    }
+}
+
+inline void
+SCPI::execute(const std::string& command)
+{
+    send_(command);
+}
+
+inline void
+SCPI::send_(const std::string& command)
+{
+    const std::string command_x0a = command + '\n';
+    //s_.write(command_x0a);
+    s_.sendn(command_x0a.c_str(), command_x0a.size(), MSG_NOSIGNAL);
+}
+
+#if 0
+inline std::string
+SCPI::receive_(std::time_t timeout /* = TIMEOUT */)
+{
+    ::timeval tv = { timeout, 0 };
+    for (;;)
+    {
+        ::fd_set rfd;
+        FD_ZERO(&rfd);
+        FD_SET(s_, &rfd);
+        const int n = ::select(s_ + 1, &rfd, 0, 0, &tv);
+        if (n < 0)
+        {
+            if (errno != EINTR)
+                throw Exception("Keysight::SCPI::receive_: select: "
+                                + std::string(strerror(errno)));
+        }
+        else if (n == 0)        // Timed out
+            throw Exception("Keysight::SCPI::receive_: select: Timed out");
+        else
+            return s_.readline();
+    }
+    return "";
+}
+#endif
+
+inline std::string
+SCPI::receive_()
+{
+    std::string response;
+    for (;;)
+        try
+        {
+            char c;
+            // read() instead of readn() to propagate net::exception()s to the caller
+            const std::size_t n = s_.read(&c, 1);
+            if (n == 0)
+                throw net::connection_closed_by_peer();
+            if (c == '\n')
+                break;
+            response.push_back(c);
+        }
+        catch (const net::interrupted_system_call&)
+        {
+        }
+    return response;
+}
+
+}       // namespace Keysight
+
+#endif  // !KEYSIGHT_SCPI_ICC_
