@@ -16,7 +16,7 @@ main(int argc, char** argv)
     try
     {
         const auto host = cl.get<std::string>("--host", "localhost");
-        const auto port = cl.get<std::uint16_t>("--port", 55503);
+        const auto port = cl.get<std::uint16_t>("--port", 55501);
         rpc::client rpc(host, port);
         if (cl.find("read") != -1)
         {

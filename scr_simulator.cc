@@ -86,6 +86,9 @@ main(int argc, char** argv)
                 tc1 = heat_transfer(pv1, tc1, 1e-2 * elapsed_time_in_seconds);
                 smc1.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv1)));
                 keysight1.ref_data().readings[0] = tc1;
+                keysight1.ref_data().readings[1] = tc1;
+                keysight1.ref_data().readings[2] = tc1;
+                keysight1.ref_data().readings[3] = tc1;
             }
             else
             {
@@ -94,6 +97,9 @@ main(int argc, char** argv)
                 pv1 = heat_transfer(tc1, pv1, 1e-2 * elapsed_time_in_seconds);
                 smc1.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv1)));
                 keysight1.ref_data().readings[0] = tc1;
+                keysight1.ref_data().readings[1] = tc1;
+                keysight1.ref_data().readings[2] = tc1;
+                keysight1.ref_data().readings[3] = tc1;
             }
             if (smc2.ref_data().registers[0x0004] & 0x0001)
             {
@@ -103,6 +109,9 @@ main(int argc, char** argv)
                 tc2 = heat_transfer(pv2, tc2, 1e-2 * elapsed_time_in_seconds);
                 smc2.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv2)));
                 keysight2.ref_data().readings[0] = tc2;
+                keysight2.ref_data().readings[1] = tc2;
+                keysight2.ref_data().readings[2] = tc2;
+                keysight2.ref_data().readings[3] = tc2;
             }
             else
             {
@@ -111,6 +120,9 @@ main(int argc, char** argv)
                 pv2 = heat_transfer(tc2, pv2, 1e-2 * elapsed_time_in_seconds);
                 smc2.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv2)));
                 keysight2.ref_data().readings[0] = tc2;
+                keysight2.ref_data().readings[1] = tc2;
+                keysight2.ref_data().readings[2] = tc2;
+                keysight2.ref_data().readings[3] = tc2;
             }
             if (smc3.ref_data().registers[0x0004] & 0x0001)
             {
@@ -120,6 +132,9 @@ main(int argc, char** argv)
                 tc3 = heat_transfer(pv3, tc3, 1e-2 * elapsed_time_in_seconds);
                 smc3.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv3)));
                 keysight3.ref_data().readings[0] = tc3;
+                keysight3.ref_data().readings[1] = tc3;
+                keysight3.ref_data().readings[2] = tc3;
+                keysight3.ref_data().readings[3] = tc3;
             }
             else
             {
@@ -128,6 +143,9 @@ main(int argc, char** argv)
                 pv3 = heat_transfer(tc3, pv3, 1e-2 * elapsed_time_in_seconds);
                 smc3.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv3)));
                 keysight3.ref_data().readings[0] = tc3;
+                keysight3.ref_data().readings[1] = tc3;
+                keysight3.ref_data().readings[2] = tc3;
+                keysight3.ref_data().readings[3] = tc3;
             }
 
             previous_time = current_time;

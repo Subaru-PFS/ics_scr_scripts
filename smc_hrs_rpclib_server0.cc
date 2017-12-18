@@ -21,7 +21,7 @@
 void
 server(CommandLine& cl, std::shared_ptr<SMC::HRSThermoChiller> c, std::mutex& m)
 {
-    const auto port = cl.get<std::uint16_t>("--port", 55501);
+    const auto port = cl.get<std::uint16_t>("--port", 55503);
     rpc::server srv(port);
     srv.bind("discharge_temperature?", [&](){ std::lock_guard<std::mutex> l(m); return c->discharge_temperature(); });
     srv.bind("discharge_pressure?", [&](){ std::lock_guard<std::mutex> l(m); return c->discharge_pressure(); });

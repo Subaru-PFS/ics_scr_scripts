@@ -22,7 +22,7 @@ class Relay(event.HasEvents):
 
         parser = argparse.ArgumentParser()
         parser.add_argument('--host', metavar='<host>', default='localhost')
-        parser.add_argument('--port', metavar='<port>', type=int, default=55501)
+        parser.add_argument('--port', metavar='<port>', type=int, default=55503)
         args = parser.parse_args()
 
         atexit.register(self._exit_handler)

@@ -13,7 +13,7 @@ main(int argc, char** argv)
     try
     {
         const auto host = cl.get("--host", "localhost");
-        const auto port = cl.get("--port", "55513");
+        const auto port = cl.get("--port", "55511");
         Ice::CommunicatorHolder communicator(argc, argv);
         auto base = communicator->stringToProxy(("SCPI:default -h " + host + " -p " + port).c_str());
         auto proxy = Ice::uncheckedCast<Keysight::SCPIIcePrx>(base);

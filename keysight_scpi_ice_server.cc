@@ -55,7 +55,7 @@ void
 server(int argc, char** argv)
 {
     CommandLine cl(argc, argv);
-    const auto port = cl.get("--port", "55513");
+    const auto port = cl.get("--port", "55511");
     try
     {
         Ice::CommunicatorHolder communicator(argc, argv);

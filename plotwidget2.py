@@ -63,6 +63,10 @@ class PlotWidget2(CanvasWidget):
         def marker2_color(self, v='red'):
             return str(v)
 
+        @event.prop
+        def y2label(self, v=''):
+            return str(v)
+
     class JS:
 
         def init(self):
@@ -77,7 +81,7 @@ class PlotWidget2(CanvasWidget):
 
         @event.connect(
             'xdata', 'ydata', 'yrange', 'line_color', 'line_width', 'marker_color', 'marker_size', 'xlabel', 'ylabel', 'title',
-            'size', 'y2data', 'line2_color', 'marker2_color'
+            'size', 'y2data', 'line2_color', 'marker2_color', 'y2label'
         )
         def update(self, *events):
             window.requestAnimationFrame(self._update)
@@ -87,7 +91,7 @@ class PlotWidget2(CanvasWidget):
             yrange = self.yrange
             lc, l2c, lw = self.line_color, self.line2_color, self.line_width
             mc, m2c, ms = self.marker_color, self.marker2_color, self.marker_size
-            title, xlabel, ylabel = self.title, self.xlabel, self.ylabel
+            title, xlabel, ylabel, y2label = self.title, self.xlabel, self.ylabel, self.y2label
 
             # Prepare
             ctx = self._context
@@ -109,7 +113,10 @@ class PlotWidget2(CanvasWidget):
             if yrange:
                 ymin, ymax = yrange
             elif ydata:
-                ymin, ymax = min(min(ydata), min(y2data)), max(max(ydata), max(y2data))
+                if y2data:
+                    ymin, ymax = min(min(ydata), min(y2data)), max(max(ydata), max(y2data))
+                else:
+                    ymin, ymax = min(ydata), max(ydata)
                 if ymax - ymin > 0.0:
                     ymin -= (ymax - ymin) * 0.02
                     ymax += (ymax - ymin) * 0.02
@@ -125,7 +132,7 @@ class PlotWidget2(CanvasWidget):
                 tpad += 10
             if xlabel:
                 bpad += 20
-            if ylabel:
+            if ylabel or y2label:
                 lpad += 20
             scale_x = (w - lpad - rpad) / (xmax - xmin)
             scale_y = (h - bpad - tpad) / (ymax - ymin)
@@ -194,12 +201,40 @@ class PlotWidget2(CanvasWidget):
                 ctx.textBaseline = 'bottom'
                 ctx.fillText(xlabel, w / 2, h - 5)
             if ylabel:
-                ctx.save()
-                ctx.translate(0, h / 2)
-                ctx.rotate(-window.Math.PI / 2)
-                ctx.textBaseline = 'top'
-                ctx.fillText(ylabel, 0, 5)
-                ctx.restore()
+                if y2label:
+                    # 1st label
+                    ctx.save()
+                    ctx.translate(0, h / 2)
+                    ctx.rotate(-window.Math.PI / 2)
+                    ctx.textAlign = 'right'
+                    ctx.textBaseline = 'top'
+                    ctx.fillStyle = lc
+                    ctx.fillText(ylabel + ' ', 0, 5)
+                    ctx.restore()
+                    # separator
+                    ctx.save()
+                    ctx.translate(0, h / 2)
+                    ctx.rotate(-window.Math.PI / 2)
+                    ctx.textBaseline = 'top'
+                    ctx.fillText('/', 0, 5)
+                    ctx.restore()
+                    # 2nd label
+                    ctx.save()
+                    ctx.translate(0, h / 2)
+                    ctx.rotate(-window.Math.PI / 2)
+                    ctx.textAlign = 'left'
+                    ctx.textBaseline = 'top'
+                    ctx.fillStyle = l2c
+                    ctx.fillText(' ' + y2label, 0, 5)
+                    ctx.restore()
+                else:
+                    ctx.save()
+                    ctx.translate(0, h / 2)
+                    ctx.rotate(-window.Math.PI / 2)
+                    ctx.textBaseline = 'top'
+                    ctx.fillStyle = lc
+                    ctx.fillText(ylabel + ' ', 0, 5)
+                    ctx.restore()
 
             # Draw axis
             ctx.beginPath()
@@ -266,5 +301,4 @@ class PlotWidget2(CanvasWidget):
                 if t[-1] == '.':
                     t += '0'
                 ticks[i] = t
-
             return ticks

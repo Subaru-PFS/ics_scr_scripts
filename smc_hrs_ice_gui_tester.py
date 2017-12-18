@@ -23,7 +23,7 @@ class Relay(event.HasEvents):
 
         parser = argparse.ArgumentParser()
         parser.add_argument('--host', metavar='<host>', default='localhost')
-        parser.add_argument('--port', metavar='<port>', type=int, default=55511)
+        parser.add_argument('--port', metavar='<port>', type=int, default=55513)
         args = parser.parse_args()
 
         self.communicator = Ice.initialize(sys.argv)

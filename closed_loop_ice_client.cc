@@ -11,8 +11,8 @@
 #include "signal_exception.hh"
 
 #include "Ice/Ice.h"
-#include "smc_hrz_ice.hh"
 #include "keysight_scpi_ice.hh"
+#include "smc_hrz_ice.hh"
 
 #include "pid_controller.hh"
 
@@ -23,14 +23,14 @@ main(int argc, char** argv)
     try
     {
         const auto host = cl.get("--host", "localhost");
-        const auto smc_port = cl.get("--smc-port", "55511");
-        const auto keysight_port = cl.get("--keysight-port", "55513");
+        const auto keysight_port = cl.get("--keysight-port", "55511");
+        const auto smc_port = cl.get("--smc-port", "55513");
         Ice::CommunicatorHolder communicator(argc, argv);
-        auto smc_proxy = Ice::uncheckedCast<SMC::HRZThermoChillerIcePrx>(
-            communicator->stringToProxy(("HRZThermoChiller:default -h " + host + " -p " + smc_port).c_str())
-            );
         auto keysight_proxy = Ice::uncheckedCast<Keysight::SCPIIcePrx>(
             communicator->stringToProxy(("SCPI:default -h " + host + " -p " + keysight_port).c_str())
+            );
+        auto smc_proxy = Ice::uncheckedCast<SMC::HRZThermoChillerIcePrx>(
+            communicator->stringToProxy(("HRZThermoChiller:default -h " + host + " -p " + smc_port).c_str())
             );
         PIDController pidc;
         pidc.setpoint_value(cl.get("--target-temperature", 20.0));

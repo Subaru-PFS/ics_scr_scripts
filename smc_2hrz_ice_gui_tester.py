@@ -24,24 +24,14 @@ class Relay(event.HasEvents):
 
         parser = argparse.ArgumentParser()
         parser.add_argument('--host', metavar='<host>', default='localhost')
-        parser.add_argument('--smc1-port', metavar='<smc1_port>', type=int, default=55511)
-        parser.add_argument('--smc2-port', metavar='<smc2_port>', type=int, default=55512)
-        parser.add_argument('--keysight1-port', metavar='<keysight1_port>', type=int, default=55513)
-        # parser.add_argument('--keysight2-port', metavar='<keysight2_port>', type=int, default=55514)
+        parser.add_argument('--keysight1-port', metavar='<keysight1_port>', type=int, default=55511)
+        # parser.add_argument('--keysight2-port', metavar='<keysight2_port>', type=int, default=55512)
+        parser.add_argument('--smc1-port', metavar='<smc1_port>', type=int, default=55513)
+        parser.add_argument('--smc2-port', metavar='<smc2_port>', type=int, default=55514)
         args = parser.parse_args()
 
         self.communicator = Ice.initialize(sys.argv)
         atexit.register(self._exit_handler)
-        self.smc1_proxy = SMC.HRZThermoChillerIcePrx.uncheckedCast(
-            self.communicator.stringToProxy(
-                'HRZThermoChiller:default -h %s -p %s' % (args.host, args.smc1_port)
-            )
-        )
-        self.smc2_proxy = SMC.HRZThermoChillerIcePrx.uncheckedCast(
-            self.communicator.stringToProxy(
-                'HRZThermoChiller:default -h %s -p %s' % (args.host, args.smc2_port)
-            )
-        )
         self.keysight1_proxy = Keysight.SCPIIcePrx.uncheckedCast(
             self.communicator.stringToProxy(
                 'SCPI:default -h %s -p %s' % (args.host, args.keysight1_port)
@@ -52,6 +42,16 @@ class Relay(event.HasEvents):
         #         'SCPI:default -h %s -p %s' % (args.host, args.keysight2_port)
         #     )
         # )
+        self.smc1_proxy = SMC.HRZThermoChillerIcePrx.uncheckedCast(
+            self.communicator.stringToProxy(
+                'HRZThermoChiller:default -h %s -p %s' % (args.host, args.smc1_port)
+            )
+        )
+        self.smc2_proxy = SMC.HRZThermoChillerIcePrx.uncheckedCast(
+            self.communicator.stringToProxy(
+                'HRZThermoChiller:default -h %s -p %s' % (args.host, args.smc2_port)
+            )
+        )
         self.commands = queue.Queue()
 
         app.manager.connect(self._set_n_connections, 'connections_changed')

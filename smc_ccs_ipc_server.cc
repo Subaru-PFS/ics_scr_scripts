@@ -32,7 +32,7 @@ main(int argc, char** argv)
         pidc.offset_value(cl.get("--offset-temperature", 0.0));
         pidc.proportional_gain(cl.get("--proportional-gain", 1.0));
         pidc.integral_gain(cl.get("--integral-gain", 0.005));
-        pidc.derivative_gain(cl.get("--derivative-gain", 0.005));
+        pidc.derivative_gain(cl.get("--derivative-gain", 0.0));
         pidc.integral_limit(cl.get("--integral-limit", 1.0));
         pidc.back_calculation_gain(cl.get("--back-calculation-gain", 1.0));
         pidc.control_limit(cl.get("--control-limit", 1.0));
@@ -66,49 +66,40 @@ main(int argc, char** argv)
                     {
                         struct ::timespec sample_time;
                         ::clock_gettime(CLOCK_REALTIME, &sample_time);
-                        const bool keysight_ipc_timeout = keysight.ref_data().timestamp + ipc_timeout < sample_time.tv_sec;
-                        const bool smc_ipc_timeout = smc.ref_data().timestamp + ipc_timeout < sample_time.tv_sec;
-                        if (keysight_ipc_timeout)
-                            std::cerr << "*** keysight data is stale ***" << std::endl;
-                        if (smc_ipc_timeout)
-                            std::cerr << "*** smc data is stale ***" << std::endl;
-                        if (!keysight_ipc_timeout && !smc_ipc_timeout)
+                        const auto process_temperature = keysight.ref_data().readings[0];
+                        std::uint16_t smc1_registers[16];
+                        for (std::size_t i = 0; i != 16; ++i)
+                            smc1_registers[i] = smc.ref_data().registers[i];
+                        pidc.process_value(process_temperature, sample_time);
+                        ccs.ref_data().process_value = process_temperature;
+                        ccs.ref_data().control_value = pidc.control_value();
+                        ccs.ref_data().timestamp = sample_time.tv_sec;
+                        std::cout << sample_time.tv_sec << ' ' << sample_time.tv_nsec
+                                  << ' ' << smc1_registers[0x0000] << ' ' << smc1_registers[0x0002]
+                                  << ' ' << smc1_registers[0x0003] << ' ' << smc1_registers[0x0004]
+                                  << ' ' << smc1_registers[0x0005] << ' ' << smc1_registers[0x0006]
+                                  << ' ' << smc1_registers[0x0007] << ' ' << smc1_registers[0x0009]
+                                  << ' ' << smc1_registers[0x000b]
+                                  << ' ' << process_temperature << ' ' << pidc.control_value() << std::endl;
+                        if (system_state == SMC::CCSStateId::CLOSED_LOOP)
                         {
-                            const auto process_temperature = keysight.ref_data().readings[0];
-                            std::uint16_t smc1_registers[16];
-                            for (std::size_t i = 0; i != 16; ++i)
-                                smc1_registers[i] = smc.ref_data().registers[i];
-                            pidc.process_value(process_temperature, sample_time);
-                            ccs.ref_data().process_value = process_temperature;
-                            ccs.ref_data().control_value = pidc.control_value();
-                            ccs.ref_data().timestamp = sample_time.tv_sec;
-                            std::cout << sample_time.tv_sec << ' ' << sample_time.tv_nsec
-                                      << ' ' << smc1_registers[0x0000] << ' ' << smc1_registers[0x0002]
-                                      << ' ' << smc1_registers[0x0003] << ' ' << smc1_registers[0x0004]
-                                      << ' ' << smc1_registers[0x0005] << ' ' << smc1_registers[0x0006]
-                                      << ' ' << smc1_registers[0x0007] << ' ' << smc1_registers[0x0009]
-                                      << ' ' << smc1_registers[0x000b]
-                                      << ' ' << process_temperature << ' ' << pidc.control_value() << std::endl;
-                            if (system_state == SMC::CCSStateId::CLOSED_LOOP)
+                            control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
+                            if (control_ivalue.size() > 1 && std::abs(control_ivalue[0] - control_ivalue[1]) == 1)
+                                control_ivalue[0] = static_cast<std::int16_t>(
+                                    std::round(1e1 * (pidc.control_value() - (control_ivalue[0] - control_ivalue[1]) * control_hysteresis)));
+                            if (control_ivalue.size() < 2 || control_ivalue[0] != control_ivalue[1])
                             {
-                                control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
-                                if (control_ivalue.size() > 1 && std::abs(control_ivalue[0] - control_ivalue[1]) == 1)
-                                    control_ivalue[0] = static_cast<std::int16_t>(
-                                        std::round(1e1 * (pidc.control_value() - (control_ivalue[0] - control_ivalue[1]) * control_hysteresis)));
-                                if (control_ivalue.size() < 2 || control_ivalue[0] != control_ivalue[1])
-                                {
-                                    const SMC::HRZCommand command = { SMC::HRZCommandId::SET_TEMPERATURE, control_ivalue[0] };
-                                    const unsigned int priority = 0;
-                                    smc.enqueue_command(command, priority);
-                                    std::cerr << "*** setpoint_value = ";
-                                    if (control_ivalue.size() == 2)
-                                        std::cerr << control_ivalue[1] << " -> ";
-                                    std::cerr << control_ivalue[0] << " ***" << std::endl;
-                                }
+                                const SMC::HRZCommand command = { SMC::HRZCommandId::SET_TEMPERATURE, control_ivalue[0] };
+                                const unsigned int priority = 0;
+                                smc.enqueue_command(command, priority);
+                                std::cerr << "*** setpoint_value = ";
+                                if (control_ivalue.size() == 2)
+                                    std::cerr << control_ivalue[1] << " -> ";
+                                std::cerr << control_ivalue[0] << " ***" << std::endl;
                             }
-                            else if (system_state == SMC::CCSStateId::OPEN_LOOP)
-                                control_ivalue.clear();
                         }
+                        else if (system_state == SMC::CCSStateId::OPEN_LOOP)
+                            control_ivalue.clear();
                     }
                     ++quantum;
                     if (quantum >= nquanta)
@@ -171,11 +162,9 @@ main(int argc, char** argv)
                         else if (command.id == SMC::CCSCommandId::RUN_START)
                         {
                             ccs.ref_data().system_state = system_state = SMC::CCSStateId::CLOSED_LOOP;
-#if 0
                             const SMC::HRZCommand command = { SMC::HRZCommandId::RUN_START, 0 };
                             const unsigned int priority = 0;
                             smc.enqueue_command(command, priority);
-#endif
                         }
                         else if (command.id == SMC::CCSCommandId::RUN_STOP)
                         {

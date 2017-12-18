@@ -1,5 +1,5 @@
-#ifndef ASSURED_AUTOMATION_ACTUATED_VALVE_HH_
-#define ASSURED_AUTOMATION_ACTUATED_VALVE_HH_
+#ifndef AA_ACTUATED_VALVE_HH_
+#define AA_ACTUATED_VALVE_HH_
 
 #include <string>
 #include <tuple>
@@ -7,7 +7,7 @@
 #include <ctime>
 #include "eaton_epdu.hh"
 
-namespace AssuredAutomation
+namespace AA
 {
 
 template<std::size_t N>
@@ -32,8 +32,8 @@ private:
     Eaton::EPDU<N << 1> epdu_;
 };
 
-}       // namespace AssuredAutomation
+}       // namespace AA
 
 #include "aa_actuated_valve.icc"
 
-#endif  // !ASSURED_AUTOMATION_ACTUATED_VALVE_HH_
+#endif  // !AA_ACTUATED_VALVE_HH_

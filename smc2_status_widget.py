@@ -1,0 +1,90 @@
+from flexx import ui, event
+
+from ipc_relay import relay
+
+
+class SMC2StatusWidget(ui.GroupWidget):
+
+    hrz_status_flag_1_labels = [
+        '[00] Run',
+        '[01] Fault',
+        '[02] Warning',
+        None,
+        None,
+        '[05] Remote',
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+    ]
+        
+    def init(self):
+
+        self.title = 'Spectrograph Chiller Status'
+
+        with ui.VBox():
+            with ui.VBox(spacing=-1):
+                for i in range(len(SMC2StatusWidget.hrz_status_flag_1_labels)):
+                    if SMC2StatusWidget.hrz_status_flag_1_labels[i] is not None:
+                        setattr(
+                            self, 'status_flag_1_%d' % i,
+                            ui.Label(text=SMC2StatusWidget.hrz_status_flag_1_labels[i], style='border: solid 1px;')
+                        )
+            ui.Label(text='Discharging Temperature (&#8451;)')
+            self.fluid_discharging_temperature = ui.LineEdit(text='', disabled=True)
+            with ui.HBox():
+                ui.Label(text='Discharging Flow Rate', flex=0)
+                self.fluid_discharging_flow_rate_unit = ui.Label(text='', flex=1)
+            self.fluid_discharging_flow_rate = ui.LineEdit(text='', disabled=True)
+            with ui.HBox():
+                ui.Label(text='Discharging Pressure', flex=0)
+                self.fluid_discharging_pressure_unit = ui.Label(text='', flex=1)
+            self.fluid_discharging_pressure = ui.LineEdit(text='', disabled=True)
+            ui.Label(text='Set Temperature (&#8451;)')
+            self.fluid_set_temperature = ui.LineEdit(text='', disabled=True)
+
+    @relay.connect('smc2_info')  # note that we connect to relay
+    def _push_info(self, *events):
+
+        if not self.session.status:
+            return relay.disconnect('smc2_info:' + self.id)
+        self.emit('smc2_info', events[-1])
+
+    class JS:
+
+        def init(self):
+
+            super().init()
+            self._nevents = 0
+            
+        @event.connect('!smc2_info')
+        def _update_info(self, *events):
+
+            event = events[-1]
+
+            self.fluid_discharging_temperature.text = '%f' % (event.registers[0] / 10.0).toFixed(1)
+            if event.registers[4] & (1 << 3):
+                self.fluid_discharging_flow_rate_unit.text = '(GPM)'
+            else:
+                self.fluid_discharging_flow_rate_unit.text = '(&#8467;/m)'
+            self.fluid_discharging_flow_rate.text = '%f' % (event.registers[1] / 10.0)
+            if event.registers[4] & (1 << 4):
+                self.fluid_discharging_pressure_unit.text = '(PSI)'
+                self.fluid_discharging_pressure.text = '%d' % event.registers[2]
+            else:
+                self.fluid_discharging_pressure_unit.text = '(MPa)'
+                self.fluid_discharging_pressure.text = '%f' % (event.registers[2] / 10.0)
+            self.fluid_set_temperature.text = '%f' % (event.registers[11] / 10.0).toFixed(1)
+
+            self.status_flag_1_0.style = 'background: #0f0;' if event.registers[4] & (1 << 0) else 'background: #fff;'
+            self.status_flag_1_1.style = 'background: #f00;' if event.registers[4] & (1 << 1) else 'background: #fff;'
+            self.status_flag_1_2.style = 'background: #ff0;' if event.registers[4] & (1 << 2) else 'background: #fff;'
+            self.status_flag_1_5.style = 'background: #0f0;' if event.registers[4] & (1 << 5) else 'background: #fff;'
+
+            self._nevents += 1

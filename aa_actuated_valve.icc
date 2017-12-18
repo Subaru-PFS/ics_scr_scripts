@@ -1,5 +1,5 @@
-#ifndef ASSURED_AUTOMATION_ACTUATED_VALVE_ICC_
-#define ASSURED_AUTOMATION_ACTUATED_VALVE_ICC_
+#ifndef AA_ACTUATED_VALVE_ICC_
+#define AA_ACTUATED_VALVE_ICC_
 
 #include <string>
 #include <tuple>
@@ -8,7 +8,7 @@
 #include "eaton_epdu.hh"
 #include "aa_actuated_valve.hh"
 
-namespace AssuredAutomation
+namespace AA
 {
 
 template<std::size_t N>
@@ -70,6 +70,6 @@ ActuatedValve<N>::set_state(std::size_t valve, const std::tuple<bool, bool>& sta
     }
 }
 
-}       // namespace AssuredAutomation
+}       // namespace AA
 
-#endif  // !ASSURED_AUTOMATION_ACTUATED_VALVE_ICC_
+#endif  // !AA_ACTUATED_VALVE_ICC_

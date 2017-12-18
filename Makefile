@@ -13,7 +13,7 @@ LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
 
 TARGETS = keysight_scpi_tester keysight_alarm_tester keysight_34972a_34901a_tester keysight_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator eaton_epdu_tester eaton_epdu_simulator aa_actuated_valve_tester scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
 
-IPC_TARGETS = keysight_34972a_34901a_ipc_server keysight_34972a_34901a_ipc_client keysight_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so ipc_resource_remover
+IPC_TARGETS = keysight_34972a_34901a_ipc_server keysight_34972a_34901a_ipc_client keysight_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so eaton_epdu_ipc_server eaton_epdu_ipc_client eaton_epdu_ipc.so ipc_resource_allocator ipc_resource_remover ipc_resource_printer
 
 ICE_TARGETS = keysight_scpi_ice_server keysight_scpi_ice_client keysight_scpi_ice_ice.py smc_hrs_ice_server smc_hrs_ice_client smc_hrs_ice_ice.py smc_hrz_ice_server smc_hrz_ice_client smc_hrz_ice_ice.py eaton_epdu_ice_server eaton_epdu_ice_client eaton_epdu_ice_ice.py closed_loop_ice_client
 
@@ -131,8 +131,20 @@ smc_hrz_ipc_client:	smc_hrz_ipc_client.o signal_exception.o
 smc_ccs_ipc_server:	smc_ccs_ipc_server.o pid_controller.o signal_exception.o
 	$(LINK.cc) -o $@ smc_ccs_ipc_server.o pid_controller.o signal_exception.o -lrt
 
+eaton_epdu_ipc_server:	eaton_epdu_ipc_server.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_epdu_ipc_server.o signal_exception.o -lrt
+
+eaton_epdu_ipc_client:	eaton_epdu_ipc_client.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_epdu_ipc_client.o signal_exception.o -lrt
+
+ipc_resource_allocator:	ipc_resource_allocator.o
+	$(LINK.cc) -o $@ ipc_resource_allocator.o -lrt
+
 ipc_resource_remover:	ipc_resource_remover.o
 	$(LINK.cc) -o $@ ipc_resource_remover.o -lrt
+
+ipc_resource_printer:	ipc_resource_printer.o
+	$(LINK.cc) -o $@ ipc_resource_printer.o -lrt
 
 ### ZeroC Ice
 
@@ -337,6 +349,13 @@ smc_ccs_ipc.so:	smc_ccs_ipc_py.o
 
 smc_ccs_ipc_py.o:	smc_ccs_ipc_py.cc smc_ccs_ipc.hh smc_ccs_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ smc_ccs_ipc_py.cc
+
+eaton_epdu_ipc.so:	eaton_epdu_ipc_py.o
+	$(LINK.cc) -shared -o $@ eaton_epdu_ipc_py.o \
+		-lpython3.5m -lrt
+
+eaton_epdu_ipc_py.o:	eaton_epdu_ipc_py.cc eaton_epdu_ipc.hh eaton_epdu_ipc.icc
+	$(COMPILE.cc) -DPYTHON_BINDING -o $@ eaton_epdu_ipc_py.cc
 
 ### Boost.Python (legacy)
 

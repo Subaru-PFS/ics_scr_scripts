@@ -19,8 +19,8 @@ main(int argc, char** argv)
     {
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto host = cl.get<std::string>("--host", "localhost");
-        const auto smc1_port = cl.get<std::uint16_t>("--smc1-port", 55501);
-        const auto smc2_port = cl.get<std::uint16_t>("--smc2-port", 55502);
+        const auto smc1_port = cl.get<std::uint16_t>("--smc1-port", 55503);
+        const auto smc2_port = cl.get<std::uint16_t>("--smc2-port", 55504);
         rpc::client smc1_proxy(host, smc1_port);
         rpc::client smc2_proxy(host, smc2_port);
         try

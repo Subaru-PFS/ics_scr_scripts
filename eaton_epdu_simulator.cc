@@ -22,14 +22,17 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s)
     try
     {
         auto send = [&s](const std::string& m){
+            std::cerr << m;
             s->sendn(m.c_str(), m.size(), MSG_NOSIGNAL);
         };
         auto sendline = [&s](const std::string& m){
+            std::cerr << m << std::endl;
             s->sendn(m.c_str(), m.size(), MSG_NOSIGNAL);
             const std::uint8_t eom[] = { 0x0d, 0x0a };
             s->sendn(eom, 2, MSG_NOSIGNAL);
         };
         auto sendmsg = [&s](const std::string& m){
+            std::cerr << m << std::endl;
             s->sendn(m.c_str(), m.size(), MSG_NOSIGNAL);
             const std::uint8_t eom[] = { 0x0d, 0x00, 0x0d, 0x0a };
             s->sendn(eom, 4, MSG_NOSIGNAL);

@@ -34,7 +34,7 @@ void
 server(int argc, char** argv)
 {
     CommandLine cl(argc, argv);
-    const auto port = cl.get<std::uint16_t>("--port", 55503);
+    const auto port = cl.get<std::uint16_t>("--port", 55501);
     try
     {
         rpc::server srv(port);

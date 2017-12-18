@@ -1,0 +1,92 @@
+#ifndef AA_ACTUATED_VALVE_IPC_ICC_
+#define AA_ACTUATED_VALVE_IPC_ICC_
+
+#ifdef PYTHON_BINDING
+#  include <algorithm>
+#  include <array>
+#  include <iterator>
+#endif
+#include <iostream>
+#include <string>
+#include <cstdint>
+#include "boost/interprocess/ipc/message_queue.hpp"
+#include "boost/interprocess/managed_shared_memory.hpp"
+#include "aa_actuated_valve_ipc.hh"
+
+namespace AA
+{
+#if 0
+}
+#endif
+
+inline std::ostream&
+operator<<(std::ostream& os, ActuatedValveCommandId id)
+{
+    switch (id)
+    {
+    case ActuatedValveCommandId::SET_VALVE_STATE:
+        os << "set_valve_state";
+        break;
+    case ActuatedValveCommandId::SET_POWER_STATE:
+        os << "set_power_state";
+        break;
+    case ActuatedValveCommandId::SET_STATE:
+        os << "set_state";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline
+ActuatedValveIPC::ActuatedValveIPC(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (ActuatedValveCommand)),
+      p_(m_.find_or_construct<ActuatedValveData>(name.c_str())())
+{
+}
+
+inline bool
+ActuatedValveIPC::enqueue_command(const ActuatedValveCommand& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+ActuatedValveIPC::dequeue_command(ActuatedValveCommand& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline PyActuatedValveData
+ActuatedValveIPC::copy_data() const
+{
+    PyActuatedValveData data;
+    data.timestamp = p_->timestamp;
+    std::copy(std::begin(p_->states), std::end(p_->states), std::begin(data.states));
+    return data;
+}
+
+#else
+
+inline ActuatedValveData&
+ActuatedValveIPC::ref_data()
+{
+    return *p_;
+}
+
+inline const ActuatedValveData&
+ActuatedValveIPC::ref_data() const
+{
+    return *p_;
+}
+
+#endif
+
+}       // namespace AA
+
+#endif  // !AA_ACTUATED_VALVE_IPC_ICC_
