@@ -11,15 +11,15 @@ LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
 %.o:	%.cc
 	$(COMPILE.cc) -o $@ $<
 
-TARGETS = keysight_scpi_tester keysight_alarm_tester keysight_34972a_34901a_tester keysight_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator eaton_epdu_tester eaton_epdu_simulator aa_actuated_valve_tester scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
+TARGETS = keysight_scpi_tester keysight_alarm_tester keysight_34972a_34901a_tester keysight_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator eaton_pdu_tester eaton_pdu_simulator aa_actuated_valve_tester scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
 
-IPC_TARGETS = keysight_34972a_34901a_ipc_server keysight_34972a_34901a_ipc_client keysight_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so eaton_epdu_ipc_server eaton_epdu_ipc_client eaton_epdu_ipc.so ipc_resource_allocator ipc_resource_remover ipc_resource_printer
+IPC_TARGETS = keysight_34972a_34901a_ipc_server keysight_34972a_34901a_ipc_client keysight_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so eaton_pdu_ipc_server eaton_pdu_ipc_client eaton_pdu_ipc.so ipc_resource_allocator ipc_resource_remover ipc_resource_printer
 
-ICE_TARGETS = keysight_scpi_ice_server keysight_scpi_ice_client keysight_scpi_ice_ice.py smc_hrs_ice_server smc_hrs_ice_client smc_hrs_ice_ice.py smc_hrz_ice_server smc_hrz_ice_client smc_hrz_ice_ice.py eaton_epdu_ice_server eaton_epdu_ice_client eaton_epdu_ice_ice.py closed_loop_ice_client
+ICE_TARGETS = keysight_scpi_ice_server keysight_scpi_ice_client keysight_scpi_ice_ice.py smc_hrs_ice_server smc_hrs_ice_client smc_hrs_ice_ice.py smc_hrz_ice_server smc_hrz_ice_client smc_hrz_ice_ice.py eaton_pdu_ice_server eaton_pdu_ice_client eaton_pdu_ice_ice.py closed_loop_ice_client
 
-RPCLIB_TARGETS = keysight_scpi_rpclib_server keysight_scpi_rpclib_client smc_hrs_rpclib_server0 smc_hrs_rpclib_server smc_hrs_rpclib_client smc_hrz_rpclib_server smc_hrz_rpclib_client smc_2hrz_rpclib_client eaton_epdu_rpclib_server eaton_epdu_rpclib_client
+RPCLIB_TARGETS = keysight_scpi_rpclib_server keysight_scpi_rpclib_client smc_hrs_rpclib_server0 smc_hrs_rpclib_server smc_hrs_rpclib_client smc_hrz_rpclib_server smc_hrz_rpclib_client smc_2hrz_rpclib_client eaton_pdu_rpclib_server eaton_pdu_rpclib_client
 
-GENERATED_FILES = keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc keysight_scpi_ice_ice.py smc_hrs_ice.hh smc_hrs_ice.cc smc_hrs_iceI.hh smc_hrs_iceI.cc smc_hrs_ice_ice.py smc_hrz_ice.hh smc_hrz_ice.cc smc_hrz_iceI.hh smc_hrz_iceI.cc smc_hrz_ice_ice.py eaton_epdu_ice.hh eaton_epdu_ice.cc eaton_epdu_iceI.hh eaton_epdu_iceI.cc eaton_epdu_ice_ice.py
+GENERATED_FILES = keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc keysight_scpi_ice_ice.py smc_hrs_ice.hh smc_hrs_ice.cc smc_hrs_iceI.hh smc_hrs_iceI.cc smc_hrs_ice_ice.py smc_hrz_ice.hh smc_hrz_ice.cc smc_hrz_iceI.hh smc_hrz_iceI.cc smc_hrz_ice_ice.py eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc eaton_pdu_ice_ice.py
 
 GENERATED_DIRECTORIES = __pycache__ SMC Keysight Eaton
 
@@ -83,8 +83,8 @@ smc_hrz_tester:	smc_hrz_tester.o smc_modbus.o signal_exception.o
 digi_client_tester:	digi_client_tester.o smc_modbus.o signal_exception.o
 	$(LINK.cc) -o $@ digi_client_tester.o smc_modbus.o signal_exception.o
 
-eaton_epdu_tester:	eaton_epdu_tester.o
-	$(LINK.cc) -o $@ eaton_epdu_tester.o
+eaton_pdu_tester:	eaton_pdu_tester.o
+	$(LINK.cc) -o $@ eaton_pdu_tester.o
 
 aa_actuated_valve_tester:	aa_actuated_valve_tester.o
 	$(LINK.cc) -o $@ aa_actuated_valve_tester.o
@@ -108,8 +108,8 @@ keysight_34972a_34901a_simulator:	keysight_34972a_34901a_simulator.o signal_exce
 smc_hrz_simulator:	smc_hrz_simulator.o smc_modbus_master.o signal_exception.o
 	$(LINK.cc) -o $@ smc_hrz_simulator.o smc_modbus_master.o signal_exception.o -lrt
 
-eaton_epdu_simulator:	eaton_epdu_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ eaton_epdu_simulator.o signal_exception.o
+eaton_pdu_simulator:	eaton_pdu_simulator.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_pdu_simulator.o signal_exception.o
 
 scr_simulator:	scr_simulator.o signal_exception.o
 	$(LINK.cc) -o $@ scr_simulator.o signal_exception.o -lrt
@@ -131,11 +131,11 @@ smc_hrz_ipc_client:	smc_hrz_ipc_client.o signal_exception.o
 smc_ccs_ipc_server:	smc_ccs_ipc_server.o pid_controller.o signal_exception.o
 	$(LINK.cc) -o $@ smc_ccs_ipc_server.o pid_controller.o signal_exception.o -lrt
 
-eaton_epdu_ipc_server:	eaton_epdu_ipc_server.o signal_exception.o
-	$(LINK.cc) -o $@ eaton_epdu_ipc_server.o signal_exception.o -lrt
+eaton_pdu_ipc_server:	eaton_pdu_ipc_server.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_pdu_ipc_server.o signal_exception.o -lrt
 
-eaton_epdu_ipc_client:	eaton_epdu_ipc_client.o signal_exception.o
-	$(LINK.cc) -o $@ eaton_epdu_ipc_client.o signal_exception.o -lrt
+eaton_pdu_ipc_client:	eaton_pdu_ipc_client.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_pdu_ipc_client.o signal_exception.o -lrt
 
 ipc_resource_allocator:	ipc_resource_allocator.o
 	$(LINK.cc) -o $@ ipc_resource_allocator.o -lrt
@@ -226,30 +226,30 @@ smc_hrz_ice_ice.py:	smc_hrz_ice.ice
 	$(RM) smc_hrz_ice_ice.py
 	$(ICE_ROOT)/bin/slice2py $<
 
-eaton_epdu_ice_server:	eaton_epdu_ice_server.o eaton_epdu_ice.o signal_exception.o
-	$(LINK.cc) -o $@ eaton_epdu_ice_server.o eaton_epdu_ice.o signal_exception.o \
+eaton_pdu_ice_server:	eaton_pdu_ice_server.o eaton_pdu_ice.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_pdu_ice_server.o eaton_pdu_ice.o signal_exception.o \
 		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_thread -lboost_system \
 		-L$(ICE_LIB) -Xlinker -rpath -Xlinker $(ICE_LIB) -lIce++11
 
-eaton_epdu_ice_server.o:	eaton_epdu_ice_server.cc eaton_epdu_ice.hh eaton_epdu_ice.cc eaton_epdu_iceI.hh eaton_epdu_iceI.cc
-	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ eaton_epdu_ice_server.cc
+eaton_pdu_ice_server.o:	eaton_pdu_ice_server.cc eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc
+	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ eaton_pdu_ice_server.cc
 
-eaton_epdu_ice_client:	eaton_epdu_ice_client.o eaton_epdu_ice.o signal_exception.o
-	$(LINK.cc) -o $@ eaton_epdu_ice_client.o eaton_epdu_ice.o signal_exception.o \
+eaton_pdu_ice_client:	eaton_pdu_ice_client.o eaton_pdu_ice.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_pdu_ice_client.o eaton_pdu_ice.o signal_exception.o \
 		-L$(ICE_LIB) -Xlinker -rpath -Xlinker $(ICE_LIB) -lIce++11
 
-eaton_epdu_ice_client.o:	eaton_epdu_ice_client.cc eaton_epdu_ice.hh eaton_epdu_ice.cc eaton_epdu_iceI.hh eaton_epdu_iceI.cc
-	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ eaton_epdu_ice_client.cc
+eaton_pdu_ice_client.o:	eaton_pdu_ice_client.cc eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc
+	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ eaton_pdu_ice_client.cc
 
-eaton_epdu_ice.o:	eaton_epdu_ice.hh eaton_epdu_ice.cc eaton_epdu_iceI.hh eaton_epdu_iceI.cc
-	$(COMPILE.cc) -DICE_CPP11_MAPPING -I. -o $@ eaton_epdu_ice.cc
+eaton_pdu_ice.o:	eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc
+	$(COMPILE.cc) -DICE_CPP11_MAPPING -I. -o $@ eaton_pdu_ice.cc
 
-eaton_epdu_ice.hh eaton_epdu_ice.cc eaton_epdu_iceI.hh eaton_epdu_iceI.cc:	eaton_epdu_ice.ice
-	$(RM) eaton_epdu_ice.hh eaton_epdu_ice.cc eaton_epdu_iceI.hh eaton_epdu_iceI.cc
+eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc:	eaton_pdu_ice.ice
+	$(RM) eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc
 	$(ICE_ROOT)/bin/slice2cpp --header-ext hh --source-ext cc --impl-c++11 $<
 
-eaton_epdu_ice_ice.py:	eaton_epdu_ice.ice
-	$(RM) eaton_epdu_ice_ice.py
+eaton_pdu_ice_ice.py:	eaton_pdu_ice.ice
+	$(RM) eaton_pdu_ice_ice.py
 	$(ICE_ROOT)/bin/slice2py $<
 
 closed_loop_ice_client:	closed_loop_ice_client.o pid_controller.o smc_hrz_ice.o keysight_scpi_ice.o signal_exception.o
@@ -297,13 +297,13 @@ smc_2hrz_rpclib_client:	smc_2hrz_rpclib_client.o signal_exception.o
 	$(LINK.cc) -o $@ smc_2hrz_rpclib_client.o signal_exception.o \
 		-L$(RPCLIB_LIB) -lrpc
 
-eaton_epdu_rpclib_server:	eaton_epdu_rpclib_server.o signal_exception.o
-	$(LINK.cc) -o $@ eaton_epdu_rpclib_server.o signal_exception.o \
+eaton_pdu_rpclib_server:	eaton_pdu_rpclib_server.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_pdu_rpclib_server.o signal_exception.o \
 		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_thread -lboost_system \
 		-L$(RPCLIB_LIB) -lrpc
 
-eaton_epdu_rpclib_client:	eaton_epdu_rpclib_client.o
-	$(LINK.cc) -o $@ eaton_epdu_rpclib_client.o \
+eaton_pdu_rpclib_client:	eaton_pdu_rpclib_client.o
+	$(LINK.cc) -o $@ eaton_pdu_rpclib_client.o \
 		-L$(RPCLIB_LIB) -lrpc
 
 ### pybind11 (default)
@@ -350,12 +350,12 @@ smc_ccs_ipc.so:	smc_ccs_ipc_py.o
 smc_ccs_ipc_py.o:	smc_ccs_ipc_py.cc smc_ccs_ipc.hh smc_ccs_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ smc_ccs_ipc_py.cc
 
-eaton_epdu_ipc.so:	eaton_epdu_ipc_py.o
-	$(LINK.cc) -shared -o $@ eaton_epdu_ipc_py.o \
+eaton_pdu_ipc.so:	eaton_pdu_ipc_py.o
+	$(LINK.cc) -shared -o $@ eaton_pdu_ipc_py.o \
 		-lpython3.5m -lrt
 
-eaton_epdu_ipc_py.o:	eaton_epdu_ipc_py.cc eaton_epdu_ipc.hh eaton_epdu_ipc.icc
-	$(COMPILE.cc) -DPYTHON_BINDING -o $@ eaton_epdu_ipc_py.cc
+eaton_pdu_ipc_py.o:	eaton_pdu_ipc_py.cc eaton_pdu_ipc.hh eaton_pdu_ipc.icc
+	$(COMPILE.cc) -DPYTHON_BINDING -o $@ eaton_pdu_ipc_py.cc
 
 ### Boost.Python (legacy)
 
