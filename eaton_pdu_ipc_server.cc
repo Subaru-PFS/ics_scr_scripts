@@ -5,14 +5,14 @@
 #include <cstddef>
 #include <ctime>
 
-#include "eaton_epdu_ipc.hh"
+#include "eaton_pdu_ipc.hh"
 
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
 #include "eaton_exception.hh"
-#include "eaton_epdu.hh"
+#include "eaton_pdu.hh"
 
 int
 main(int argc, char** argv)
@@ -29,12 +29,12 @@ main(int argc, char** argv)
         const auto port = system_ini->get<std::string>(device, "port");
         // System configuration file is no longer needed
         system_ini.reset();
-        Eaton::EPDUIPC ipc(device);
+        Eaton::PDUIPC ipc(device);
         for (;;)
         {
             try
             {
-                Eaton::EPDU<16> epdu(address, port);
+                Eaton::PDU<16> pdu(address, port);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
@@ -45,7 +45,7 @@ main(int argc, char** argv)
                     {
                         struct ::timespec sample_time;
                         ::clock_gettime(CLOCK_REALTIME, &sample_time);
-                        auto states = epdu.get_state();
+                        auto states = pdu.get_state();
                         for (auto& state: ipc.ref_data().states)
                         {
                             state = states & 1;
@@ -60,17 +60,17 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum == nquanta)
                         quantum = 0;
-                    Eaton::EPDUCommand command;
+                    Eaton::PDUCommand command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
                         std::cerr << "command = (" << command.id << ", " << command.data1 << ", " << command.data2 << ")" << std::endl;
-                        if (command.id == Eaton::EPDUCommandId::SET_STATE)
-                            epdu.set_state(command.data1, !!command.data2);
-                        else if (command.id == Eaton::EPDUCommandId::TURN_ON)
-                            epdu.turn_on(command.data1);
-                        else if (command.id == Eaton::EPDUCommandId::TURN_OFF)
-                            epdu.turn_off(command.data1);
+                        if (command.id == Eaton::PDUCommandId::SET_STATE)
+                            pdu.set_state(command.data1, !!command.data2);
+                        else if (command.id == Eaton::PDUCommandId::TURN_ON)
+                            pdu.turn_on(command.data1);
+                        else if (command.id == Eaton::PDUCommandId::TURN_OFF)
+                            pdu.turn_off(command.data1);
                     }
                     ::nanosleep(&delay, 0);
                 }

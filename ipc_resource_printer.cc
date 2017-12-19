@@ -2,7 +2,7 @@
 #include "command_line.hh"
 #include "keysight_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
-#include "eaton_epdu_ipc.hh"
+#include "eaton_pdu_ipc.hh"
 #include "smc_ccs_ipc.hh"
 
 int
@@ -47,7 +47,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--eaton1") != -1)
     {
-        Eaton::EPDUIPC eaton1("eaton1");
+        Eaton::PDUIPC eaton1("eaton1");
         std::cerr << "timestamp = " << eaton1.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: eaton1.ref_data().states)
@@ -56,7 +56,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--eaton2") != -1)
     {
-        Eaton::EPDUIPC eaton2("eaton2");
+        Eaton::PDUIPC eaton2("eaton2");
         std::cerr << "timestamp = " << eaton2.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: eaton2.ref_data().states)

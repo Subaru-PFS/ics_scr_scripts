@@ -2,7 +2,7 @@
 #include <iostream>
 #include <ctime>
 
-#include "eaton_epdu_ipc.hh"
+#include "eaton_pdu_ipc.hh"
 
 #include "signal_exception.hh"
 #include "command_line.hh"
@@ -15,7 +15,7 @@ main(int argc, char** argv)
     {
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "eaton1");
-        Eaton::EPDUIPC ipc(device.c_str());
+        Eaton::PDUIPC ipc(device.c_str());
         for (;;)
         {
             try

@@ -5,7 +5,7 @@
 #include <tuple>
 #include <cstddef>
 #include <ctime>
-#include "eaton_epdu.hh"
+#include "eaton_pdu.hh"
 #include "aa_actuated_valve.hh"
 
 namespace AA
@@ -15,7 +15,7 @@ template<std::size_t N>
 template<typename /* = typename std::enable_if<1 <= N && N <= 16>::type */>
 inline
 ActuatedValve<N>::ActuatedValve(const std::string& host, const std::string& port, std::time_t timeout /* = TIMEOUT */)
-    : epdu_(host, port, timeout)
+    : pdu_(host, port, timeout)
 {
 }
 
@@ -23,14 +23,14 @@ template<std::size_t N>
 inline bool
 ActuatedValve<N>::get_valve_state(std::size_t valve)
 {
-    return epdu_.get_state((valve << 1) - 1);
+    return pdu_.get_state((valve << 1) - 1);
 }
 
 template<std::size_t N>
 inline bool
 ActuatedValve<N>::get_power_state(std::size_t valve)
 {
-    return epdu_.get_state(valve << 1);
+    return pdu_.get_state(valve << 1);
 }
 
 template<std::size_t N>
@@ -44,14 +44,14 @@ template<std::size_t N>
 inline void
 ActuatedValve<N>::set_valve_state(std::size_t valve, bool state)
 {
-    epdu_.set_state((valve << 1) - 1, state);
+    pdu_.set_state((valve << 1) - 1, state);
 }
 
 template<std::size_t N>
 inline void
 ActuatedValve<N>::set_power_state(std::size_t valve, bool state)
 {
-    epdu_.set_state(valve << 1, state);
+    pdu_.set_state(valve << 1, state);
 }
 
 template<std::size_t N>

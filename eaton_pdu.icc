@@ -1,5 +1,5 @@
-#ifndef EATON_EPDU_ICC_
-#define EATON_EPDU_ICC_
+#ifndef EATON_PDU_ICC_
+#define EATON_PDU_ICC_
 
 #include <sstream>
 #include <string>
@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <ctime>
 #include "eaton_exception.hh"
-#include "eaton_epdu.hh"
+#include "eaton_pdu.hh"
 
 namespace Eaton
 {
@@ -16,7 +16,7 @@ namespace Eaton
 template<std::size_t N>
 template<typename /* = typename std::enable_if<1 <= N && N <= 32>::type */>
 inline
-EPDU<N>::EPDU(const std::string& host, const std::string& port, std::time_t timeout /* = TIMEOUT */)
+PDU<N>::PDU(const std::string& host, const std::string& port, std::time_t timeout /* = TIMEOUT */)
     : a_(host.c_str(), port.c_str())
 {
     s_.connect(a_);
@@ -31,26 +31,26 @@ EPDU<N>::EPDU(const std::string& host, const std::string& port, std::time_t time
 
 template<std::size_t N>
 inline bool
-EPDU<N>::get_state(std::size_t outlet)
+PDU<N>::get_state(std::size_t outlet)
 {
     if (outlet < 1 || N < outlet)
-        throw Exception("EPDU::get_state: Invalid outlet id " + std::to_string(outlet));
+        throw Exception("PDU::get_state: Invalid outlet id " + std::to_string(outlet));
     send_("get PDU.OutletSystem.Outlet[" + std::to_string(outlet) + "].PresentStatus.SwitchOnOff");
     const std::vector<std::string> response = receive_();
     if (response.empty())
-        throw Exception("EPDU::get_state: empty response");
+        throw Exception("PDU::get_state: empty response");
     std::istringstream ss(response[response.size() - 1]);
     int value;
     ss >> value;
     if (!ss)
-        throw Exception("EPDU::get_state: response[-1] = \"" + response[response.size() - 1] + "\"");
+        throw Exception("PDU::get_state: response[-1] = \"" + response[response.size() - 1] + "\"");
     return !!value;
 }
 
 #if 0
 template<std::size_t N>
 inline std::uint32_t
-EPDU<N>::get_state()
+PDU<N>::get_state()
 {
     std::uint32_t state = 0;
     for (std::size_t outlet = 1; outlet <= N; ++outlet)
@@ -62,12 +62,12 @@ EPDU<N>::get_state()
 
 template<std::size_t N>
 inline std::uint32_t
-EPDU<N>::get_state()
+PDU<N>::get_state()
 {
     send_("get PDU.OutletSystem.Outlet[x].PresentStatus.SwitchOnOff");
     const std::vector<std::string> response = receive_();
     if (response.empty())
-        throw Exception("EPDU::get_state: empty response");
+        throw Exception("PDU::get_state: empty response");
     std::istringstream ss(response[response.size() - 1]);
     std::uint32_t state = 0;
     for (std::size_t outlet = 1; outlet <= N; ++outlet)
@@ -75,7 +75,7 @@ EPDU<N>::get_state()
         int value;
         ss >> value;
         if (!ss)
-            throw Exception("EPDU::get_state: response[-1] = \"" + response[response.size() - 1] + "\"");
+            throw Exception("PDU::get_state: response[-1] = \"" + response[response.size() - 1] + "\"");
         if (value)
             state |= 1 << (outlet - 1);
         ss.ignore(1, '|');
@@ -85,34 +85,34 @@ EPDU<N>::get_state()
 
 template<std::size_t N>
 inline void
-EPDU<N>::turn_on(std::size_t outlet, std::int32_t delay /* = 0 */)
+PDU<N>::turn_on(std::size_t outlet, std::int32_t delay /* = 0 */)
 {
     if (outlet < 1 || N < outlet)
-        throw Exception("EPDU::turn_on: Invalid outlet id " + std::to_string(outlet));
+        throw Exception("PDU::turn_on: Invalid outlet id " + std::to_string(outlet));
     send_("set PDU.OutletSystem.Outlet[" + std::to_string(outlet) + "].DelayBeforeStartup " + std::to_string(delay));
     receive_();
 }
 
 template<std::size_t N>
 inline void
-EPDU<N>::turn_off(std::size_t outlet, std::int16_t delay /* = 0 */)
+PDU<N>::turn_off(std::size_t outlet, std::int16_t delay /* = 0 */)
 {
     if (outlet < 1 || N < outlet)
-        throw Exception("EPDU::turn_off: Invalid outlet id " + std::to_string(outlet));
+        throw Exception("PDU::turn_off: Invalid outlet id " + std::to_string(outlet));
     send_("set PDU.OutletSystem.Outlet[" + std::to_string(outlet) + "].DelayBeforeShutdown " + std::to_string(delay));
     receive_();
 }
 
 template<std::size_t N>
 inline void
-EPDU<N>::set_state(std::size_t outlet, bool state)
+PDU<N>::set_state(std::size_t outlet, bool state)
 {
     state ? turn_on(outlet) : turn_off(outlet);
 }
 
 template<std::size_t N>
 inline void
-EPDU<N>::set_state(std::uint32_t state)
+PDU<N>::set_state(std::uint32_t state)
 {
     for (std::size_t outlet = 1; outlet <= N; ++outlet)
         set_state(outlet, !!(state & (1 << (outlet - 1))));
@@ -120,7 +120,7 @@ EPDU<N>::set_state(std::uint32_t state)
 
 template<std::size_t N>
 inline void
-EPDU<N>::send_(std::string /*copy*/ command)
+PDU<N>::send_(std::string /*copy*/ command)
 {
     command += "\r\n";
     s_.sendn(command.c_str(), command.size(), MSG_NOSIGNAL);
@@ -128,7 +128,7 @@ EPDU<N>::send_(std::string /*copy*/ command)
 
 template<std::size_t N>
 inline std::vector<std::string>
-EPDU<N>::receive_()
+PDU<N>::receive_()
 {
     std::vector<std::string> response;
     std::string line;
@@ -170,7 +170,7 @@ EPDU<N>::receive_()
 
 template<std::size_t N>
 inline void
-EPDU<N>::skip_(const char* eom)
+PDU<N>::skip_(const char* eom)
 {
     if (!eom || !*eom)
         return;
@@ -195,4 +195,4 @@ EPDU<N>::skip_(const char* eom)
 
 }       // namespace Eaton
 
-#endif  // !EATON_EPDU_ICC_
+#endif  // !EATON_PDU_ICC_

@@ -5,7 +5,7 @@ module Eaton
   {
     string reason;
   }
-  interface EPDU16Ice
+  interface PDU16Ice
   {
     ["cpp:const"]
     bool get_state(int outlet)

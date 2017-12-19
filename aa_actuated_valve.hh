@@ -5,7 +5,7 @@
 #include <tuple>
 #include <cstddef>
 #include <ctime>
-#include "eaton_epdu.hh"
+#include "eaton_pdu.hh"
 
 namespace AA
 {
@@ -29,7 +29,7 @@ public:
     void set_power_state(std::size_t valve, bool state);
     void set_state(std::size_t valve, const std::tuple<bool, bool>& state);
 private:
-    Eaton::EPDU<N << 1> epdu_;
+    Eaton::PDU<N << 1> pdu_;
 };
 
 }       // namespace AA

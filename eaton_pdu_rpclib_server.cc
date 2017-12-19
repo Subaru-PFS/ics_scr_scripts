@@ -19,7 +19,7 @@
 #include "command_line.hh"
 #include "ini_parser.hh"
 #include "eaton_exception.hh"
-#include "eaton_epdu.hh"
+#include "eaton_pdu.hh"
 
 namespace shared
 {
@@ -92,7 +92,7 @@ main(int argc, char** argv)
         {
             try
             {
-                Eaton::EPDU<16> epdu(address, port);
+                Eaton::PDU<16> pdu(address, port);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
@@ -103,7 +103,7 @@ main(int argc, char** argv)
                     {
                         struct ::timespec t;
                         ::clock_gettime(CLOCK_REALTIME, &t);
-                        const auto s = epdu.get_state();
+                        const auto s = pdu.get_state();
                         shared::state.store(s);
                         std::cerr << t.tv_sec << ' ' << t.tv_nsec << ' ' << s << std::endl;
                     }
@@ -115,11 +115,11 @@ main(int argc, char** argv)
                     {
                         std::cerr << "command = (" << std::get<0>(command) << ", " << std::get<1>(command) << ")" << std::endl;
                         if (std::get<0>(command) == "turn_on")
-                            epdu.turn_on(std::get<1>(command));
+                            pdu.turn_on(std::get<1>(command));
                         else if (std::get<0>(command) == "turn_off")
-                            epdu.turn_off(std::get<1>(command));
+                            pdu.turn_off(std::get<1>(command));
                         else if (std::get<0>(command) == "set_states")
-                            epdu.set_state(static_cast<std::uint32_t>(std::get<1>(command)));
+                            pdu.set_state(static_cast<std::uint32_t>(std::get<1>(command)));
                     }
                     ::nanosleep(&delay, 0);
                 }

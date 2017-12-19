@@ -12,14 +12,14 @@
 #include "boost/thread/sync_bounded_queue.hpp"
 
 #include "Ice/Ice.h"
-#include "eaton_epdu_ice.hh"
+#include "eaton_pdu_ice.hh"
 
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
 #include "eaton_exception.hh"
-#include "eaton_epdu.hh"
+#include "eaton_pdu.hh"
 
 namespace shared
 {
@@ -33,8 +33,8 @@ boost::sync_bounded_queue<std::tuple<std::string, std::size_t> > command_queue(3
 namespace Eaton
 {
 
-class EPDU16IceI
-    : public EPDU16Ice
+class PDU16IceI
+    : public PDU16Ice
 {
 public:
     virtual bool get_state(int outlet, const Ice::Current&) const override;
@@ -46,7 +46,7 @@ public:
 };
 
 bool
-EPDU16IceI::get_state(int outlet, const Ice::Current&) const
+PDU16IceI::get_state(int outlet, const Ice::Current&) const
 {
     if (outlet < 1 || 16 < outlet)
         throw Error("Outlet parameter out of range");
@@ -54,13 +54,13 @@ EPDU16IceI::get_state(int outlet, const Ice::Current&) const
 }
 
 int
-EPDU16IceI::get_states(const Ice::Current&) const
+PDU16IceI::get_states(const Ice::Current&) const
 {
     return static_cast<int>(shared::state.load());
 }
 
 void
-EPDU16IceI::turn_on(int outlet, const Ice::Current&)
+PDU16IceI::turn_on(int outlet, const Ice::Current&)
 {
     if (outlet < 1 || 16 < outlet)
         throw Error("Outlet parameter out of range");
@@ -68,7 +68,7 @@ EPDU16IceI::turn_on(int outlet, const Ice::Current&)
 }
 
 void
-EPDU16IceI::turn_off(int outlet, const Ice::Current&)
+PDU16IceI::turn_off(int outlet, const Ice::Current&)
 {
     if (outlet < 1 || 16 < outlet)
         throw Error("Outlet parameter out of range");
@@ -76,7 +76,7 @@ EPDU16IceI::turn_off(int outlet, const Ice::Current&)
 }
 
 void
-EPDU16IceI::set_state(int outlet, bool state, const Ice::Current&)
+PDU16IceI::set_state(int outlet, bool state, const Ice::Current&)
 {
     if (outlet < 1 || 16 < outlet)
         throw Error("Outlet parameter out of range");
@@ -84,7 +84,7 @@ EPDU16IceI::set_state(int outlet, bool state, const Ice::Current&)
 }
 
 void
-EPDU16IceI::set_states(int states, const Ice::Current&)
+PDU16IceI::set_states(int states, const Ice::Current&)
 {
     if (states < 0 || (1 << 16) - 1 < states)
         throw Error("States parameter out of range");
@@ -101,9 +101,9 @@ server(int argc, char** argv)
     try
     {
         Ice::CommunicatorHolder communicator(argc, argv);
-        auto adapter = communicator->createObjectAdapterWithEndpoints("EPDU16Adapter", ("default -p " + port).c_str());
-        auto servant = std::make_shared<Eaton::EPDU16IceI>();
-        adapter->add(servant, Ice::stringToIdentity("EPDU16"));
+        auto adapter = communicator->createObjectAdapterWithEndpoints("PDU16Adapter", ("default -p " + port).c_str());
+        auto servant = std::make_shared<Eaton::PDU16IceI>();
+        adapter->add(servant, Ice::stringToIdentity("PDU16"));
         adapter->activate();
         communicator->waitForShutdown();
     }
@@ -137,7 +137,7 @@ main(int argc, char** argv)
         {
             try
             {
-                Eaton::EPDU<16> epdu(address, port);
+                Eaton::PDU<16> pdu(address, port);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
@@ -148,7 +148,7 @@ main(int argc, char** argv)
                     {
                         struct ::timespec t;
                         ::clock_gettime(CLOCK_REALTIME, &t);
-                        const auto s = epdu.get_state();
+                        const auto s = pdu.get_state();
                         shared::state.store(s);
                         std::cerr << t.tv_sec << ' ' << t.tv_nsec << ' ' << s << std::endl;
                     }
@@ -160,11 +160,11 @@ main(int argc, char** argv)
                     {
                         std::cerr << "command = (" << std::get<0>(command) << ", " << std::get<1>(command) << ")" << std::endl;
                         if (std::get<0>(command) == "turn_on")
-                            epdu.turn_on(std::get<1>(command));
+                            pdu.turn_on(std::get<1>(command));
                         else if (std::get<0>(command) == "turn_off")
-                            epdu.turn_off(std::get<1>(command));
+                            pdu.turn_off(std::get<1>(command));
                         else if (std::get<0>(command) == "set_states")
-                            epdu.set_state(static_cast<std::uint32_t>(std::get<1>(command)));
+                            pdu.set_state(static_cast<std::uint32_t>(std::get<1>(command)));
                     }
                     ::nanosleep(&delay, 0);
                 }

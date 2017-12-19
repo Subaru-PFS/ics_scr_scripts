@@ -1,5 +1,5 @@
-#ifndef EATON_EPDU_IPC_HH_
-#define EATON_EPDU_IPC_HH_
+#ifndef EATON_PDU_IPC_HH_
+#define EATON_PDU_IPC_HH_
 
 #ifdef PYTHON_BINDING
 #  include <array>
@@ -17,7 +17,7 @@ namespace Eaton
 }
 #endif
 
-enum struct EPDUCommandId
+enum struct PDUCommandId
     : std::int32_t
 {
     SET_STATE = 1,
@@ -25,16 +25,16 @@ enum struct EPDUCommandId
     TURN_OFF = 3
 };
 
-std::ostream& operator<<(std::ostream& os, EPDUCommandId id);
+std::ostream& operator<<(std::ostream& os, PDUCommandId id);
 
-struct EPDUCommand
+struct PDUCommand
 {
-    EPDUCommandId id;
+    PDUCommandId id;
     std::int32_t data1;
     std::int32_t data2;
 };
 
-struct EPDUData
+struct PDUData
 {
     std::time_t timestamp;
     std::int32_t states[16];
@@ -42,7 +42,7 @@ struct EPDUData
 
 #ifdef PYTHON_BINDING
 
-struct PyEPDUData
+struct PyPDUData
 {
     std::time_t timestamp;
     std::array<std::int32_t, 16> states;
@@ -50,22 +50,22 @@ struct PyEPDUData
 
 #endif
 
-class EPDUIPC
+class PDUIPC
 {
 public:
-    explicit EPDUIPC(const std::string& name);
-    EPDUIPC(const EPDUIPC&) = delete;
-    EPDUIPC& operator=(const EPDUIPC&) = delete;
-    EPDUIPC(EPDUIPC&&) = delete;
-    EPDUIPC& operator=(EPDUIPC&&) = delete;
-    //~EPDUIPC() = default;
-    bool enqueue_command(const EPDUCommand& command, unsigned int priority = 0);
-    bool dequeue_command(EPDUCommand& command, unsigned int& priority);
+    explicit PDUIPC(const std::string& name);
+    PDUIPC(const PDUIPC&) = delete;
+    PDUIPC& operator=(const PDUIPC&) = delete;
+    PDUIPC(PDUIPC&&) = delete;
+    PDUIPC& operator=(PDUIPC&&) = delete;
+    //~PDUIPC() = default;
+    bool enqueue_command(const PDUCommand& command, unsigned int priority = 0);
+    bool dequeue_command(PDUCommand& command, unsigned int& priority);
 #ifdef PYTHON_BINDING
-    PyEPDUData copy_data() const;
+    PyPDUData copy_data() const;
 #else
-    EPDUData& ref_data();
-    const EPDUData& ref_data() const;
+    PDUData& ref_data();
+    const PDUData& ref_data() const;
 #endif
 private:
     static constexpr const char* SHARED_MEMORY_NAME = "PFS_IPC";
@@ -73,11 +73,11 @@ private:
     static constexpr boost::interprocess::message_queue::size_type MESSAGE_QUEUE_SIZE = 64; // number of messages
     boost::interprocess::managed_shared_memory m_;
     boost::interprocess::message_queue q_;
-    EPDUData* p_;
+    PDUData* p_;
 };
 
 }       // namespace Eaton
 
-#include "eaton_epdu_ipc.icc"
+#include "eaton_pdu_ipc.icc"
 
-#endif  // !EATON_EPDU_IPC_HH_
+#endif  // !EATON_PDU_IPC_HH_

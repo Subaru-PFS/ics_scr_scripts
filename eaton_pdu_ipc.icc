@@ -1,5 +1,5 @@
-#ifndef EATON_EPDU_IPC_ICC_
-#define EATON_EPDU_IPC_ICC_
+#ifndef EATON_PDU_IPC_ICC_
+#define EATON_PDU_IPC_ICC_
 
 #ifdef PYTHON_BINDING
 #  include <algorithm>
@@ -11,7 +11,7 @@
 #include <cstdint>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
-#include "eaton_epdu_ipc.hh"
+#include "eaton_pdu_ipc.hh"
 
 namespace Eaton
 {
@@ -20,17 +20,17 @@ namespace Eaton
 #endif
 
 inline std::ostream&
-operator<<(std::ostream& os, EPDUCommandId id)
+operator<<(std::ostream& os, PDUCommandId id)
 {
     switch (id)
     {
-    case EPDUCommandId::SET_STATE:
+    case PDUCommandId::SET_STATE:
         os << "set_state";
         break;
-    case EPDUCommandId::TURN_ON:
+    case PDUCommandId::TURN_ON:
         os << "turn_on";
         break;
-    case EPDUCommandId::TURN_OFF:
+    case PDUCommandId::TURN_OFF:
         os << "turn_off";
         break;
     default:
@@ -40,21 +40,21 @@ operator<<(std::ostream& os, EPDUCommandId id)
 }
 
 inline
-EPDUIPC::EPDUIPC(const std::string& name)
+PDUIPC::PDUIPC(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
-      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (EPDUCommand)),
-      p_(m_.find_or_construct<EPDUData>(name.c_str())())
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (PDUCommand)),
+      p_(m_.find_or_construct<PDUData>(name.c_str())())
 {
 }
 
 inline bool
-EPDUIPC::enqueue_command(const EPDUCommand& command, unsigned int priority /* = 0 */)
+PDUIPC::enqueue_command(const PDUCommand& command, unsigned int priority /* = 0 */)
 {
     return q_.try_send(&command, sizeof (command), priority);
 }
 
 inline bool
-EPDUIPC::dequeue_command(EPDUCommand& command, unsigned int& priority)
+PDUIPC::dequeue_command(PDUCommand& command, unsigned int& priority)
 {
     boost::interprocess::message_queue::size_type size;
     return q_.try_receive(&command, sizeof (command), size, priority);
@@ -62,10 +62,10 @@ EPDUIPC::dequeue_command(EPDUCommand& command, unsigned int& priority)
 
 #ifdef PYTHON_BINDING
 
-inline PyEPDUData
-EPDUIPC::copy_data() const
+inline PyPDUData
+PDUIPC::copy_data() const
 {
-    PyEPDUData data;
+    PyPDUData data;
     data.timestamp = p_->timestamp;
     std::copy(std::begin(p_->states), std::end(p_->states), std::begin(data.states));
     return data;
@@ -73,14 +73,14 @@ EPDUIPC::copy_data() const
 
 #else
 
-inline EPDUData&
-EPDUIPC::ref_data()
+inline PDUData&
+PDUIPC::ref_data()
 {
     return *p_;
 }
 
-inline const EPDUData&
-EPDUIPC::ref_data() const
+inline const PDUData&
+PDUIPC::ref_data() const
 {
     return *p_;
 }
@@ -89,4 +89,4 @@ EPDUIPC::ref_data() const
 
 }       // namespace Eaton
 
-#endif  // !EATON_EPDU_IPC_ICC_
+#endif  // !EATON_PDU_IPC_ICC_

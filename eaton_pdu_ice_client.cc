@@ -4,7 +4,7 @@
 #include <cstdint>
 
 #include "Ice/Ice.h"
-#include "eaton_epdu_ice.hh"
+#include "eaton_pdu_ice.hh"
 
 #include "command_line.hh"
 
@@ -17,8 +17,8 @@ main(int argc, char** argv)
         const auto host = cl.get("--host", "localhost");
         const auto port = cl.get("--port", "55515");
         Ice::CommunicatorHolder communicator(argc, argv);
-        auto base = communicator->stringToProxy(("EPDU16:default -h " + host + " -p " + port).c_str());
-        auto proxy = Ice::uncheckedCast<Eaton::EPDU16IcePrx>(base);
+        auto base = communicator->stringToProxy(("PDU16:default -h " + host + " -p " + port).c_str());
+        auto proxy = Ice::uncheckedCast<Eaton::PDU16IcePrx>(base);
         if (cl.find("--get-state") != -1)
         {
             auto outlet = cl.get<std::size_t>("--outlet", 0);

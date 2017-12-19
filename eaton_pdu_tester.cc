@@ -7,7 +7,7 @@
 #include "command_line.hh"
 #include "ini_parser.hh"
 #include "eaton_exception.hh"
-#include "eaton_epdu.hh"
+#include "eaton_pdu.hh"
 
 int
 main(int argc, char** argv)
@@ -23,20 +23,20 @@ main(int argc, char** argv)
         const auto port = cl.get("--port", system_ini->get<std::string>(device, "port"));
         // System configuration file is no longer needed
         system_ini.reset();
-        Eaton::EPDU<16> epdu(address, port);
+        Eaton::PDU<16> pdu(address, port);
         if (cl.find("--get-state") != -1)
         {
             auto outlet = cl.get<std::size_t>("--outlet", 0);
             if (outlet == 0)
             {
-                const auto state = epdu.get_state();
+                const auto state = pdu.get_state();
                 for (outlet = 16; 0 < outlet; --outlet)
                     std::cerr << (state & (1 << (outlet - 1)) ? '1' : '0');
                 std::cerr << std::endl;
             }
             else
             {
-                const auto state = epdu.get_state(outlet);
+                const auto state = pdu.get_state(outlet);
                 std::cerr << (state ? '1' : '0') << std::endl;
             }
         }
@@ -44,19 +44,19 @@ main(int argc, char** argv)
         {
             const auto outlet = cl.get<std::size_t>("--outlet", 0);
             const auto delay = cl.get<std::int32_t>("--delay", 0);
-            epdu.turn_on(outlet, delay);
+            pdu.turn_on(outlet, delay);
         }
         if (cl.find("--turn-off") != -1)
         {
             const auto outlet = cl.get<std::size_t>("--outlet", 0);
             const auto delay = cl.get<std::int16_t>("--delay", 0);
-            epdu.turn_off(outlet, delay);
+            pdu.turn_off(outlet, delay);
         }
         if (cl.find("--set-state") != -1)
         {
             const auto outlet = cl.get<std::size_t>("--outlet", 0);
             const auto state = cl.find("--on") != -1 && cl.find("--off") == -1;
-            epdu.set_state(outlet, state);
+            pdu.set_state(outlet, state);
         }
     }
     catch (const Eaton::Exception& e)
