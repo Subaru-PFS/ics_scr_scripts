@@ -21,7 +21,7 @@ RPCLIB_TARGETS = keysight_scpi_rpclib_server keysight_scpi_rpclib_client smc_hrs
 
 GENERATED_FILES = keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc keysight_scpi_ice_ice.py smc_hrs_ice.hh smc_hrs_ice.cc smc_hrs_iceI.hh smc_hrs_iceI.cc smc_hrs_ice_ice.py smc_hrz_ice.hh smc_hrz_ice.cc smc_hrz_iceI.hh smc_hrz_iceI.cc smc_hrz_ice_ice.py eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc eaton_pdu_ice_ice.py
 
-GENERATED_DIRECTORIES = __pycache__ SMC Keysight Eaton
+GENERATED_DIRECTORIES = __pycache__ SMC KEYS ETN
 
 PYBIND11_ROOT = $(HOME)/src/pybind11
 PYBIND11_INCLUDE = $(PYBIND11_ROOT)/include

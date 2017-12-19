@@ -16,7 +16,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
 {
     try
     {
-        Keysight::DAQIPC ipc("sim_" + device);
+        KEYS::DAQIPC ipc("sim_" + device);
         for (;;)
         {
             const std::string message = s->readline();
@@ -36,7 +36,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
             }
         }
     }
-    catch (const Keysight::Exception& e)
+    catch (const KEYS::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

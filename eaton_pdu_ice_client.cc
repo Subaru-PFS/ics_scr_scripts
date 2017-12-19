@@ -18,7 +18,7 @@ main(int argc, char** argv)
         const auto port = cl.get("--port", "55515");
         Ice::CommunicatorHolder communicator(argc, argv);
         auto base = communicator->stringToProxy(("PDU16:default -h " + host + " -p " + port).c_str());
-        auto proxy = Ice::uncheckedCast<Eaton::PDU16IcePrx>(base);
+        auto proxy = Ice::uncheckedCast<ETN::PDU16IcePrx>(base);
         if (cl.find("--get-state") != -1)
         {
             auto outlet = cl.get<std::size_t>("--outlet", 0);

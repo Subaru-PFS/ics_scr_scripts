@@ -78,11 +78,11 @@ main(int argc, char** argv)
                     ::nanosleep(&delay, 0);
                 }
             }
-            catch (const Eaton::Exception& e)
+            catch (const ETN::Exception& e)
             {
                 std::cerr << e.what() << std::endl;
             }
-            catch (const Keysight::Exception& e)
+            catch (const KEYS::Exception& e)
             {
                 std::cerr << e.what() << std::endl;
             }

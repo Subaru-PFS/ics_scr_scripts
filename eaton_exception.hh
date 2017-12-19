@@ -4,7 +4,7 @@
 #include <exception>
 #include <string>
 
-namespace Eaton
+namespace ETN
 {
 
 class Exception
@@ -21,7 +21,7 @@ private:
     std::string s_;
 };
 
-}       // namespace Eaton
+}       // namespace ETN
 
 #include "eaton_exception.icc"
 

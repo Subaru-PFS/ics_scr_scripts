@@ -7,7 +7,7 @@
 #include <ctime>
 #include "keysight_34972a_34901a.hh"
 
-namespace Keysight
+namespace KEYS
 {
 #if 0
 }
@@ -65,6 +65,6 @@ DAQ::execute(const std::string& command)
     scpi_.execute(command);
 }
 
-}       // namespace Keysight
+}       // namespace KEYS
 
 #endif  // !KEYSIGHT_34972A_34901A_ICC_

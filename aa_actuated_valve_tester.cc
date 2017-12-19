@@ -63,7 +63,7 @@ main(int argc, char** argv)
             av.set_state(valve, std::make_tuple(valve_state, power_state));
         }
     }
-    catch (const Eaton::Exception& e)
+    catch (const ETN::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

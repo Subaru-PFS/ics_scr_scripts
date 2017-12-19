@@ -30,12 +30,12 @@ main(int argc, char** argv)
         const auto port = system_ini->get<std::string>(device, "port");
         // System configuration file is no longer needed
         system_ini.reset();
-        Keysight::DAQIPC ipc(device);
+        KEYS::DAQIPC ipc(device);
         for (;;)
         {
             try
             {
-                Keysight::SCPI scpi(address, port);
+                KEYS::SCPI scpi(address, port);
                 scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101:120)");
                 scpi.execute("ROUTE:SCAN (@101:120)");
                 __BeginSignalExceptionTryContext1(SIGINT)
@@ -61,14 +61,14 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum == nquanta)
                         quantum = 0;
-                    Keysight::DAQCommand command;
+                    KEYS::DAQCommand command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                         std::cerr << "command = (" << command.id << ", " << command.data << ")" << std::endl;
                     ::nanosleep(&delay, 0);
                 }
             }
-            catch (const Keysight::Exception& e)
+            catch (const KEYS::Exception& e)
             {
                 std::cerr << e.what() << std::endl;
             }

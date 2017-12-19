@@ -59,9 +59,9 @@ main(int argc, char** argv)
         SMC::HRZIPC smc1("sim_smc1");
         SMC::HRZIPC smc2("sim_smc2");
         SMC::HRZIPC smc3("sim_smc3");
-        Keysight::DAQIPC keysight1("sim_keysight1");
-        Keysight::DAQIPC keysight2("sim_keysight2");
-        Keysight::DAQIPC keysight3("sim_keysight3");
+        KEYS::DAQIPC keysight1("sim_keysight1");
+        KEYS::DAQIPC keysight2("sim_keysight2");
+        KEYS::DAQIPC keysight3("sim_keysight3");
         struct ::timespec previous_time = { 0, 0 };
         double pv1 = ambient_temperature;
         double pv2 = ambient_temperature;

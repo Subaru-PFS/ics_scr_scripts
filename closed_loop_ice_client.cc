@@ -26,7 +26,7 @@ main(int argc, char** argv)
         const auto keysight_port = cl.get("--keysight-port", "55511");
         const auto smc_port = cl.get("--smc-port", "55513");
         Ice::CommunicatorHolder communicator(argc, argv);
-        auto keysight_proxy = Ice::uncheckedCast<Keysight::SCPIIcePrx>(
+        auto keysight_proxy = Ice::uncheckedCast<KEYS::SCPIIcePrx>(
             communicator->stringToProxy(("SCPI:default -h " + host + " -p " + keysight_port).c_str())
             );
         auto smc_proxy = Ice::uncheckedCast<SMC::HRZThermoChillerIcePrx>(

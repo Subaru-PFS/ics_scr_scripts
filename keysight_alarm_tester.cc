@@ -23,7 +23,7 @@ main(int argc, char** argv)
         const auto port = system_ini->get<std::string>(device, "port");
         // System configuration file is no longer needed
         system_ini.reset();
-        Keysight::SCPI scpi(address, port);
+        KEYS::SCPI scpi(address, port);
         if (cl.find("skip-initialization") == -1)
         {
             scpi.execute("ABORT");
@@ -80,7 +80,7 @@ main(int argc, char** argv)
     {
         std::cerr << e.what() << std::endl;
     }
-    catch (const Keysight::Exception& e)
+    catch (const KEYS::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

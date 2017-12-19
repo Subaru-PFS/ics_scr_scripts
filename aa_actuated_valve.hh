@@ -29,7 +29,7 @@ public:
     void set_power_state(std::size_t valve, bool state);
     void set_state(std::size_t valve, const std::tuple<bool, bool>& state);
 private:
-    Eaton::PDU<N << 1> pdu_;
+    ETN::PDU<N << 1> pdu_;
 };
 
 }       // namespace AA

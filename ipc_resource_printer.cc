@@ -11,7 +11,7 @@ main(int argc, char** argv)
     const CommandLine cl(argc, argv);
     if (cl.find("--keysight1") != -1)
     {
-        Keysight::DAQIPC keys1("keysight1");
+        KEYS::DAQIPC keys1("keysight1");
         std::cerr << "timestamp = " << keys1.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys1.ref_data().readings)
@@ -20,7 +20,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--keysight2") != -1)
     {
-        Keysight::DAQIPC keys2("keysight2");
+        KEYS::DAQIPC keys2("keysight2");
         std::cerr << "timestamp = " << keys2.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys2.ref_data().readings)
@@ -29,7 +29,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-keysight1") != -1)
     {
-        Keysight::DAQIPC keys1("sim_keysight1");
+        KEYS::DAQIPC keys1("sim_keysight1");
         std::cerr << "timestamp = " << keys1.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys1.ref_data().readings)
@@ -38,7 +38,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-keysight2") != -1)
     {
-        Keysight::DAQIPC keys2("sim_keysight2");
+        KEYS::DAQIPC keys2("sim_keysight2");
         std::cerr << "timestamp = " << keys2.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys2.ref_data().readings)
@@ -47,7 +47,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--eaton1") != -1)
     {
-        Eaton::PDUIPC eaton1("eaton1");
+        ETN::PDUIPC eaton1("eaton1");
         std::cerr << "timestamp = " << eaton1.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: eaton1.ref_data().states)
@@ -56,7 +56,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--eaton2") != -1)
     {
-        Eaton::PDUIPC eaton2("eaton2");
+        ETN::PDUIPC eaton2("eaton2");
         std::cerr << "timestamp = " << eaton2.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: eaton2.ref_data().states)

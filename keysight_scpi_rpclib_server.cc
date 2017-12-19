@@ -75,7 +75,7 @@ main(int argc, char** argv)
         {
             try
             {
-                Keysight::SCPI scpi(address, port);
+                KEYS::SCPI scpi(address, port);
                 scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101:120)");
                 scpi.execute("ROUTE:SCAN (@101:120)");
                 __BeginSignalExceptionTryContext1(SIGINT)
@@ -106,7 +106,7 @@ main(int argc, char** argv)
                     ::nanosleep(&delay, 0);
                 }
             }
-            catch (const Keysight::Exception& e)
+            catch (const KEYS::Exception& e)
             {
                 std::cerr << e.what() << std::endl;
             }

@@ -31,7 +31,7 @@ main(int argc, char** argv)
         // System configuration file is no longer needed
         system_ini.reset();
         const auto period = cl.get<std::time_t>("--period", 5);
-        Keysight::SCPI scpi(keysight_address, keysight_port);
+        KEYS::SCPI scpi(keysight_address, keysight_port);
         SMC::MODBUS modbus(smc_address, smc_port);
         scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101)");
         scpi.execute("ROUTE:SCAN (@101)");
@@ -59,7 +59,7 @@ main(int argc, char** argv)
             ::nanosleep(&delay, 0);
         }
     }
-    catch (const Keysight::Exception& e)
+    catch (const KEYS::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

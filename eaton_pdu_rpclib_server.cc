@@ -92,7 +92,7 @@ main(int argc, char** argv)
         {
             try
             {
-                Eaton::PDU<16> pdu(address, port);
+                ETN::PDU<16> pdu(address, port);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
@@ -124,7 +124,7 @@ main(int argc, char** argv)
                     ::nanosleep(&delay, 0);
                 }
             }
-            catch (const Eaton::Exception& e)
+            catch (const ETN::Exception& e)
             {
                 std::cerr << e.what() << std::endl;
             }

@@ -22,7 +22,7 @@ main(int argc, char** argv)
         const auto port = system_ini->get<std::string>(device, "port");
         // System configuration file is no longer needed
         system_ini.reset();
-        Keysight::DAQ daq(address, port);
+        KEYS::DAQ daq(address, port);
         daq.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101:120)");
         daq.execute("ROUTE:SCAN (@101:120)");
         __BeginSignalExceptionTryContext1(SIGINT)
@@ -38,7 +38,7 @@ main(int argc, char** argv)
             ::nanosleep(&delay, 0);
         }
     }
-    catch (const Keysight::Exception& e)
+    catch (const KEYS::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

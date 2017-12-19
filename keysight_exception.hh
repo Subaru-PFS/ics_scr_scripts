@@ -4,7 +4,7 @@
 #include <exception>
 #include <string>
 
-namespace Keysight
+namespace KEYS
 {
 
 class Exception
@@ -21,7 +21,7 @@ private:
     std::string s_;
 };
 
-}       // namespace Keysight
+}       // namespace KEYS
 
 #include "keysight_exception.icc"
 

@@ -23,7 +23,7 @@ main(int argc, char** argv)
         const auto port = cl.get("--port", system_ini->get<std::string>(device, "port"));
         // System configuration file is no longer needed
         system_ini.reset();
-        Eaton::PDU<16> pdu(address, port);
+        ETN::PDU<16> pdu(address, port);
         if (cl.find("--get-state") != -1)
         {
             auto outlet = cl.get<std::size_t>("--outlet", 0);
@@ -59,7 +59,7 @@ main(int argc, char** argv)
             pdu.set_state(outlet, state);
         }
     }
-    catch (const Eaton::Exception& e)
+    catch (const ETN::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

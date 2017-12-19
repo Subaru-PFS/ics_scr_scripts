@@ -30,7 +30,7 @@ boost::sync_bounded_queue<std::tuple<std::string, double> > command_queue(32);
 
 }       // namespace shared
 
-namespace Keysight
+namespace KEYS
 {
 
 class SCPIIceI
@@ -49,7 +49,7 @@ SCPIIceI::read(const Ice::Current&) const
     return data;
 }
 
-}       // namespace Keysight
+}       // namespace KEYS
 
 void
 server(int argc, char** argv)
@@ -60,7 +60,7 @@ server(int argc, char** argv)
     {
         Ice::CommunicatorHolder communicator(argc, argv);
         auto adapter = communicator->createObjectAdapterWithEndpoints("SCPIAdapter", ("default -p " + port).c_str());
-        auto servant = std::make_shared<Keysight::SCPIIceI>();
+        auto servant = std::make_shared<KEYS::SCPIIceI>();
         adapter->add(servant, Ice::stringToIdentity("SCPI"));
         adapter->activate();
         communicator->waitForShutdown();
@@ -95,7 +95,7 @@ main(int argc, char** argv)
         {
             try
             {
-                Keysight::SCPI scpi(address, port);
+                KEYS::SCPI scpi(address, port);
                 scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101:120)");
                 scpi.execute("ROUTE:SCAN (@101:120)");
                 __BeginSignalExceptionTryContext1(SIGINT)
@@ -126,7 +126,7 @@ main(int argc, char** argv)
                     ::nanosleep(&delay, 0);
                 }
             }
-            catch (const Keysight::Exception& e)
+            catch (const KEYS::Exception& e)
             {
                 std::cerr << e.what() << std::endl;
             }

@@ -22,7 +22,7 @@ main(int argc, char** argv)
         const auto port = system_ini->get<std::string>(device, "port");
         // System configuration file is no longer needed
         system_ini.reset();
-        Keysight::SCPI scpi(address, port);
+        KEYS::SCPI scpi(address, port);
         //scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101:120)");
         //scpi.execute("ROUTE:SCAN (@101:120)");
         scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101)");
@@ -39,7 +39,7 @@ main(int argc, char** argv)
             ::nanosleep(&delay, 0);
         }
     }
-    catch (const Keysight::Exception& e)
+    catch (const KEYS::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

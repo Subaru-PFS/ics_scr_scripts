@@ -1,5 +1,5 @@
 [["underscore"]]
-module Eaton
+module ETN
 {
   exception Error
   {

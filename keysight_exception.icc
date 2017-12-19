@@ -4,7 +4,7 @@
 #include <string>
 #include "keysight_exception.hh"
 
-namespace Keysight
+namespace KEYS
 {
 
 inline
@@ -29,6 +29,6 @@ Exception::what() const throw()
     return s_.c_str();
 }
 
-}       // namespace Keysight
+}       // namespace KEYS
 
 #endif  // !KEYSIGHT_EXCEPTION_ICC_

@@ -10,7 +10,7 @@
 #include "eaton_exception.hh"
 #include "eaton_pdu.hh"
 
-namespace Eaton
+namespace ETN
 {
 
 template<std::size_t N>
@@ -193,6 +193,6 @@ PDU<N>::skip_(const char* eom)
     }
 }
 
-}       // namespace Eaton
+}       // namespace ETN
 
 #endif  // !EATON_PDU_ICC_

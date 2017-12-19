@@ -4,7 +4,7 @@
 #include <string>
 #include "eaton_exception.hh"
 
-namespace Eaton
+namespace ETN
 {
 
 inline
@@ -29,6 +29,6 @@ Exception::what() const throw()
     return s_.c_str();
 }
 
-}       // namespace Eaton
+}       // namespace ETN
 
 #endif  // !EATON_EXCEPTION_ICC_

@@ -30,7 +30,7 @@ boost::sync_bounded_queue<std::tuple<std::string, std::size_t> > command_queue(3
 
 }       // namespace shared
 
-namespace Eaton
+namespace ETN
 {
 
 class PDU16IceI
@@ -91,7 +91,7 @@ PDU16IceI::set_states(int states, const Ice::Current&)
     shared::command_queue.nonblocking_push_back(std::make_tuple("set_states", states));
 }
 
-}       // namespace Eaton
+}       // namespace ETN
 
 void
 server(int argc, char** argv)
@@ -102,7 +102,7 @@ server(int argc, char** argv)
     {
         Ice::CommunicatorHolder communicator(argc, argv);
         auto adapter = communicator->createObjectAdapterWithEndpoints("PDU16Adapter", ("default -p " + port).c_str());
-        auto servant = std::make_shared<Eaton::PDU16IceI>();
+        auto servant = std::make_shared<ETN::PDU16IceI>();
         adapter->add(servant, Ice::stringToIdentity("PDU16"));
         adapter->activate();
         communicator->waitForShutdown();
@@ -137,7 +137,7 @@ main(int argc, char** argv)
         {
             try
             {
-                Eaton::PDU<16> pdu(address, port);
+                ETN::PDU<16> pdu(address, port);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
@@ -169,7 +169,7 @@ main(int argc, char** argv)
                     ::nanosleep(&delay, 0);
                 }
             }
-            catch (const Eaton::Exception& e)
+            catch (const ETN::Exception& e)
             {
                 std::cerr << e.what() << std::endl;
             }

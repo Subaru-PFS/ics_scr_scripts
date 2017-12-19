@@ -7,7 +7,7 @@
 #include <ctime>
 #include "keysight_scpi.hh"
 
-namespace Keysight
+namespace KEYS
 {
 #if 0
 }
@@ -34,7 +34,7 @@ private:
     SCPI scpi_;
 };
 
-}       // namespace Keysight
+}       // namespace KEYS
 
 #include "keysight_34972a_34901a.icc"
 

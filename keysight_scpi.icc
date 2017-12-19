@@ -9,7 +9,7 @@
 #include "keysight_exception.hh"
 #include "keysight_scpi.hh"
 
-namespace Keysight
+namespace KEYS
 {
 
 inline
@@ -38,7 +38,7 @@ SCPI::query(const std::string& command, T& value)
     std::istringstream ss(s);
     ss >> value;
     if (!ss)
-        throw Exception("Keysight::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
+        throw Exception("KEYS::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
 }
 
 template<typename T>
@@ -64,14 +64,14 @@ SCPI::query(const std::string& command, std::vector<T>& value_seq)
         ss >> value;
         // FIX ME!!!
         if (!ss)
-            throw Exception("Keysight::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
+            throw Exception("KEYS::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
         value_seq.push_back(value);
         if (ss.eof())
             return;
         char comma;
         ss >> comma;
         if (!ss || comma != ',' || ss.eof())
-            throw Exception("Keysight::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
+            throw Exception("KEYS::SCPI::query: command = \"" + command + "\", response = \"" + s + "\"");
     }
 }
 
@@ -103,11 +103,11 @@ SCPI::receive_(std::time_t timeout /* = TIMEOUT */)
         if (n < 0)
         {
             if (errno != EINTR)
-                throw Exception("Keysight::SCPI::receive_: select: "
+                throw Exception("KEYS::SCPI::receive_: select: "
                                 + std::string(strerror(errno)));
         }
         else if (n == 0)        // Timed out
-            throw Exception("Keysight::SCPI::receive_: select: Timed out");
+            throw Exception("KEYS::SCPI::receive_: select: Timed out");
         else
             return s_.readline();
     }
@@ -137,6 +137,6 @@ SCPI::receive_()
     return response;
 }
 
-}       // namespace Keysight
+}       // namespace KEYS
 
 #endif  // !KEYSIGHT_SCPI_ICC_

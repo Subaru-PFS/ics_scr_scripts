@@ -15,7 +15,7 @@ main(int argc, char** argv)
     {
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "eaton1");
-        Eaton::PDUIPC ipc(device.c_str());
+        ETN::PDUIPC ipc(device.c_str());
         for (;;)
         {
             try

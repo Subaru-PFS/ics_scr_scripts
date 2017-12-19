@@ -16,7 +16,7 @@ main(int argc, char** argv)
         const auto port = cl.get("--port", "55511");
         Ice::CommunicatorHolder communicator(argc, argv);
         auto base = communicator->stringToProxy(("SCPI:default -h " + host + " -p " + port).c_str());
-        auto proxy = Ice::uncheckedCast<Keysight::SCPIIcePrx>(base);
+        auto proxy = Ice::uncheckedCast<KEYS::SCPIIcePrx>(base);
         if (cl.find("read") != -1)
         {
             const auto data = proxy->read();

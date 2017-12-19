@@ -9,7 +9,7 @@
 #include <ctime>
 #include "socket.hh"
 
-namespace Eaton
+namespace ETN
 {
 
 template<std::size_t N>
@@ -38,7 +38,7 @@ private:
     net::socket<net::TCPIPv6> s_;
 };
 
-}       // namespace Eaton
+}       // namespace ETN
 
 #include "eaton_pdu.icc"
 

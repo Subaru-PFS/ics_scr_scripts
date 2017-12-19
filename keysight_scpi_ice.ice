@@ -1,5 +1,5 @@
 [["underscore"]]
-module Keysight
+module KEYS
 {
   sequence<double> double_sequence;
   interface SCPIIce

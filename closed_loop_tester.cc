@@ -33,7 +33,7 @@ main(int argc, char** argv)
         const auto keysight_port = system_ini->get<std::string>(keysight_device, "port");
         // System configuration file is no longer needed
         system_ini.reset();
-        Keysight::SCPI scpi(keysight_address, keysight_port);
+        KEYS::SCPI scpi(keysight_address, keysight_port);
         SMC::MODBUS modbus(smc_address, smc_port);
         PIDController pidc;
         pidc.setpoint_value(cl.get("--target-temperature", 20.0));
@@ -84,7 +84,7 @@ main(int argc, char** argv)
             pidc.sleep(sampling_interval);
         }
     }
-    catch (const Keysight::Exception& e)
+    catch (const KEYS::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

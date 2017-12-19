@@ -33,7 +33,7 @@ main(int argc, char** argv)
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto step_delay = cl.get<std::time_t>("--step_delay", 600);
         const auto setpoint_value = cl.get<double>("--setpoint-value", 20.0);
-        Keysight::SCPI scpi(keysight_address, keysight_port);
+        KEYS::SCPI scpi(keysight_address, keysight_port);
         SMC::MODBUS modbus(smc_address, smc_port);
         scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101)");
         scpi.execute("ROUTE:SCAN (@101)");
@@ -71,7 +71,7 @@ main(int argc, char** argv)
             ::nanosleep(&delay, 0);
         }
     }
-    catch (const Keysight::Exception& e)
+    catch (const KEYS::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

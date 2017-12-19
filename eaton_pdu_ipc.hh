@@ -11,7 +11,7 @@
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 
-namespace Eaton
+namespace ETN
 {
 #if 0
 }
@@ -76,7 +76,7 @@ private:
     PDUData* p_;
 };
 
-}       // namespace Eaton
+}       // namespace ETN
 
 #include "eaton_pdu_ipc.icc"
 

@@ -15,7 +15,7 @@ main(int argc, char** argv)
     {
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "keysight1");
-        Keysight::DAQIPC ipc(device.c_str());
+        KEYS::DAQIPC ipc(device.c_str());
         for (;;)
         {
             try
@@ -25,7 +25,7 @@ main(int argc, char** argv)
                 {
                     struct ::timespec t;
                     ::clock_gettime(CLOCK_REALTIME, &t);
-                    Keysight::DAQCommand command = { Keysight::DAQCommandId::TRIGGER, 0 };
+                    KEYS::DAQCommand command = { KEYS::DAQCommandId::TRIGGER, 0 };
                     const unsigned int priority = 0;
                     ipc.enqueue_command(command, priority);
                     std::cerr << t.tv_sec << ' ' << t.tv_nsec;

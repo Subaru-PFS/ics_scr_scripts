@@ -11,7 +11,7 @@ import sys
 
 import Ice
 import SMC
-import Keysight
+import KEYS
 
 nsamples = 100
 
@@ -32,12 +32,12 @@ class Relay(event.HasEvents):
 
         self.communicator = Ice.initialize(sys.argv)
         atexit.register(self._exit_handler)
-        self.keysight1_proxy = Keysight.SCPIIcePrx.uncheckedCast(
+        self.keysight1_proxy = KEYS.SCPIIcePrx.uncheckedCast(
             self.communicator.stringToProxy(
                 'SCPI:default -h %s -p %s' % (args.host, args.keysight1_port)
             )
         )
-        # self.keysight2 = Keysight.SCPIIcePrx.uncheckedCast(
+        # self.keysight2 = KEYS.SCPIIcePrx.uncheckedCast(
         #     self.communicator.stringToProxy(
         #         'SCPI:default -h %s -p %s' % (args.host, args.keysight2_port)
         #     )

@@ -6,7 +6,7 @@
 #include <ctime>
 #include "socket.hh"
 
-namespace Keysight
+namespace KEYS
 {
 
 class SCPI
@@ -31,7 +31,7 @@ private:
     net::socket<net::TCPIPv6> s_;
 };
 
-}       // namespace Keysight
+}       // namespace KEYS
 
 #include "keysight_scpi.icc"
 

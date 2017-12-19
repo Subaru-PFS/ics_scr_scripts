@@ -29,12 +29,12 @@ main(int argc, char** argv)
         const auto port = system_ini->get<std::string>(device, "port");
         // System configuration file is no longer needed
         system_ini.reset();
-        Eaton::PDUIPC ipc(device);
+        ETN::PDUIPC ipc(device);
         for (;;)
         {
             try
             {
-                Eaton::PDU<16> pdu(address, port);
+                ETN::PDU<16> pdu(address, port);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
@@ -60,22 +60,22 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum == nquanta)
                         quantum = 0;
-                    Eaton::PDUCommand command;
+                    ETN::PDUCommand command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
                         std::cerr << "command = (" << command.id << ", " << command.data1 << ", " << command.data2 << ")" << std::endl;
-                        if (command.id == Eaton::PDUCommandId::SET_STATE)
+                        if (command.id == ETN::PDUCommandId::SET_STATE)
                             pdu.set_state(command.data1, !!command.data2);
-                        else if (command.id == Eaton::PDUCommandId::TURN_ON)
+                        else if (command.id == ETN::PDUCommandId::TURN_ON)
                             pdu.turn_on(command.data1);
-                        else if (command.id == Eaton::PDUCommandId::TURN_OFF)
+                        else if (command.id == ETN::PDUCommandId::TURN_OFF)
                             pdu.turn_off(command.data1);
                     }
                     ::nanosleep(&delay, 0);
                 }
             }
-            catch (const Eaton::Exception& e)
+            catch (const ETN::Exception& e)
             {
                 std::cerr << e.what() << std::endl;
             }

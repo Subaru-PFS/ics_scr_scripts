@@ -24,7 +24,7 @@ main(int argc, char** argv)
     {
         const auto keysight_device = cl.get("--keysight-device", "keysight1");
         const auto smc_device = cl.get("--smc-device", "smc1");
-        Keysight::DAQIPC keysight(keysight_device);
+        KEYS::DAQIPC keysight(keysight_device);
         SMC::HRZIPC smc(smc_device);
         SMC::CCSIPC ccs("ccs");
         PIDController pidc;

@@ -133,7 +133,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s)
             }
         }
     }
-    catch (const Eaton::Exception& e)
+    catch (const ETN::Exception& e)
     {
         std::cerr << e.what() << std::endl;
     }

@@ -11,7 +11,7 @@
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 
-namespace Keysight
+namespace KEYS
 {
 #if 0
 }
@@ -73,7 +73,7 @@ private:
     DAQData* p_;
 };
 
-}       // namespace Keysight
+}       // namespace KEYS
 
 #include "keysight_34972a_34901a_ipc.icc"
 
