@@ -1,0 +1,34 @@
+#ifndef AA_EXCEPTION_ICC_
+#define AA_EXCEPTION_ICC_
+
+#include <string>
+#include "aa_exception.hh"
+
+namespace AA
+{
+
+inline
+Exception::Exception()
+{
+}
+
+inline
+Exception::Exception(const std::string& s)
+    : s_(s)
+{
+}
+
+inline
+Exception::~Exception() throw()
+{
+}
+
+inline const char*
+Exception::what() const throw()
+{
+    return s_.c_str();
+}
+
+}       // namespace AA
+
+#endif  // !AA_EXCEPTION_ICC_

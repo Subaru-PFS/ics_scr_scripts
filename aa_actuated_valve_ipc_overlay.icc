@@ -1,0 +1,161 @@
+#ifndef AA_ACTUATED_VALVE_IPC_OVERLAY_ICC_
+#define AA_ACTUATED_VALVE_IPC_OVERLAY_ICC_
+
+#include <future>
+#include <string>
+#include <tuple>
+#include <cstddef>
+#include <cstdint>
+#include <ctime>
+#include "boost/logic/tribool.hpp"
+#include "eaton_pdu_ipc.hh"
+#include "keysight_34972a_34901a_ipc.hh"
+#include "aa_exception.hh"
+#include "aa_actuated_valve_ipc_overlay.hh"
+
+namespace AA
+{
+#if 0
+}
+#endif
+
+inline
+ActuatedValve::ActuatedValve(
+    const std::tuple<std::string, std::size_t, std::size_t>& etn,
+    const std::tuple<std::string, std::size_t, std::size_t>& keys,
+    double threshold /* = THRESHOLD */,
+    std::time_t timeout /* = TIMEOUT */
+    )
+    : etn_(std::get<0>(etn)),
+      keys_(std::get<0>(keys)),
+      i_valve_(std::get<1>(etn)),
+      i_power_(std::get<2>(etn)),
+      i_cw_(std::get<1>(keys)),
+      i_ccw_(std::get<2>(keys)),
+      threshold_(threshold),
+      timeout_(timeout)
+{
+}
+
+inline bool
+ActuatedValve::get_valve_state() const
+{
+    return !!etn_.ref_data().states[i_valve_];
+}
+
+inline bool
+ActuatedValve::get_power_state() const
+{
+    return !!etn_.ref_data().states[i_power_];
+}
+
+inline boost::tribool
+ActuatedValve::get_limit_state() const
+{
+    const auto at_cw = keys_.ref_data().readings[i_cw_] < threshold_;
+    const auto at_ccw = keys_.ref_data().readings[i_ccw_] < threshold_;
+    return at_cw == at_ccw ? boost::indeterminate : boost::tribool(at_ccw);
+}
+
+inline std::tuple<bool, bool, boost::tribool>
+ActuatedValve::get_state() const
+{
+    return { get_valve_state(), get_power_state(), get_limit_state() };
+}
+
+inline void
+ActuatedValve::set_valve_state(bool state)
+{
+    etn_.enqueue_command(
+        {
+            ETN::PDUCommandId::SET_STATE,
+            static_cast<std::int32_t>(i_valve_),
+            static_cast<std::int32_t>(state)
+        }, 0);
+}
+
+inline void
+ActuatedValve::set_power_state(bool state)
+{
+    etn_.enqueue_command(
+        {
+            ETN::PDUCommandId::SET_STATE,
+            static_cast<std::int32_t>(i_power_),
+            static_cast<std::int32_t>(state)
+        }, 0);
+}
+
+inline void
+ActuatedValve::set_state(bool valve_state, bool power_state /* = true */)
+{
+    if (power_state)
+    {
+        set_valve_state(valve_state);
+        set_power_state(power_state);
+    }
+    else
+    {
+        set_power_state(power_state);
+        set_valve_state(valve_state);
+    }
+}
+
+inline std::future<boost::tribool>
+ActuatedValve::close()
+{
+    set_state(false, true);
+    return std::async(
+        std::launch::async,
+        [](double& cw, double& ccw, double threshold, std::time_t timeout){
+            const struct ::timespec delay = { 0, timeout > 0 ? 100000000 : 0 };
+            const std::size_t nquanta = timeout > 0 ? 10 * timeout : 1;
+            for (std::size_t quantum = 0; quantum != nquanta; ++quantum)
+            {
+                ::nanosleep(&delay, 0);
+                if (cw > threshold && ccw > threshold)
+                    throw Exception("Both CW and CCW limits on");
+                else if (cw > threshold)
+                    return boost::tribool(false);
+            }
+            if (ccw > threshold)
+                throw Exception("At CCW limit");
+            throw Exception("Both CW and CCW limits off");
+        },
+        std::ref(keys_.ref_data().readings[i_cw_]),
+        std::ref(keys_.ref_data().readings[i_ccw_]),
+        threshold_,
+        timeout_
+        );
+}
+
+inline std::future<boost::tribool>
+ActuatedValve::open()
+{
+    set_state(true, true);
+    return std::async(
+        std::launch::async,
+        [](double& cw, double& ccw, double threshold, std::time_t timeout){
+            const struct ::timespec delay = { 0, timeout > 0 ? 100000000 : 0 };
+            const std::size_t nquanta = timeout > 0 ? 10 * timeout : 1;
+            for (std::size_t quantum = 0; quantum != nquanta; ++quantum)
+            {
+                ::nanosleep(&delay, 0);
+                if (cw > threshold && ccw > threshold)
+                    throw Exception("Both CW and CCW limits on");
+                else if (ccw > threshold)
+                    return boost::tribool(true);
+            }
+            if (cw > threshold)
+                throw Exception("At CW limit");
+            throw Exception("Both CW and CCW limits off");
+        },
+        std::ref(keys_.ref_data().readings[i_cw_]),
+        std::ref(keys_.ref_data().readings[i_ccw_]),
+        threshold_,
+        timeout_
+        );
+}
+
+}       // namespace AA
+
+#endif  // !AA_ACTUATED_VALVE_IPC_OVERLAY_ICC_

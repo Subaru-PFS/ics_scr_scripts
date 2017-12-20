@@ -13,7 +13,7 @@ LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
 
 TARGETS = keysight_scpi_tester keysight_alarm_tester keysight_34972a_34901a_tester keysight_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator eaton_pdu_tester eaton_pdu_simulator aa_actuated_valve_tester scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
 
-IPC_TARGETS = keysight_34972a_34901a_ipc_server keysight_34972a_34901a_ipc_client keysight_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so eaton_pdu_ipc_server eaton_pdu_ipc_client eaton_pdu_ipc.so ipc_resource_allocator ipc_resource_remover ipc_resource_printer
+IPC_TARGETS = keysight_34972a_34901a_ipc_server keysight_34972a_34901a_ipc_client keysight_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so eaton_pdu_ipc_server eaton_pdu_ipc_client eaton_pdu_ipc.so aa_actuated_valve_ipc_overlay_tester ipc_resource_allocator ipc_resource_remover ipc_resource_printer
 
 ICE_TARGETS = keysight_scpi_ice_server keysight_scpi_ice_client keysight_scpi_ice_ice.py smc_hrs_ice_server smc_hrs_ice_client smc_hrs_ice_ice.py smc_hrz_ice_server smc_hrz_ice_client smc_hrz_ice_ice.py eaton_pdu_ice_server eaton_pdu_ice_client eaton_pdu_ice_ice.py closed_loop_ice_client
 
@@ -136,6 +136,9 @@ eaton_pdu_ipc_server:	eaton_pdu_ipc_server.o signal_exception.o
 
 eaton_pdu_ipc_client:	eaton_pdu_ipc_client.o signal_exception.o
 	$(LINK.cc) -o $@ eaton_pdu_ipc_client.o signal_exception.o -lrt
+
+aa_actuated_valve_ipc_overlay_tester:	aa_actuated_valve_ipc_overlay_tester.o
+	$(LINK.cc) -o $@ aa_actuated_valve_ipc_overlay_tester.o -lrt
 
 ipc_resource_allocator:	ipc_resource_allocator.o
 	$(LINK.cc) -o $@ ipc_resource_allocator.o -lrt
