@@ -22,9 +22,9 @@ main(int argc, char** argv)
     const CommandLine cl(argc, argv);
     try
     {
-        const auto keysight_device = cl.get("--keysight-device", "keysight1");
+        const auto keys_device = cl.get("--keysight-device", "keysight2");
         const auto smc_device = cl.get("--smc-device", "smc1");
-        KEYS::DAQIPC keysight(keysight_device);
+        KEYS::DAQIPC keys(keys_device);
         SMC::HRZIPC smc(smc_device);
         SMC::CCSIPC ccs("ccs");
         PIDController pidc;
@@ -66,20 +66,24 @@ main(int argc, char** argv)
                     {
                         struct ::timespec sample_time;
                         ::clock_gettime(CLOCK_REALTIME, &sample_time);
-                        const auto process_temperature = keysight.ref_data().readings[0];
-                        std::uint16_t smc1_registers[16];
+                        const auto process_temperature
+                            = (keys.ref_data().readings[0]
+                               + keys.ref_data().readings[1]
+                               + keys.ref_data().readings[2]
+                               + keys.ref_data().readings[3]) / 4.0;
+                        std::uint16_t smc_registers[16];
                         for (std::size_t i = 0; i != 16; ++i)
-                            smc1_registers[i] = smc.ref_data().registers[i];
+                            smc_registers[i] = smc.ref_data().registers[i];
                         pidc.process_value(process_temperature, sample_time);
                         ccs.ref_data().process_value = process_temperature;
                         ccs.ref_data().control_value = pidc.control_value();
                         ccs.ref_data().timestamp = sample_time.tv_sec;
                         std::cout << sample_time.tv_sec << ' ' << sample_time.tv_nsec
-                                  << ' ' << smc1_registers[0x0000] << ' ' << smc1_registers[0x0002]
-                                  << ' ' << smc1_registers[0x0003] << ' ' << smc1_registers[0x0004]
-                                  << ' ' << smc1_registers[0x0005] << ' ' << smc1_registers[0x0006]
-                                  << ' ' << smc1_registers[0x0007] << ' ' << smc1_registers[0x0009]
-                                  << ' ' << smc1_registers[0x000b]
+                                  << ' ' << smc_registers[0x0000] << ' ' << smc_registers[0x0002]
+                                  << ' ' << smc_registers[0x0003] << ' ' << smc_registers[0x0004]
+                                  << ' ' << smc_registers[0x0005] << ' ' << smc_registers[0x0006]
+                                  << ' ' << smc_registers[0x0007] << ' ' << smc_registers[0x0009]
+                                  << ' ' << smc_registers[0x000b]
                                   << ' ' << process_temperature << ' ' << pidc.control_value() << std::endl;
                         if (system_state == SMC::CCSStateId::CLOSED_LOOP)
                         {

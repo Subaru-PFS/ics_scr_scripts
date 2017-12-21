@@ -47,9 +47,9 @@ class ProcessStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.thermocouple_1_temperature.text = '%f' % event.keysight1_data[0].toFixed(2)
-            self.thermocouple_2_temperature.text = '%f' % event.keysight1_data[1].toFixed(2)
-            self.thermocouple_3_temperature.text = '%f' % event.keysight1_data[2].toFixed(2)
-            self.thermocouple_4_temperature.text = '%f' % event.keysight1_data[3].toFixed(2)
+            self.thermocouple_1_temperature.text = '%f' % event.keysight2_data[0].toFixed(2)
+            self.thermocouple_2_temperature.text = '%f' % event.keysight2_data[1].toFixed(2)
+            self.thermocouple_3_temperature.text = '%f' % event.keysight2_data[2].toFixed(2)
+            self.thermocouple_4_temperature.text = '%f' % event.keysight2_data[3].toFixed(2)
 
             self._nevents += 1

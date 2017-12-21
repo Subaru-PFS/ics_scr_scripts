@@ -70,11 +70,11 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.cooler_intake_flow_rate.text = '%f' % event.keysight2_data[0]
-            self.cooler_intake_temperature.text = '%f' % event.keysight2_data[1].toFixed(2)
-            self.chiller_intake_flow_rate.text = '%f' % event.keysight2_data[2]
-            self.chiller_intake_temperature.text = '%f' % event.keysight2_data[3].toFixed(2)
-            self.manifold_intake_pressure.text = '%f' % event.keysight1_data[4]
+            self.cooler_intake_flow_rate.text = '%f' % event.keysight1_data[0]
+            self.cooler_intake_temperature.text = '%f' % event.keysight1_data[1].toFixed(2)
+            self.chiller_intake_flow_rate.text = '%f' % event.keysight1_data[4]
+            self.chiller_intake_temperature.text = '%f' % event.keysight1_data[5].toFixed(2)
+            self.manifold_intake_pressure.text = '%f' % event.keysight2_data[4]
             self.manifold_supply_1_flow_rate.text = '%f' % event.keysight2_data[6]
             self.manifold_supply_1_temperature.text = '%f' % event.keysight2_data[7].toFixed(2)
             self.manifold_supply_2_flow_rate.text = '%f' % event.keysight2_data[8]
