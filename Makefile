@@ -29,7 +29,7 @@ PYBIND11_INCLUDE = $(PYBIND11_ROOT)/include
 SPDLOG_ROOT = $(HOME)/src/spdlog
 SPDLOG_INCLUDE = $(SPDLOG_ROOT)/include
 
-BOOST_ROOT = /opt/boost/1.65.1
+BOOST_ROOT = /opt/boost/1.66.0
 BOOST_INCLUDE = $(BOOST_ROOT)/include
 BOOST_LIB = $(BOOST_ROOT)/lib
 
