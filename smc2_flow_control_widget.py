@@ -53,12 +53,12 @@ class SMC2FlowControlWidget(ui.GroupWidget):
                 self.manifold_outlet_valve_backup_button = ui.Button(text='Backup', style='width: 72px; height: 24px;')
                 self.manifold_outlet_valve_backup_button.connect('mouse_down', self._manifold_outlet_valve_backup_button_clicked)
         
-    @relay.connect('system_info')  # note that we connect to relay
+    @relay.connect('eaton_info')  # note that we connect to relay
     def _push_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('system_info:' + self.id)
-        self.emit('system_info', events[-1])
+            return relay.disconnect('eaton_info:' + self.id)
+        self.emit('eaton_info', events[-1])
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
@@ -127,7 +127,7 @@ class SMC2FlowControlWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!system_info')
+        @event.connect('!eaton_info')
         def _update_info(self, *events):
 
             event = events[-1]

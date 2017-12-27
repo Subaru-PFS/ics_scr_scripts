@@ -50,7 +50,7 @@ class Relay(event.HasEvents):
             proxies = app.manager.get_connections(name)
             n += len(proxies)
         self._n_connections = n
-        #self.system_info()
+        self.system_info()
 
     def _process_command(self):
 
@@ -194,26 +194,6 @@ class Relay(event.HasEvents):
         return dict(
             sessions=self._n_connections,
             total_sessions=app.manager.total_sessions,
-            keysight1_data=self.keysight1_proxy.copy_data().readings,
-            keysight2_data=self.keysight2_proxy.copy_data().readings,
-            smc1_registers=self.smc1_proxy.copy_data().registers,
-            smc2_registers=self.smc2_proxy.copy_data().registers,
-            eaton1_states=self.eaton1_proxy.copy_data().states,
-            eaton2_states=self.eaton2_proxy.copy_data().states,
-            ccs_timestamp=self.ccs_proxy.copy_data().timestamp,
-            ccs_process_value=self.ccs_proxy.copy_data().process_value,
-            ccs_setpoint_value=self.ccs_proxy.copy_data().setpoint_value,
-            ccs_offset_value=self.ccs_proxy.copy_data().offset_value,
-            ccs_control_value=self.ccs_proxy.copy_data().control_value,
-            ccs_proportional_gain=self.ccs_proxy.copy_data().proportional_gain,
-            ccs_integral_gain=self.ccs_proxy.copy_data().integral_gain,
-            ccs_derivative_gain=self.ccs_proxy.copy_data().derivative_gain,
-            ccs_integral_limit=self.ccs_proxy.copy_data().integral_limit,
-            ccs_back_calculation_gain=self.ccs_proxy.copy_data().back_calculation_gain,
-            ccs_control_limit=self.ccs_proxy.copy_data().control_limit,
-            ccs_control_hysteresis=self.ccs_proxy.copy_data().control_hysteresis,
-            ccs_sampling_interval=self.ccs_proxy.copy_data().sampling_interval,
-            ccs_system_state=self.ccs_proxy.copy_data().system_state,
         )
 
     def refresh(self):
