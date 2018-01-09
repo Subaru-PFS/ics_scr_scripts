@@ -34,23 +34,23 @@ class SMC1FlowControlWidget(ui.GroupWidget):
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 1, 1))
-        relay.commands.put(('eaton2_state_change', 2, 1))
+        relay.commands.put(('eaton1_state_change', 1, 1))
+        relay.commands.put(('eaton1_state_change', 9, 1))
 
     def _chiller_supply_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 1, 0))
-        relay.commands.put(('eaton2_state_change', 2, 1))
+        relay.commands.put(('eaton1_state_change', 1, 0))
+        relay.commands.put(('eaton1_state_change', 9, 1))
 
     def _chiller_return_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 3, 1))
-        relay.commands.put(('eaton2_state_change', 4, 1))
+        relay.commands.put(('eaton1_state_change', 2, 1))
+        relay.commands.put(('eaton1_state_change', 10, 1))
 
     def _chiller_return_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 3, 0))
-        relay.commands.put(('eaton2_state_change', 4, 1))
+        relay.commands.put(('eaton1_state_change', 2, 0))
+        relay.commands.put(('eaton1_state_change', 10, 1))
 
     class JS:
 
@@ -64,9 +64,9 @@ class SMC1FlowControlWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.chiller_supply_valve.text = 'OPEN' if event.eaton2_states[0] else 'CLOSED'
-            self.chiller_supply_valve.style = 'background: #0f0;' if event.eaton2_states[0] else 'background: #f00;'
-            self.chiller_return_valve.text = 'OPEN' if event.eaton2_states[2] else 'CLOSED'
-            self.chiller_return_valve.style = 'background: #0f0;' if event.eaton2_states[2] else 'background: #f00;'
+            self.chiller_supply_valve.text = 'OPEN' if event.eaton1_states[0] else 'CLOSED'
+            self.chiller_supply_valve.style = 'background: #0f0;' if event.eaton1_states[0] else 'background: #f00;'
+            self.chiller_return_valve.text = 'OPEN' if event.eaton1_states[1] else 'CLOSED'
+            self.chiller_return_valve.style = 'background: #0f0;' if event.eaton1_states[1] else 'background: #f00;'
 
             self._nevents += 1

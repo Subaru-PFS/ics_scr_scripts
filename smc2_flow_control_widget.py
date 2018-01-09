@@ -62,63 +62,63 @@ class SMC2FlowControlWidget(ui.GroupWidget):
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 5, 1))
-        relay.commands.put(('eaton2_state_change', 6, 1))
+        relay.commands.put(('eaton1_state_change', 3, 1))
+        relay.commands.put(('eaton1_state_change', 11, 1))
 
     def _chiller_supply_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 5, 0))
-        relay.commands.put(('eaton2_state_change', 6, 1))
+        relay.commands.put(('eaton1_state_change', 3, 0))
+        relay.commands.put(('eaton1_state_change', 11, 1))
 
     def _chiller_return_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 7, 1))
-        relay.commands.put(('eaton2_state_change', 8, 1))
+        relay.commands.put(('eaton1_state_change', 4, 1))
+        relay.commands.put(('eaton1_state_change', 12, 1))
 
     def _chiller_return_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 7, 0))
-        relay.commands.put(('eaton2_state_change', 8, 1))
+        relay.commands.put(('eaton1_state_change', 4, 0))
+        relay.commands.put(('eaton1_state_change', 12, 1))
 
     def _heat_exchanger_supply_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 9, 1))
-        relay.commands.put(('eaton2_state_change', 10, 1))
+        relay.commands.put(('eaton1_state_change', 5, 1))
+        relay.commands.put(('eaton1_state_change', 13, 1))
 
     def _heat_exchanger_supply_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 9, 0))
-        relay.commands.put(('eaton2_state_change', 10, 1))
+        relay.commands.put(('eaton1_state_change', 5, 0))
+        relay.commands.put(('eaton1_state_change', 13, 1))
 
     def _heat_exchanger_return_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 11, 1))
-        relay.commands.put(('eaton2_state_change', 12, 1))
+        relay.commands.put(('eaton1_state_change', 6, 1))
+        relay.commands.put(('eaton1_state_change', 14, 1))
 
     def _heat_exchanger_return_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 11, 0))
-        relay.commands.put(('eaton2_state_change', 12, 1))
+        relay.commands.put(('eaton1_state_change', 6, 0))
+        relay.commands.put(('eaton1_state_change', 14, 1))
 
     def _manifold_intake_valve_normal_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 13, 1))
-        relay.commands.put(('eaton2_state_change', 14, 1))
+        relay.commands.put(('eaton1_state_change', 7, 1))
+        relay.commands.put(('eaton1_state_change', 15, 1))
 
     def _manifold_intake_valve_backup_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 13, 0))
-        relay.commands.put(('eaton2_state_change', 14, 1))
+        relay.commands.put(('eaton1_state_change', 7, 0))
+        relay.commands.put(('eaton1_state_change', 15, 1))
 
     def _manifold_outlet_valve_normal_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 15, 1))
-        relay.commands.put(('eaton2_state_change', 16, 1))
+        relay.commands.put(('eaton1_state_change', 8, 1))
+        relay.commands.put(('eaton1_state_change', 16, 1))
 
     def _manifold_outlet_valve_backup_button_clicked(self, *events):
 
-        relay.commands.put(('eaton2_state_change', 15, 0))
-        relay.commands.put(('eaton2_state_change', 16, 1))
+        relay.commands.put(('eaton1_state_change', 8, 0))
+        relay.commands.put(('eaton1_state_change', 16, 1))
 
     class JS:
 
@@ -132,17 +132,17 @@ class SMC2FlowControlWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.chiller_supply_valve.text = 'OPEN' if event.eaton2_states[4] else 'CLOSED'
-            self.chiller_supply_valve.style = 'background: #0f0;' if event.eaton2_states[4] else 'background: #f00;'
-            self.chiller_return_valve.text = 'OPEN' if event.eaton2_states[6] else 'CLOSED'
-            self.chiller_return_valve.style = 'background: #0f0;' if event.eaton2_states[6] else 'background: #f00;'
-            self.heat_exchanger_supply_valve.text = 'OPEN' if event.eaton2_states[8] else 'CLOSED'
-            self.heat_exchanger_supply_valve.style = 'background: #0f0;' if event.eaton2_states[8] else 'background: #f00;'
-            self.heat_exchanger_return_valve.text = 'OPEN' if event.eaton2_states[10] else 'CLOSED'
-            self.heat_exchanger_return_valve.style = 'background: #0f0;' if event.eaton2_states[10] else 'background: #f00;'
-            self.manifold_intake_valve.text = 'CHILLER' if event.eaton2_states[12] else 'HEAT EXCHANGER'
-            self.manifold_intake_valve.style = 'background: #0f0;' if event.eaton2_states[12] else 'background: #ff0;'
-            self.manifold_outlet_valve.text = 'CHILLER' if event.eaton2_states[14] else 'HEAT EXCHANGER'
-            self.manifold_outlet_valve.style = 'background: #0f0;' if event.eaton2_states[14] else 'background: #ff0;'
+            self.chiller_supply_valve.text = 'OPEN' if event.eaton1_states[2] else 'CLOSED'
+            self.chiller_supply_valve.style = 'background: #0f0;' if event.eaton1_states[2] else 'background: #f00;'
+            self.chiller_return_valve.text = 'OPEN' if event.eaton1_states[3] else 'CLOSED'
+            self.chiller_return_valve.style = 'background: #0f0;' if event.eaton1_states[3] else 'background: #f00;'
+            self.heat_exchanger_supply_valve.text = 'OPEN' if event.eaton1_states[4] else 'CLOSED'
+            self.heat_exchanger_supply_valve.style = 'background: #0f0;' if event.eaton1_states[4] else 'background: #f00;'
+            self.heat_exchanger_return_valve.text = 'OPEN' if event.eaton1_states[5] else 'CLOSED'
+            self.heat_exchanger_return_valve.style = 'background: #0f0;' if event.eaton1_states[5] else 'background: #f00;'
+            self.manifold_intake_valve.text = 'CHILLER' if event.eaton1_states[6] else 'HEAT EXCHANGER'
+            self.manifold_intake_valve.style = 'background: #0f0;' if event.eaton1_states[6] else 'background: #ff0;'
+            self.manifold_outlet_valve.text = 'CHILLER' if event.eaton1_states[7] else 'HEAT EXCHANGER'
+            self.manifold_outlet_valve.style = 'background: #0f0;' if event.eaton1_states[7] else 'background: #ff0;'
 
             self._nevents += 1
