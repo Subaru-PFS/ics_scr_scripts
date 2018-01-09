@@ -11,6 +11,8 @@ main()
     boost::interprocess::message_queue::remove("sim_keysight2");
     boost::interprocess::message_queue::remove("eaton1");
     boost::interprocess::message_queue::remove("eaton2");
+    boost::interprocess::message_queue::remove("sim_eaton1");
+    boost::interprocess::message_queue::remove("sim_eaton2");
     boost::interprocess::message_queue::remove("smc1");
     boost::interprocess::message_queue::remove("smc2");
     boost::interprocess::message_queue::remove("sim_smc1");

@@ -1,26 +1,26 @@
-#include <atomic>
 #include <iostream>
 #include <memory>
 #include <regex>
 #include <sstream>
 #include <string>
 #include <thread>
+#include <type_traits>
 #include <utility>
 #include <cstdint>
 #include "socket_exception.hh"
 #include "socket.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
+#include "eaton_pdu_ipc.hh"
 #include "eaton_exception.hh"
 
-std::atomic<std::uint32_t> pdu_state;
-
-template<std::size_t N>
+template<std::size_t N, typename = typename std::enable_if<1 <= N && N <= 16>::type>
 void
-server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s)
+server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& device)
 {
     try
     {
+        ETN::PDUIPC ipc("sim_" + device);
         auto send = [&s](const std::string& m){
             std::cerr << m;
             s->sendn(m.c_str(), m.size(), MSG_NOSIGNAL);
@@ -58,12 +58,12 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s)
                 {
                     if (w[1] == "x" || w[1] == "X")
                     {
-                        const auto state = pdu_state.load();
+                        const auto data = ipc.ref_data();
                         std::string response;
                         response.reserve(2 * N - 1);
-                        response += state & 1 ? "1" : "0";      // outlet 1
+                        response += data.states[1 - 1] ? "1" : "0";     // outlet 1
                         for (std::size_t outlet = 2; outlet <= N; ++outlet)
-                            response += state & (1 << (outlet - 1)) ? "|1" : "|0";
+                            response += data.states[outlet - 1] ? "|1" : "|0";
                         sendmsg(response);
                     }
                     else
@@ -76,7 +76,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s)
                             sendmsg("Error: The parameter in the command is unknown.");
                             continue;
                         }
-                        const std::string response = pdu_state.load() & (1 << (outlet - 1)) ? "1" : "0";
+                        const std::string response = ipc.ref_data().states[outlet - 1] ? "1" : "0";
                         sendmsg(response);
                     }
                 }
@@ -101,11 +101,11 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s)
                     ss2 >> delay;
                     if (!ss2)
                         delay = 0;      // no delay
-                    auto f = [=]{ pdu_state.fetch_and(~(1 << (outlet - 1))); };
+                    auto f = [&]{ ipc.ref_data().states[outlet - 1] = 0; };
                     if (delay == 0)
                         f();
                     else if (delay > 0)
-                        std::thread([=]{ const struct ::timespec t = { delay, 0 }; ::nanosleep(&t, 0); f(); }).detach();
+                        std::thread([&]{ const struct ::timespec t = { delay, 0 }; ::nanosleep(&t, 0); f(); }).detach();
                 }
                 else if (std::regex_search(
                         message, w, std::regex(
@@ -124,11 +124,11 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s)
                     ss2 >> delay;
                     if (!ss2)
                         delay = 0;      // no delay
-                    auto f = [=]{ pdu_state.fetch_or(1 << (outlet - 1)); };
+                    auto f = [&]{ ipc.ref_data().states[outlet - 1] = 1; };
                     if (delay == 0)
                         f();
                     else if (delay > 0)
-                        std::thread([=]{ const struct ::timespec t = { delay, 0 }; ::nanosleep(&t, 0); f(); }).detach();
+                        std::thread([&]{ const struct ::timespec t = { delay, 0 }; ::nanosleep(&t, 0); f(); }).detach();
                 }
             }
         }
@@ -167,7 +167,7 @@ main(int argc, char** argv)
             std::unique_ptr<net::socket<net::TCPIPv6> > s(
                 new net::socket<net::TCPIPv6>(s0.accept()));
             s->setsockopt(SOL_SOCKET, SO_KEEPALIVE, &f, sizeof (f));
-            std::thread t(server<16>, std::move(s));
+            std::thread t(server<16>, std::move(s), std::ref(device));
             t.detach();
         }
     }

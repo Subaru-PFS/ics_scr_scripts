@@ -47,19 +47,37 @@ main(int argc, char** argv)
     }
     if (cl.find("--eaton1") != -1)
     {
-        ETN::PDUIPC eaton1("eaton1");
-        std::cerr << "timestamp = " << eaton1.ref_data().timestamp << std::endl
+        ETN::PDUIPC etn1("eaton1");
+        std::cerr << "timestamp = " << etn1.ref_data().timestamp << std::endl
                   << "states =";
-        for (const auto& state: eaton1.ref_data().states)
+        for (const auto& state: etn1.ref_data().states)
             std::cerr << ' ' << state;
         std::cerr << std::endl;
     }
     if (cl.find("--eaton2") != -1)
     {
-        ETN::PDUIPC eaton2("eaton2");
-        std::cerr << "timestamp = " << eaton2.ref_data().timestamp << std::endl
+        ETN::PDUIPC etn2("eaton2");
+        std::cerr << "timestamp = " << etn2.ref_data().timestamp << std::endl
                   << "states =";
-        for (const auto& state: eaton2.ref_data().states)
+        for (const auto& state: etn2.ref_data().states)
+            std::cerr << ' ' << state;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--sim-eaton1") != -1)
+    {
+        ETN::PDUIPC etn1("sim_eaton1");
+        std::cerr << "timestamp = " << etn1.ref_data().timestamp << std::endl
+                  << "states =";
+        for (const auto& state: etn1.ref_data().states)
+            std::cerr << ' ' << state;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--sim-eaton2") != -1)
+    {
+        ETN::PDUIPC etn2("sim_eaton2");
+        std::cerr << "timestamp = " << etn2.ref_data().timestamp << std::endl
+                  << "states =";
+        for (const auto& state: etn2.ref_data().states)
             std::cerr << ' ' << state;
         std::cerr << std::endl;
     }

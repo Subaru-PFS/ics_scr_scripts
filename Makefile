@@ -109,7 +109,7 @@ smc_hrz_simulator:	smc_hrz_simulator.o smc_modbus_master.o signal_exception.o
 	$(LINK.cc) -o $@ smc_hrz_simulator.o smc_modbus_master.o signal_exception.o -lrt
 
 eaton_pdu_simulator:	eaton_pdu_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ eaton_pdu_simulator.o signal_exception.o
+	$(LINK.cc) -o $@ eaton_pdu_simulator.o signal_exception.o -lrt
 
 scr_simulator:	scr_simulator.o signal_exception.o
 	$(LINK.cc) -o $@ scr_simulator.o signal_exception.o -lrt
