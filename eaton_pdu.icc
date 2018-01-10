@@ -1,6 +1,7 @@
 #ifndef EATON_PDU_ICC_
 #define EATON_PDU_ICC_
 
+#include <array>
 #include <sstream>
 #include <string>
 #include <type_traits>
@@ -116,6 +117,64 @@ PDU<N>::set_state(std::uint32_t state)
 {
     for (std::size_t outlet = 1; outlet <= N; ++outlet)
         set_state(outlet, !!(state & (1 << (outlet - 1))));
+}
+
+template<std::size_t N>
+inline int
+PDU<N>::get_startup_state(std::size_t outlet)
+{
+    if (outlet < 1 || N < outlet)
+        throw Exception("PDU::get_startup_state: Invalid outlet id " + std::to_string(outlet));
+    send_("get PDU.OutletSystem.Outlet[" + std::to_string(outlet) + "].AutomaticRestart");
+    const std::vector<std::string> response = receive_();
+    if (response.empty())
+        throw Exception("PDU::get_startup_state: empty response");
+    std::istringstream ss(response[response.size() - 1]);
+    int value;
+    ss >> value;
+    if (!ss)
+        throw Exception("PDU::get_startup_state: response[-1] = \"" + response[response.size() - 1] + "\"");
+    return value;
+}
+
+template<std::size_t N>
+inline std::array<int, N>
+PDU<N>::get_startup_state()
+{
+    send_("get PDU.OutletSystem.Outlet[x].AutomaticRestart");
+    const std::vector<std::string> response = receive_();
+    if (response.empty())
+        throw Exception("PDU::get_startup_state: empty response");
+    std::istringstream ss(response[response.size() - 1]);
+    std::array<int, N> state;
+    for (std::size_t outlet = 1; outlet <= N; ++outlet)
+    {
+        int value;
+        ss >> value;
+        if (!ss)
+            throw Exception("PDU::get_startup_state: response[-1] = \"" + response[response.size() - 1] + "\"");
+        state[outlet - 1] = value;
+        ss.ignore(1, '|');
+    }
+    return state;
+}
+
+template<std::size_t N>
+inline void
+PDU<N>::set_startup_state(std::size_t outlet, int state)
+{
+    if (outlet < 1 || N < outlet)
+        throw Exception("PDU::set_startup_state: Invalid outlet id " + std::to_string(outlet));
+    send_("set PDU.OutletSystem.Outlet[" + std::to_string(outlet) + "].AutomaticRestart " + std::to_string(state));
+    receive_();
+}
+
+template<std::size_t N>
+inline void
+PDU<N>::set_startup_state(const std::array<int, N>& state)
+{
+    for (std::size_t outlet = 1; outlet <= N; ++outlet)
+        set_startup_state(outlet, state[outlet - 1]);
 }
 
 template<std::size_t N>

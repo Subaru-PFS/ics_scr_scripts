@@ -1,6 +1,7 @@
 #ifndef EATON_PDU_HH_
 #define EATON_PDU_HH_
 
+#include <array>
 #include <string>
 #include <type_traits>
 #include <vector>
@@ -30,6 +31,10 @@ public:
     void turn_off(std::size_t outlet, std::int16_t delay = 0);
     void set_state(std::size_t outlet, bool state);
     void set_state(std::uint32_t state);
+    int get_startup_state(std::size_t outlet);
+    std::array<int, N> get_startup_state();
+    void set_startup_state(std::size_t outlet, int state);
+    void set_startup_state(const std::array<int, N>& state);
 private:
     void send_(std::string /*copy*/ command);
     std::vector<std::string> receive_();

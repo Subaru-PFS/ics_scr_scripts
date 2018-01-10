@@ -24,6 +24,28 @@ main(int argc, char** argv)
         // System configuration file is no longer needed
         system_ini.reset();
         ETN::PDU<16> pdu(address, port);
+        if (cl.find("--get-startup-state") != -1)
+        {
+            auto outlet = cl.get<std::size_t>("--outlet", 0);
+            if (outlet == 0)
+            {
+                const auto state = pdu.get_startup_state();
+                for (outlet = 16; 0 < outlet; --outlet)
+                    std::cerr << state[outlet - 1];
+                std::cerr << std::endl;
+            }
+            else
+            {
+                const auto state = pdu.get_startup_state(outlet);
+                std::cerr << state << std::endl;
+            }
+        }
+        if (cl.find("--set-startup-state") != -1)
+        {
+            const auto outlet = cl.get<std::size_t>("--outlet", 0);
+            const auto state = cl.find("--off") != -1 ? 0 : cl.find("--on") != -1 ? 1 : cl.find("--last") != -1 ? 2 : cl.get<int>("--state", 0);
+            pdu.set_startup_state(outlet, state);
+        }
         if (cl.find("--get-state") != -1)
         {
             auto outlet = cl.get<std::size_t>("--outlet", 0);
@@ -55,8 +77,8 @@ main(int argc, char** argv)
         if (cl.find("--set-state") != -1)
         {
             const auto outlet = cl.get<std::size_t>("--outlet", 0);
-            const auto state = cl.find("--on") != -1 && cl.find("--off") == -1;
-            pdu.set_state(outlet, state);
+            const auto state = cl.find("--off") != -1 ? 0 : cl.find("--on") != -1 ? 1 : cl.get<int>("--state", 0);
+            pdu.set_state(outlet, !!state);
         }
     }
     catch (const ETN::Exception& e)
