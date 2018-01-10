@@ -11,7 +11,7 @@ LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
 %.o:	%.cc
 	$(COMPILE.cc) -o $@ $<
 
-TARGETS = keysight_scpi_tester keysight_alarm_tester keysight_34972a_34901a_tester keysight_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator eaton_pdu_tester eaton_pdu_simulator aa_actuated_valve_tester scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
+TARGETS = keysight_scpi_tester keysight_alarm_tester keysight_34972a_34901a_tester keysight_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator eaton_pdu_tester eaton_pdu_simulator aa_actuated_valve_tester aa_actuated_valve_simulator scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
 
 IPC_TARGETS = keysight_34972a_34901a_ipc_server keysight_34972a_34901a_ipc_client keysight_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so eaton_pdu_ipc_server eaton_pdu_ipc_client eaton_pdu_ipc.so aa_actuated_valve_ipc_overlay_tester ipc_resource_allocator ipc_resource_remover ipc_resource_printer
 
@@ -107,6 +107,9 @@ keysight_34972a_34901a_simulator:	keysight_34972a_34901a_simulator.o signal_exce
 
 smc_hrz_simulator:	smc_hrz_simulator.o smc_modbus_master.o signal_exception.o
 	$(LINK.cc) -o $@ smc_hrz_simulator.o smc_modbus_master.o signal_exception.o -lrt
+
+aa_actuated_valve_simulator:	aa_actuated_valve_simulator.o signal_exception.o
+	$(LINK.cc) -o $@ aa_actuated_valve_simulator.o signal_exception.o -lrt
 
 eaton_pdu_simulator:	eaton_pdu_simulator.o signal_exception.o
 	$(LINK.cc) -o $@ eaton_pdu_simulator.o signal_exception.o -lrt
