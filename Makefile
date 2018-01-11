@@ -11,15 +11,15 @@ LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
 %.o:	%.cc
 	$(COMPILE.cc) -o $@ $<
 
-TARGETS = keysight_scpi_tester keysight_alarm_tester keysight_34972a_34901a_tester keysight_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator eaton_pdu_tester eaton_pdu_simulator aa_actuated_valve_tester aa_actuated_valve_simulator scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
+TARGETS = keys_scpi_tester keys_alarm_tester keys_34972a_34901a_tester keys_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator eaton_pdu_tester eaton_pdu_simulator aa_actuated_valve_tester aa_actuated_valve_simulator scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
 
-IPC_TARGETS = keysight_34972a_34901a_ipc_server keysight_34972a_34901a_ipc_client keysight_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so eaton_pdu_ipc_server eaton_pdu_ipc_client eaton_pdu_ipc.so aa_actuated_valve_ipc_overlay_tester ipc_resource_allocator ipc_resource_remover ipc_resource_printer
+IPC_TARGETS = keys_34972a_34901a_ipc_server keys_34972a_34901a_ipc_client keys_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so eaton_pdu_ipc_server eaton_pdu_ipc_client eaton_pdu_ipc.so aa_actuated_valve_ipc_overlay_tester ipc_resource_allocator ipc_resource_remover ipc_resource_printer
 
-ICE_TARGETS = keysight_scpi_ice_server keysight_scpi_ice_client keysight_scpi_ice_ice.py smc_hrs_ice_server smc_hrs_ice_client smc_hrs_ice_ice.py smc_hrz_ice_server smc_hrz_ice_client smc_hrz_ice_ice.py eaton_pdu_ice_server eaton_pdu_ice_client eaton_pdu_ice_ice.py closed_loop_ice_client
+ICE_TARGETS = keys_scpi_ice_server keys_scpi_ice_client keys_scpi_ice_ice.py smc_hrs_ice_server smc_hrs_ice_client smc_hrs_ice_ice.py smc_hrz_ice_server smc_hrz_ice_client smc_hrz_ice_ice.py eaton_pdu_ice_server eaton_pdu_ice_client eaton_pdu_ice_ice.py closed_loop_ice_client
 
-RPCLIB_TARGETS = keysight_scpi_rpclib_server keysight_scpi_rpclib_client smc_hrs_rpclib_server0 smc_hrs_rpclib_server smc_hrs_rpclib_client smc_hrz_rpclib_server smc_hrz_rpclib_client smc_2hrz_rpclib_client eaton_pdu_rpclib_server eaton_pdu_rpclib_client
+RPCLIB_TARGETS = keys_scpi_rpclib_server keys_scpi_rpclib_client smc_hrs_rpclib_server0 smc_hrs_rpclib_server smc_hrs_rpclib_client smc_hrz_rpclib_server smc_hrz_rpclib_client smc_2hrz_rpclib_client eaton_pdu_rpclib_server eaton_pdu_rpclib_client
 
-GENERATED_FILES = keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc keysight_scpi_ice_ice.py smc_hrs_ice.hh smc_hrs_ice.cc smc_hrs_iceI.hh smc_hrs_iceI.cc smc_hrs_ice_ice.py smc_hrz_ice.hh smc_hrz_ice.cc smc_hrz_iceI.hh smc_hrz_iceI.cc smc_hrz_ice_ice.py eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc eaton_pdu_ice_ice.py
+GENERATED_FILES = keys_scpi_ice.hh keys_scpi_ice.cc keys_scpi_iceI.hh keys_scpi_iceI.cc keys_scpi_ice_ice.py smc_hrs_ice.hh smc_hrs_ice.cc smc_hrs_iceI.hh smc_hrs_iceI.cc smc_hrs_ice_ice.py smc_hrz_ice.hh smc_hrz_ice.cc smc_hrz_iceI.hh smc_hrz_iceI.cc smc_hrz_ice_ice.py eaton_pdu_ice.hh eaton_pdu_ice.cc eaton_pdu_iceI.hh eaton_pdu_iceI.cc eaton_pdu_ice_ice.py
 
 GENERATED_DIRECTORIES = __pycache__ SMC KEYS ETN
 
@@ -62,14 +62,14 @@ dependencies:
 
 ### Class/device tests
 
-keysight_scpi_tester:	keysight_scpi_tester.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_scpi_tester.o signal_exception.o
+keys_scpi_tester:	keys_scpi_tester.o signal_exception.o
+	$(LINK.cc) -o $@ keys_scpi_tester.o signal_exception.o
 
-keysight_alarm_tester:	keysight_alarm_tester.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_alarm_tester.o signal_exception.o
+keys_alarm_tester:	keys_alarm_tester.o signal_exception.o
+	$(LINK.cc) -o $@ keys_alarm_tester.o signal_exception.o
 
-keysight_34972a_34901a_tester:	keysight_34972a_34901a_tester.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_34972a_34901a_tester.o signal_exception.o
+keys_34972a_34901a_tester:	keys_34972a_34901a_tester.o signal_exception.o
+	$(LINK.cc) -o $@ keys_34972a_34901a_tester.o signal_exception.o
 
 smc_modbus_tester:	smc_modbus_tester.o smc_modbus.o signal_exception.o
 	$(LINK.cc) -o $@ smc_modbus_tester.o smc_modbus.o signal_exception.o
@@ -102,8 +102,8 @@ step_response_logger:	step_response_logger.o smc_modbus.o signal_exception.o
 
 ### Simulators
 
-keysight_34972a_34901a_simulator:	keysight_34972a_34901a_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_34972a_34901a_simulator.o signal_exception.o -lrt
+keys_34972a_34901a_simulator:	keys_34972a_34901a_simulator.o signal_exception.o
+	$(LINK.cc) -o $@ keys_34972a_34901a_simulator.o signal_exception.o -lrt
 
 smc_hrz_simulator:	smc_hrz_simulator.o smc_modbus_master.o signal_exception.o
 	$(LINK.cc) -o $@ smc_hrz_simulator.o smc_modbus_master.o signal_exception.o -lrt
@@ -119,11 +119,11 @@ scr_simulator:	scr_simulator.o signal_exception.o
 
 ### Boost IPC
 
-keysight_34972a_34901a_ipc_server:	keysight_34972a_34901a_ipc_server.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_34972a_34901a_ipc_server.o signal_exception.o -lrt
+keys_34972a_34901a_ipc_server:	keys_34972a_34901a_ipc_server.o signal_exception.o
+	$(LINK.cc) -o $@ keys_34972a_34901a_ipc_server.o signal_exception.o -lrt
 
-keysight_34972a_34901a_ipc_client:	keysight_34972a_34901a_ipc_client.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_34972a_34901a_ipc_client.o signal_exception.o -lrt
+keys_34972a_34901a_ipc_client:	keys_34972a_34901a_ipc_client.o signal_exception.o
+	$(LINK.cc) -o $@ keys_34972a_34901a_ipc_client.o signal_exception.o -lrt
 
 smc_hrz_ipc_server:	smc_hrz_ipc_server.o smc_modbus.o signal_exception.o
 	$(LINK.cc) -o $@ smc_hrz_ipc_server.o smc_modbus.o signal_exception.o -lrt
@@ -154,30 +154,30 @@ ipc_resource_printer:	ipc_resource_printer.o
 
 ### ZeroC Ice
 
-keysight_scpi_ice_server:	keysight_scpi_ice_server.o keysight_scpi_ice.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_scpi_ice_server.o keysight_scpi_ice.o signal_exception.o \
+keys_scpi_ice_server:	keys_scpi_ice_server.o keys_scpi_ice.o signal_exception.o
+	$(LINK.cc) -o $@ keys_scpi_ice_server.o keys_scpi_ice.o signal_exception.o \
 		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_thread -lboost_system \
 		-L$(ICE_LIB) -Xlinker -rpath -Xlinker $(ICE_LIB) -lIce++11
 
-keysight_scpi_ice_server.o:	keysight_scpi_ice_server.cc keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc
-	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ keysight_scpi_ice_server.cc
+keys_scpi_ice_server.o:	keys_scpi_ice_server.cc keys_scpi_ice.hh keys_scpi_ice.cc keys_scpi_iceI.hh keys_scpi_iceI.cc
+	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ keys_scpi_ice_server.cc
 
-keysight_scpi_ice_client:	keysight_scpi_ice_client.o keysight_scpi_ice.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_scpi_ice_client.o keysight_scpi_ice.o signal_exception.o \
+keys_scpi_ice_client:	keys_scpi_ice_client.o keys_scpi_ice.o signal_exception.o
+	$(LINK.cc) -o $@ keys_scpi_ice_client.o keys_scpi_ice.o signal_exception.o \
 		-L$(ICE_LIB) -Xlinker -rpath -Xlinker $(ICE_LIB) -lIce++11
 
-keysight_scpi_ice_client.o:	keysight_scpi_ice_client.cc keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc
-	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ keysight_scpi_ice_client.cc
+keys_scpi_ice_client.o:	keys_scpi_ice_client.cc keys_scpi_ice.hh keys_scpi_ice.cc keys_scpi_iceI.hh keys_scpi_iceI.cc
+	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ keys_scpi_ice_client.cc
 
-keysight_scpi_ice.o:	keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc
-	$(COMPILE.cc) -DICE_CPP11_MAPPING -I. -o $@ keysight_scpi_ice.cc
+keys_scpi_ice.o:	keys_scpi_ice.hh keys_scpi_ice.cc keys_scpi_iceI.hh keys_scpi_iceI.cc
+	$(COMPILE.cc) -DICE_CPP11_MAPPING -I. -o $@ keys_scpi_ice.cc
 
-keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc:	keysight_scpi_ice.ice
-	$(RM) keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc
+keys_scpi_ice.hh keys_scpi_ice.cc keys_scpi_iceI.hh keys_scpi_iceI.cc:	keys_scpi_ice.ice
+	$(RM) keys_scpi_ice.hh keys_scpi_ice.cc keys_scpi_iceI.hh keys_scpi_iceI.cc
 	$(ICE_ROOT)/bin/slice2cpp --header-ext hh --source-ext cc --impl-c++11 $<
 
-keysight_scpi_ice_ice.py:	keysight_scpi_ice.ice
-	$(RM) keysight_scpi_ice_ice.py
+keys_scpi_ice_ice.py:	keys_scpi_ice.ice
+	$(RM) keys_scpi_ice_ice.py
 	$(ICE_ROOT)/bin/slice2py $<
 
 smc_hrs_ice_server:	smc_hrs_ice_server.o smc_hrs_ice.o smc_modbus.o signal_exception.o
@@ -258,22 +258,22 @@ eaton_pdu_ice_ice.py:	eaton_pdu_ice.ice
 	$(RM) eaton_pdu_ice_ice.py
 	$(ICE_ROOT)/bin/slice2py $<
 
-closed_loop_ice_client:	closed_loop_ice_client.o pid_controller.o smc_hrz_ice.o keysight_scpi_ice.o signal_exception.o
-	$(LINK.cc) -o $@ closed_loop_ice_client.o pid_controller.o smc_hrz_ice.o keysight_scpi_ice.o signal_exception.o \
+closed_loop_ice_client:	closed_loop_ice_client.o pid_controller.o smc_hrz_ice.o keys_scpi_ice.o signal_exception.o
+	$(LINK.cc) -o $@ closed_loop_ice_client.o pid_controller.o smc_hrz_ice.o keys_scpi_ice.o signal_exception.o \
 		-L$(ICE_LIB) -Xlinker -rpath -Xlinker $(ICE_LIB) -lIce++11
 
-closed_loop_ice_client.o:	closed_loop_ice_client.cc smc_hrz_ice.hh smc_hrz_ice.cc smc_hrz_iceI.hh smc_hrz_iceI.cc keysight_scpi_ice.hh keysight_scpi_ice.cc keysight_scpi_iceI.hh keysight_scpi_iceI.cc
+closed_loop_ice_client.o:	closed_loop_ice_client.cc smc_hrz_ice.hh smc_hrz_ice.cc smc_hrz_iceI.hh smc_hrz_iceI.cc keys_scpi_ice.hh keys_scpi_ice.cc keys_scpi_iceI.hh keys_scpi_iceI.cc
 	$(COMPILE.cc) -DICE_CPP11_MAPPING -o $@ closed_loop_ice_client.cc
 
 ### rpclib/msgpack-rpc
 
-keysight_scpi_rpclib_server:	keysight_scpi_rpclib_server.o signal_exception.o
-	$(LINK.cc) -o $@ keysight_scpi_rpclib_server.o signal_exception.o \
+keys_scpi_rpclib_server:	keys_scpi_rpclib_server.o signal_exception.o
+	$(LINK.cc) -o $@ keys_scpi_rpclib_server.o signal_exception.o \
 		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_thread -lboost_system \
 		-L$(RPCLIB_LIB) -lrpc
 
-keysight_scpi_rpclib_client:	keysight_scpi_rpclib_client.o
-	$(LINK.cc) -o $@ keysight_scpi_rpclib_client.o \
+keys_scpi_rpclib_client:	keys_scpi_rpclib_client.o
+	$(LINK.cc) -o $@ keys_scpi_rpclib_client.o \
 		-L$(RPCLIB_LIB) -lrpc
 
 smc_hrs_rpclib_server0:	smc_hrs_rpclib_server0.o smc_modbus.o signal_exception.o
@@ -314,12 +314,12 @@ eaton_pdu_rpclib_client:	eaton_pdu_rpclib_client.o
 
 ### pybind11 (default)
 
-keysight_34972a_34901a_ipc.so:	keysight_34972a_34901a_ipc_py.o
-	$(LINK.cc) -shared -o $@ keysight_34972a_34901a_ipc_py.o \
+keys_34972a_34901a_ipc.so:	keys_34972a_34901a_ipc_py.o
+	$(LINK.cc) -shared -o $@ keys_34972a_34901a_ipc_py.o \
 		-lpython3.5m -lrt
 
-keysight_34972a_34901a_ipc_py.o:	keysight_34972a_34901a_ipc_py.cc keysight_34972a_34901a_ipc.hh keysight_34972a_34901a_ipc.icc
-	$(COMPILE.cc) -DPYTHON_BINDING -o $@ keysight_34972a_34901a_ipc_py.cc
+keys_34972a_34901a_ipc_py.o:	keys_34972a_34901a_ipc_py.cc keys_34972a_34901a_ipc.hh keys_34972a_34901a_ipc.icc
+	$(COMPILE.cc) -DPYTHON_BINDING -o $@ keys_34972a_34901a_ipc_py.cc
 
 smc_modbus.so:	smc_modbus_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_modbus_py.o smc_modbus.o \

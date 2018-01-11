@@ -1,11 +1,11 @@
-#ifndef KEYSIGHT_34972A_34901A_ICC_
-#define KEYSIGHT_34972A_34901A_ICC_
+#ifndef KEYS_34972A_34901A_ICC_
+#define KEYS_34972A_34901A_ICC_
 
 #include <string>
 #include <vector>
 #include <cstddef>
 #include <ctime>
-#include "keysight_34972a_34901a.hh"
+#include "keys_34972a_34901a.hh"
 
 namespace KEYS
 {
@@ -67,4 +67,4 @@ DAQ::execute(const std::string& command)
 
 }       // namespace KEYS
 
-#endif  // !KEYSIGHT_34972A_34901A_ICC_
+#endif  // !KEYS_34972A_34901A_ICC_

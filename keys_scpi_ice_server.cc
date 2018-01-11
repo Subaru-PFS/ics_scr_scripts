@@ -12,14 +12,14 @@
 #include "boost/thread/sync_bounded_queue.hpp"
 
 #include "Ice/Ice.h"
-#include "keysight_scpi_ice.hh"
+#include "keys_scpi_ice.hh"
 
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "keysight_exception.hh"
-#include "keysight_scpi.hh"
+#include "keys_exception.hh"
+#include "keys_scpi.hh"
 
 namespace shared
 {

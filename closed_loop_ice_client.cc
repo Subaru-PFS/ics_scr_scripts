@@ -11,7 +11,7 @@
 #include "signal_exception.hh"
 
 #include "Ice/Ice.h"
-#include "keysight_scpi_ice.hh"
+#include "keys_scpi_ice.hh"
 #include "smc_hrz_ice.hh"
 
 #include "pid_controller.hh"

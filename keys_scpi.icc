@@ -1,13 +1,13 @@
-#ifndef KEYSIGHT_SCPI_ICC_
-#define KEYSIGHT_SCPI_ICC_
+#ifndef KEYS_SCPI_ICC_
+#define KEYS_SCPI_ICC_
 
 #include <sstream>
 #include <string>
 #include <vector>
 #include <ctime>
 #include "socket_exception.hh"
-#include "keysight_exception.hh"
-#include "keysight_scpi.hh"
+#include "keys_exception.hh"
+#include "keys_scpi.hh"
 
 namespace KEYS
 {
@@ -139,4 +139,4 @@ SCPI::receive_()
 
 }       // namespace KEYS
 
-#endif  // !KEYSIGHT_SCPI_ICC_
+#endif  // !KEYS_SCPI_ICC_

@@ -1,11 +1,11 @@
-#ifndef KEYSIGHT_34972A_34901A_HH_
-#define KEYSIGHT_34972A_34901A_HH_
+#ifndef KEYS_34972A_34901A_HH_
+#define KEYS_34972A_34901A_HH_
 
 #include <string>
 #include <vector>
 #include <cstddef>
 #include <ctime>
-#include "keysight_scpi.hh"
+#include "keys_scpi.hh"
 
 namespace KEYS
 {
@@ -36,6 +36,6 @@ private:
 
 }       // namespace KEYS
 
-#include "keysight_34972a_34901a.icc"
+#include "keys_34972a_34901a.icc"
 
-#endif  // !KEYSIGHT_34972A_34901A_HH_
+#endif  // !KEYS_34972A_34901A_HH_

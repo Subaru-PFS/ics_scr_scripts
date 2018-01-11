@@ -1,8 +1,8 @@
-#ifndef KEYSIGHT_EXCEPTION_ICC_
-#define KEYSIGHT_EXCEPTION_ICC_
+#ifndef KEYS_EXCEPTION_ICC_
+#define KEYS_EXCEPTION_ICC_
 
 #include <string>
-#include "keysight_exception.hh"
+#include "keys_exception.hh"
 
 namespace KEYS
 {
@@ -31,4 +31,4 @@ Exception::what() const throw()
 
 }       // namespace KEYS
 
-#endif  // !KEYSIGHT_EXCEPTION_ICC_
+#endif  // !KEYS_EXCEPTION_ICC_

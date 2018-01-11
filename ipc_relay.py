@@ -4,7 +4,7 @@ import argparse
 import atexit
 import queue
 
-import keysight_34972a_34901a_ipc
+import keys_34972a_34901a_ipc
 import smc_hrz_ipc
 import eaton_pdu_ipc
 import smc_ccs_ipc
@@ -26,8 +26,8 @@ class Relay(event.HasEvents):
         parser.add_argument('--ccs-device', metavar='<ccs_device>', default='ccs')
         args = parser.parse_args()
 
-        self.keysight1_proxy = keysight_34972a_34901a_ipc.DAQIPC(args.keysight1_device)
-        self.keysight2_proxy = keysight_34972a_34901a_ipc.DAQIPC(args.keysight2_device)
+        self.keysight1_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keysight1_device)
+        self.keysight2_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keysight2_device)
         self.smc1_proxy = smc_hrz_ipc.HRZIPC(args.smc1_device)
         self.smc2_proxy = smc_hrz_ipc.HRZIPC(args.smc2_device)
         self.eaton1_proxy = eaton_pdu_ipc.PDUIPC(args.eaton1_device)

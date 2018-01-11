@@ -6,8 +6,8 @@
 #include "command_line.hh"
 #include "ini_parser.hh"
 #include "signal_exception.hh"
-#include "keysight_exception.hh"
-#include "keysight_scpi.hh"
+#include "keys_exception.hh"
+#include "keys_scpi.hh"
 
 int
 main(int argc, char** argv)

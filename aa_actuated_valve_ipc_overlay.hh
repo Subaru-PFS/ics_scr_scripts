@@ -8,7 +8,7 @@
 #include <ctime>
 #include "boost/logic/tribool.hpp"
 #include "eaton_pdu_ipc.hh"
-#include "keysight_34972a_34901a_ipc.hh"
+#include "keys_34972a_34901a_ipc.hh"
 
 namespace AA
 {

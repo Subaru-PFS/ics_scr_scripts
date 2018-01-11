@@ -1,5 +1,5 @@
-#ifndef KEYSIGHT_SCPI_HH_
-#define KEYSIGHT_SCPI_HH_
+#ifndef KEYS_SCPI_HH_
+#define KEYS_SCPI_HH_
 
 #include <string>
 #include <vector>
@@ -33,6 +33,6 @@ private:
 
 }       // namespace KEYS
 
-#include "keysight_scpi.icc"
+#include "keys_scpi.icc"
 
-#endif  // !KEYSIGHT_SCPI_HH_
+#endif  // !KEYS_SCPI_HH_

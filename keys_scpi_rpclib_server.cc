@@ -18,8 +18,8 @@
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "keysight_exception.hh"
-#include "keysight_scpi.hh"
+#include "keys_exception.hh"
+#include "keys_scpi.hh"
 
 namespace shared
 {

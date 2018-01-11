@@ -2,7 +2,7 @@
 #include <iostream>
 
 #include "Ice/Ice.h"
-#include "keysight_scpi_ice.hh"
+#include "keys_scpi_ice.hh"
 
 #include "command_line.hh"
 

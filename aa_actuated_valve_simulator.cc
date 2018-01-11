@@ -8,7 +8,7 @@
 #include "signal_exception.hh"
 #include "command_line.hh"
 #include "eaton_pdu_ipc.hh"
-#include "keysight_34972a_34901a_ipc.hh"
+#include "keys_34972a_34901a_ipc.hh"
 
 template<>
 inline std::tuple<std::string, std::string>

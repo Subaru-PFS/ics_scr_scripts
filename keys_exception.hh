@@ -1,5 +1,5 @@
-#ifndef KEYSIGHT_EXCEPTION_HH_
-#define KEYSIGHT_EXCEPTION_HH_
+#ifndef KEYS_EXCEPTION_HH_
+#define KEYS_EXCEPTION_HH_
 
 #include <exception>
 #include <string>
@@ -23,6 +23,6 @@ private:
 
 }       // namespace KEYS
 
-#include "keysight_exception.icc"
+#include "keys_exception.icc"
 
-#endif  // !KEYSIGHT_EXCEPTION_HH_
+#endif  // !KEYS_EXCEPTION_HH_

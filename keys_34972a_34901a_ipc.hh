@@ -1,5 +1,5 @@
-#ifndef KEYSIGHT_34972A_34901A_IPC_HH_
-#define KEYSIGHT_34972A_34901A_IPC_HH_
+#ifndef KEYS_34972A_34901A_IPC_HH_
+#define KEYS_34972A_34901A_IPC_HH_
 
 #ifdef PYTHON_BINDING
 #  include <array>
@@ -75,6 +75,6 @@ private:
 
 }       // namespace KEYS
 
-#include "keysight_34972a_34901a_ipc.icc"
+#include "keys_34972a_34901a_ipc.icc"
 
-#endif  // !KEYSIGHT_34972A_34901A_IPC_HH_
+#endif  // !KEYS_34972A_34901A_IPC_HH_

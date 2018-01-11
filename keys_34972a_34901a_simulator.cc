@@ -8,8 +8,8 @@
 #include "socket.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "keysight_34972a_34901a_ipc.hh"
-#include "keysight_exception.hh"
+#include "keys_34972a_34901a_ipc.hh"
+#include "keys_exception.hh"
 
 void
 server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& device, std::size_t count)

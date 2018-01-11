@@ -6,14 +6,14 @@
 #include <cstddef>
 #include <ctime>
 
-#include "keysight_34972a_34901a_ipc.hh"
+#include "keys_34972a_34901a_ipc.hh"
 
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "keysight_exception.hh"
-#include "keysight_scpi.hh"
+#include "keys_exception.hh"
+#include "keys_scpi.hh"
 
 int
 main(int argc, char** argv)

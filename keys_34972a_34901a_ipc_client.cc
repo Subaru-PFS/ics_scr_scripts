@@ -2,7 +2,7 @@
 #include <iostream>
 #include <ctime>
 
-#include "keysight_34972a_34901a_ipc.hh"
+#include "keys_34972a_34901a_ipc.hh"
 
 #include "signal_exception.hh"
 #include "command_line.hh"

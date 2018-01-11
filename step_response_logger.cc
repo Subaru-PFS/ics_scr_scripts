@@ -9,7 +9,7 @@
 #include "command_line.hh"
 #include "ini_parser.hh"
 #include "signal_exception.hh"
-#include "keysight_scpi.hh"
+#include "keys_scpi.hh"
 #include "smc_modbus.hh"
 
 int
