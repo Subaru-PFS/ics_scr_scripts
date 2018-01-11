@@ -1,5 +1,5 @@
-#ifndef EATON_PDU_HH_
-#define EATON_PDU_HH_
+#ifndef ETN_PDU_HH_
+#define ETN_PDU_HH_
 
 #include <array>
 #include <string>
@@ -45,6 +45,6 @@ private:
 
 }       // namespace ETN
 
-#include "eaton_pdu.icc"
+#include "etn_pdu.icc"
 
-#endif  // !EATON_PDU_HH_
+#endif  // !ETN_PDU_HH_

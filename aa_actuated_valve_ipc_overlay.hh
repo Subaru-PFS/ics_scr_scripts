@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <ctime>
 #include "boost/logic/tribool.hpp"
-#include "eaton_pdu_ipc.hh"
+#include "etn_pdu_ipc.hh"
 #include "keys_34972a_34901a_ipc.hh"
 
 namespace AA

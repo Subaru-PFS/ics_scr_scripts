@@ -1,5 +1,5 @@
-#ifndef EATON_EXCEPTION_HH_
-#define EATON_EXCEPTION_HH_
+#ifndef ETN_EXCEPTION_HH_
+#define ETN_EXCEPTION_HH_
 
 #include <exception>
 #include <string>
@@ -23,6 +23,6 @@ private:
 
 }       // namespace ETN
 
-#include "eaton_exception.icc"
+#include "etn_exception.icc"
 
-#endif  // !EATON_EXCEPTION_HH_
+#endif  // !ETN_EXCEPTION_HH_

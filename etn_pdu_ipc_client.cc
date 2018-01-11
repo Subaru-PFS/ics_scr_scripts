@@ -2,7 +2,7 @@
 #include <iostream>
 #include <ctime>
 
-#include "eaton_pdu_ipc.hh"
+#include "etn_pdu_ipc.hh"
 
 #include "signal_exception.hh"
 #include "command_line.hh"

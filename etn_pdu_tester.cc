@@ -6,8 +6,8 @@
 #include <cstdint>
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "eaton_exception.hh"
-#include "eaton_pdu.hh"
+#include "etn_exception.hh"
+#include "etn_pdu.hh"
 
 int
 main(int argc, char** argv)

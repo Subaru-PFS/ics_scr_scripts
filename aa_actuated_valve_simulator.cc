@@ -7,7 +7,7 @@
 #include "boost/tokenizer.hpp"
 #include "signal_exception.hh"
 #include "command_line.hh"
-#include "eaton_pdu_ipc.hh"
+#include "etn_pdu_ipc.hh"
 #include "keys_34972a_34901a_ipc.hh"
 
 template<>

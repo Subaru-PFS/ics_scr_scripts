@@ -5,7 +5,7 @@
 #include <tuple>
 #include <cstddef>
 #include <ctime>
-#include "eaton_pdu.hh"
+#include "etn_pdu.hh"
 #include "aa_actuated_valve.hh"
 
 namespace AA

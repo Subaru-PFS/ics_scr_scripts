@@ -2,9 +2,9 @@
 #include <cstdint>
 #include "pybind11/pybind11.h"
 #include "pybind11/stl.h"
-#include "eaton_pdu_ipc.hh"
+#include "etn_pdu_ipc.hh"
 
-PYBIND11_MODULE(eaton_pdu_ipc, m)
+PYBIND11_MODULE(etn_pdu_ipc, m)
 {
     pybind11::enum_<ETN::PDUCommandId>(m, "PDUCommandId")
         .value("SET_STATE", ETN::PDUCommandId::SET_STATE)

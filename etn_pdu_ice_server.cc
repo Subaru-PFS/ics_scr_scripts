@@ -12,14 +12,14 @@
 #include "boost/thread/sync_bounded_queue.hpp"
 
 #include "Ice/Ice.h"
-#include "eaton_pdu_ice.hh"
+#include "etn_pdu_ice.hh"
 
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "eaton_exception.hh"
-#include "eaton_pdu.hh"
+#include "etn_exception.hh"
+#include "etn_pdu.hh"
 
 namespace shared
 {

@@ -6,7 +6,7 @@ import queue
 
 import keys_34972a_34901a_ipc
 import smc_hrz_ipc
-import eaton_pdu_ipc
+import etn_pdu_ipc
 import smc_ccs_ipc
 
 
@@ -30,8 +30,8 @@ class Relay(event.HasEvents):
         self.keysight2_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keysight2_device)
         self.smc1_proxy = smc_hrz_ipc.HRZIPC(args.smc1_device)
         self.smc2_proxy = smc_hrz_ipc.HRZIPC(args.smc2_device)
-        self.eaton1_proxy = eaton_pdu_ipc.PDUIPC(args.eaton1_device)
-        self.eaton2_proxy = eaton_pdu_ipc.PDUIPC(args.eaton2_device)
+        self.eaton1_proxy = etn_pdu_ipc.PDUIPC(args.eaton1_device)
+        self.eaton2_proxy = etn_pdu_ipc.PDUIPC(args.eaton2_device)
         self.ccs_proxy = smc_ccs_ipc.CCSIPC(args.ccs_device)
         self.commands = queue.Queue()
 
@@ -131,11 +131,11 @@ class Relay(event.HasEvents):
                 self.smc2_proxy.enqueue_command(command, 0)
             elif command[0] == 'eaton1_state_change':
                 print('eaton1: set_state(%d,%d)' % (command[1], command[2]))
-                command = eaton_pdu_ipc.PDUCommand(eaton_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
+                command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
                 self.eaton1_proxy.enqueue_command(command, 0)
             elif command[0] == 'eaton2_state_change':
                 print('eaton2: set_state(%d,%d)' % (command[1], command[2]))
-                command = eaton_pdu_ipc.PDUCommand(eaton_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
+                command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
                 self.eaton2_proxy.enqueue_command(command, 0)
 
     @event.emitter

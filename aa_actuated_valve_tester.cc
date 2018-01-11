@@ -7,7 +7,7 @@
 #include <cstdint>
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "eaton_exception.hh"
+#include "etn_exception.hh"
 #include "aa_actuated_valve.hh"
 
 int

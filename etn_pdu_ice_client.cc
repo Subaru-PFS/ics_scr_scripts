@@ -4,7 +4,7 @@
 #include <cstdint>
 
 #include "Ice/Ice.h"
-#include "eaton_pdu_ice.hh"
+#include "etn_pdu_ice.hh"
 
 #include "command_line.hh"
 

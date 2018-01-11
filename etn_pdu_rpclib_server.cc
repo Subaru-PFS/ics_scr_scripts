@@ -18,8 +18,8 @@
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "eaton_exception.hh"
-#include "eaton_pdu.hh"
+#include "etn_exception.hh"
+#include "etn_pdu.hh"
 
 namespace shared
 {

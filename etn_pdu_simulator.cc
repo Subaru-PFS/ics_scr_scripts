@@ -11,8 +11,8 @@
 #include "socket.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
-#include "eaton_pdu_ipc.hh"
-#include "eaton_exception.hh"
+#include "etn_pdu_ipc.hh"
+#include "etn_exception.hh"
 
 template<std::size_t N, typename = typename std::enable_if<1 <= N && N <= 16>::type>
 void

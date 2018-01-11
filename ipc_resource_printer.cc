@@ -2,7 +2,7 @@
 #include "command_line.hh"
 #include "keys_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
-#include "eaton_pdu_ipc.hh"
+#include "etn_pdu_ipc.hh"
 #include "smc_ccs_ipc.hh"
 
 int

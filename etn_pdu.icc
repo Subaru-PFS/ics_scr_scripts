@@ -1,5 +1,5 @@
-#ifndef EATON_PDU_ICC_
-#define EATON_PDU_ICC_
+#ifndef ETN_PDU_ICC_
+#define ETN_PDU_ICC_
 
 #include <array>
 #include <sstream>
@@ -8,8 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <ctime>
-#include "eaton_exception.hh"
-#include "eaton_pdu.hh"
+#include "etn_exception.hh"
+#include "etn_pdu.hh"
 
 namespace ETN
 {
@@ -254,4 +254,4 @@ PDU<N>::skip_(const char* eom)
 
 }       // namespace ETN
 
-#endif  // !EATON_PDU_ICC_
+#endif  // !ETN_PDU_ICC_

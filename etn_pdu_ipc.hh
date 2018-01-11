@@ -1,5 +1,5 @@
-#ifndef EATON_PDU_IPC_HH_
-#define EATON_PDU_IPC_HH_
+#ifndef ETN_PDU_IPC_HH_
+#define ETN_PDU_IPC_HH_
 
 #ifdef PYTHON_BINDING
 #  include <array>
@@ -78,6 +78,6 @@ private:
 
 }       // namespace ETN
 
-#include "eaton_pdu_ipc.icc"
+#include "etn_pdu_ipc.icc"
 
-#endif  // !EATON_PDU_IPC_HH_
+#endif  // !ETN_PDU_IPC_HH_

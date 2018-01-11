@@ -1,5 +1,5 @@
-#ifndef EATON_PDU_IPC_ICC_
-#define EATON_PDU_IPC_ICC_
+#ifndef ETN_PDU_IPC_ICC_
+#define ETN_PDU_IPC_ICC_
 
 #ifdef PYTHON_BINDING
 #  include <algorithm>
@@ -11,7 +11,7 @@
 #include <cstdint>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
-#include "eaton_pdu_ipc.hh"
+#include "etn_pdu_ipc.hh"
 
 namespace ETN
 {
@@ -89,4 +89,4 @@ PDUIPC::ref_data() const
 
 }       // namespace ETN
 
-#endif  // !EATON_PDU_IPC_ICC_
+#endif  // !ETN_PDU_IPC_ICC_

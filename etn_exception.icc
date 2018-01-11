@@ -1,8 +1,8 @@
-#ifndef EATON_EXCEPTION_ICC_
-#define EATON_EXCEPTION_ICC_
+#ifndef ETN_EXCEPTION_ICC_
+#define ETN_EXCEPTION_ICC_
 
 #include <string>
-#include "eaton_exception.hh"
+#include "etn_exception.hh"
 
 namespace ETN
 {
@@ -31,4 +31,4 @@ Exception::what() const throw()
 
 }       // namespace ETN
 
-#endif  // !EATON_EXCEPTION_ICC_
+#endif  // !ETN_EXCEPTION_ICC_

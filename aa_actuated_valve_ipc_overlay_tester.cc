@@ -3,7 +3,7 @@
 #include <tuple>
 #include <cstddef>
 #include "command_line.hh"
-#include "eaton_exception.hh"
+#include "etn_exception.hh"
 #include "keys_exception.hh"
 #include "aa_exception.hh"
 #include "aa_actuated_valve_ipc_overlay.hh"
