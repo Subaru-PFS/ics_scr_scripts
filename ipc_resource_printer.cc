@@ -9,72 +9,72 @@ int
 main(int argc, char** argv)
 {
     const CommandLine cl(argc, argv);
-    if (cl.find("--keysight1") != -1)
+    if (cl.find("--keys1") != -1)
     {
-        KEYS::DAQIPC keys1("keysight1");
+        KEYS::DAQIPC keys1("keys1");
         std::cerr << "timestamp = " << keys1.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys1.ref_data().readings)
             std::cerr << ' ' << reading;
         std::cerr << std::endl;
     }
-    if (cl.find("--keysight2") != -1)
+    if (cl.find("--keys2") != -1)
     {
-        KEYS::DAQIPC keys2("keysight2");
+        KEYS::DAQIPC keys2("keys2");
         std::cerr << "timestamp = " << keys2.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys2.ref_data().readings)
             std::cerr << ' ' << reading;
         std::cerr << std::endl;
     }
-    if (cl.find("--sim-keysight1") != -1)
+    if (cl.find("--sim-keys1") != -1)
     {
-        KEYS::DAQIPC keys1("sim_keysight1");
+        KEYS::DAQIPC keys1("sim_keys1");
         std::cerr << "timestamp = " << keys1.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys1.ref_data().readings)
             std::cerr << ' ' << reading;
         std::cerr << std::endl;
     }
-    if (cl.find("--sim-keysight2") != -1)
+    if (cl.find("--sim-keys2") != -1)
     {
-        KEYS::DAQIPC keys2("sim_keysight2");
+        KEYS::DAQIPC keys2("sim_keys2");
         std::cerr << "timestamp = " << keys2.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys2.ref_data().readings)
             std::cerr << ' ' << reading;
         std::cerr << std::endl;
     }
-    if (cl.find("--eaton1") != -1)
+    if (cl.find("--etn1") != -1)
     {
-        ETN::PDUIPC etn1("eaton1");
+        ETN::PDUIPC etn1("etn1");
         std::cerr << "timestamp = " << etn1.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: etn1.ref_data().states)
             std::cerr << ' ' << state;
         std::cerr << std::endl;
     }
-    if (cl.find("--eaton2") != -1)
+    if (cl.find("--etn2") != -1)
     {
-        ETN::PDUIPC etn2("eaton2");
+        ETN::PDUIPC etn2("etn2");
         std::cerr << "timestamp = " << etn2.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: etn2.ref_data().states)
             std::cerr << ' ' << state;
         std::cerr << std::endl;
     }
-    if (cl.find("--sim-eaton1") != -1)
+    if (cl.find("--sim-etn1") != -1)
     {
-        ETN::PDUIPC etn1("sim_eaton1");
+        ETN::PDUIPC etn1("sim_etn1");
         std::cerr << "timestamp = " << etn1.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: etn1.ref_data().states)
             std::cerr << ' ' << state;
         std::cerr << std::endl;
     }
-    if (cl.find("--sim-eaton2") != -1)
+    if (cl.find("--sim-etn2") != -1)
     {
-        ETN::PDUIPC etn2("sim_eaton2");
+        ETN::PDUIPC etn2("sim_etn2");
         std::cerr << "timestamp = " << etn2.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: etn2.ref_data().states)

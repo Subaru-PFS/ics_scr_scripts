@@ -86,7 +86,7 @@ main(int argc, char** argv)
         std::cerr << "* exec ************************************************************************" << std::endl;
         const struct ::timespec restart_delay = { 30, 0 };
         ::nanosleep(&restart_delay, 0);
-        ::execv("/home/hyoshida/src/keysight_smc/digi_client_tester", argv);
+        ::execv("/home/hyoshida/src/pfs-sbr-id/digi_client_tester", argv);
     }
 #endif
     return 0;

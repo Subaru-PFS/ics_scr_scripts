@@ -23,11 +23,11 @@ main(int argc, char** argv)
     try
     {
         const auto host = cl.get("--host", "localhost");
-        const auto keysight_port = cl.get("--keysight-port", "55511");
+        const auto keys_port = cl.get("--keys-port", "55511");
         const auto smc_port = cl.get("--smc-port", "55513");
         Ice::CommunicatorHolder communicator(argc, argv);
-        auto keysight_proxy = Ice::uncheckedCast<KEYS::SCPIIcePrx>(
-            communicator->stringToProxy(("SCPI:default -h " + host + " -p " + keysight_port).c_str())
+        auto keys_proxy = Ice::uncheckedCast<KEYS::SCPIIcePrx>(
+            communicator->stringToProxy(("SCPI:default -h " + host + " -p " + keys_port).c_str())
             );
         auto smc_proxy = Ice::uncheckedCast<SMC::HRZThermoChillerIcePrx>(
             communicator->stringToProxy(("HRZThermoChiller:default -h " + host + " -p " + smc_port).c_str())
@@ -48,7 +48,7 @@ main(int argc, char** argv)
         {
             struct ::timespec sample_time;
             ::clock_gettime(CLOCK_REALTIME, &sample_time);
-            const auto process_temperature = keysight_proxy->read();
+            const auto process_temperature = keys_proxy->read();
             const auto smc_registers = smc_proxy->read_registers(0x0000, 16);
             const double discharge_temperature = static_cast<std::int16_t>(smc_registers[0x0000]) / 10.0;
             std::cerr << "discharge_temperature = " << discharge_temperature << std::endl;

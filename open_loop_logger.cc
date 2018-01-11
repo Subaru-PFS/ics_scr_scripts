@@ -25,13 +25,13 @@ main(int argc, char** argv)
         const auto smc_address = system_ini->get<std::string>(smc_device, "address");
         const auto smc_port = system_ini->get<std::string>(smc_device, "port");
         const auto smc_slave = system_ini->get<std::uint8_t>(smc_device, "slave");
-        const auto keysight_device = cl.get("--keysight-device", "keysight1");
-        const auto keysight_address = system_ini->get<std::string>(keysight_device, "address");
-        const auto keysight_port = system_ini->get<std::string>(keysight_device, "port");
+        const auto keys_device = cl.get("--keys-device", "keys1");
+        const auto keys_address = system_ini->get<std::string>(keys_device, "address");
+        const auto keys_port = system_ini->get<std::string>(keys_device, "port");
         // System configuration file is no longer needed
         system_ini.reset();
         const auto period = cl.get<std::time_t>("--period", 5);
-        KEYS::SCPI scpi(keysight_address, keysight_port);
+        KEYS::SCPI scpi(keys_address, keys_port);
         SMC::MODBUS modbus(smc_address, smc_port);
         scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101)");
         scpi.execute("ROUTE:SCAN (@101)");

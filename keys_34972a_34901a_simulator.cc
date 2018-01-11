@@ -55,7 +55,7 @@ main(int argc, char** argv)
         // System configuration
         std::unique_ptr<IniParser> system_ini(
             new IniParser(cl.get("--configuration", "system.ini").c_str()));
-        const auto device = cl.get("--device", "keysight1");
+        const auto device = cl.get("--device", "keys1");
         const auto port = system_ini->get<std::string>(device, "port");
         const auto count = cl.get<std::size_t>("--count", 20);
         // System configuration file is no longer needed

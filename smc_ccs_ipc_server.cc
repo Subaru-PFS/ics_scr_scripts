@@ -22,7 +22,7 @@ main(int argc, char** argv)
     const CommandLine cl(argc, argv);
     try
     {
-        const auto keys_device = cl.get("--keysight-device", "keysight2");
+        const auto keys_device = cl.get("--keys-device", "keys2");
         const auto smc_device = cl.get("--smc-device", "smc1");
         KEYS::DAQIPC keys(keys_device);
         SMC::HRZIPC smc(smc_device);

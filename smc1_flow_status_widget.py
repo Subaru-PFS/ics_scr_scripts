@@ -51,12 +51,12 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
                 self.manifold_supply_4_flow_rate = ui.LineEdit(text='', disabled=True)
                 self.manifold_supply_4_temperature = ui.LineEdit(text='', disabled=True)
 
-    @relay.connect('keysight_info')  # note that we connect to relay
+    @relay.connect('keys_info')  # note that we connect to relay
     def _push_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keysight_info:' + self.id)
-        self.emit('keysight_info', events[-1])
+            return relay.disconnect('keys_info:' + self.id)
+        self.emit('keys_info', events[-1])
 
     class JS:
 
@@ -65,23 +65,23 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!keysight_info')
+        @event.connect('!keys_info')
         def _update_info(self, *events):
 
             event = events[-1]
 
-            self.cooler_intake_flow_rate.text = '%f' % event.keysight1_data[0]
-            self.cooler_intake_temperature.text = '%f' % event.keysight1_data[1].toFixed(2)
-            self.chiller_intake_flow_rate.text = '%f' % event.keysight1_data[4]
-            self.chiller_intake_temperature.text = '%f' % event.keysight1_data[5].toFixed(2)
-            self.manifold_intake_pressure.text = '%f' % event.keysight2_data[4]
-            self.manifold_supply_1_flow_rate.text = '%f' % event.keysight2_data[6]
-            self.manifold_supply_1_temperature.text = '%f' % event.keysight2_data[7].toFixed(2)
-            self.manifold_supply_2_flow_rate.text = '%f' % event.keysight2_data[8]
-            self.manifold_supply_2_temperature.text = '%f' % event.keysight2_data[9].toFixed(2)
-            self.manifold_supply_3_flow_rate.text = '%f' % event.keysight2_data[10]
-            self.manifold_supply_3_temperature.text = '%f' % event.keysight2_data[11].toFixed(2)
-            self.manifold_supply_4_flow_rate.text = '%f' % event.keysight2_data[12]
-            self.manifold_supply_4_temperature.text = '%f' % event.keysight2_data[13].toFixed(2)
+            self.cooler_intake_flow_rate.text = '%f' % event.keys1_data[0]
+            self.cooler_intake_temperature.text = '%f' % event.keys1_data[1].toFixed(2)
+            self.chiller_intake_flow_rate.text = '%f' % event.keys1_data[4]
+            self.chiller_intake_temperature.text = '%f' % event.keys1_data[5].toFixed(2)
+            self.manifold_intake_pressure.text = '%f' % event.keys2_data[4]
+            self.manifold_supply_1_flow_rate.text = '%f' % event.keys2_data[6]
+            self.manifold_supply_1_temperature.text = '%f' % event.keys2_data[7].toFixed(2)
+            self.manifold_supply_2_flow_rate.text = '%f' % event.keys2_data[8]
+            self.manifold_supply_2_temperature.text = '%f' % event.keys2_data[9].toFixed(2)
+            self.manifold_supply_3_flow_rate.text = '%f' % event.keys2_data[10]
+            self.manifold_supply_3_temperature.text = '%f' % event.keys2_data[11].toFixed(2)
+            self.manifold_supply_4_flow_rate.text = '%f' % event.keys2_data[12]
+            self.manifold_supply_4_temperature.text = '%f' % event.keys2_data[13].toFixed(2)
 
             self._nevents += 1

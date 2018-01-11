@@ -58,8 +58,8 @@ main(int argc, char** argv)
         const auto ambient_temperature = cl.get("--ambient-temperature", 10.0);
         SMC::HRZIPC smc1("sim_smc1");
         SMC::HRZIPC smc2("sim_smc2");
-        KEYS::DAQIPC keys1("sim_keysight1");
-        KEYS::DAQIPC keys2("sim_keysight2");
+        KEYS::DAQIPC keys1("sim_keys1");
+        KEYS::DAQIPC keys2("sim_keys2");
         struct ::timespec previous_time = { 0, 0 };
         double pv1 = ambient_temperature;
         double pv2 = ambient_temperature;

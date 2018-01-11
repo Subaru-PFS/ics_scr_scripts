@@ -42,7 +42,7 @@ main(int argc, char** argv)
     CommandLine cl(argc, argv);
     try
     {
-        const auto devices = cl.get<std::tuple<std::string, std::string> >("--devices", {"eaton1", "keysight1"});
+        const auto devices = cl.get<std::tuple<std::string, std::string> >("--devices", {"etn1", "keys1"});
         const auto outlets = cl.get<std::tuple<std::size_t, std::size_t> >("--outlets", {1, 9});
         const auto channels = cl.get<std::tuple<std::size_t, std::size_t> >("--channels", {41, 42});
         ETN::PDUIPC etn("sim_" + std::get<0>(devices));

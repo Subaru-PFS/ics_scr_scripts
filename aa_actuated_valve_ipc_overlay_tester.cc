@@ -14,8 +14,8 @@ main(int argc, char** argv)
     CommandLine cl(argc, argv);
     try
     {
-        const auto etn_device = cl.get("--eaton-device", "eaton1");
-        const auto keys_device = cl.get("--keysight-device", "keysight1");
+        const auto etn_device = cl.get("--etn-device", "etn1");
+        const auto keys_device = cl.get("--keys-device", "keys1");
         const auto valve_outlet = cl.get<std::size_t>("--valve-outlet", 1);
         const auto power_outlet = cl.get<std::size_t>("--power-outlet", 2);
         const auto cw_channel = cl.get<std::size_t>("--cw-channel", 1);

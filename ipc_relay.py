@@ -17,21 +17,21 @@ class Relay(event.HasEvents):
         super().__init__()
 
         parser = argparse.ArgumentParser()
-        parser.add_argument('--keysight1-device', metavar='<keysight1_device>', default='keysight1')
-        parser.add_argument('--keysight2-device', metavar='<keysight2_device>', default='keysight2')
+        parser.add_argument('--keys1-device', metavar='<keys1_device>', default='keys1')
+        parser.add_argument('--keys2-device', metavar='<keys2_device>', default='keys2')
         parser.add_argument('--smc1-device', metavar='<smc1_device>', default='smc1')
         parser.add_argument('--smc2-device', metavar='<smc2_device>', default='smc2')
-        parser.add_argument('--eaton1-device', metavar='<eaton1_device>', default='eaton1')
-        parser.add_argument('--eaton2-device', metavar='<eaton2_device>', default='eaton2')
+        parser.add_argument('--etn1-device', metavar='<etn1_device>', default='etn1')
+        parser.add_argument('--etn2-device', metavar='<etn2_device>', default='etn2')
         parser.add_argument('--ccs-device', metavar='<ccs_device>', default='ccs')
         args = parser.parse_args()
 
-        self.keysight1_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keysight1_device)
-        self.keysight2_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keysight2_device)
+        self.keys1_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keys1_device)
+        self.keys2_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keys2_device)
         self.smc1_proxy = smc_hrz_ipc.HRZIPC(args.smc1_device)
         self.smc2_proxy = smc_hrz_ipc.HRZIPC(args.smc2_device)
-        self.eaton1_proxy = etn_pdu_ipc.PDUIPC(args.eaton1_device)
-        self.eaton2_proxy = etn_pdu_ipc.PDUIPC(args.eaton2_device)
+        self.etn1_proxy = etn_pdu_ipc.PDUIPC(args.etn1_device)
+        self.etn2_proxy = etn_pdu_ipc.PDUIPC(args.etn2_device)
         self.ccs_proxy = smc_ccs_ipc.CCSIPC(args.ccs_device)
         self.commands = queue.Queue()
 
@@ -129,21 +129,21 @@ class Relay(event.HasEvents):
                 print('smc2: set_temperature(%d)' % round(command[1] * 10))
                 command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.SET_TEMPERATURE, round(command[1] * 10))
                 self.smc2_proxy.enqueue_command(command, 0)
-            elif command[0] == 'eaton1_state_change':
-                print('eaton1: set_state(%d,%d)' % (command[1], command[2]))
+            elif command[0] == 'etn1_state_change':
+                print('etn1: set_state(%d,%d)' % (command[1], command[2]))
                 command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
-                self.eaton1_proxy.enqueue_command(command, 0)
-            elif command[0] == 'eaton2_state_change':
-                print('eaton2: set_state(%d,%d)' % (command[1], command[2]))
+                self.etn1_proxy.enqueue_command(command, 0)
+            elif command[0] == 'etn2_state_change':
+                print('etn2: set_state(%d,%d)' % (command[1], command[2]))
                 command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
-                self.eaton2_proxy.enqueue_command(command, 0)
+                self.etn2_proxy.enqueue_command(command, 0)
 
     @event.emitter
-    def keysight_info(self):
+    def keys_info(self):
 
         return dict(
-            keysight1_data=self.keysight1_proxy.copy_data().readings,
-            keysight2_data=self.keysight2_proxy.copy_data().readings,
+            keys1_data=self.keys1_proxy.copy_data().readings,
+            keys2_data=self.keys2_proxy.copy_data().readings,
         )
         
     @event.emitter
@@ -161,11 +161,11 @@ class Relay(event.HasEvents):
         )
 
     @event.emitter
-    def eaton_info(self):
+    def etn_info(self):
 
         return dict(
-            eaton1_states=self.eaton1_proxy.copy_data().states,
-            eaton2_states=self.eaton2_proxy.copy_data().states,
+            etn1_states=self.etn1_proxy.copy_data().states,
+            etn2_states=self.etn2_proxy.copy_data().states,
         )
         
     @event.emitter
@@ -204,9 +204,9 @@ class Relay(event.HasEvents):
             print('Relay.refresh: _process_command: %s' % e)
 
         try:
-            self.keysight_info()
+            self.keys_info()
         except Exception as e:
-            print('Relay.refresh: keysight_info: %s' % e)
+            print('Relay.refresh: keys_info: %s' % e)
 
         try:
             self.smc1_info()
@@ -219,9 +219,9 @@ class Relay(event.HasEvents):
             print('Relay.refresh: smc2_info: %s' % e)
 
         try:
-            self.eaton_info()
+            self.etn_info()
         except Exception as e:
-            print('Relay.refresh: eaton_info: %s' % e)
+            print('Relay.refresh: etn_info: %s' % e)
 
         try:
             self.ccs_info()

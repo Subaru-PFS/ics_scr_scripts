@@ -24,22 +24,22 @@ class Relay(event.HasEvents):
 
         parser = argparse.ArgumentParser()
         parser.add_argument('--host', metavar='<host>', default='localhost')
-        parser.add_argument('--keysight1-port', metavar='<keysight1_port>', type=int, default=55511)
-        # parser.add_argument('--keysight2-port', metavar='<keysight2_port>', type=int, default=55512)
+        parser.add_argument('--keys1-port', metavar='<keys1_port>', type=int, default=55511)
+        # parser.add_argument('--keys2-port', metavar='<keys2_port>', type=int, default=55512)
         parser.add_argument('--smc1-port', metavar='<smc1_port>', type=int, default=55513)
         parser.add_argument('--smc2-port', metavar='<smc2_port>', type=int, default=55514)
         args = parser.parse_args()
 
         self.communicator = Ice.initialize(sys.argv)
         atexit.register(self._exit_handler)
-        self.keysight1_proxy = KEYS.SCPIIcePrx.uncheckedCast(
+        self.keys1_proxy = KEYS.SCPIIcePrx.uncheckedCast(
             self.communicator.stringToProxy(
-                'SCPI:default -h %s -p %s' % (args.host, args.keysight1_port)
+                'SCPI:default -h %s -p %s' % (args.host, args.keys1_port)
             )
         )
-        # self.keysight2 = KEYS.SCPIIcePrx.uncheckedCast(
+        # self.keys2 = KEYS.SCPIIcePrx.uncheckedCast(
         #     self.communicator.stringToProxy(
-        #         'SCPI:default -h %s -p %s' % (args.host, args.keysight2_port)
+        #         'SCPI:default -h %s -p %s' % (args.host, args.keys2_port)
         #     )
         # )
         self.smc1_proxy = SMC.HRZThermoChillerIcePrx.uncheckedCast(
@@ -101,8 +101,8 @@ class Relay(event.HasEvents):
             total_sessions=app.manager.total_sessions,
             smc1_registers=self.smc1_proxy.read_registers(0x0000, 16),
             smc2_registers=self.smc2_proxy.read_registers(0x0000, 16),
-            keysight1_data=self.keysight1_proxy.read(),
-            # keysight2_data=self.keysight2_proxy.read(),
+            keys1_data=self.keys1_proxy.read(),
+            # keys2_data=self.keys2_proxy.read(),
         )
 
     def refresh(self):
@@ -525,7 +525,7 @@ class TemperatureControlSystem(ui.Widget):
 
             self.pid_pv_plot.xdata = times
             temps = self.pid_pv_plot.ydata
-            temps.append(ev.keysight1_data[0])
+            temps.append(ev.keys1_data[0])
             temps = temps[-self.nsamples:]
             self.pid_pv_plot.ydata = temps
 
@@ -537,7 +537,7 @@ class TemperatureControlSystem(ui.Widget):
 
             # PID
 
-            self.pid_pv.text = '%f' % (ev.keysight1_data[0]).toFixed(2)
+            self.pid_pv.text = '%f' % (ev.keys1_data[0]).toFixed(2)
             self.pid_cv.text = '%f' % (ev.smc1_registers[11] / 10.0).toFixed(2)
             
             # SMC1

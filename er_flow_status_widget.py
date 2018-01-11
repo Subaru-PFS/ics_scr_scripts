@@ -19,12 +19,12 @@ class ERFlowStatusWidget(ui.GroupWidget):
                 self.manifold_intake_flow_rate = ui.LineEdit(text='', disabled=True)
                 self.manifold_intake_temperature = ui.LineEdit(text='', disabled=True)
 
-    @relay.connect('keysight_info')  # note that we connect to relay
+    @relay.connect('keys_info')  # note that we connect to relay
     def _push_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keysight_info:' + self.id)
-        self.emit('keysight_info', events[-1])
+            return relay.disconnect('keys_info:' + self.id)
+        self.emit('keys_info', events[-1])
 
     class JS:
 
@@ -33,12 +33,12 @@ class ERFlowStatusWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!keysight_info')
+        @event.connect('!keys_info')
         def _update_info(self, *events):
 
             event = events[-1]
 
-            self.manifold_intake_flow_rate.text = '%f' % event.keysight2_data[30]
-            self.manifold_intake_temperature.text = '%f' % event.keysight2_data[31].toFixed(2)
+            self.manifold_intake_flow_rate.text = '%f' % event.keys2_data[30]
+            self.manifold_intake_temperature.text = '%f' % event.keys2_data[31].toFixed(2)
 
             self._nevents += 1

@@ -19,7 +19,7 @@ main(int argc, char** argv)
         // System configuration
         std::unique_ptr<IniParser> system_ini(
             new IniParser(cl.get("--configuration", "system.ini").c_str()));
-        const auto device = cl.get("--device", "eaton1");
+        const auto device = cl.get("--device", "etn1");
         const auto address = cl.get("--address", system_ini->get<std::string>(device, "address"));
         const auto port = cl.get("--port", system_ini->get<std::string>(device, "port"));
         // System configuration file is no longer needed
