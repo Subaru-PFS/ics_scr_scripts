@@ -25,12 +25,12 @@ main(int argc, char** argv)
         std::unique_ptr<IniParser> ini(
             new IniParser(cl.get("--configuration", "system.ini")));
         const auto smc_device = cl.get("--smc-device", "smc1");
-        const auto smc_address = ini->get<std::string>(smc_device, "address");
-        const auto smc_port = ini->get<std::string>(smc_device, "port");
-        const auto smc_slave = ini->get<std::uint8_t>(smc_device, "slave");
+        const auto smc_address = cl.get("--smc-address", ini->get<std::string>(smc_device, "address"));
+        const auto smc_port = cl.get("--smc-port", ini->get<std::string>(smc_device, "port"));
+        const auto smc_slave = cl.get("--slave", ini->get<std::uint8_t>(smc_device, "slave"));
         const auto keys_device = cl.get("--keys-device", "keys1");
-        const auto keys_address = ini->get<std::string>(keys_device, "address");
-        const auto keys_port = ini->get<std::string>(keys_device, "port");
+        const auto keys_address = cl.get("--keys-address", ini->get<std::string>(keys_device, "address"));
+        const auto keys_port = cl.get("--keys-port", ini->get<std::string>(keys_device, "port"));
         // System configuration file is no longer needed
         ini.reset();
         KEYS::SCPI scpi(keys_address, keys_port);

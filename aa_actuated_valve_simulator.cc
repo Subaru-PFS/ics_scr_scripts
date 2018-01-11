@@ -14,7 +14,7 @@ template<>
 inline std::tuple<std::string, std::string>
 CommandLine::get(const std::string& key, const std::tuple<std::string, std::string>& values) const
 {
-    boost::tokenizer<boost::escaped_list_separator<char> > tokenizer(get(key, ""));
+    boost::tokenizer<boost::escaped_list_separator<char> > tokenizer(get<std::string>(key, ""));
     std::vector<std::string> tokens;
     for (const auto& token: tokenizer)
         tokens.push_back(token);

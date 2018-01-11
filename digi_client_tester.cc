@@ -22,9 +22,9 @@ main(int argc, char** argv)
     std::unique_ptr<IniParser> ini(
         new IniParser(cl.get("--configuration", "system.ini")));
     const auto device = cl.get("--device", "smc1");
-    const auto address = ini->get<std::string>(device, "address");
-    const auto port = ini->get<std::string>(device, "port");
-    const auto slave = ini->get<std::uint8_t>(device, "slave");
+    const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
+    const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
+    const auto slave = cl.get("--slave", ini->get<std::uint8_t>(device, "slave"));
     // System configuration file is no longer needed
     ini.reset();
 #ifdef USE_EXECV

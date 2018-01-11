@@ -176,9 +176,9 @@ main(int argc, char** argv)
             new IniParser(cl.get("--configuration", "system.ini")));
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "smc1");
-        const auto address = ini->get<std::string>(device, "address");
-        const auto port = ini->get<std::string>(device, "port");
-        const auto slave = ini->get<std::uint8_t>(device, "slave");
+        const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
+        const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
+        const auto slave = cl.get("--slave", ini->get<std::uint8_t>(device, "slave"));
         // System configuration file is no longer needed
         ini.reset();
         boost::thread server_thread(server, argc, argv);

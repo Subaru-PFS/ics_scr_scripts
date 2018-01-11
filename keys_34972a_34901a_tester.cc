@@ -18,8 +18,8 @@ main(int argc, char** argv)
         std::unique_ptr<IniParser> ini(
             new IniParser(cl.get("--configuration", "system.ini")));
         const auto device = cl.get("--device", "keys1");
-        const auto address = ini->get<std::string>(device, "address");
-        const auto port = ini->get<std::string>(device, "port");
+        const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
+        const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
         // System configuration file is no longer needed
         ini.reset();
         KEYS::DAQ daq(address, port);
