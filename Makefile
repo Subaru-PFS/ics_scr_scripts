@@ -1,5 +1,5 @@
 CC = cc
-CPPFLAGS = -I/usr/include/python3.5 -I$(PYBIND11_INCLUDE) -I$(SPDLOG_INCLUDE) -I$(BOOST_INCLUDE) -I$(ICE_INCLUDE) -I$(RPCLIB_INCLUDE) -DNDEBUG
+CPPFLAGS = -I/usr/include/python3.5 -I$(PYBIND11_INCLUDE) -I$(SPDLOG_INCLUDE) -I$(BOOST_INCLUDE) -I$(ICE_INCLUDE) -I$(RPCLIB_INCLUDE) -DBOOST_NO_AUTO_PTR -DNDEBUG
 CFLAGS = -pedantic -O3 -fPIC -pthread -Wall -Wextra
 CXX = c++
 CXXFLAGS = -pedantic -std=c++17 -O3 -fPIC -pthread -Wall -Wextra
