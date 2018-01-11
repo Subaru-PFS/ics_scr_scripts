@@ -17,13 +17,13 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        std::unique_ptr<IniParser> system_ini(
-            new IniParser(cl.get("--configuration", "system.ini").c_str()));
+        std::unique_ptr<IniParser> ini(
+            new IniParser(cl.get("--configuration", "system.ini")));
         const auto device = cl.get("--device", "etn1");
-        const auto address = cl.get("--address", system_ini->get<std::string>(device, "address"));
-        const auto port = cl.get("--port", system_ini->get<std::string>(device, "port"));
+        const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
+        const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
         // System configuration file is no longer needed
-        system_ini.reset();
+        ini.reset();
         AA::ActuatedValve<8> av(address, port);
         if (cl.find("--get-valve-state") != -1)
         {

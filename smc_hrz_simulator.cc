@@ -228,13 +228,13 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        std::unique_ptr<IniParser> system_ini(
-            new IniParser(cl.get("--configuration", "system.ini").c_str()));
+        std::unique_ptr<IniParser> ini(
+            new IniParser(cl.get("--configuration", "system.ini")));
         const auto device = cl.get("--device", "smc1");
-        const auto port = system_ini->get<std::string>(device, "port");
-        const auto slave = system_ini->get<std::uint8_t>(device, "slave");
+        const auto port = ini->get<std::string>(device, "port");
+        const auto slave = ini->get<std::uint8_t>(device, "slave");
         // System configuration file is no longer needed
-        system_ini.reset();
+        ini.reset();
         net::socket_address<net::TCPIPv6> a(("0.0.0.0:" + port).c_str(), AI_PASSIVE);
         net::socket<net::TCPIPv6> s0;
         const int f = 1;

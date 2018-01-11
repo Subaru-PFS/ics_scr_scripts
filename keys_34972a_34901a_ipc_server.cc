@@ -22,14 +22,14 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        std::unique_ptr<IniParser> system_ini(
-            new IniParser(cl.get("--configuration", "system.ini").c_str()));
+        std::unique_ptr<IniParser> ini(
+            new IniParser(cl.get("--configuration", "system.ini")));
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "keys1");
-        const auto address = system_ini->get<std::string>(device, "address");
-        const auto port = system_ini->get<std::string>(device, "port");
+        const auto address = ini->get<std::string>(device, "address");
+        const auto port = ini->get<std::string>(device, "port");
         // System configuration file is no longer needed
-        system_ini.reset();
+        ini.reset();
         KEYS::DAQIPC ipc(device);
         for (;;)
         {

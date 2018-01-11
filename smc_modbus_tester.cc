@@ -17,16 +17,16 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        std::unique_ptr<IniParser> system_ini(
-            new IniParser(cl.get("--configuration", "system.ini").c_str()));
+        std::unique_ptr<IniParser> ini(
+            new IniParser(cl.get("--configuration", "system.ini")));
         const std::time_t period = std::max(
             static_cast<std::time_t>(1), cl.get<std::time_t>("--period", 5));
         const auto device = cl.get("--device", "smc1");
-        const auto address = system_ini->get<std::string>(device, "address");
-        const auto port = system_ini->get<std::string>(device, "port");
-        const auto slave = system_ini->get<std::uint8_t>(device, "slave");
+        const auto address = ini->get<std::string>(device, "address");
+        const auto port = ini->get<std::string>(device, "port");
+        const auto slave = ini->get<std::uint8_t>(device, "slave");
         // System configuration file is no longer needed
-        system_ini.reset();
+        ini.reset();
         SMC::MODBUS modbus(address, port);
         __BeginSignalExceptionTryContext1(SIGINT)
         for (;;)

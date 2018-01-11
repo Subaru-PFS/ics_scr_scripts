@@ -19,17 +19,17 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        std::unique_ptr<IniParser> system_ini(
-            new IniParser(cl.get("--configuration", "system.ini").c_str()));
+        std::unique_ptr<IniParser> ini(
+            new IniParser(cl.get("--configuration", "system.ini")));
         const auto smc_device = cl.get("--smc-device", "smc1");
-        const auto smc_address = system_ini->get<std::string>(smc_device, "address");
-        const auto smc_port = system_ini->get<std::string>(smc_device, "port");
-        const auto smc_slave = system_ini->get<std::uint8_t>(smc_device, "slave");
+        const auto smc_address = ini->get<std::string>(smc_device, "address");
+        const auto smc_port = ini->get<std::string>(smc_device, "port");
+        const auto smc_slave = ini->get<std::uint8_t>(smc_device, "slave");
         const auto keys_device = cl.get("--keys-device", "keys1");
-        const auto keys_address = system_ini->get<std::string>(keys_device, "address");
-        const auto keys_port = system_ini->get<std::string>(keys_device, "port");
+        const auto keys_address = ini->get<std::string>(keys_device, "address");
+        const auto keys_port = ini->get<std::string>(keys_device, "port");
         // System configuration file is no longer needed
-        system_ini.reset();
+        ini.reset();
         const auto period = cl.get<std::time_t>("--period", 5);
         KEYS::SCPI scpi(keys_address, keys_port);
         SMC::MODBUS modbus(smc_address, smc_port);

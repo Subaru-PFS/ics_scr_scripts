@@ -15,7 +15,7 @@ main(int argc, char** argv)
     {
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "smc1");
-        SMC::HRZIPC ipc(device.c_str());
+        SMC::HRZIPC ipc(device);
         for (;;)
         {
             try

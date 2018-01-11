@@ -15,7 +15,7 @@ main(int argc, char** argv)
     {
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "keys1");
-        KEYS::DAQIPC ipc(device.c_str());
+        KEYS::DAQIPC ipc(device);
         for (;;)
         {
             try
