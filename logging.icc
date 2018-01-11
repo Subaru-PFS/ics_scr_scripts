@@ -1,5 +1,5 @@
-#ifndef LOG_ICC_
-#define LOG_ICC_
+#ifndef LOGGING_ICC_
+#define LOGGING_ICC_
 
 #include <algorithm>
 #include <chrono>
@@ -17,9 +17,9 @@
 #include "spdlog/details/os.h"
 #include "spdlog/fmt/fmt.h"
 
-#include "log.hh"
+#include "logging.hh"
 
-namespace Log
+namespace Logging
 {
 
 namespace
@@ -92,6 +92,6 @@ get_logger(const std::string& logger_name, const std::string& filename)
     return logger;
 }
 
-}       // namespace Log
+}       // namespace Logging
 
-#endif  // !LOG_ICC_
+#endif  // !LOGGING_ICC_

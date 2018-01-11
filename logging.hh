@@ -1,12 +1,12 @@
-#ifndef LOG_HH_
-#define LOG_HH_
+#ifndef LOGGING_HH_
+#define LOGGING_HH_
 
 #include <memory>
 #include <string>
 #define SPDLOG_FMT_PRINTF
 #include "spdlog/spdlog.h"
 
-namespace Log
+namespace Logging
 {
 
 namespace Level
@@ -25,8 +25,8 @@ using Logger = spdlog::logger;
     
 std::shared_ptr<Logger> get_logger(const std::string& logger_name, const std::string& filename);
 
-}       // namespace Log
+}       // namespace Logging
 
-#include "log.icc"
+#include "logging.icc"
 
-#endif  // !LOG_HH_
+#endif  // !LOGGING_HH_
