@@ -1,0 +1,180 @@
+#!/bin/sh
+
+PFSHOME=$HOME/src/pfs-sbr-id
+PATH=$PFSHOME:$PATH
+PYTHONPATH=$PFSHOME:$PATH
+
+SIMINI=$PFSHOME/system.ini
+
+start_sim() {
+
+    echo 1>&2 "Starting simulators"
+    $PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys1 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys2 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn1 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn2 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_simulator --configuration=$SIMINI --device=smc1 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_simulator --configuration=$SIMINI --device=smc2 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,9 --channels=41,42 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=2,10 --channels=43,44 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,11 --channels=45,46 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=4,12 --channels=47,48 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=5,13 --channels=49,50 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=6,14 --channels=51,52 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=7,15 --channels=53,54 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=8,16 --channels=55,56 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=1,9 --channels=41,42 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=2,10 --channels=43,44 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=3,11 --channels=45,46 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=4,12 --channels=47,48 1>/dev/null 2>&1 &
+    $PFSHOME/scr_simulator 1>/dev/null 2>&1 &
+}
+
+stop_sim() {
+
+    echo 1>&2 "Stopping simulators"
+    pkill -KILL -f "$PFSHOME/scr_simulator"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=4,12 --channels=47,48"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=3,11 --channels=45,46"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=2,10 --channels=43,44"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=1,9 --channels=41,42"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=8,16 --channels=55,56"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=7,15 --channels=53,54"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=6,14 --channels=51,52"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=5,13 --channels=49,50"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=4,12 --channels=47,48"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,11 --channels=45,46"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=2,10 --channels=43,44"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,9 --channels=41,42"
+    pkill -KILL -f "$PFSHOME/smc_hrz_simulator --configuration=$SIMINI --device=smc2"
+    pkill -KILL -f "$PFSHOME/smc_hrz_simulator --configuration=$SIMINI --device=smc1"
+    pkill -KILL -f "$PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn2"
+    pkill -KILL -f "$PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn1"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys2"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys1"
+}
+
+start_srv() {
+
+    echo 1>&2 "Starting services"
+    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn1 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2 1>/dev/null 2>&1 &
+    $PFSHOME/smc_ccs_ipc_server --configuration=$SIMINI 1>/dev/null 2>&1 &
+}
+
+stop_srv() {
+
+    echo 1>&2 "Stopping services"
+    pkill -KILL -f "$PFSHOME/smc_ccs_ipc_server --configuration=$SIMINI"
+    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2"
+    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1"
+    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2"
+    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn1"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1"
+}
+
+start_gui() {
+
+    echo 1>&2 "Starting GUIs"
+    PYTHONPATH=$PYTHONPATH:$HOME/src/flexx python3 $PFSHOME/smc_2hrz_ipc_gui_tester.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc1 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc2 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_flow_monitor_gui.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_flow_control_gui.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_monitor_gui.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_control_gui.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/er_flow_monitor_gui.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_ccs_gui.py 1>/dev/null 2>&1 &
+}
+
+stop_gui() {
+
+    echo 1>&2 "Stopping GUIs"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_ccs_gui.py"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/er_flow_monitor_gui.py"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_control_gui.py"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_monitor_gui.py"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_control_gui.py"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_monitor_gui.py"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui.py --smc-device=smc2"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui.py --smc-device=smc1"
+    pkill -KILL -f "python3 $PFSHOME/smc_2hrz_ipc_gui_tester.py"
+}
+
+case "$1" in
+    start)
+        if [ $# -gt 1 ]
+        then
+            case "$2" in
+                sim)
+                    start_sim
+                    ;;
+                srv)
+                    start_srv
+                    ;;
+                gui)
+                    start_gui
+                    ;;
+            esac
+        else
+            start_sim
+            start_srv
+            start_gui
+        fi
+        ;;
+    stop)
+        if [ $# -gt 1 ]
+        then
+            case "$2" in
+                sim)
+                    stop_sim
+                    ;;
+                srv)
+                    stop_srv
+                    ;;
+                gui)
+                    stop_gui
+                    ;;
+            esac
+        else
+            stop_sim
+            stop_srv
+            stop_gui
+        fi
+        ;;
+    restart)
+        if [ $# -gt 1 ]
+        then
+            case "$2" in
+                sim)
+                    stop_sim
+                    sleep 2
+                    start_sim
+                    ;;
+                srv)
+                    stop_srv
+                    sleep 2
+                    start_srv
+                    ;;
+                gui)
+                    stop_gui
+                    sleep 2
+                    start_gui
+                    ;;
+            esac
+        else
+            stop_gui
+            stop_srv
+            stop_sim
+            sleep 2
+            start_sim
+            start_srv
+            start_gui
+        fi
+        ;;
+esac
