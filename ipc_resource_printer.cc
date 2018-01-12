@@ -3,7 +3,7 @@
 #include "keys_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
 #include "etn_pdu_ipc.hh"
-#include "smc_ccs_ipc.hh"
+#include "scr_tcs_ipc.hh"
 
 int
 main(int argc, char** argv)
@@ -117,24 +117,24 @@ main(int argc, char** argv)
             std::cerr << ' ' << register_;
         std::cerr << std::endl;
     }
-    if (cl.find("--ccs") != -1)
+    if (cl.find("--tcs") != -1)
     {
-        SMC::CCSIPC ccs("ccs");
-        std::cerr << "timestamp = " << ccs.ref_data().timestamp << std::endl
-                  << "process_value = " << ccs.ref_data().process_value << std::endl
-                  << "setpoint_value = " << ccs.ref_data().setpoint_value << std::endl
-                  << "offset_value = " << ccs.ref_data().offset_value << std::endl
-                  << "control_value = " << ccs.ref_data().control_value << std::endl
-                  << "proportional_gain = " << ccs.ref_data().proportional_gain << std::endl
-                  << "integral_gain = " << ccs.ref_data().integral_gain << std::endl
-                  << "derivative_gain = " << ccs.ref_data().derivative_gain << std::endl
-                  << "integral_limit = " << ccs.ref_data().integral_limit << std::endl
-                  << "back_calculation_gain = " << ccs.ref_data().back_calculation_gain << std::endl
-                  << "control_limit = " << ccs.ref_data().control_limit << std::endl
-                  << "control_hysteresis = " << ccs.ref_data().control_hysteresis << std::endl
-                  << "sampling_interval = " << ccs.ref_data().sampling_interval << std::endl
-                  << "system_state = " << static_cast<int>(ccs.ref_data().system_state) << std::endl
-                  << "pad_ = " << ccs.ref_data().pad_ << std::endl;
+        SCR::TCSIPC tcs("tcs");
+        std::cerr << "timestamp = " << tcs.ref_data().timestamp << std::endl
+                  << "process_value = " << tcs.ref_data().process_value << std::endl
+                  << "setpoint_value = " << tcs.ref_data().setpoint_value << std::endl
+                  << "offset_value = " << tcs.ref_data().offset_value << std::endl
+                  << "control_value = " << tcs.ref_data().control_value << std::endl
+                  << "proportional_gain = " << tcs.ref_data().proportional_gain << std::endl
+                  << "integral_gain = " << tcs.ref_data().integral_gain << std::endl
+                  << "derivative_gain = " << tcs.ref_data().derivative_gain << std::endl
+                  << "integral_limit = " << tcs.ref_data().integral_limit << std::endl
+                  << "back_calculation_gain = " << tcs.ref_data().back_calculation_gain << std::endl
+                  << "control_limit = " << tcs.ref_data().control_limit << std::endl
+                  << "control_hysteresis = " << tcs.ref_data().control_hysteresis << std::endl
+                  << "sampling_interval = " << tcs.ref_data().sampling_interval << std::endl
+                  << "system_state = " << static_cast<int>(tcs.ref_data().system_state) << std::endl
+                  << "pad_ = " << tcs.ref_data().pad_ << std::endl;
     }
     return 0;
 }

@@ -63,13 +63,13 @@ start_srv() {
     $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2 1>/dev/null 2>&1 &
-    $PFSHOME/smc_ccs_ipc_server --configuration=$SIMINI 1>/dev/null 2>&1 &
+    $PFSHOME/scr_tcs_ipc_server --configuration=$SIMINI 1>/dev/null 2>&1 &
 }
 
 stop_srv() {
 
     echo 1>&2 "Stopping services"
-    pkill -KILL -f "$PFSHOME/smc_ccs_ipc_server --configuration=$SIMINI"
+    pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server --configuration=$SIMINI"
     pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2"
     pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1"
     pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2"
@@ -89,13 +89,13 @@ start_gui() {
     PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_monitor_gui.py 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_control_gui.py 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/er_flow_monitor_gui.py 1>/dev/null 2>&1 &
-    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_ccs_gui.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_tcs_gui.py 1>/dev/null 2>&1 &
 }
 
 stop_gui() {
 
     echo 1>&2 "Stopping GUIs"
-    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_ccs_gui.py"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_tcs_gui.py"
     pkill -KILL -f "python3 $PFSHOME/qt\+ipc/er_flow_monitor_gui.py"
     pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_control_gui.py"
     pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_monitor_gui.py"

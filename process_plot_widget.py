@@ -25,12 +25,12 @@ class ProcessPlotWidget(ui.GroupWidget):
                 sync_props=False
             )
         
-    @relay.connect('ccs_info')  # note that we connect to relay
+    @relay.connect('tcs_info')  # note that we connect to relay
     def _push_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('ccs_info:' + self.id)
-        self.emit('ccs_info', events[-1])
+            return relay.disconnect('tcs_info:' + self.id)
+        self.emit('tcs_info', events[-1])
 
     class JS:
 
@@ -42,7 +42,7 @@ class ProcessPlotWidget(ui.GroupWidget):
             self.start_time = time()
             self._nevents = 0
             
-        @event.connect('!ccs_info')
+        @event.connect('!tcs_info')
         def _update_info(self, *events):
 
             event = events[-1]

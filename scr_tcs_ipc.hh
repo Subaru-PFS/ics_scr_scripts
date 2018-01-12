@@ -1,5 +1,5 @@
-#ifndef SMC_CCS_IPC_HH_
-#define SMC_CCS_IPC_HH_
+#ifndef SCR_TCS_IPC_HH_
+#define SCR_TCS_IPC_HH_
 
 #ifdef PYTHON_BINDING
 #  include <array>
@@ -11,22 +11,22 @@
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 
-namespace SMC
+namespace SCR
 {
 #if 0
 }
 #endif
 
-enum struct CCSStateId
+enum struct TCSStateId
     : std::int32_t
 {
     OPEN_LOOP = 1,
     CLOSED_LOOP = 2
 };
 
-std::ostream& operator<<(std::ostream& os, CCSStateId id);
+std::ostream& operator<<(std::ostream& os, TCSStateId id);
 
-enum struct CCSCommandId
+enum struct TCSCommandId
     : std::int32_t
 {
     SETPOINT_VALUE = 1,
@@ -43,16 +43,16 @@ enum struct CCSCommandId
     RUN_STOP = 12
 };
 
-std::ostream& operator<<(std::ostream& os, CCSCommandId id);
+std::ostream& operator<<(std::ostream& os, TCSCommandId id);
 
-struct CCSCommand
+struct TCSCommand
 {
-    CCSCommandId id;
+    TCSCommandId id;
     std::int32_t idata;
     double data;
 };
 
-struct CCSData
+struct TCSData
 {
     std::time_t timestamp;
     double process_value;
@@ -67,14 +67,14 @@ struct CCSData
     double control_limit;
     double control_hysteresis;
     std::time_t sampling_interval;
-    CCSStateId system_state;
+    TCSStateId system_state;
     std::int32_t pad_;
 };
 
 #ifdef PYTHON_BINDING
 
 
-struct PyCCSData
+struct PyTCSData
 {
     std::time_t timestamp;
     double process_value;
@@ -95,22 +95,22 @@ struct PyCCSData
 
 #endif
 
-class CCSIPC
+class TCSIPC
 {
 public:
-    explicit CCSIPC(const std::string& name);
-    CCSIPC(const CCSIPC&) = delete;
-    CCSIPC& operator=(const CCSIPC&) = delete;
-    CCSIPC(CCSIPC&&) = delete;
-    CCSIPC& operator=(CCSIPC&&) = delete;
-    //~CCSIPC() = default;
-    bool enqueue_command(const CCSCommand& command, unsigned int priority = 0);
-    bool dequeue_command(CCSCommand& command, unsigned int& priority);
+    explicit TCSIPC(const std::string& name);
+    TCSIPC(const TCSIPC&) = delete;
+    TCSIPC& operator=(const TCSIPC&) = delete;
+    TCSIPC(TCSIPC&&) = delete;
+    TCSIPC& operator=(TCSIPC&&) = delete;
+    //~TCSIPC() = default;
+    bool enqueue_command(const TCSCommand& command, unsigned int priority = 0);
+    bool dequeue_command(TCSCommand& command, unsigned int& priority);
 #ifdef PYTHON_BINDING
-    PyCCSData copy_data() const;
+    PyTCSData copy_data() const;
 #else
-    CCSData& ref_data();
-    const CCSData& ref_data() const;
+    TCSData& ref_data();
+    const TCSData& ref_data() const;
 #endif
 private:
     static constexpr const char* SHARED_MEMORY_NAME = "PFS_IPC";
@@ -118,11 +118,11 @@ private:
     static constexpr boost::interprocess::message_queue::size_type MESSAGE_QUEUE_SIZE = 64; // number of messages
     boost::interprocess::managed_shared_memory m_;
     boost::interprocess::message_queue q_;
-    CCSData* p_;
+    TCSData* p_;
 };
 
-}       // namespace SMC
+}       // namespace SCR
 
-#include "smc_ccs_ipc.icc"
+#include "scr_tcs_ipc.icc"
 
-#endif  // !SMC_CCS_IPC_HH_
+#endif  // !SCR_TCS_IPC_HH_

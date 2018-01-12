@@ -1,7 +1,7 @@
 #include "keys_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
 #include "etn_pdu_ipc.hh"
-#include "smc_ccs_ipc.hh"
+#include "scr_tcs_ipc.hh"
 
 int
 main()
@@ -18,6 +18,6 @@ main()
     SMC::HRZIPC smc2("smc2");
     SMC::HRZIPC sim_smc1("sim_smc1");
     SMC::HRZIPC sim_smc2("sim_smc2");
-    SMC::CCSIPC ccs("ccs");
+    SCR::TCSIPC tcs("tcs");
     return 0;
 }

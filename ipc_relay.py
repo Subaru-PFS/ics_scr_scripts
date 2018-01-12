@@ -7,7 +7,7 @@ import queue
 import keys_34972a_34901a_ipc
 import smc_hrz_ipc
 import etn_pdu_ipc
-import smc_ccs_ipc
+import scr_tcs_ipc
 
 
 class Relay(event.HasEvents):
@@ -23,7 +23,7 @@ class Relay(event.HasEvents):
         parser.add_argument('--smc2-device', metavar='<smc2_device>', default='smc2')
         parser.add_argument('--etn1-device', metavar='<etn1_device>', default='etn1')
         parser.add_argument('--etn2-device', metavar='<etn2_device>', default='etn2')
-        parser.add_argument('--ccs-device', metavar='<ccs_device>', default='ccs')
+        parser.add_argument('--tcs-device', metavar='<tcs_device>', default='tcs')
         args = parser.parse_args()
 
         self.keys1_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keys1_device)
@@ -32,7 +32,7 @@ class Relay(event.HasEvents):
         self.smc2_proxy = smc_hrz_ipc.HRZIPC(args.smc2_device)
         self.etn1_proxy = etn_pdu_ipc.PDUIPC(args.etn1_device)
         self.etn2_proxy = etn_pdu_ipc.PDUIPC(args.etn2_device)
-        self.ccs_proxy = smc_ccs_ipc.CCSIPC(args.ccs_device)
+        self.tcs_proxy = scr_tcs_ipc.TCSIPC(args.tcs_device)
         self.commands = queue.Queue()
 
         app.manager.connect(self._set_n_connections, 'connections_changed')
@@ -58,53 +58,53 @@ class Relay(event.HasEvents):
             command = self.commands.get()
             print('command %s received' % str(command))
             if command[0] == 'pid_run':
-                print('ccs: run_start')
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.RUN_START, 0, 0.0)
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: run_start')
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.RUN_START, 0, 0.0)
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_stop':
-                print('ccs: run_stop')
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.RUN_STOP, 0, 0.0)
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: run_stop')
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.RUN_STOP, 0, 0.0)
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_setpoint_value_change':
-                print('ccs: setpoint_value(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.SETPOINT_VALUE, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: setpoint_value(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.SETPOINT_VALUE, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_offset_value_change':
-                print('ccs: offset_value(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.OFFSET_VALUE, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: offset_value(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.OFFSET_VALUE, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_proportional_gain_change':
-                print('ccs: proportional_gain(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.PROPORTIONAL_GAIN, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: proportional_gain(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.PROPORTIONAL_GAIN, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_integral_gain_change':
-                print('ccs: integral_gain(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.INTEGRAL_GAIN, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: integral_gain(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.INTEGRAL_GAIN, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_derivative_gain_change':
-                print('ccs: derivative_gain(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.DERIVATIVE_GAIN, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: derivative_gain(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.DERIVATIVE_GAIN, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_integral_limit_change':
-                print('ccs: integral_limit(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.INTEGRAL_LIMIT, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: integral_limit(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.INTEGRAL_LIMIT, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_back_calculation_gain_change':
-                print('ccs: back_calculation_gain(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.BACK_CALCULATION_GAIN, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: back_calculation_gain(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.BACK_CALCULATION_GAIN, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_control_limit_change':
-                print('ccs: control_limit(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.CONTROL_LIMIT, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: control_limit(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.CONTROL_LIMIT, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_control_hysteresis_change':
-                print('ccs: control_hysteresis(%f)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.CONTROL_HYSTERESIS, 0, command[1])
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: control_hysteresis(%f)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.CONTROL_HYSTERESIS, 0, command[1])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'pid_sampling_interval_change':
-                print('ccs: sampling_interval(%d)' % command[1])
-                command = smc_ccs_ipc.CCSCommand(smc_ccs_ipc.CCSCommandId.SAMPLING_INTERVAL, command[1], 0.0)
-                self.ccs_proxy.enqueue_command(command, 0)
+                print('tcs: sampling_interval(%d)' % command[1])
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.SAMPLING_INTERVAL, command[1], 0.0)
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'smc1_run':
                 print('smc1: run_start')
                 command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.RUN_START, 0)
@@ -169,23 +169,23 @@ class Relay(event.HasEvents):
         )
         
     @event.emitter
-    def ccs_info(self):
+    def tcs_info(self):
 
         return dict(
-            timestamp=self.ccs_proxy.copy_data().timestamp,
-            process_value=self.ccs_proxy.copy_data().process_value,
-            setpoint_value=self.ccs_proxy.copy_data().setpoint_value,
-            offset_value=self.ccs_proxy.copy_data().offset_value,
-            control_value=self.ccs_proxy.copy_data().control_value,
-            proportional_gain=self.ccs_proxy.copy_data().proportional_gain,
-            integral_gain=self.ccs_proxy.copy_data().integral_gain,
-            derivative_gain=self.ccs_proxy.copy_data().derivative_gain,
-            integral_limit=self.ccs_proxy.copy_data().integral_limit,
-            back_calculation_gain=self.ccs_proxy.copy_data().back_calculation_gain,
-            control_limit=self.ccs_proxy.copy_data().control_limit,
-            control_hysteresis=self.ccs_proxy.copy_data().control_hysteresis,
-            sampling_interval=self.ccs_proxy.copy_data().sampling_interval,
-            system_state=self.ccs_proxy.copy_data().system_state,
+            timestamp=self.tcs_proxy.copy_data().timestamp,
+            process_value=self.tcs_proxy.copy_data().process_value,
+            setpoint_value=self.tcs_proxy.copy_data().setpoint_value,
+            offset_value=self.tcs_proxy.copy_data().offset_value,
+            control_value=self.tcs_proxy.copy_data().control_value,
+            proportional_gain=self.tcs_proxy.copy_data().proportional_gain,
+            integral_gain=self.tcs_proxy.copy_data().integral_gain,
+            derivative_gain=self.tcs_proxy.copy_data().derivative_gain,
+            integral_limit=self.tcs_proxy.copy_data().integral_limit,
+            back_calculation_gain=self.tcs_proxy.copy_data().back_calculation_gain,
+            control_limit=self.tcs_proxy.copy_data().control_limit,
+            control_hysteresis=self.tcs_proxy.copy_data().control_hysteresis,
+            sampling_interval=self.tcs_proxy.copy_data().sampling_interval,
+            system_state=self.tcs_proxy.copy_data().system_state,
         )
 
     @event.emitter
@@ -224,9 +224,9 @@ class Relay(event.HasEvents):
             print('Relay.refresh: etn_info: %s' % e)
 
         try:
-            self.ccs_info()
+            self.tcs_info()
         except Exception as e:
-            print('Relay.refresh: ccs_info: %s' % e)
+            print('Relay.refresh: tcs_info: %s' % e)
 
         try:
             self.system_info()

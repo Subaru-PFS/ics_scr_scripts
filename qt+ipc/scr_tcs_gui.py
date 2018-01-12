@@ -1,12 +1,12 @@
 from argparse import ArgumentParser
 import sys
 
-import scr_ccs_relay
+import scr_tcs_relay
 import keys_34972a_34901a_relay
 
 from PyQt5 import QtWidgets
 
-from scr_ccs_gui_window import Ui_MainWindow
+from scr_tcs_gui_window import Ui_MainWindow
 
 
 class MainWindow(QtWidgets.QMainWindow):
@@ -17,7 +17,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.show()
-        self.relay1 = scr_ccs_relay.Relay(device=device1)
+        self.relay1 = scr_tcs_relay.Relay(device=device1)
         self.relay2 = keys_34972a_34901a_relay.Relay(device=device2)
         self.connect_signals()
         self.nsignals = 0
@@ -169,7 +169,7 @@ class MainWindow(QtWidgets.QMainWindow):
             
     def update_status_1(self, status):
 
-        data = status['ccs']
+        data = status['tcs']
         if not self.nsignals:
             self.ui.lineEdit_sv.setText('%.2f' % data.setpoint_value)
             self.ui.lineEdit_sv_offset.setText('%.2f' % data.offset_value)
@@ -198,10 +198,10 @@ class MainWindow(QtWidgets.QMainWindow):
 if __name__ == '__main__':
 
     parser = ArgumentParser()
-    parser.add_argument('--ccs-device', metavar='<ccs_device>', default='ccs')
+    parser.add_argument('--tcs-device', metavar='<tcs_device>', default='tcs')
     parser.add_argument('--keys-device', metavar='<keys_device>', default='keys2')
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    mainWindow = MainWindow(args.ccs_device, args.keys_device)
+    mainWindow = MainWindow(args.tcs_device, args.keys_device)
     sys.exit(application.exec_())

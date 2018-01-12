@@ -13,7 +13,7 @@ LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
 
 TARGETS = keys_scpi_tester keys_alarm_tester keys_34972a_34901a_tester keys_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator etn_pdu_tester etn_pdu_simulator aa_actuated_valve_tester aa_actuated_valve_simulator scr_simulator $(IPC_TARGETS) $(ICE_TARGETS) $(RPCLIB_TARGETS)
 
-IPC_TARGETS = keys_34972a_34901a_ipc_server keys_34972a_34901a_ipc_client keys_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so smc_ccs_ipc_server smc_ccs_ipc.so etn_pdu_ipc_server etn_pdu_ipc_client etn_pdu_ipc.so aa_actuated_valve_ipc_overlay_tester ipc_resource_allocator ipc_resource_remover ipc_resource_printer
+IPC_TARGETS = keys_34972a_34901a_ipc_server keys_34972a_34901a_ipc_client keys_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so scr_tcs_ipc_server scr_tcs_ipc.so etn_pdu_ipc_server etn_pdu_ipc_client etn_pdu_ipc.so aa_actuated_valve_ipc_overlay_tester ipc_resource_allocator ipc_resource_remover ipc_resource_printer
 
 ICE_TARGETS = keys_scpi_ice_server keys_scpi_ice_client keys_scpi_ice_ice.py smc_hrs_ice_server smc_hrs_ice_client smc_hrs_ice_ice.py smc_hrz_ice_server smc_hrz_ice_client smc_hrz_ice_ice.py etn_pdu_ice_server etn_pdu_ice_client etn_pdu_ice_ice.py closed_loop_ice_client
 
@@ -131,8 +131,8 @@ smc_hrz_ipc_server:	smc_hrz_ipc_server.o smc_modbus.o signal_exception.o
 smc_hrz_ipc_client:	smc_hrz_ipc_client.o signal_exception.o
 	$(LINK.cc) -o $@ smc_hrz_ipc_client.o signal_exception.o -lrt
 
-smc_ccs_ipc_server:	smc_ccs_ipc_server.o pid_controller.o signal_exception.o
-	$(LINK.cc) -o $@ smc_ccs_ipc_server.o pid_controller.o signal_exception.o -lrt
+scr_tcs_ipc_server:	scr_tcs_ipc_server.o pid_controller.o signal_exception.o
+	$(LINK.cc) -o $@ scr_tcs_ipc_server.o pid_controller.o signal_exception.o -lrt
 
 etn_pdu_ipc_server:	etn_pdu_ipc_server.o signal_exception.o
 	$(LINK.cc) -o $@ etn_pdu_ipc_server.o signal_exception.o -lrt
@@ -349,12 +349,12 @@ smc_hrz_ipc.so:	smc_hrz_ipc_py.o
 smc_hrz_ipc_py.o:	smc_hrz_ipc_py.cc smc_hrz_ipc.hh smc_hrz_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ smc_hrz_ipc_py.cc
 
-smc_ccs_ipc.so:	smc_ccs_ipc_py.o
-	$(LINK.cc) -shared -o $@ smc_ccs_ipc_py.o \
+scr_tcs_ipc.so:	scr_tcs_ipc_py.o
+	$(LINK.cc) -shared -o $@ scr_tcs_ipc_py.o \
 		-lpython3.5m -lrt
 
-smc_ccs_ipc_py.o:	smc_ccs_ipc_py.cc smc_ccs_ipc.hh smc_ccs_ipc.icc
-	$(COMPILE.cc) -DPYTHON_BINDING -o $@ smc_ccs_ipc_py.cc
+scr_tcs_ipc_py.o:	scr_tcs_ipc_py.cc scr_tcs_ipc.hh scr_tcs_ipc.icc
+	$(COMPILE.cc) -DPYTHON_BINDING -o $@ scr_tcs_ipc_py.cc
 
 etn_pdu_ipc.so:	etn_pdu_ipc_py.o
 	$(LINK.cc) -shared -o $@ etn_pdu_ipc_py.o \

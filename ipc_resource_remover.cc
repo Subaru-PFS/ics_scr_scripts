@@ -17,6 +17,6 @@ main()
     boost::interprocess::message_queue::remove("smc2");
     boost::interprocess::message_queue::remove("sim_smc1");
     boost::interprocess::message_queue::remove("sim_smc2");
-    boost::interprocess::message_queue::remove("ccs");
+    boost::interprocess::message_queue::remove("tcs");
     return 0;
 }
