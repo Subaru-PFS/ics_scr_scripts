@@ -1,0 +1,61 @@
+from argparse import ArgumentParser
+import sys
+
+from keys_34972a_34901a_relay import Relay
+
+from PyQt5 import QtWidgets
+
+from scr_flow_monitor_gui_window import Ui_MainWindow
+
+
+class MainWindow(QtWidgets.QMainWindow):
+
+    def __init__(self, device1, device2):
+
+        super().__init__()
+        self.ui = Ui_MainWindow()
+        self.ui.setupUi(self)
+        self.show()
+        self.relay1 = Relay(device=device1)
+        self.relay2 = Relay(device=device2)
+        self.connect_signals()
+        self.relay1.start()
+        self.relay2.start()
+
+    def connect_signals(self):
+
+        self.relay1.status.connect(self.update_status_1)
+        self.relay2.status.connect(self.update_status_2)
+
+    def update_status_1(self, status):
+
+        data = status['keys']
+        self.ui.lineEdit_1_1.setText('%.0f' % data.readings[0])
+        self.ui.lineEdit_1_2.setText('%.2f' % data.readings[1])
+        self.ui.lineEdit_2_1.setText('%.0f' % data.readings[4])
+        self.ui.lineEdit_2_2.setText('%.2f' % data.readings[5])
+
+    def update_status_2(self, status):
+
+        data = status['keys']
+        self.ui.lineEdit_4_1.setText('%.0f' % data.readings[4])
+        self.ui.lineEdit_6_1.setText('%.0f' % data.readings[6])
+        self.ui.lineEdit_6_2.setText('%.2f' % data.readings[7])
+        self.ui.lineEdit_7_1.setText('%.0f' % data.readings[8])
+        self.ui.lineEdit_7_2.setText('%.2f' % data.readings[9])
+        self.ui.lineEdit_8_1.setText('%.0f' % data.readings[10])
+        self.ui.lineEdit_8_2.setText('%.2f' % data.readings[11])
+        self.ui.lineEdit_9_1.setText('%.0f' % data.readings[12])
+        self.ui.lineEdit_9_2.setText('%.2f' % data.readings[13])
+
+
+if __name__ == '__main__':
+
+    parser = ArgumentParser()
+    parser.add_argument('--keys1-device', metavar='<keys1_device>', default='keys1')
+    parser.add_argument('--keys2-device', metavar='<keys2_device>', default='keys2')
+    args, argv = parser.parse_known_args()
+        
+    application = QtWidgets.QApplication(sys.argv[:1] + argv)
+    mainWindow = MainWindow(args.keys1_device, args.keys2_device)
+    sys.exit(application.exec_())
