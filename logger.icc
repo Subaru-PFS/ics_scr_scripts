@@ -10,12 +10,13 @@
 #include <tuple>
 #include <type_traits>
 #include <cctype>
-#define SPDLOG_FMT_PRINTF
+//#define SPDLOG_FMT_PRINTF
 #include "spdlog/spdlog.h"
 #include "spdlog/formatter.h"
 #include "spdlog/details/log_msg.h"
 #include "spdlog/details/os.h"
 #include "spdlog/fmt/fmt.h"
+#include "spdlog/fmt/ostr.h"
 
 #include "logger.hh"
 
@@ -28,10 +29,10 @@ namespace
 struct CustomDailyFileNameCalculator_
 {
     static spdlog::filename_t
-    calc_filename(const spdlog::filename_t& filename)
+    calc_filename(const spdlog::filename_t& file_name)
     {
         const auto time = spdlog::details::os::localtime();
-        const auto splitext = spdlog::details::file_helper::split_by_extenstion(filename);
+        const auto splitext = spdlog::details::file_helper::split_by_extenstion(file_name);
         std::conditional<
             std::is_same<spdlog::filename_t::value_type, char>::value,
             fmt::MemoryWriter,
@@ -80,15 +81,16 @@ CustomFormatter_::format(spdlog::details::log_msg& msg)
 }       // namespace
 
 inline std::shared_ptr<Logger>
-get_logger(const std::string& logger_name, const std::string& filename)
+get_logger(const std::string& logger_name, const std::string& file_name)
 {
     const std::shared_ptr<spdlog::sinks::sink> sinks[] =
     {
-        std::make_shared<spdlog::sinks::daily_file_sink<std::mutex, CustomDailyFileNameCalculator_> >(filename, 0, 0),
+        std::make_shared<spdlog::sinks::daily_file_sink<std::mutex, CustomDailyFileNameCalculator_> >(file_name, 0, 0),
         std::make_shared<spdlog::sinks::stderr_sink_mt>()
     };
     auto logger = std::make_shared<Logger>(logger_name, std::cbegin(sinks), std::cend(sinks));
     logger->set_formatter(std::make_shared<CustomFormatter_>());
+    logger->flush_on(spdlog::level::info);
     return logger;
 }
 

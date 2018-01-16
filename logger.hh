@@ -3,7 +3,7 @@
 
 #include <memory>
 #include <string>
-#define SPDLOG_FMT_PRINTF
+//#define SPDLOG_FMT_PRINTF
 #include "spdlog/spdlog.h"
 
 namespace Logger
@@ -23,7 +23,7 @@ constexpr spdlog::level::level_enum CRITICAL = spdlog::level::critical;
 
 using Logger = spdlog::logger;
     
-std::shared_ptr<Logger> get_logger(const std::string& logger_name, const std::string& filename);
+std::shared_ptr<Logger> get_logger(const std::string& logger_name, const std::string& file_name);
 
 }       // namespace Logger
 
