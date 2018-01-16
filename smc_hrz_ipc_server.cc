@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <exception>
 #include <iostream>
 #include <memory>
@@ -12,8 +13,20 @@
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
+#include "logger.hh"
 #include "smc_exception.hh"
 #include "smc_hrz.hh"
+
+inline std::ostream&
+operator<<(std::ostream& os, const SMC::HRZData& data)
+{
+    os << data.registers[0x0000] << ' ' << data.registers[0x0001]
+       << ' ' << data.registers[0x0002] << ' ' << data.registers[0x0003]
+       << ' ' << data.registers[0x0004] << ' ' << data.registers[0x0005]
+       << ' ' << data.registers[0x0006] << ' ' << data.registers[0x000b]
+       << ' ' << data.registers[0x000c] << ' ' << data.registers[0x000d];
+    return os;
+}
 
 int
 main(int argc, char** argv)
@@ -29,6 +42,7 @@ main(int argc, char** argv)
         const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
         const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
         const auto slave = cl.get("--slave", ini->get<std::uint8_t>(device, "slave"));
+        auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
         ini.reset();
         SMC::HRZIPC ipc(device);
@@ -48,15 +62,9 @@ main(int argc, char** argv)
                         struct ::timespec sample_time;
                         ::clock_gettime(CLOCK_REALTIME, &sample_time);
                         const auto registers = smc.read_registers(0x0000, 16);
-                        for (auto i = 0; i != 16; ++i)
-                            ipc.ref_data().registers[i] = registers[i];
+                        std::copy(registers.cbegin(), registers.cend(), ipc.ref_data().registers);
                         ipc.ref_data().timestamp = sample_time.tv_sec;
-                        std::cerr << sample_time.tv_sec << ' ' << sample_time.tv_nsec
-                                  << ' ' << registers[0x0000] << ' ' << registers[0x0001]
-                                  << ' ' << registers[0x0002] << ' ' << registers[0x0003]
-                                  << ' ' << registers[0x0004] << ' ' << registers[0x0005]
-                                  << ' ' << registers[0x0006] << ' ' << registers[0x000b]
-                                  << ' ' << registers[0x000c] << ' ' << registers[0x000d] << std::endl;
+                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, ipc.ref_data());
                     }
                     ++quantum;
                     if (quantum == nquanta)
@@ -65,7 +73,7 @@ main(int argc, char** argv)
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
-                        std::cerr << "command = (" << command.id << ", " << command.data << ")" << std::endl;
+                        logger->info("command = ({}, {})", command.id, command.data);
                         if (command.id == SMC::HRZCommandId::SET_TEMPERATURE)
                             smc.set_temperature(static_cast<std::int16_t>(command.data));
                         else if (command.id == SMC::HRZCommandId::SET_FLOW_RATE)

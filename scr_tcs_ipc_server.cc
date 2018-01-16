@@ -9,6 +9,7 @@
 #include "boost/circular_buffer.hpp"
 #include "command_line.hh"
 #include "signal_exception.hh"
+#include "logger.hh"
 
 #include "keys_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
@@ -24,6 +25,7 @@ main(int argc, char** argv)
     {
         const auto keys_device = cl.get("--keys-device", "keys2");
         const auto smc_device = cl.get("--smc-device", "smc1");
+        auto logger = Logger::get_logger("scr_tcs", cl.get("--log-file", "scr_tcs.log"));
         KEYS::DAQIPC keys(keys_device);
         SMC::HRZIPC smc(smc_device);
         SCR::TCSIPC tcs("tcs");
@@ -71,20 +73,11 @@ main(int argc, char** argv)
                                + keys.ref_data().readings[1]
                                + keys.ref_data().readings[2]
                                + keys.ref_data().readings[3]) / 4.0;
-                        std::uint16_t smc_registers[16];
-                        for (std::size_t i = 0; i != 16; ++i)
-                            smc_registers[i] = smc.ref_data().registers[i];
                         pidc.process_value(process_temperature, sample_time);
                         tcs.ref_data().process_value = process_temperature;
                         tcs.ref_data().control_value = pidc.control_value();
                         tcs.ref_data().timestamp = sample_time.tv_sec;
-                        std::cout << sample_time.tv_sec << ' ' << sample_time.tv_nsec
-                                  << ' ' << smc_registers[0x0000] << ' ' << smc_registers[0x0002]
-                                  << ' ' << smc_registers[0x0003] << ' ' << smc_registers[0x0004]
-                                  << ' ' << smc_registers[0x0005] << ' ' << smc_registers[0x0006]
-                                  << ' ' << smc_registers[0x0007] << ' ' << smc_registers[0x0009]
-                                  << ' ' << smc_registers[0x000b]
-                                  << ' ' << process_temperature << ' ' << pidc.control_value() << std::endl;
+                        logger->info("data = {} {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, process_temperature, pidc.control_value());
                         if (system_state == SCR::TCSStateId::CLOSED_LOOP)
                         {
                             control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
@@ -96,10 +89,10 @@ main(int argc, char** argv)
                                 const SMC::HRZCommand command = { SMC::HRZCommandId::SET_TEMPERATURE, control_ivalue[0] };
                                 const unsigned int priority = 0;
                                 smc.enqueue_command(command, priority);
-                                std::cerr << "*** setpoint_value = ";
                                 if (control_ivalue.size() == 2)
-                                    std::cerr << control_ivalue[1] << " -> ";
-                                std::cerr << control_ivalue[0] << " ***" << std::endl;
+                                    logger->info("setpoint_value = {} -> {}", control_ivalue[1], control_ivalue[0]);
+                                else
+                                    logger->info("setpoint_value = {}", control_ivalue[0]);
                             }
                         }
                         else if (system_state == SCR::TCSStateId::OPEN_LOOP)
@@ -112,7 +105,7 @@ main(int argc, char** argv)
                     unsigned int priority;
                     while (tcs.dequeue_command(command, priority))
                     {
-                        std::cerr << "command = (" << command.id << ", " << command.idata << ", " << command.data << ")" << std::endl;
+                        logger->info("command = ({}, {}, {})", command.id, command.idata, command.data);
                         if (command.id == SCR::TCSCommandId::SETPOINT_VALUE)
                         {
                             tcs.ref_data().setpoint_value = command.data;
@@ -166,9 +159,11 @@ main(int argc, char** argv)
                         else if (command.id == SCR::TCSCommandId::RUN_START)
                         {
                             tcs.ref_data().system_state = system_state = SCR::TCSStateId::CLOSED_LOOP;
+#if 0
                             const SMC::HRZCommand command = { SMC::HRZCommandId::RUN_START, 0 };
                             const unsigned int priority = 0;
                             smc.enqueue_command(command, priority);
+#endif
                         }
                         else if (command.id == SCR::TCSCommandId::RUN_STOP)
                         {

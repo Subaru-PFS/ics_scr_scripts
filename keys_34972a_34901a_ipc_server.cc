@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <exception>
 #include <iostream>
 #include <memory>
@@ -12,8 +13,20 @@
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
+#include "logger.hh"
 #include "keys_exception.hh"
 #include "keys_scpi.hh"
+
+inline std::ostream&
+operator<<(std::ostream& os, const KEYS::DAQData& data)
+{
+    for (const auto& reading: data.readings)
+        if (&reading == &data.readings[0])
+            os << reading;
+        else
+            os << ' ' << reading;
+    return os;
+}
 
 int
 main(int argc, char** argv)
@@ -28,6 +41,7 @@ main(int argc, char** argv)
         const auto device = cl.get("--device", "keys1");
         const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
         const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
+        auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
         ini.reset();
         KEYS::DAQIPC ipc(device);
@@ -50,13 +64,9 @@ main(int argc, char** argv)
                         ::clock_gettime(CLOCK_REALTIME, &sample_time);
                         scpi.execute("TRIGGER:COUNT 1");
                         const auto readings = scpi.query<std::vector<double> >("READ?");
-                        for (decltype(readings.size()) i = 0; i != readings.size(); ++i)
-                            ipc.ref_data().readings[i] = readings[i];
+                        std::copy(readings.cbegin(), readings.cend(), ipc.ref_data().readings);
                         ipc.ref_data().timestamp = sample_time.tv_sec;
-                        std::cerr << sample_time.tv_sec << ' ' << sample_time.tv_nsec;
-                        for (const auto& reading: readings)
-                            std::cerr << ' ' << reading;
-                        std::cerr << std::endl;
+                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, ipc.ref_data());
                     }
                     ++quantum;
                     if (quantum == nquanta)
@@ -64,7 +74,7 @@ main(int argc, char** argv)
                     KEYS::DAQCommand command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
-                        std::cerr << "command = (" << command.id << ", " << command.data << ")" << std::endl;
+                        logger->info("command = ({}, {})", command.id, command.data);
                     ::nanosleep(&delay, 0);
                 }
             }

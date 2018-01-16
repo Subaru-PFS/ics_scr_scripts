@@ -13,9 +13,21 @@
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "ini_parser.hh"
+#include "logger.hh"
 #include "etn_exception.hh"
 #include "keys_exception.hh"
 #include "aa_actuated_valve.hh"
+
+inline std::ostream&
+operator<<(std::ostream& os, const AA::ActuatedValveData& data)
+{
+    for (const auto& state: data.states)
+        if (&state == &data.states[0])
+            os << state;
+        else
+            os << ' ' << state;
+    return os;
+}
 
 int
 main(int argc, char** argv)
@@ -30,6 +42,7 @@ main(int argc, char** argv)
         const auto device = cl.get("--device", "etn1");
         const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
         const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
+        auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
         ini.reset();
         AA::ActuatedValveIPC ipc(device);
@@ -55,10 +68,7 @@ main(int argc, char** argv)
                             ipc.ref_data().states[valve - 1] = static_cast<std::int32_t>(std::get<0>(states.back())) | (static_cast<std::int32_t>(std::get<1>(states.back())) << 1);
                         }
                         ipc.ref_data().timestamp = sample_time.tv_sec;
-                        std::cerr << sample_time.tv_sec << ' ' << sample_time.tv_nsec << ' ';
-                        for (std::size_t valve = 8; 0 < valve; --valve)
-                            std::cerr << ipc.ref_data().states[valve - 1];
-                        std::cerr << std::endl;
+                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, ipc.ref_data());
                     }
                     ++quantum;
                     if (quantum == nquanta)
@@ -67,7 +77,7 @@ main(int argc, char** argv)
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
-                        std::cerr << "command = (" << command.id << ", " << command.data1 << ", " << command.data2 << ", " << command.data3 << ")" << std::endl;
+                        logger->info("command = ({}, {}, {}, {})", command.id, command.data1, command.data2, command.data3);
                         if (command.id == AA::ActuatedValveCommandId::SET_VALVE_STATE)
                             av.set_valve_state(command.data1, !!command.data2);
                         else if (command.id == AA::ActuatedValveCommandId::SET_POWER_STATE)
