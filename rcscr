@@ -2,9 +2,11 @@
 
 PFSHOME=$HOME/src/pfs-sbr-id
 PATH=$PFSHOME:$PATH
-PYTHONPATH=$PFSHOME:$PATH
+PYTHONPATH=$PFSHOME
 
 SIMINI=$PFSHOME/system.ini
+
+LOGDIR=$PFSHOME/log
 
 start_sim() {
 
@@ -57,25 +59,25 @@ stop_sim() {
 start_srv() {
 
     echo 1>&2 "Starting services"
-    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn1 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2 1>/dev/null 2>&1 &
-    $PFSHOME/scr_tcs_ipc_server --configuration=$SIMINI 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1 --log-file=$LOGDIR/keys1.log 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2 --log-file=$LOGDIR/keys2.log 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn1 --log-file=$LOGDIR/etn1.log 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
+    $PFSHOME/scr_tcs_ipc_server --configuration=$SIMINI --log-file=$LOGDIR/scr_tcs.log 1>/dev/null 2>&1 &
 }
 
 stop_srv() {
 
     echo 1>&2 "Stopping services"
-    pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server --configuration=$SIMINI"
-    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2"
-    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1"
-    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2"
-    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn1"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1"
+    pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server --configuration=$SIMINI --log-file=$LOGDIR/scr_tcs.log"
+    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2 --log-file=$LOGDIR/smc2.log"
+    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1 --log-file=$LOGDIR/smc1.log"
+    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2 --log-file=$LOGDIR/etn2.log"
+    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn1 --log-file=$LOGDIR/etn1.log"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2 --log-file=$LOGDIR/keys2.log"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1 --log-file=$LOGDIR/keys1.log"
 }
 
 start_gui() {
