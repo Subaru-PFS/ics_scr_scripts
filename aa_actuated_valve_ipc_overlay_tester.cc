@@ -2,11 +2,38 @@
 #include <iostream>
 #include <tuple>
 #include <cstddef>
+#include "boost/tokenizer.hpp"
 #include "command_line.hh"
 #include "etn_exception.hh"
 #include "keys_exception.hh"
 #include "aa_exception.hh"
 #include "aa_actuated_valve_ipc_overlay.hh"
+
+template<>
+inline std::tuple<std::string, std::string>
+CommandLine::get(const std::string& key, const std::tuple<std::string, std::string>& values) const
+{
+    boost::tokenizer<boost::escaped_list_separator<char> > tokenizer(get<std::string>(key, ""));
+    std::vector<std::string> tokens;
+    for (const auto& token: tokenizer)
+        tokens.push_back(token);
+    return tokens.size() == 2 ? std::make_tuple(tokens[0], tokens[1]) : values;
+}
+
+template<>
+inline std::tuple<std::size_t, std::size_t>
+CommandLine::get(const std::string& key, const std::tuple<std::size_t, std::size_t>& values) const
+{
+    try
+    {
+        const auto tokens = get(key, std::make_tuple(std::to_string(std::get<0>(values)), std::to_string(std::get<1>(values))));
+        return std::make_tuple(std::stoull(std::get<0>(tokens)), std::stoull(std::get<1>(tokens)));
+    }
+    catch (const std::exception&)
+    {
+    }
+    return values;
+}
 
 int
 main(int argc, char** argv)
@@ -14,15 +41,12 @@ main(int argc, char** argv)
     CommandLine cl(argc, argv);
     try
     {
-        const auto etn_device = cl.get("--etn-device", "etn1");
-        const auto keys_device = cl.get("--keys-device", "keys1");
-        const auto valve_outlet = cl.get<std::size_t>("--valve-outlet", 1);
-        const auto power_outlet = cl.get<std::size_t>("--power-outlet", 2);
-        const auto cw_channel = cl.get<std::size_t>("--cw-channel", 1);
-        const auto ccw_channel = cl.get<std::size_t>("--ccw-channel", 2);
+        const auto devices = cl.get<std::tuple<std::string, std::string> >("--devices", {"etn1", "keys1"});
+        const auto outlets = cl.get<std::tuple<std::size_t, std::size_t> >("--outlets", {1, 9});
+        const auto channels = cl.get<std::tuple<std::size_t, std::size_t> >("--channels", {41, 42});
         AA::ActuatedValve av(
-            { etn_device, valve_outlet, power_outlet },
-            { keys_device, cw_channel, ccw_channel }
+            { std::get<0>(devices), std::get<0>(outlets), std::get<1>(outlets) },
+            { std::get<1>(devices), std::get<0>(channels), std::get<1>(channels) }
             );
         if (cl.find("--get-valve-state") != -1)
         {

@@ -40,20 +40,20 @@ ActuatedValve::ActuatedValve(
 inline bool
 ActuatedValve::get_valve_state() const
 {
-    return !!etn_.ref_data().states[i_valve_];
+    return !!etn_.ref_data().states[i_valve_ - 1];
 }
 
 inline bool
 ActuatedValve::get_power_state() const
 {
-    return !!etn_.ref_data().states[i_power_];
+    return !!etn_.ref_data().states[i_power_ - 1];
 }
 
 inline boost::tribool
 ActuatedValve::get_limit_state() const
 {
-    const auto at_cw = keys_.ref_data().readings[i_cw_] < threshold_;
-    const auto at_ccw = keys_.ref_data().readings[i_ccw_] < threshold_;
+    const auto at_cw = keys_.ref_data().readings[i_cw_ - 1] > threshold_;
+    const auto at_ccw = keys_.ref_data().readings[i_ccw_ - 1] > threshold_;
     return at_cw == at_ccw ? boost::indeterminate : boost::tribool(at_ccw);
 }
 
@@ -121,8 +121,8 @@ ActuatedValve::close()
                 throw Exception("At CCW limit");
             throw Exception("Both CW and CCW limits off");
         },
-        std::ref(keys_.ref_data().readings[i_cw_]),
-        std::ref(keys_.ref_data().readings[i_ccw_]),
+        std::ref(keys_.ref_data().readings[i_cw_ - 1]),
+        std::ref(keys_.ref_data().readings[i_ccw_ - 1]),
         threshold_,
         timeout_
         );
@@ -149,8 +149,8 @@ ActuatedValve::open()
                 throw Exception("At CW limit");
             throw Exception("Both CW and CCW limits off");
         },
-        std::ref(keys_.ref_data().readings[i_cw_]),
-        std::ref(keys_.ref_data().readings[i_ccw_]),
+        std::ref(keys_.ref_data().readings[i_cw_ - 1]),
+        std::ref(keys_.ref_data().readings[i_ccw_ - 1]),
         threshold_,
         timeout_
         );

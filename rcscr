@@ -11,8 +11,8 @@ LOGDIR=$PFSHOME/log
 start_sim() {
 
     echo 1>&2 "Starting simulators"
-    $PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys1 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys2 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys1 --count=60 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys2 --count=60 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn1 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn2 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_simulator --configuration=$SIMINI --device=smc1 1>/dev/null 2>&1 &
@@ -52,8 +52,8 @@ stop_sim() {
     pkill -KILL -f "$PFSHOME/smc_hrz_simulator --configuration=$SIMINI --device=smc1"
     pkill -KILL -f "$PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn2"
     pkill -KILL -f "$PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn1"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys2"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys1"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys2 --count=60"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys1 --count=60"
 }
 
 start_srv() {
