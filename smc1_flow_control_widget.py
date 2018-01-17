@@ -25,12 +25,12 @@ class SMC1FlowControlWidget(ui.GroupWidget):
                 self.chiller_return_valve_close_button = ui.Button(text='Close', style='width: 72px; height: 24px;')
                 self.chiller_return_valve_close_button.connect('mouse_down', self._chiller_return_valve_close_button_clicked)
         
-    @relay.connect('etn_info')  # note that we connect to relay
+    @relay.connect('keys1_info')  # note that we connect to relay
     def _push_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('etn_info:' + self.id)
-        self.emit('etn_info', events[-1])
+            return relay.disconnect('keys1_info:' + self.id)
+        self.emit('keys1_info', events[-1])
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
@@ -59,14 +59,20 @@ class SMC1FlowControlWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!etn_info')
+        @event.connect('!keys1_info')
         def _update_info(self, *events):
 
             event = events[-1]
 
-            self.chiller_supply_valve.text = 'OPEN' if event.etn1_states[0] else 'CLOSED'
-            self.chiller_supply_valve.style = 'background: #0f0;' if event.etn1_states[0] else 'background: #f00;'
-            self.chiller_return_valve.text = 'OPEN' if event.etn1_states[1] else 'CLOSED'
-            self.chiller_return_valve.style = 'background: #0f0;' if event.etn1_states[1] else 'background: #f00;'
+            threshold = 60.0
+            valve_text = ('', 'CLOSED', 'OPEN', 'ERROR')
+            valve_style = ('background: #fff;', 'background: #ff0;', 'background: #0f0;', 'background: #f00;')
+            chiller_supply_valve = 2 * (event.readings[42 - 1] > threshold) + (event.readings[41 - 1] > threshold)
+            chiller_return_valve = 2 * (event.readings[44 - 1] > threshold) + (event.readings[43 - 1] > threshold)
+            
+            self.chiller_supply_valve.text = valve_text[chiller_supply_valve]
+            self.chiller_supply_valve.style = valve_style[chiller_supply_valve]
+            self.chiller_return_valve.text = valve_text[chiller_return_valve]
+            self.chiller_return_valve.style = valve_style[chiller_return_valve]
 
             self._nevents += 1

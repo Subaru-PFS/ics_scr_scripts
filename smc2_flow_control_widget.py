@@ -53,12 +53,12 @@ class SMC2FlowControlWidget(ui.GroupWidget):
                 self.manifold_outlet_valve_backup_button = ui.Button(text='Backup', style='width: 72px; height: 24px;')
                 self.manifold_outlet_valve_backup_button.connect('mouse_down', self._manifold_outlet_valve_backup_button_clicked)
         
-    @relay.connect('etn_info')  # note that we connect to relay
+    @relay.connect('keys1_info')  # note that we connect to relay
     def _push_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('etn_info:' + self.id)
-        self.emit('etn_info', events[-1])
+            return relay.disconnect('keys1_info:' + self.id)
+        self.emit('keys1_info', events[-1])
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
@@ -127,22 +127,33 @@ class SMC2FlowControlWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!etn_info')
+        @event.connect('!keys1_info')
         def _update_info(self, *events):
 
             event = events[-1]
 
-            self.chiller_supply_valve.text = 'OPEN' if event.etn1_states[2] else 'CLOSED'
-            self.chiller_supply_valve.style = 'background: #0f0;' if event.etn1_states[2] else 'background: #f00;'
-            self.chiller_return_valve.text = 'OPEN' if event.etn1_states[3] else 'CLOSED'
-            self.chiller_return_valve.style = 'background: #0f0;' if event.etn1_states[3] else 'background: #f00;'
-            self.heat_exchanger_supply_valve.text = 'OPEN' if event.etn1_states[4] else 'CLOSED'
-            self.heat_exchanger_supply_valve.style = 'background: #0f0;' if event.etn1_states[4] else 'background: #f00;'
-            self.heat_exchanger_return_valve.text = 'OPEN' if event.etn1_states[5] else 'CLOSED'
-            self.heat_exchanger_return_valve.style = 'background: #0f0;' if event.etn1_states[5] else 'background: #f00;'
-            self.manifold_intake_valve.text = 'CHILLER' if event.etn1_states[6] else 'HEAT EXCHANGER'
-            self.manifold_intake_valve.style = 'background: #0f0;' if event.etn1_states[6] else 'background: #ff0;'
-            self.manifold_outlet_valve.text = 'CHILLER' if event.etn1_states[7] else 'HEAT EXCHANGER'
-            self.manifold_outlet_valve.style = 'background: #0f0;' if event.etn1_states[7] else 'background: #ff0;'
+            threshold = 60.0
+            valve_text = ('', 'CLOSED', 'OPEN', 'ERROR')
+            valve3_text = ('', 'HEAT EXCHANGER', 'CHILLER', 'ERROR')
+            valve_style = ('background: #fff;', 'background: #ff0;', 'background: #0f0;', 'background: #f00;')
+            chiller_supply_valve = 2 * (event.readings[46 - 1] > threshold) + (event.readings[45 - 1] > threshold)
+            chiller_return_valve = 2 * (event.readings[48 - 1] > threshold) + (event.readings[47 - 1] > threshold)
+            heat_exchanger_supply_valve = 2 * (event.readings[50 - 1] > threshold) + (event.readings[49 - 1] > threshold)
+            heat_exchanger_return_valve = 2 * (event.readings[52 - 1] > threshold) + (event.readings[51 - 1] > threshold)
+            manifold_intake_valve = 2 * (event.readings[54 - 1] > threshold) + (event.readings[53 - 1] > threshold)
+            manifold_outlet_valve = 2 * (event.readings[56 - 1] > threshold) + (event.readings[55 - 1] > threshold)
+
+            self.chiller_supply_valve.text = valve_text[chiller_supply_valve]
+            self.chiller_supply_valve.style = valve_style[chiller_supply_valve]
+            self.chiller_return_valve.text = valve_text[chiller_return_valve]
+            self.chiller_return_valve.style = valve_style[chiller_return_valve]
+            self.heat_exchanger_supply_valve.text = valve_text[heat_exchanger_supply_valve]
+            self.heat_exchanger_supply_valve.style = valve_style[heat_exchanger_supply_valve]
+            self.heat_exchanger_return_valve.text = valve_text[heat_exchanger_return_valve]
+            self.heat_exchanger_return_valve.style = valve_style[heat_exchanger_return_valve]
+            self.manifold_intake_valve.text = valve3_text[manifold_intake_valve]
+            self.manifold_intake_valve.style = valve_style[manifold_intake_valve]
+            self.manifold_outlet_valve.text = valve3_text[manifold_outlet_valve]
+            self.manifold_outlet_valve.style = valve_style[manifold_outlet_valve]
 
             self._nevents += 1

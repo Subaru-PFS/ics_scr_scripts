@@ -139,6 +139,13 @@ class Relay(event.HasEvents):
                 self.etn2_proxy.enqueue_command(command, 0)
 
     @event.emitter
+    def keys1_info(self):
+
+        return dict(
+            readings=self.keys1_proxy.copy_data().readings,
+        )
+
+    @event.emitter
     def keys_info(self):
 
         return dict(
@@ -202,6 +209,11 @@ class Relay(event.HasEvents):
             self._process_command()
         except Exception as e:
             print('Relay.refresh: _process_command: %s' % e)
+
+        try:
+            self.keys1_info()
+        except Exception as e:
+            print('Relay.refresh: keys1_info: %s' % e)
 
         try:
             self.keys_info()
