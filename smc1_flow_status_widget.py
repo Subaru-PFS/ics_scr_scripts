@@ -70,18 +70,18 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.cooler_intake_flow_rate.text = '%f' % event.keys1_data[0]
-            self.cooler_intake_temperature.text = '%f' % event.keys1_data[1].toFixed(2)
-            self.chiller_intake_flow_rate.text = '%f' % event.keys1_data[4]
-            self.chiller_intake_temperature.text = '%f' % event.keys1_data[5].toFixed(2)
-            self.manifold_intake_pressure.text = '%f' % event.keys2_data[4]
-            self.manifold_supply_1_flow_rate.text = '%f' % event.keys2_data[6]
-            self.manifold_supply_1_temperature.text = '%f' % event.keys2_data[7].toFixed(2)
-            self.manifold_supply_2_flow_rate.text = '%f' % event.keys2_data[8]
-            self.manifold_supply_2_temperature.text = '%f' % event.keys2_data[9].toFixed(2)
-            self.manifold_supply_3_flow_rate.text = '%f' % event.keys2_data[10]
-            self.manifold_supply_3_temperature.text = '%f' % event.keys2_data[11].toFixed(2)
-            self.manifold_supply_4_flow_rate.text = '%f' % event.keys2_data[12]
-            self.manifold_supply_4_temperature.text = '%f' % event.keys2_data[13].toFixed(2)
+            self.cooler_intake_flow_rate.text = '%f' % event.keys1[0]
+            self.cooler_intake_temperature.text = '%f' % event.keys1[1].toFixed(2)
+            self.chiller_intake_flow_rate.text = '%f' % event.keys1[4]
+            self.chiller_intake_temperature.text = '%f' % event.keys1[5].toFixed(2)
+            self.manifold_intake_pressure.text = '%f' % event.keys2[4]
+            self.manifold_supply_1_flow_rate.text = '%f' % event.keys2[6]
+            self.manifold_supply_1_temperature.text = '%f' % event.keys2[7].toFixed(2)
+            self.manifold_supply_2_flow_rate.text = '%f' % event.keys2[8]
+            self.manifold_supply_2_temperature.text = '%f' % event.keys2[9].toFixed(2)
+            self.manifold_supply_3_flow_rate.text = '%f' % event.keys2[10]
+            self.manifold_supply_3_temperature.text = '%f' % event.keys2[11].toFixed(2)
+            self.manifold_supply_4_flow_rate.text = '%f' % event.keys2[12]
+            self.manifold_supply_4_temperature.text = '%f' % event.keys2[13].toFixed(2)
 
             self._nevents += 1

@@ -64,8 +64,8 @@ class SMC1ControlWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.pv.text = '%f' % (event.registers[0] / 10.0).toFixed(1)
+            self.pv.text = '%f' % (event.smc1[0] / 10.0).toFixed(1)
             if not self._nevents or self.sv.disabled:
-                self.sv.text = '%f' % (event.registers[11] / 10.0)
+                self.sv.text = '%f' % (event.smc1[11] / 10.0)
 
             self._nevents += 1

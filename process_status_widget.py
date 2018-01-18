@@ -28,12 +28,12 @@ class ProcessStatusWidget(ui.GroupWidget):
                     self.thermocouple_4_temperature = ui.LineEdit(text='', disabled=True)
 
 
-    @relay.connect('keys_info')  # note that we connect to relay
+    @relay.connect('keys2_info')  # note that we connect to relay
     def _push_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keys_info:' + self.id)
-        self.emit('keys_info', events[-1])
+            return relay.disconnect('keys2_info:' + self.id)
+        self.emit('keys2_info', events[-1])
 
     class JS:
 
@@ -42,14 +42,14 @@ class ProcessStatusWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!keys_info')
+        @event.connect('!keys2_info')
         def _update_info(self, *events):
 
             event = events[-1]
 
-            self.thermocouple_1_temperature.text = '%f' % event.keys2_data[0].toFixed(2)
-            self.thermocouple_2_temperature.text = '%f' % event.keys2_data[1].toFixed(2)
-            self.thermocouple_3_temperature.text = '%f' % event.keys2_data[2].toFixed(2)
-            self.thermocouple_4_temperature.text = '%f' % event.keys2_data[3].toFixed(2)
+            self.thermocouple_1_temperature.text = '%f' % event.keys2[0].toFixed(2)
+            self.thermocouple_2_temperature.text = '%f' % event.keys2[1].toFixed(2)
+            self.thermocouple_3_temperature.text = '%f' % event.keys2[2].toFixed(2)
+            self.thermocouple_4_temperature.text = '%f' % event.keys2[3].toFixed(2)
 
             self._nevents += 1

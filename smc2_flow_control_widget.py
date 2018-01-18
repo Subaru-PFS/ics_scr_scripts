@@ -136,12 +136,12 @@ class SMC2FlowControlWidget(ui.GroupWidget):
             valve_text = ('', 'CLOSED', 'OPEN', 'ERROR')
             valve3_text = ('', 'HEAT EXCHANGER', 'CHILLER', 'ERROR')
             valve_style = ('background: #fff;', 'background: #ff0;', 'background: #0f0;', 'background: #f00;')
-            chiller_supply_valve = 2 * (event.readings[46 - 1] > threshold) + (event.readings[45 - 1] > threshold)
-            chiller_return_valve = 2 * (event.readings[48 - 1] > threshold) + (event.readings[47 - 1] > threshold)
-            heat_exchanger_supply_valve = 2 * (event.readings[50 - 1] > threshold) + (event.readings[49 - 1] > threshold)
-            heat_exchanger_return_valve = 2 * (event.readings[52 - 1] > threshold) + (event.readings[51 - 1] > threshold)
-            manifold_intake_valve = 2 * (event.readings[54 - 1] > threshold) + (event.readings[53 - 1] > threshold)
-            manifold_outlet_valve = 2 * (event.readings[56 - 1] > threshold) + (event.readings[55 - 1] > threshold)
+            chiller_supply_valve = 2 * (event.keys1[46 - 1] > threshold) + (event.keys1[45 - 1] > threshold)
+            chiller_return_valve = 2 * (event.keys1[48 - 1] > threshold) + (event.keys1[47 - 1] > threshold)
+            heat_exchanger_supply_valve = 2 * (event.keys1[50 - 1] > threshold) + (event.keys1[49 - 1] > threshold)
+            heat_exchanger_return_valve = 2 * (event.keys1[52 - 1] > threshold) + (event.keys1[51 - 1] > threshold)
+            manifold_intake_valve = 2 * (event.keys1[54 - 1] > threshold) + (event.keys1[53 - 1] > threshold)
+            manifold_outlet_valve = 2 * (event.keys1[56 - 1] > threshold) + (event.keys1[55 - 1] > threshold)
 
             self.chiller_supply_valve.text = valve_text[chiller_supply_valve]
             self.chiller_supply_valve.style = valve_style[chiller_supply_valve]

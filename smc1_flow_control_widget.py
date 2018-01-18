@@ -67,8 +67,8 @@ class SMC1FlowControlWidget(ui.GroupWidget):
             threshold = 60.0
             valve_text = ('', 'CLOSED', 'OPEN', 'ERROR')
             valve_style = ('background: #fff;', 'background: #ff0;', 'background: #0f0;', 'background: #f00;')
-            chiller_supply_valve = 2 * (event.readings[42 - 1] > threshold) + (event.readings[41 - 1] > threshold)
-            chiller_return_valve = 2 * (event.readings[44 - 1] > threshold) + (event.readings[43 - 1] > threshold)
+            chiller_supply_valve = 2 * (event.keys1[42 - 1] > threshold) + (event.keys1[41 - 1] > threshold)
+            chiller_return_valve = 2 * (event.keys1[44 - 1] > threshold) + (event.keys1[43 - 1] > threshold)
             
             self.chiller_supply_valve.text = valve_text[chiller_supply_valve]
             self.chiller_supply_valve.style = valve_style[chiller_supply_valve]

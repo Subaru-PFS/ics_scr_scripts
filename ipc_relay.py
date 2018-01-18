@@ -142,39 +142,39 @@ class Relay(event.HasEvents):
     def keys1_info(self):
 
         return dict(
-            readings=self.keys1_proxy.copy_data().readings,
+            keys1=self.keys1_proxy.copy_data().readings,
+        )
+
+
+    @event.emitter
+    def keys2_info(self):
+
+        return dict(
+            keys2=self.keys2_proxy.copy_data().readings,
         )
 
     @event.emitter
     def keys_info(self):
 
         return dict(
-            keys1_data=self.keys1_proxy.copy_data().readings,
-            keys2_data=self.keys2_proxy.copy_data().readings,
+            keys1=self.keys1_proxy.copy_data().readings,
+            keys2=self.keys2_proxy.copy_data().readings,
         )
         
     @event.emitter
     def smc1_info(self):
 
         return dict(
-            registers=self.smc1_proxy.copy_data().registers,
+            smc1=self.smc1_proxy.copy_data().registers,
         )
 
     @event.emitter
     def smc2_info(self):
 
         return dict(
-            registers=self.smc2_proxy.copy_data().registers,
+            smc2=self.smc2_proxy.copy_data().registers,
         )
 
-    @event.emitter
-    def etn_info(self):
-
-        return dict(
-            etn1_states=self.etn1_proxy.copy_data().states,
-            etn2_states=self.etn2_proxy.copy_data().states,
-        )
-        
     @event.emitter
     def tcs_info(self):
 
@@ -216,6 +216,11 @@ class Relay(event.HasEvents):
             print('Relay.refresh: keys1_info: %s' % e)
 
         try:
+            self.keys2_info()
+        except Exception as e:
+            print('Relay.refresh: keys2_info: %s' % e)
+
+        try:
             self.keys_info()
         except Exception as e:
             print('Relay.refresh: keys_info: %s' % e)
@@ -229,11 +234,6 @@ class Relay(event.HasEvents):
             self.smc2_info()
         except Exception as e:
             print('Relay.refresh: smc2_info: %s' % e)
-
-        try:
-            self.etn_info()
-        except Exception as e:
-            print('Relay.refresh: etn_info: %s' % e)
 
         try:
             self.tcs_info()
