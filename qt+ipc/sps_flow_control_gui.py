@@ -75,22 +75,22 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def button_2_1_clicked(self):
 
-        self.etn1_relay.emit(('set_state', 5, 1))
+        self.etn1_relay.emit(('set_state', 5, 0)) # close
         self.etn1_relay.emit(('set_state', 13, 1))
 
     def button_2_3_clicked(self):
 
-        self.etn1_relay.emit(('set_state', 5, 0))
+        self.etn1_relay.emit(('set_state', 5, 1)) # open
         self.etn1_relay.emit(('set_state', 13, 1))
 
     def button_3_1_clicked(self):
 
-        self.etn1_relay.emit(('set_state', 6, 1))
+        self.etn1_relay.emit(('set_state', 6, 0)) # close
         self.etn1_relay.emit(('set_state', 14, 1))
 
     def button_3_3_clicked(self):
 
-        self.etn1_relay.emit(('set_state', 6, 0))
+        self.etn1_relay.emit(('set_state', 6, 1)) # open
         self.etn1_relay.emit(('set_state', 14, 1))
 
     def button_4_1_clicked(self):
