@@ -10,19 +10,19 @@ from er_flow_monitor_gui_window import Ui_MainWindow
 
 class MainWindow(QtWidgets.QMainWindow):
 
-    def __init__(self, device):
+    def __init__(self, keys_device):
 
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.show()
-        self.relay = Relay(device=device)
+        self.keys_relay = Relay(device=keys_device)
         self.connect_signals()
-        self.relay.start()
+        self.keys_relay.start()
 
     def connect_signals(self):
 
-        self.relay.status.connect(self.update_status)
+        self.keys_relay.status.connect(self.update_status)
 
     def update_status(self, status):
 
@@ -38,5 +38,5 @@ if __name__ == '__main__':
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    mainWindow = MainWindow(args.keys_device)
+    window = MainWindow(keys_device=args.keys_device)
     sys.exit(application.exec_())

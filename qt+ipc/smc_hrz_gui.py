@@ -10,15 +10,15 @@ from smc_hrz_gui_window import Ui_MainWindow
 
 class MainWindow(QtWidgets.QMainWindow):
 
-    def __init__(self, device):
+    def __init__(self, smc_device):
 
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.show()
-        self.relay = Relay(device=device)
+        self.smc_relay = Relay(device=smc_device)
         self.connect_signals()
-        self.relay.start()
+        self.smc_relay.start()
 
     def connect_signals(self):
 
@@ -26,15 +26,15 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ui.pushButton_stop.clicked.connect(self.stop_button_clicked)
         self.ui.lineEdit_sv.returnPressed.connect(self.sv_text_changed)
 
-        self.relay.status.connect(self.update_status)
+        self.smc_relay.status.connect(self.update_status)
 
     def run_button_clicked(self):
 
-        self.relay.emit(('run_start',))
+        self.smc_relay.emit(('run_start',))
 
     def stop_button_clicked(self):
 
-        self.relay.emit(('run_stop',))
+        self.smc_relay.emit(('run_stop',))
     
     def sv_text_changed(self):
 
@@ -45,7 +45,7 @@ class MainWindow(QtWidgets.QMainWindow):
             else:
                 self.ui.lineEdit_sv.setText('')
                 self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 255, 255);')
-                self.relay.emit(('set_temperature', value))
+                self.smc_relay.emit(('set_temperature', value))
         except ValueError:
             self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 0, 0);')
     
@@ -105,5 +105,5 @@ if __name__ == '__main__':
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    mainWindow = MainWindow(args.smc_device)
+    window = MainWindow(smc_device=args.smc_device)
     sys.exit(application.exec_())

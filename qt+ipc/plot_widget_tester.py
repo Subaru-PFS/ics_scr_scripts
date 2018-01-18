@@ -77,5 +77,5 @@ class MainWindow(QtWidgets.QMainWindow):
 if __name__ == "__main__":
     import sys
     application = QtWidgets.QApplication(sys.argv)
-    mainWindow = MainWindow()
+    window = MainWindow()
     sys.exit(application.exec_())

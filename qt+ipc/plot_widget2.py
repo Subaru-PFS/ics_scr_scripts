@@ -109,7 +109,7 @@ if __name__ == '__main__':
 
 
     application = QtWidgets.QApplication(sys.argv)
-    mainWindow = QtWidgets.QMainWindow()
-    plotWidget = PlotWidget(parent=mainWindow)
-    mainWindow.show()
+    window = QtWidgets.QMainWindow()
+    widget = PlotWidget(parent=window)
+    window.show()
     sys.exit(application.exec_())

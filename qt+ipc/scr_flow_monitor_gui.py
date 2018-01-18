@@ -10,22 +10,22 @@ from scr_flow_monitor_gui_window import Ui_MainWindow
 
 class MainWindow(QtWidgets.QMainWindow):
 
-    def __init__(self, device1, device2):
+    def __init__(self, keys1_device, keys2_device):
 
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.show()
-        self.relay1 = Relay(device=device1)
-        self.relay2 = Relay(device=device2)
+        self.keys1_relay = Relay(device=keys1_device)
+        self.keys2_relay = Relay(device=keys2_device)
         self.connect_signals()
-        self.relay1.start()
-        self.relay2.start()
+        self.keys1_relay.start()
+        self.keys2_relay.start()
 
     def connect_signals(self):
 
-        self.relay1.status.connect(self.update_status_1)
-        self.relay2.status.connect(self.update_status_2)
+        self.keys1_relay.status.connect(self.update_status_1)
+        self.keys2_relay.status.connect(self.update_status_2)
 
     def update_status_1(self, status):
 
@@ -57,5 +57,5 @@ if __name__ == '__main__':
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    mainWindow = MainWindow(args.keys1_device, args.keys2_device)
+    window = MainWindow(keys1_device=args.keys1_device, keys2_device=args.keys2_device)
     sys.exit(application.exec_())
