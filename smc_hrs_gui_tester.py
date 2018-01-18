@@ -504,7 +504,7 @@ class TemperatureControlSystem(ui.Widget):
 
 
 if __name__ == '__main__':
-    app.create_server(host='133.40.145.115', port=44444, new_loop=True)
+    app.create_server(host='133.40.145.35', port=44444, new_loop=True)
     app.serve(TemperatureControlSystem)
     # m = app.launch(TemperatureControlSystem)  # for use during development
     app.start()
