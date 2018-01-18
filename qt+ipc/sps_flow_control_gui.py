@@ -11,17 +11,21 @@ from sps_flow_control_gui_window import Ui_MainWindow
 
 class MainWindow(QtWidgets.QMainWindow):
 
-    def __init__(self, etn_device, keys_device):
+    def __init__(self, etn1_device, etn2_device, keys1_device, keys2_device):
 
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
         self.show()
-        self.etn_relay = etn_pdu_relay.Relay(device=etn_device)
-        self.keys_relay = keys_34972a_34901a_relay.Relay(device=keys_device)
+        self.etn1_relay = etn_pdu_relay.Relay(device=etn1_device)
+        self.etn2_relay = etn_pdu_relay.Relay(device=etn2_device)
+        self.keys1_relay = keys_34972a_34901a_relay.Relay(device=keys1_device)
+        self.keys2_relay = keys_34972a_34901a_relay.Relay(device=keys2_device)
         self.connect_signals()
-        self.etn_relay.start()
-        self.keys_relay.start()
+        self.etn1_relay.start()
+        self.etn2_relay.start()
+        self.keys1_relay.start()
+        self.keys2_relay.start()
 
     def connect_signals(self):
 
@@ -37,103 +41,186 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ui.pushButton_4_3.clicked.connect(self.button_4_3_clicked)
         self.ui.pushButton_5_1.clicked.connect(self.button_5_1_clicked)
         self.ui.pushButton_5_3.clicked.connect(self.button_5_3_clicked)
+        self.ui.pushButton_6_1.clicked.connect(self.button_6_1_clicked)
+        self.ui.pushButton_6_3.clicked.connect(self.button_6_3_clicked)
+        self.ui.pushButton_7_1.clicked.connect(self.button_7_1_clicked)
+        self.ui.pushButton_7_3.clicked.connect(self.button_7_3_clicked)
+        self.ui.pushButton_8_1.clicked.connect(self.button_8_1_clicked)
+        self.ui.pushButton_8_3.clicked.connect(self.button_8_3_clicked)
+        self.ui.pushButton_9_1.clicked.connect(self.button_9_1_clicked)
+        self.ui.pushButton_9_3.clicked.connect(self.button_9_3_clicked)
 
-        self.keys_relay.status.connect(self.update_status)
+        self.keys1_relay.status.connect(self.update_status_1)
+        self.keys2_relay.status.connect(self.update_status_2)
 
     def button_0_1_clicked(self):
 
-        self.etn_relay.emit(('set_state', 3, 1))
-        self.etn_relay.emit(('set_state', 11, 1))
+        self.etn1_relay.emit(('set_state', 3, 1))
+        self.etn1_relay.emit(('set_state', 11, 1))
 
     def button_0_3_clicked(self):
 
-        self.etn_relay.emit(('set_state', 3, 0))
-        self.etn_relay.emit(('set_state', 11, 1))
+        self.etn1_relay.emit(('set_state', 3, 0))
+        self.etn1_relay.emit(('set_state', 11, 1))
 
     def button_1_1_clicked(self):
 
-        self.etn_relay.emit(('set_state', 4, 1))
-        self.etn_relay.emit(('set_state', 12, 1))
+        self.etn1_relay.emit(('set_state', 4, 1))
+        self.etn1_relay.emit(('set_state', 12, 1))
 
     def button_1_3_clicked(self):
 
-        self.etn_relay.emit(('set_state', 4, 0))
-        self.etn_relay.emit(('set_state', 12, 1))
+        self.etn1_relay.emit(('set_state', 4, 0))
+        self.etn1_relay.emit(('set_state', 12, 1))
 
     def button_2_1_clicked(self):
 
-        self.etn_relay.emit(('set_state', 5, 1))
-        self.etn_relay.emit(('set_state', 13, 1))
+        self.etn1_relay.emit(('set_state', 5, 1))
+        self.etn1_relay.emit(('set_state', 13, 1))
 
     def button_2_3_clicked(self):
 
-        self.etn_relay.emit(('set_state', 5, 0))
-        self.etn_relay.emit(('set_state', 13, 1))
+        self.etn1_relay.emit(('set_state', 5, 0))
+        self.etn1_relay.emit(('set_state', 13, 1))
 
     def button_3_1_clicked(self):
 
-        self.etn_relay.emit(('set_state', 6, 1))
-        self.etn_relay.emit(('set_state', 14, 1))
+        self.etn1_relay.emit(('set_state', 6, 1))
+        self.etn1_relay.emit(('set_state', 14, 1))
 
     def button_3_3_clicked(self):
 
-        self.etn_relay.emit(('set_state', 6, 0))
-        self.etn_relay.emit(('set_state', 14, 1))
+        self.etn1_relay.emit(('set_state', 6, 0))
+        self.etn1_relay.emit(('set_state', 14, 1))
 
     def button_4_1_clicked(self):
 
-        self.etn_relay.emit(('set_state', 7, 1))
-        self.etn_relay.emit(('set_state', 15, 1))
+        self.etn1_relay.emit(('set_state', 7, 1))
+        self.etn1_relay.emit(('set_state', 15, 1))
 
     def button_4_3_clicked(self):
 
-        self.etn_relay.emit(('set_state', 7, 0))
-        self.etn_relay.emit(('set_state', 15, 1))
+        self.etn1_relay.emit(('set_state', 7, 0))
+        self.etn1_relay.emit(('set_state', 15, 1))
 
     def button_5_1_clicked(self):
 
-        self.etn_relay.emit(('set_state', 8, 1))
-        self.etn_relay.emit(('set_state', 16, 1))
+        self.etn1_relay.emit(('set_state', 8, 1))
+        self.etn1_relay.emit(('set_state', 16, 1))
 
     def button_5_3_clicked(self):
 
-        self.etn_relay.emit(('set_state', 8, 0))
-        self.etn_relay.emit(('set_state', 16, 1))
+        self.etn1_relay.emit(('set_state', 8, 0))
+        self.etn1_relay.emit(('set_state', 16, 1))
 
-    def update_status(self, status):
+    def button_6_1_clicked(self):
+
+        self.etn2_relay.emit(('set_state', 1, 1))
+        self.etn2_relay.emit(('set_state', 9, 1))
+
+    def button_6_3_clicked(self):
+
+        self.etn2_relay.emit(('set_state', 1, 0))
+        self.etn2_relay.emit(('set_state', 9, 1))
+
+    def button_7_1_clicked(self):
+
+        self.etn2_relay.emit(('set_state', 2, 1))
+        self.etn2_relay.emit(('set_state', 10, 1))
+
+    def button_7_3_clicked(self):
+
+        self.etn2_relay.emit(('set_state', 2, 0))
+        self.etn2_relay.emit(('set_state', 10, 1))
+
+    def button_8_1_clicked(self):
+
+        self.etn2_relay.emit(('set_state', 3, 1))
+        self.etn2_relay.emit(('set_state', 11, 1))
+
+    def button_8_3_clicked(self):
+
+        self.etn2_relay.emit(('set_state', 3, 0))
+        self.etn2_relay.emit(('set_state', 11, 1))
+
+    def button_9_1_clicked(self):
+
+        self.etn2_relay.emit(('set_state', 4, 1))
+        self.etn2_relay.emit(('set_state', 12, 1))
+
+    def button_9_3_clicked(self):
+
+        self.etn2_relay.emit(('set_state', 4, 0))
+        self.etn2_relay.emit(('set_state', 12, 1))
+
+    def update_status_1(self, status):
 
         data = status['keys']
-        threshold = 60.0
-        stateText = ('', 'CLOSED', 'OPEN', 'ERROR')
-        state3Text = ('', 'HEAT EXCHANGER', 'CHILLER', 'ERROR')
-        stateStyleSheet = ('background-color: rgb(255, 255, 255);', 'background-color: rgb(255, 255, 0);', 'background-color: rgb(0, 255, 0);', 'background-color: rgb(255, 0, 0);')
-        chillerSupplyValveState = 2 * (data.readings[46 - 1] > threshold) + (data.readings[45 - 1] > threshold)
-        chillerReturnValveState = 2 * (data.readings[48 - 1] > threshold) + (data.readings[47 - 1] > threshold)
-        heatExchangerSupplyValveState = 2 * (data.readings[50 - 1] > threshold) + (data.readings[49 - 1] > threshold)
-        heatExchangerReturnValveState = 2 * (data.readings[52 - 1] > threshold) + (data.readings[51 - 1] > threshold)
-        manifoldIntakeValveState = 2 * (data.readings[54 - 1] > threshold) + (data.readings[53 - 1] > threshold)
-        manifoldOutputValveState = 2 * (data.readings[56 - 1] > threshold) + (data.readings[55 - 1] > threshold)
-        self.ui.lineEdit_0_2.setText(stateText[chillerSupplyValveState])
-        self.ui.lineEdit_0_2.setStyleSheet(stateStyleSheet[chillerSupplyValveState])
-        self.ui.lineEdit_1_2.setText(stateText[chillerReturnValveState])
-        self.ui.lineEdit_1_2.setStyleSheet(stateStyleSheet[chillerReturnValveState])
-        self.ui.lineEdit_2_2.setText(stateText[heatExchangerSupplyValveState])
-        self.ui.lineEdit_2_2.setStyleSheet(stateStyleSheet[heatExchangerSupplyValveState])
-        self.ui.lineEdit_3_2.setText(stateText[heatExchangerReturnValveState])
-        self.ui.lineEdit_3_2.setStyleSheet(stateStyleSheet[heatExchangerReturnValveState])
-        self.ui.lineEdit_4_2.setText(state3Text[manifoldIntakeValveState])
-        self.ui.lineEdit_4_2.setStyleSheet(stateStyleSheet[manifoldIntakeValveState])
-        self.ui.lineEdit_5_2.setText(state3Text[manifoldOutputValveState])
-        self.ui.lineEdit_5_2.setStyleSheet(stateStyleSheet[manifoldOutputValveState])
+        chiller_supply_valve_state = self._valve_state(data.readings[45 - 1], data.readings[46 - 1])
+        chiller_return_valve_state = self._valve_state(data.readings[47 - 1], data.readings[48 - 1])
+        heat_exchanger_supply_valve_state = self._valve_state(data.readings[49 - 1], data.readings[50 - 1])
+        heat_exchanger_return_valve_state = self._valve_state(data.readings[51 - 1], data.readings[52 - 1])
+        manifold_intake_valve_state = self._valve_state(data.readings[53 - 1], data.readings[54 - 1])
+        manifold_output_valve_state = self._valve_state(data.readings[55 - 1], data.readings[56 - 1])
+        self.ui.lineEdit_0_2.setText(self._valve_state_text[chiller_supply_valve_state])
+        self.ui.lineEdit_0_2.setStyleSheet(self._valve_state_style_sheet[chiller_supply_valve_state])
+        self.ui.lineEdit_1_2.setText(self._valve_state_text[chiller_return_valve_state])
+        self.ui.lineEdit_1_2.setStyleSheet(self._valve_state_style_sheet[chiller_return_valve_state])
+        self.ui.lineEdit_2_2.setText(self._valve_state_text[heat_exchanger_supply_valve_state])
+        self.ui.lineEdit_2_2.setStyleSheet(self._nc_valve_state_style_sheet[heat_exchanger_supply_valve_state])
+        self.ui.lineEdit_3_2.setText(self._valve_state_text[heat_exchanger_return_valve_state])
+        self.ui.lineEdit_3_2.setStyleSheet(self._nc_valve_state_style_sheet[heat_exchanger_return_valve_state])
+        self.ui.lineEdit_4_2.setText(self._3_way_valve_state_text[manifold_intake_valve_state])
+        self.ui.lineEdit_4_2.setStyleSheet(self._valve_state_style_sheet[manifold_intake_valve_state])
+        self.ui.lineEdit_5_2.setText(self._3_way_valve_state_text[manifold_output_valve_state])
+        self.ui.lineEdit_5_2.setStyleSheet(self._valve_state_style_sheet[manifold_output_valve_state])
+
+    def update_status_2(self, status):
+
+        data = status['keys']
+        manifold_supply_1_valve_state = self._valve_state(data.readings[41 - 1], data.readings[42 - 1])
+        manifold_supply_2_valve_state = self._valve_state(data.readings[43 - 1], data.readings[44 - 1])
+        manifold_supply_3_valve_state = self._valve_state(data.readings[45 - 1], data.readings[46 - 1])
+        manifold_supply_4_valve_state = self._valve_state(data.readings[47 - 1], data.readings[48 - 1])
+        self.ui.lineEdit_6_2.setText(self._valve_state_text[manifold_supply_1_valve_state])
+        self.ui.lineEdit_6_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_1_valve_state])
+        self.ui.lineEdit_7_2.setText(self._valve_state_text[manifold_supply_2_valve_state])
+        self.ui.lineEdit_7_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_2_valve_state])
+        self.ui.lineEdit_8_2.setText(self._valve_state_text[manifold_supply_3_valve_state])
+        self.ui.lineEdit_8_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_3_valve_state])
+        self.ui.lineEdit_9_2.setText(self._valve_state_text[manifold_supply_4_valve_state])
+        self.ui.lineEdit_9_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_4_valve_state])
+
+    _valve_state_text = ('INTERMEDIATE', 'CLOSED', 'OPEN', 'ERROR')
+    _3_way_valve_state_text = ('INTERMEDIATE', 'HEAT EXCHANGER', 'CHILLER', 'ERROR')
+    _valve_state_style_sheet = (
+        'background-color: rgb(255, 255, 255);',
+        'background-color: rgb(255, 255, 0);',
+        'background-color: rgb(0, 255, 0);',
+        'background-color: rgb(255, 0, 0);'
+    )
+    _nc_valve_state_style_sheet = (
+        'background-color: rgb(255, 255, 255);',
+        'background-color: rgb(0, 255, 0);',
+        'background-color: rgb(255, 255, 0);',
+        'background-color: rgb(255, 0, 0);'
+    )
+
+    @staticmethod
+    def _valve_state(v_cw, v_ccw, v_thld=60.0):
+
+        return int(v_cw > v_thld) + 2 * int(v_ccw > v_thld)
 
 
 if __name__ == '__main__':
 
     parser = ArgumentParser()
-    parser.add_argument('--etn-device', metavar='<etn_device>', default='etn1')
-    parser.add_argument('--keys-device', metavar='<keys_device>', default='keys1')
+    parser.add_argument('--etn1-device', metavar='<etn1_device>', default='etn1')
+    parser.add_argument('--etn2-device', metavar='<etn2_device>', default='etn2')
+    parser.add_argument('--keys1-device', metavar='<keys1_device>', default='keys1')
+    parser.add_argument('--keys2-device', metavar='<keys2_device>', default='keys2')
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    mainWindow = MainWindow(args.etn_device, args.keys_device)
+    window = MainWindow(etn1_device=args.etn1_device, etn2_device=args.etn2_device, keys1_device=args.keys1_device, keys2_device=args.keys2_device)
     sys.exit(application.exec_())

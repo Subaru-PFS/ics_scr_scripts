@@ -55,15 +55,25 @@ class MainWindow(QtWidgets.QMainWindow):
     def update_status(self, status):
 
         data = status['keys']
-        threshold = 60.0
-        stateText = ('', 'CLOSED', 'OPEN', 'ERROR')
-        stateStyleSheet = ('background-color: rgb(255, 255, 255);', 'background-color: rgb(255, 255, 0);', 'background-color: rgb(0, 255, 0);', 'background-color: rgb(255, 0, 0);')
-        chillerSupplyValveState = 2 * (data.readings[42 - 1] > threshold) + (data.readings[41 - 1] > threshold)
-        chillerReturnValveState = 2 * (data.readings[44 - 1] > threshold) + (data.readings[43 - 1] > threshold)
-        self.ui.lineEdit_0_2.setText(stateText[chillerSupplyValveState])
-        self.ui.lineEdit_0_2.setStyleSheet(stateStyleSheet[chillerSupplyValveState])
-        self.ui.lineEdit_1_2.setText(stateText[chillerReturnValveState])
-        self.ui.lineEdit_1_2.setStyleSheet(stateStyleSheet[chillerReturnValveState])
+        chiller_supply_valve_state = self._valve_state(data.readings[41 - 1], data.readings[42 - 1])
+        chiller_return_valve_state = self._valve_state(data.readings[41 - 1], data.readings[42 - 1])
+        self.ui.lineEdit_0_2.setText(self._valve_state_text[chiller_supply_valve_state])
+        self.ui.lineEdit_0_2.setStyleSheet(self._valve_state_style_sheet[chiller_supply_valve_state])
+        self.ui.lineEdit_1_2.setText(self._valve_state_text[chiller_return_valve_state])
+        self.ui.lineEdit_1_2.setStyleSheet(self._valve_state_style_sheet[chiller_return_valve_state])
+
+    _valve_state_text = ('INTERMEDIATE', 'CLOSED', 'OPEN', 'ERROR')
+    _valve_state_style_sheet = (
+        'background-color: rgb(255, 255, 255);',
+        'background-color: rgb(255, 255, 0);',
+        'background-color: rgb(0, 255, 0);',
+        'background-color: rgb(255, 0, 0);'
+    )
+
+    @staticmethod
+    def _valve_state(v_cw, v_ccw, v_thld=60.0):
+
+        return int(v_cw > v_thld) + 2 * int(v_ccw > v_thld)
 
 
 if __name__ == '__main__':
@@ -74,5 +84,5 @@ if __name__ == '__main__':
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    mainWindow = MainWindow(args.etn_device, args.keys_device)
+    window = MainWindow(etn_device=args.etn_device, keys_device=args.keys_device)
     sys.exit(application.exec_())

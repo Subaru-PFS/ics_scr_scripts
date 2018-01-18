@@ -46,12 +46,12 @@ class SMC2FlowControlWidget(ui.GroupWidget):
                 self.manifold_intake_valve_backup_button = ui.Button(text='Backup', style='width: 72px; height: 24px;')
                 self.manifold_intake_valve_backup_button.connect('mouse_down', self._manifold_intake_valve_backup_button_clicked)
             with ui.HBox():
-                ui.Label(text='Manifold Outlet', flex=1)
-                self.manifold_outlet_valve_normal_button = ui.Button(text='Normal', style='width: 72px; height: 24px;')
-                self.manifold_outlet_valve_normal_button.connect('mouse_down', self._manifold_outlet_valve_normal_button_clicked)
-                self.manifold_outlet_valve = ui.LineEdit(text='')
-                self.manifold_outlet_valve_backup_button = ui.Button(text='Backup', style='width: 72px; height: 24px;')
-                self.manifold_outlet_valve_backup_button.connect('mouse_down', self._manifold_outlet_valve_backup_button_clicked)
+                ui.Label(text='Manifold Output', flex=1)
+                self.manifold_output_valve_normal_button = ui.Button(text='Normal', style='width: 72px; height: 24px;')
+                self.manifold_output_valve_normal_button.connect('mouse_down', self._manifold_output_valve_normal_button_clicked)
+                self.manifold_output_valve = ui.LineEdit(text='')
+                self.manifold_output_valve_backup_button = ui.Button(text='Backup', style='width: 72px; height: 24px;')
+                self.manifold_output_valve_backup_button.connect('mouse_down', self._manifold_output_valve_backup_button_clicked)
             with ui.HBox():
                 ui.Label(text='Manifold Supply 1', flex=1)
                 self.manifold_supply_1_valve_open_button = ui.Button(text='Open', style='width: 72px; height: 24px;')
@@ -138,12 +138,12 @@ class SMC2FlowControlWidget(ui.GroupWidget):
         relay.commands.put(('etn1_state_change', 7, 0))
         relay.commands.put(('etn1_state_change', 15, 1))
 
-    def _manifold_outlet_valve_normal_button_clicked(self, *events):
+    def _manifold_output_valve_normal_button_clicked(self, *events):
 
         relay.commands.put(('etn1_state_change', 8, 1))
         relay.commands.put(('etn1_state_change', 16, 1))
 
-    def _manifold_outlet_valve_backup_button_clicked(self, *events):
+    def _manifold_output_valve_backup_button_clicked(self, *events):
 
         relay.commands.put(('etn1_state_change', 8, 0))
         relay.commands.put(('etn1_state_change', 16, 1))
@@ -202,7 +202,7 @@ class SMC2FlowControlWidget(ui.GroupWidget):
 
             threshold = 60.0
             valve_text = ('INTERMEDIATE', 'CLOSED', 'OPEN', 'ERROR')
-            manifold_intake_outlet_valve_text = ('INTERMEDIATE', 'HEAT EXCHANGER', 'CHILLER', 'ERROR')
+            manifold_intake_output_valve_text = ('INTERMEDIATE', 'HEAT EXCHANGER', 'CHILLER', 'ERROR')
             valve_style = ('background: #fff;', 'background: #ff0;', 'background: #0f0;', 'background: #f00;')
             heat_exchanger_supply_return_valve_style = ('background: #fff;', 'background: #0f0;', 'background: #ff0;', 'background: #f00;')
             chiller_supply_valve = 2 * (event.keys1[46 - 1] > threshold) + (event.keys1[45 - 1] > threshold)
@@ -210,7 +210,7 @@ class SMC2FlowControlWidget(ui.GroupWidget):
             heat_exchanger_supply_valve = 2 * (event.keys1[50 - 1] > threshold) + (event.keys1[49 - 1] > threshold)
             heat_exchanger_return_valve = 2 * (event.keys1[52 - 1] > threshold) + (event.keys1[51 - 1] > threshold)
             manifold_intake_valve = 2 * (event.keys1[54 - 1] > threshold) + (event.keys1[53 - 1] > threshold)
-            manifold_outlet_valve = 2 * (event.keys1[56 - 1] > threshold) + (event.keys1[55 - 1] > threshold)
+            manifold_output_valve = 2 * (event.keys1[56 - 1] > threshold) + (event.keys1[55 - 1] > threshold)
             manifold_supply_1_valve = 2 * (event.keys2[42 - 1] > threshold) + (event.keys2[41 - 1] > threshold)
             manifold_supply_2_valve = 2 * (event.keys2[44 - 1] > threshold) + (event.keys2[43 - 1] > threshold)
             manifold_supply_3_valve = 2 * (event.keys2[46 - 1] > threshold) + (event.keys2[45 - 1] > threshold)
@@ -224,10 +224,10 @@ class SMC2FlowControlWidget(ui.GroupWidget):
             self.heat_exchanger_supply_valve.style = heat_exchanger_supply_return_valve_style[heat_exchanger_supply_valve]
             self.heat_exchanger_return_valve.text = valve_text[heat_exchanger_return_valve]
             self.heat_exchanger_return_valve.style = heat_exchanger_supply_return_valve_style[heat_exchanger_return_valve]
-            self.manifold_intake_valve.text = manifold_intake_outlet_valve_text[manifold_intake_valve]
+            self.manifold_intake_valve.text = manifold_intake_output_valve_text[manifold_intake_valve]
             self.manifold_intake_valve.style = valve_style[manifold_intake_valve]
-            self.manifold_outlet_valve.text = manifold_intake_outlet_valve_text[manifold_outlet_valve]
-            self.manifold_outlet_valve.style = valve_style[manifold_outlet_valve]
+            self.manifold_output_valve.text = manifold_intake_output_valve_text[manifold_output_valve]
+            self.manifold_output_valve.style = valve_style[manifold_output_valve]
             self.manifold_supply_1_valve.text = valve_text[manifold_supply_1_valve]
             self.manifold_supply_1_valve.style = valve_style[manifold_supply_1_valve]
             self.manifold_supply_2_valve.text = valve_text[manifold_supply_2_valve]
