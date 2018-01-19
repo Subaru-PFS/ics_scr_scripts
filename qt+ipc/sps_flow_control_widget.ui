@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Spectrograph Flow Control</string>
+   <string>Spectrograph Coolant Flow Control</string>
   </property>
   <property name="styleSheet">
    <string notr="true">color: rgb(0, 0, 0);
