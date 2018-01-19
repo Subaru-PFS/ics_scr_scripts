@@ -10,11 +10,13 @@ from smc_hrz_widget import Ui_Widget
 
 class Widget(QtWidgets.QWidget):
 
-    def __init__(self, smc_device):
+    def __init__(self, smc_device, window_title=None):
 
         super().__init__()
         self.ui = Ui_Widget()
         self.ui.setupUi(self)
+        if window_title:
+            self.setWindowTitle(window_title)
         self.show()
         self.smc_relay = Relay(device=smc_device)
         self.connect_signals()
@@ -102,8 +104,10 @@ if __name__ == '__main__':
 
     parser = ArgumentParser()
     parser.add_argument('--smc-device', metavar='<smc_device>', default='smc1')
+    parser.add_argument('--window-title', metavar='<window_title>', default='')
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    widget = Widget(smc_device=args.smc_device)
+    window_title = args.window_title if args.window_title else None
+    widget = Widget(smc_device=args.smc_device, window_title=window_title)
     sys.exit(application.exec_())
