@@ -5,15 +5,15 @@ from keys_34972a_34901a_relay import Relay
 
 from PyQt5 import QtWidgets
 
-from sps_flow_monitor_gui_window import Ui_MainWindow
+from sps_flow_monitor_gui_window import Ui_Widget
 
 
-class MainWindow(QtWidgets.QMainWindow):
+class Widget(QtWidgets.QWidget):
 
     def __init__(self, keys1_device, keys2_device):
 
         super().__init__()
-        self.ui = Ui_MainWindow()
+        self.ui = Ui_Widget()
         self.ui.setupUi(self)
         self.show()
         self.keys1_relay = Relay(device=keys1_device)
@@ -65,5 +65,5 @@ if __name__ == '__main__':
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    window = MainWindow(keys1_device=args.keys1_device, keys2_device=args.keys2_device)
+    widget = Widget(keys1_device=args.keys1_device, keys2_device=args.keys2_device)
     sys.exit(application.exec_())

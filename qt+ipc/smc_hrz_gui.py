@@ -5,15 +5,15 @@ from smc_hrz_relay import Relay
 
 from PyQt5 import QtWidgets
 
-from smc_hrz_gui_window import Ui_MainWindow
+from smc_hrz_gui_window import Ui_Widget
 
 
-class MainWindow(QtWidgets.QMainWindow):
+class Widget(QtWidgets.QWidget):
 
     def __init__(self, smc_device):
 
         super().__init__()
-        self.ui = Ui_MainWindow()
+        self.ui = Ui_Widget()
         self.ui.setupUi(self)
         self.show()
         self.smc_relay = Relay(device=smc_device)
@@ -105,5 +105,5 @@ if __name__ == '__main__':
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    window = MainWindow(smc_device=args.smc_device)
+    widget = Widget(smc_device=args.smc_device)
     sys.exit(application.exec_())

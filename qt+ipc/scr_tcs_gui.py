@@ -6,15 +6,15 @@ import keys_34972a_34901a_relay
 
 from PyQt5 import QtWidgets
 
-from scr_tcs_gui_window import Ui_MainWindow
+from scr_tcs_gui_window import Ui_Widget
 
 
-class MainWindow(QtWidgets.QMainWindow):
+class Widget(QtWidgets.QWidget):
 
     def __init__(self, tcs_device, keys_device):
 
         super().__init__()
-        self.ui = Ui_MainWindow()
+        self.ui = Ui_Widget()
         self.ui.setupUi(self)
         self.show()
         self.tcs_relay = scr_tcs_relay.Relay(device=tcs_device)
@@ -203,5 +203,5 @@ if __name__ == '__main__':
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    window = MainWindow(tcs_device=args.tcs_device, keys_device=args.keys_device)
+    widget = Widget(tcs_device=args.tcs_device, keys_device=args.keys_device)
     sys.exit(application.exec_())

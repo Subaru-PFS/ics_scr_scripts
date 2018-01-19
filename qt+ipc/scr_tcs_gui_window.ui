@@ -1,305 +1,292 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="mainWindow">
+ <class>Widget</class>
+ <widget class="QWidget" name="widget">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
     <width>492</width>
-    <height>523</height>
+    <height>482</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>SCR Temperature Control</string>
   </property>
-  <widget class="QWidget" name="centralWidget">
-   <property name="styleSheet">
-    <string notr="true">color: rgb(0, 0, 0);
+  <property name="styleSheet">
+   <string notr="true">color: rgb(0, 0, 0);
         background-color: rgb(255, 255, 255);</string>
-   </property>
-   <layout class="QVBoxLayout" name="verticalLayout">
-    <item>
-     <widget class="QGroupBox" name="groupBox_control">
-      <property name="windowTitle">
-       <string>GroupBox</string>
-      </property>
-      <property name="title">
-       <string>SCR Temperature Control</string>
-      </property>
-      <layout class="QHBoxLayout" name="horizontalLayout_control">
-       <item>
-        <widget class="QPushButton" name="pushButton_run">
-         <property name="text">
-          <string>Run</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="pushButton_stop">
-         <property name="text">
-          <string>Stop</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <layout class="QGridLayout" name="gridLayout">
-         <item row="0" column="0">
-          <widget class="QLabel" name="label_sv">
-           <property name="text">
-            <string>SV (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="0">
-          <widget class="QLineEdit" name="lineEdit_sv">
-           <property name="minimumSize">
-            <size>
-             <width>135</width>
-             <height>0</height>
-            </size>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QLabel" name="label_pv">
-           <property name="text">
-            <string>PV (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="QLineEdit" name="lineEdit_pv">
-           <property name="minimumSize">
-            <size>
-             <width>135</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="readOnly">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="0">
-          <widget class="QLabel" name="label_sv_offset">
-           <property name="text">
-            <string>SV Offset (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="0">
-          <widget class="QLineEdit" name="lineEdit_sv_offset"/>
-         </item>
-         <item row="2" column="1">
-          <widget class="QLabel" name="label_cv">
-           <property name="text">
-            <string>CV (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="1">
-          <widget class="QLineEdit" name="lineEdit_cv">
-           <property name="readOnly">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item row="4" column="0">
-          <widget class="QLabel" name="label_proportional_gain">
-           <property name="text">
-            <string>Proportional Gain</string>
-           </property>
-          </widget>
-         </item>
-         <item row="5" column="0">
-          <widget class="QLineEdit" name="lineEdit_proportional_gain"/>
-         </item>
-         <item row="4" column="1">
-          <widget class="QLabel" name="label_integral_gain">
-           <property name="text">
-            <string>Integral Gain</string>
-           </property>
-          </widget>
-         </item>
-         <item row="5" column="1">
-          <widget class="QLineEdit" name="lineEdit_integral_gain"/>
-         </item>
-         <item row="6" column="0">
-          <widget class="QLabel" name="label_derivative_gain">
-           <property name="text">
-            <string>Derivative Gain</string>
-           </property>
-          </widget>
-         </item>
-         <item row="7" column="0">
-          <widget class="QLineEdit" name="lineEdit_derivative_gain"/>
-         </item>
-         <item row="6" column="1">
-          <widget class="QLabel" name="label_back_calculation_gain">
-           <property name="text">
-            <string>Back Calculation Gain</string>
-           </property>
-          </widget>
-         </item>
-         <item row="7" column="1">
-          <widget class="QLineEdit" name="lineEdit_back_calculation_gain"/>
-         </item>
-         <item row="8" column="0">
-          <widget class="QLabel" name="label_integral_limit">
-           <property name="text">
-            <string>Integral Limit (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="9" column="0">
-          <widget class="QLineEdit" name="lineEdit_integral_limit"/>
-         </item>
-         <item row="8" column="1">
-          <widget class="QLabel" name="label_control_limit">
-           <property name="text">
-            <string>Control Limit (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="9" column="1">
-          <widget class="QLineEdit" name="lineEdit_control_limit"/>
-         </item>
-         <item row="10" column="0">
-          <widget class="QLabel" name="label_control_hysteresis">
-           <property name="text">
-            <string>Hysteresis (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="11" column="0">
-          <widget class="QLineEdit" name="lineEdit_control_hysteresis"/>
-         </item>
-         <item row="10" column="1">
-          <widget class="QLabel" name="label_sampling_interval">
-           <property name="text">
-            <string>Sampling Interval (s)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="11" column="1">
-          <widget class="QLineEdit" name="lineEdit_sampling_interval"/>
-         </item>
-        </layout>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
-     <widget class="QGroupBox" name="groupBox_monitor">
-      <property name="windowTitle">
-       <string>GroupBox</string>
-      </property>
-      <property name="title">
-       <string>SCR Temperature Monitor</string>
-      </property>
-      <layout class="QHBoxLayout" name="horizontalLayout_monitor">
-       <item>
-        <spacer name="horizontalSpacer">
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>40</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <layout class="QGridLayout" name="gridLayout">
-         <item row="0" column="0">
-          <widget class="QLabel" name="label_thermocouple_1">
-           <property name="text">
-            <string>Thermocouple 1 (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="0">
-          <widget class="QLineEdit" name="lineEdit_thermocouple_1">
-           <property name="minimumSize">
-            <size>
-             <width>135</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="readOnly">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QLabel" name="label_thermocouple_2">
-           <property name="text">
-            <string>Thermocouple 2 (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="QLineEdit" name="lineEdit_thermocouple_2">
-           <property name="minimumSize">
-            <size>
-             <width>135</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="readOnly">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="0">
-          <widget class="QLabel" name="label_thermocouple_3">
-           <property name="text">
-            <string>Thermocouple 3 (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="0">
-          <widget class="QLineEdit" name="lineEdit_thermocouple_3">
-           <property name="readOnly">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="1">
-          <widget class="QLabel" name="label_thermocouple_4">
-           <property name="text">
-            <string>Thermocouple 4 (℃)</string>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="1">
-          <widget class="QLineEdit" name="lineEdit_thermocouple_4">
-           <property name="readOnly">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-      </layout>
-     </widget>
-    </item>
-   </layout>
-  </widget>
-  <widget class="QMenuBar" name="menuBar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>492</width>
-     <height>19</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QStatusBar" name="statusBar"/>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_control">
+     <property name="windowTitle">
+      <string>GroupBox</string>
+     </property>
+     <property name="title">
+      <string>SCR Temperature Control</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_control">
+      <item>
+       <widget class="QPushButton" name="pushButton_run">
+        <property name="text">
+         <string>Run</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButton_stop">
+        <property name="text">
+         <string>Stop</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QGridLayout" name="gridLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="label_sv">
+          <property name="text">
+           <string>SV (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLineEdit" name="lineEdit_sv">
+          <property name="minimumSize">
+           <size>
+            <width>135</width>
+            <height>0</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="label_pv">
+          <property name="text">
+           <string>PV (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="lineEdit_pv">
+          <property name="minimumSize">
+           <size>
+            <width>135</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="label_sv_offset">
+          <property name="text">
+           <string>SV Offset (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLineEdit" name="lineEdit_sv_offset"/>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="label_cv">
+          <property name="text">
+           <string>CV (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLineEdit" name="lineEdit_cv">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="label_proportional_gain">
+          <property name="text">
+           <string>Proportional Gain</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="0">
+         <widget class="QLineEdit" name="lineEdit_proportional_gain"/>
+        </item>
+        <item row="4" column="1">
+         <widget class="QLabel" name="label_integral_gain">
+          <property name="text">
+           <string>Integral Gain</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QLineEdit" name="lineEdit_integral_gain"/>
+        </item>
+        <item row="6" column="0">
+         <widget class="QLabel" name="label_derivative_gain">
+          <property name="text">
+           <string>Derivative Gain</string>
+          </property>
+         </widget>
+        </item>
+        <item row="7" column="0">
+         <widget class="QLineEdit" name="lineEdit_derivative_gain"/>
+        </item>
+        <item row="6" column="1">
+         <widget class="QLabel" name="label_back_calculation_gain">
+          <property name="text">
+           <string>Back Calculation Gain</string>
+          </property>
+         </widget>
+        </item>
+        <item row="7" column="1">
+         <widget class="QLineEdit" name="lineEdit_back_calculation_gain"/>
+        </item>
+        <item row="8" column="0">
+         <widget class="QLabel" name="label_integral_limit">
+          <property name="text">
+           <string>Integral Limit (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="9" column="0">
+         <widget class="QLineEdit" name="lineEdit_integral_limit"/>
+        </item>
+        <item row="8" column="1">
+         <widget class="QLabel" name="label_control_limit">
+          <property name="text">
+           <string>Control Limit (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="9" column="1">
+         <widget class="QLineEdit" name="lineEdit_control_limit"/>
+        </item>
+        <item row="10" column="0">
+         <widget class="QLabel" name="label_control_hysteresis">
+          <property name="text">
+           <string>Hysteresis (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="11" column="0">
+         <widget class="QLineEdit" name="lineEdit_control_hysteresis"/>
+        </item>
+        <item row="10" column="1">
+         <widget class="QLabel" name="label_sampling_interval">
+          <property name="text">
+           <string>Sampling Interval (s)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="11" column="1">
+         <widget class="QLineEdit" name="lineEdit_sampling_interval"/>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_monitor">
+     <property name="windowTitle">
+      <string>GroupBox</string>
+     </property>
+     <property name="title">
+      <string>SCR Temperature Monitor</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_monitor">
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <layout class="QGridLayout" name="gridLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="label_thermocouple_1">
+          <property name="text">
+           <string>Thermocouple 1 (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLineEdit" name="lineEdit_thermocouple_1">
+          <property name="minimumSize">
+           <size>
+            <width>135</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="label_thermocouple_2">
+          <property name="text">
+           <string>Thermocouple 2 (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="lineEdit_thermocouple_2">
+          <property name="minimumSize">
+           <size>
+            <width>135</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="label_thermocouple_3">
+          <property name="text">
+           <string>Thermocouple 3 (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLineEdit" name="lineEdit_thermocouple_3">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="label_thermocouple_4">
+          <property name="text">
+           <string>Thermocouple 4 (℃)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLineEdit" name="lineEdit_thermocouple_4">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
  </widget>
  <resources/>
  <connections/>

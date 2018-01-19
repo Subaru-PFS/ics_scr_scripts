@@ -6,15 +6,15 @@ import keys_34972a_34901a_relay
 
 from PyQt5 import QtWidgets
 
-from scr_flow_control_gui_window import Ui_MainWindow
+from scr_flow_control_gui_window import Ui_Widget
 
 
-class MainWindow(QtWidgets.QMainWindow):
+class Widget(QtWidgets.QWidget):
 
     def __init__(self, etn_device, keys_device):
 
         super().__init__()
-        self.ui = Ui_MainWindow()
+        self.ui = Ui_Widget()
         self.ui.setupUi(self)
         self.show()
         self.etn_relay = etn_pdu_relay.Relay(device=etn_device)
@@ -84,5 +84,5 @@ if __name__ == '__main__':
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    window = MainWindow(etn_device=args.etn_device, keys_device=args.keys_device)
+    widget = Widget(etn_device=args.etn_device, keys_device=args.keys_device)
     sys.exit(application.exec_())
