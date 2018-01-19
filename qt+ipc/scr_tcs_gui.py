@@ -6,7 +6,7 @@ import keys_34972a_34901a_relay
 
 from PyQt5 import QtWidgets
 
-from scr_tcs_gui_window import Ui_Widget
+from scr_tcs_widget import Ui_Widget
 
 
 class Widget(QtWidgets.QWidget):

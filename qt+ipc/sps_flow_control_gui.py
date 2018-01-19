@@ -6,7 +6,7 @@ import keys_34972a_34901a_relay
 
 from PyQt5 import QtWidgets
 
-from sps_flow_control_gui_window import Ui_Widget
+from sps_flow_control_widget import Ui_Widget
 
 
 class Widget(QtWidgets.QWidget):

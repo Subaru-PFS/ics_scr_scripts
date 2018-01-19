@@ -5,7 +5,7 @@ from smc_hrz_relay import Relay
 
 from PyQt5 import QtWidgets
 
-from smc_hrz_gui_window import Ui_Widget
+from smc_hrz_widget import Ui_Widget
 
 
 class Widget(QtWidgets.QWidget):

@@ -4,7 +4,7 @@ PYUICFLAGS = -x
 %.py:	%.ui
 	$(PYUIC) $(PYUICFLAGS) -o $@ $<
 
-TARGETS = smc_hrz_gui_window.py scr_flow_monitor_gui_window.py sps_flow_monitor_gui_window.py er_flow_monitor_gui_window.py scr_flow_control_gui_window.py sps_flow_control_gui_window.py scr_tcs_gui_window.py
+TARGETS = smc_hrz_widget.py scr_flow_monitor_widget.py sps_flow_monitor_widget.py er_flow_monitor_widget.py scr_flow_control_widget.py sps_flow_control_widget.py scr_tcs_widget.py
 
 GENERATED_FILES =
 

@@ -5,7 +5,7 @@ from keys_34972a_34901a_relay import Relay
 
 from PyQt5 import QtWidgets
 
-from sps_flow_monitor_gui_window import Ui_Widget
+from sps_flow_monitor_widget import Ui_Widget
 
 
 class Widget(QtWidgets.QWidget):
