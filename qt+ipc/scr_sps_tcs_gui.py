@@ -1,0 +1,64 @@
+from argparse import ArgumentParser
+import sys
+
+from PyQt5 import QtWidgets
+
+import er_flow_monitor_gui
+import scr_flow_control_gui
+import scr_flow_monitor_gui
+import scr_tcs_gui
+import smc_hrz_gui
+import sps_flow_control_gui
+import sps_flow_monitor_gui
+from scr_sps_tcs_window import Ui_MainWindow
+
+
+class MainWindow(QtWidgets.QMainWindow):
+
+    def __init__(self, etn1_device, etn2_device, keys1_device, keys2_device, smc1_device, smc2_device, tcs_device):
+
+        super().__init__()
+        self.ui = Ui_MainWindow()
+        self.ui.setupUi(self)
+        self.er_flow_monitor = er_flow_monitor_gui.Widget(keys_device=keys2_device)
+        self.scr_flow_control = scr_flow_control_gui.Widget(etn_device=etn1_device, keys_device=keys1_device)
+        self.scr_flow_monitor = scr_flow_monitor_gui.Widget(keys1_device=keys1_device, keys2_device=keys2_device)
+        self.scr_smc = smc_hrz_gui.Widget(smc_device=smc1_device)
+        self.sps_flow_control = sps_flow_control_gui.Widget(etn1_device=etn1_device, etn2_device=etn2_device, keys1_device=keys1_device, keys2_device=keys2_device)
+        self.sps_flow_monitor = sps_flow_monitor_gui.Widget(keys1_device=keys1_device, keys2_device=keys2_device)
+        self.sps_smc = smc_hrz_gui.Widget(smc_device=smc2_device)
+        self.scr_tcs = scr_tcs_gui.Widget(tcs_device=tcs_device, keys_device=keys2_device)
+        self.ui.mdiArea.addSubWindow(self.scr_tcs)
+        self.ui.mdiArea.addSubWindow(self.scr_smc)
+        self.ui.mdiArea.addSubWindow(self.scr_flow_monitor)
+        self.ui.mdiArea.addSubWindow(self.scr_flow_control)
+        self.ui.mdiArea.addSubWindow(self.sps_smc)
+        self.ui.mdiArea.addSubWindow(self.sps_flow_monitor)
+        self.ui.mdiArea.addSubWindow(self.sps_flow_control)
+        self.ui.mdiArea.addSubWindow(self.er_flow_monitor)
+        self.show()
+
+
+if __name__ == '__main__':
+
+    parser = ArgumentParser()
+    parser.add_argument('--etn1-device', metavar='<etn1_device>', default='etn1')
+    parser.add_argument('--etn2-device', metavar='<etn2_device>', default='etn2')
+    parser.add_argument('--keys1-device', metavar='<keys1_device>', default='keys1')
+    parser.add_argument('--keys2-device', metavar='<keys2_device>', default='keys2')
+    parser.add_argument('--smc1-device', metavar='<smc1_device>', default='smc1')
+    parser.add_argument('--smc2-device', metavar='<smc2_device>', default='smc2')
+    parser.add_argument('--tcs-device', metavar='<tcs_device>', default='tcs')
+    args, argv = parser.parse_known_args()
+        
+    application = QtWidgets.QApplication(sys.argv[:1] + argv)
+    window = MainWindow(
+        etn1_device=args.etn1_device,
+        etn2_device=args.etn2_device,
+        keys1_device=args.keys1_device,
+        keys2_device=args.keys2_device,
+        smc1_device=args.smc1_device,
+        smc2_device=args.smc2_device,
+        tcs_device=args.tcs_device
+    )
+    sys.exit(application.exec_())
