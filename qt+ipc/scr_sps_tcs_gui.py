@@ -8,6 +8,7 @@ import scr_flow_control_gui
 import scr_flow_monitor_gui
 import scr_tcs_gui
 import smc_hrz_gui
+import smc_hrz_plot_gui
 import sps_flow_control_gui
 import sps_flow_monitor_gui
 from scr_sps_tcs_window import Ui_MainWindow
@@ -20,19 +21,23 @@ class MainWindow(QtWidgets.QMainWindow):
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+        self.scr_flow_monitor = scr_flow_monitor_gui.Widget(keys1_device=keys1_device, keys2_device=keys2_device)
+        self.sps_flow_monitor = sps_flow_monitor_gui.Widget(keys1_device=keys1_device, keys2_device=keys2_device)
         self.er_flow_monitor = er_flow_monitor_gui.Widget(keys_device=keys2_device)
         self.scr_flow_control = scr_flow_control_gui.Widget(etn_device=etn1_device, keys_device=keys1_device)
-        self.scr_flow_monitor = scr_flow_monitor_gui.Widget(keys1_device=keys1_device, keys2_device=keys2_device)
-        self.scr_smc = smc_hrz_gui.Widget(smc_device=smc1_device, window_title='SCR Heat Exchanger Coolant Chiller')
         self.sps_flow_control = sps_flow_control_gui.Widget(etn1_device=etn1_device, etn2_device=etn2_device, keys1_device=keys1_device, keys2_device=keys2_device)
-        self.sps_flow_monitor = sps_flow_monitor_gui.Widget(keys1_device=keys1_device, keys2_device=keys2_device)
+        self.scr_smc = smc_hrz_gui.Widget(smc_device=smc1_device, window_title='SCR Heat Exchanger Coolant Chiller')
         self.sps_smc = smc_hrz_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Coolant Chiller')
+        self.scr_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc1_device, window_title='SCR Heat Exchanger Coolant Chiller')
+        self.sps_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Coolant Chiller')
         self.scr_tcs = scr_tcs_gui.Widget(tcs_device=tcs_device, keys_device=keys2_device)
         self.ui.mdiArea.addSubWindow(self.scr_tcs)
         self.ui.mdiArea.addSubWindow(self.scr_smc)
+        self.ui.mdiArea.addSubWindow(self.scr_smc_plot)
         self.ui.mdiArea.addSubWindow(self.scr_flow_monitor)
         self.ui.mdiArea.addSubWindow(self.scr_flow_control)
         self.ui.mdiArea.addSubWindow(self.sps_smc)
+        self.ui.mdiArea.addSubWindow(self.sps_smc_plot)
         self.ui.mdiArea.addSubWindow(self.sps_flow_monitor)
         self.ui.mdiArea.addSubWindow(self.sps_flow_control)
         self.ui.mdiArea.addSubWindow(self.er_flow_monitor)

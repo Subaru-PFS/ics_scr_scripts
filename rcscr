@@ -87,6 +87,8 @@ start_gui() {
     PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_tcs_gui.py 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc1 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc2 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_plot_gui.py --smc-device=smc1 --window-title='SCR Heat Exchanger Coolant Chiller' 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_plot_gui.py --smc-device=smc2 --window-title='Spectrograph Coolant Chiller' 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_flow_monitor_gui.py 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_flow_control_gui.py 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_monitor_gui.py 1>/dev/null 2>&1 &
@@ -104,6 +106,8 @@ stop_gui() {
     # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_monitor_gui.py"
     # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_control_gui.py"
     # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_monitor_gui.py"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_plot_gui.py --smc-device=smc2 --window-title=Spectrograph Coolant Chiller"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_plot_gui.py --smc-device=smc1 --window-title=SCR Heat Exchanger Coolant Chiller"
     # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui.py --smc-device=smc2"
     # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui.py --smc-device=smc1"
     pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_tcs_gui.py"
