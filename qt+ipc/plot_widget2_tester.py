@@ -1,11 +1,3 @@
-# -*- coding: utf-8 -*-
-
-# Form implementation generated from reading ui file 'plot_widget_tester.ui'
-#
-# Created by: PyQt5 UI code generator 5.9.2
-#
-# WARNING! All changes made in this file will be lost!
-
 from PyQt5 import QtCore, QtGui, QtWidgets
 
 from plot_widget2 import PlotWidget2
@@ -16,17 +8,17 @@ class Ui_MainWindow(object):
         mainWindow.resize(800, 600)
         self.centralWidget = QtWidgets.QWidget(mainWindow)
         self.centralWidget.setObjectName("centralWidget")
-        self.horizontalLayout_2 = QtWidgets.QHBoxLayout(self.centralWidget)
-        self.horizontalLayout_2.setObjectName("horizontalLayout_2")
-        self.verticalLayout_1 = QtWidgets.QVBoxLayout()
-        self.verticalLayout_1.setObjectName("verticalLayout_1")
+        self.horizontalLayout = QtWidgets.QHBoxLayout(self.centralWidget)
+        self.horizontalLayout.setObjectName("horizontalLayout")
+        self.verticalLayout = QtWidgets.QVBoxLayout()
+        self.verticalLayout.setObjectName("verticalLayout")
         self.widget = PlotWidget2(self.centralWidget)
         self.widget.setObjectName("widget")
-        self.verticalLayout_1.addWidget(self.widget)
+        self.verticalLayout.addWidget(self.widget)
         self.pushButton = QtWidgets.QPushButton(self.centralWidget)
         self.pushButton.setObjectName("pushButton")
-        self.verticalLayout_1.addWidget(self.pushButton)
-        self.horizontalLayout_2.addLayout(self.verticalLayout_1)
+        self.verticalLayout.addWidget(self.pushButton)
+        self.horizontalLayout.addLayout(self.verticalLayout)
         mainWindow.setCentralWidget(self.centralWidget)
         self.menuBar = QtWidgets.QMenuBar(mainWindow)
         self.menuBar.setGeometry(QtCore.QRect(0, 0, 800, 19))
@@ -73,7 +65,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ui.widget.dataX = self.ui.widget.dataX[-self.size:]
         self.ui.widget.dataY.append(10.0 * random.random())
         self.ui.widget.dataY = self.ui.widget.dataY[-self.size:]
-        self.ui.widget.dataY2.append(10.0 * random.random())
+        self.ui.widget.dataY2.append(-10.0 * random.random())
         self.ui.widget.dataY2 = self.ui.widget.dataY2[-self.size:]
         self.ui.widget.plot()
 
