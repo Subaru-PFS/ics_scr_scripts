@@ -25,8 +25,63 @@ class PlotWidget(FigureCanvas):
         self.titleY = ''
         self.title = ''
         self.dateTimeX = False
+
+    @property
+    def dataY1(self):
+
+        return self.dataY
+
+    @dataY1.setter
+    def dataY1(self, dataY1):
+
+        self.dataY = dataY1
+
+    @property
+    def lineColor1(self):
+
+        return self.lineColor
+
+    @lineColor1.setter
+    def lineColor1(self, lineColor1):
+
+        self.lineColor = lineColor1
+
+    @property
+    def lineStyle1(self):
+
+        return self.lineStyle
+
+    @lineStyle1.setter
+    def lineStyle1(self, lineStyle1):
+
+        self.lineStyle = lineStyle1
+
+    @property
+    def markerStyle1(self):
+
+        return self.markerStyle
+
+    @markerStyle1.setter
+    def markerStyle1(self, markerStyle1):
+
+        self.markerStyle = markerStyle1
         
+    @property
+    def legend1(self):
+
+        return self.legend
+
+    @legend1.setter
+    def legend1(self, legend1):
+
+        self.legend = legend1
+
     def plot(self):
+
+        self._plot()
+        self.draw()
+        
+    def _plot(self):
 
         self.axes.clear()
         self.axes.grid(True)
@@ -52,7 +107,6 @@ class PlotWidget(FigureCanvas):
             )
         if self.legend:
             self.axes.legend()
-        self.draw()
 
 
 if __name__ == '__main__':
