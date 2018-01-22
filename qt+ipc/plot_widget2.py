@@ -9,8 +9,10 @@ class PlotWidget2(PlotWidget):
 
         self.dataY2 = []
         self.lineColor2 = 'b'
-        self.lineStyle2 = '-'
+        self.lineStyle2 = None
+        self.lineWidth2 = None
         self.markerStyle2 = 'o'
+        self.markerSize2 = None
         self.legend2 = ''
 
     def _plot(self):
@@ -22,7 +24,9 @@ class PlotWidget2(PlotWidget):
                 self.dataY2,
                 color=self.lineColor2,
                 linestyle=self.lineStyle2,
+                linewidth=self.lineWidth2,
                 marker=self.markerStyle2,
+                markersize=self.markerSize2,
                 label=self.legend2
             )
         if self.legend2:

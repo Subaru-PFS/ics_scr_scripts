@@ -18,8 +18,10 @@ class PlotWidget(FigureCanvas):
         self.rangeX = None
         self.rangeY = None
         self.lineColor = 'r'
-        self.lineStyle = '-'
+        self.lineStyle = None
+        self.lineWidth = None
         self.markerStyle = 'o'
+        self.markerSize = None
         self.legend = ''
         self.titleX = ''
         self.titleY = ''
@@ -57,6 +59,16 @@ class PlotWidget(FigureCanvas):
         self.lineStyle = lineStyle1
 
     @property
+    def lineWidth1(self):
+
+        return self.lineWidth
+
+    @lineWidth1.setter
+    def lineWidth1(self, lineWidth1):
+
+        self.lineWidth = lineWidth1
+
+    @property
     def markerStyle1(self):
 
         return self.markerStyle
@@ -65,6 +77,16 @@ class PlotWidget(FigureCanvas):
     def markerStyle1(self, markerStyle1):
 
         self.markerStyle = markerStyle1
+        
+    @property
+    def markerSize1(self):
+
+        return self.markerSize
+
+    @markerSize1.setter
+    def markerSize1(self, markerSize1):
+
+        self.markerSize = markerSize1
         
     @property
     def legend1(self):
@@ -102,7 +124,9 @@ class PlotWidget(FigureCanvas):
                 self.dataY,
                 color=self.lineColor,
                 linestyle=self.lineStyle,
+                linewidth=self.lineWidth,
                 marker=self.markerStyle,
+                markersize=self.markerSize,
                 label=self.legend
             )
         if self.legend:
