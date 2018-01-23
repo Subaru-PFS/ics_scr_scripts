@@ -15,7 +15,7 @@ TARGETS = keys_34972a_34901a_ipc.so smc_hrz_ipc.so scr_tcs_ipc.so etn_pdu_ipc.so
 
 GENERATED_FILES =
 
-GENERATED_DIRECTORIES = __pycache__ SMC KEYS ETN
+GENERATED_DIRECTORIES =
 
 PYBIND11_ROOT = $(HOME)/src/pybind11
 PYBIND11_INCLUDE = $(PYBIND11_ROOT)/include
