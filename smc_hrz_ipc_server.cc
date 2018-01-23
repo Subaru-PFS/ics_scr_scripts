@@ -88,15 +88,15 @@ main(int argc, char** argv)
             }
             catch (const SMC::Exception& e)
             {
-                std::cerr << e.what() << std::endl;
+                logger->error(e.what());
             }
             catch (const net::exception& e)
             {
-                std::cerr << e.what() << std::endl;
+                logger->error(e.what());
             }
             catch (const Signal::Interrupt& e)
             {
-                std::cerr << e.what() << std::endl;
+                logger->warn(e.what());
                 break;
             }
             const struct ::timespec restart_delay = { period, 0 };

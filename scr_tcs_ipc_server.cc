@@ -180,7 +180,7 @@ main(int argc, char** argv)
             }
             catch (const Signal::Interrupt& e)
             {
-                std::cerr << e.what() << std::endl;
+                logger->warn(e.what());
                 break;
             }
             const struct ::timespec restart_delay = { sampling_interval, 0 };
