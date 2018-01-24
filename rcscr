@@ -45,8 +45,8 @@ stop_sim() {
 start_srv() {
 
     echo 1>&2 "Starting services"
-    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1 --log-file=$LOGDIR/keys1.log 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2 --log-file=$LOGDIR/keys2.log 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1 --initialization-file=$PFSHOME/keys1.conf --log-file=$LOGDIR/keys1.log 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2 --initialization-file=$PFSHOME/keys2.conf --log-file=$LOGDIR/keys2.log 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn1 --log-file=$LOGDIR/etn1.log 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &

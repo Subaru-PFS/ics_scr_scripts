@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <exception>
+#include <fstream>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -41,6 +42,7 @@ main(int argc, char** argv)
         const auto device = cl.get("--device", "keys1");
         const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
         const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
+        const auto initialization_file = cl.get("--initialization-file", ini->get<std::string>(device, "initialization_file"));
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
         ini.reset();
@@ -50,8 +52,14 @@ main(int argc, char** argv)
             try
             {
                 KEYS::SCPI scpi(address, port);
-                scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101:120)");
-                scpi.execute("ROUTE:SCAN (@101:120)");
+                {
+                    std::ifstream is(initialization_file);
+                    if (!is)
+                        throw std::ios_base::failure("Failed to open " + initialization_file);
+                    std::string l;
+                    while (std::getline(is, l))
+                        scpi.execute(l);
+                }
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
