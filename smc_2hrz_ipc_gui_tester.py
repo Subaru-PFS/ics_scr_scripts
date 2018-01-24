@@ -1,14 +1,6 @@
 from time import time
 from flexx import app, ui, event
 
-# Modifed version of flexx.ui.PlotWidget
-from plotwidget import PlotWidget
-
-import argparse
-import atexit
-import queue
-import sys
-
 from ipc_relay import relay
 from er_flow_status_widget import ERFlowStatusWidget
 from smc1_plot_widget import SMC1PlotWidget
@@ -107,7 +99,13 @@ class TemperatureControlSystem(ui.Widget):
 
 
 if __name__ == '__main__':
-    app.create_server(host='133.40.145.35', port=44444, new_loop=True)
+
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--server-address', metavar='<server_address>', default='localhost')
+    parser.add_argument('--server-port', metavar='<server_port>', type=int, default=44444)
+    args, _ = parser.parse_known_args()
+    app.create_server(host=args.server_address, port=args.server_port, new_loop=True)
     app.serve(TemperatureControlSystem)
     # m = app.launch(TemperatureControlSystem)  # for use during development
     app.start()

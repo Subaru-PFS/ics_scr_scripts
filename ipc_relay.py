@@ -24,7 +24,7 @@ class Relay(event.HasEvents):
         parser.add_argument('--etn1-device', metavar='<etn1_device>', default='etn1')
         parser.add_argument('--etn2-device', metavar='<etn2_device>', default='etn2')
         parser.add_argument('--tcs-device', metavar='<tcs_device>', default='tcs')
-        args = parser.parse_args()
+        args, _ = parser.parse_known_args()
 
         self.keys1_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keys1_device)
         self.keys2_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keys2_device)

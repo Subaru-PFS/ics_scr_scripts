@@ -35,25 +35,11 @@ start_sim() {
 stop_sim() {
 
     echo 1>&2 "Stopping simulators"
-    pkill -KILL -f "$PFSHOME/scr_simulator"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=4,12 --channels=47,48"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=3,11 --channels=45,46"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=2,10 --channels=43,44"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=1,9 --channels=41,42"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=8,16 --channels=55,56"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=7,15 --channels=53,54"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=6,14 --channels=51,52"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=5,13 --channels=49,50"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=4,12 --channels=47,48"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,11 --channels=45,46"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=2,10 --channels=43,44"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,9 --channels=41,42"
-    pkill -KILL -f "$PFSHOME/smc_hrz_simulator --configuration=$SIMINI --device=smc2"
-    pkill -KILL -f "$PFSHOME/smc_hrz_simulator --configuration=$SIMINI --device=smc1"
-    pkill -KILL -f "$PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn2"
-    pkill -KILL -f "$PFSHOME/etn_pdu_simulator --configuration=$SIMINI --device=etn1"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys2 --count=60"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator --configuration=$SIMINI --device=keys1 --count=60"
+    pkill -KILL -f "$PFSHOME/scr_simulator.*"
+    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator.*"
+    pkill -KILL -f "$PFSHOME/smc_hrz_simulator.*"
+    pkill -KILL -f "$PFSHOME/etn_pdu_simulator.*"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator.*"
 }
 
 start_srv() {
@@ -71,19 +57,16 @@ start_srv() {
 stop_srv() {
 
     echo 1>&2 "Stopping services"
-    pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server --configuration=$SIMINI --log-file=$LOGDIR/scr_tcs.log"
-    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc2 --log-file=$LOGDIR/smc2.log"
-    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server --configuration=$SIMINI --device=smc1 --log-file=$LOGDIR/smc1.log"
-    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn2 --log-file=$LOGDIR/etn2.log"
-    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server --configuration=$SIMINI --device=etn1 --log-file=$LOGDIR/etn1.log"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys2 --log-file=$LOGDIR/keys2.log"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server --configuration=$SIMINI --device=keys1 --log-file=$LOGDIR/keys1.log"
+    pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server.*"
+    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server.*"
+    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server.*"
+    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server.*"
 }
 
 start_gui() {
 
     echo 1>&2 "Starting GUIs"
-    PYTHONPATH=$PYTHONPATH:$HOME/src/flexx python3 $PFSHOME/smc_2hrz_ipc_gui_tester.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$HOME/src/flexx python3 $PFSHOME/smc_2hrz_ipc_gui_tester.py --server-address=`hostname -I` 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_tcs_gui.py 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc1 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc2 1>/dev/null 2>&1 &
@@ -100,18 +83,16 @@ start_gui() {
 stop_gui() {
 
     echo 1>&2 "Stopping GUIs"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_tcs_gui.py"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/er_flow_monitor_gui.py"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_control_gui.py"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_monitor_gui.py"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_control_gui.py"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_monitor_gui.py"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_plot_gui.py --smc-device=smc2 --window-title=Spectrograph Coolant Chiller"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_plot_gui.py --smc-device=smc1 --window-title=SCR Heat Exchanger Coolant Chiller"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui.py --smc-device=smc2"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui.py --smc-device=smc1"
-    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_tcs_gui.py"
-    pkill -KILL -f "python3 $PFSHOME/smc_2hrz_ipc_gui_tester.py"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_tcs_gui\.py.*"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/er_flow_monitor_gui\.py.*"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_control_gui\.py.*"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_monitor_gui\.py.*"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_control_gui\.py.*"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_monitor_gui\.py.*"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_plot_gui\.py.*"
+    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui\.py.*"
+    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_tcs_gui\.py.*"
+    pkill -KILL -f "python3 $PFSHOME/smc_2hrz_ipc_gui_tester\.py.*"
 }
 
 case "$1" in

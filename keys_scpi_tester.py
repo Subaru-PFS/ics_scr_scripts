@@ -42,13 +42,18 @@ class Socket:
         return line
 
 
-s = Socket()
-host = '133.40.146.231'
-port = 5025
-s.connect((host, port))
-s.sendall('CONFIGURE:TEMPERATURE TCOUPLE,J,(@101)\n')
-s.sendall('ROUTE:SCAN (@101)\n')
-s.sendall('TRIGGER:COUNT 1\n')
-s.sendall('READ?\n')
-print s.readline()
-s.close()
+if __name__ == '__main__':
+
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--host', metavar='<host>', default='localhost')
+    parser.add_argument('--port', metavar='<port>', type=int, default=5025)
+    args = parser.parse_args()
+    s = Socket()
+    s.connect((args.host, args.port))
+    s.sendall('CONFIGURE:TEMPERATURE TCOUPLE,J,(@101)\n')
+    s.sendall('ROUTE:SCAN (@101)\n')
+    s.sendall('TRIGGER:COUNT 1\n')
+    s.sendall('READ?\n')
+    print s.readline()
+    s.close()

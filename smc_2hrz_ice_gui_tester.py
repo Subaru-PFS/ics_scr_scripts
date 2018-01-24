@@ -28,7 +28,7 @@ class Relay(event.HasEvents):
         # parser.add_argument('--keys2-port', metavar='<keys2_port>', type=int, default=55512)
         parser.add_argument('--smc1-port', metavar='<smc1_port>', type=int, default=55513)
         parser.add_argument('--smc2-port', metavar='<smc2_port>', type=int, default=55514)
-        args = parser.parse_args()
+        args, _ = parser.parse_known_args()
 
         self.communicator = Ice.initialize(sys.argv)
         atexit.register(self._exit_handler)
@@ -649,7 +649,12 @@ class TemperatureControlSystem(ui.Widget):
 
 
 if __name__ == '__main__':
-    app.create_server(host='133.40.145.35', port=44444, new_loop=True)
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--server-address', metavar='<server_address>', default='localhost')
+    parser.add_argument('--server-port', metavar='<server_port>', type=int, default=44444)
+    args, _ = parser.parse_known_args()
+    app.create_server(host=args.server_address, port=args.server_port, new_loop=True)
     app.serve(TemperatureControlSystem)
     # m = app.launch(TemperatureControlSystem)  # for use during development
     app.start()
