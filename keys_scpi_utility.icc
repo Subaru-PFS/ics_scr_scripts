@@ -1,0 +1,66 @@
+#ifndef KEYS_SCPI_UTILITY_ICC_
+#define KEYS_SCPI_UTILITY_ICC_
+
+#include <fstream>
+#include <string>
+#include <vector>
+#include <cstddef>
+#include "boost/tokenizer.hpp"
+#include "keys_exception.hh"
+#include "keys_scpi_utility.hh"
+
+namespace KEYS
+{
+
+namespace
+{
+
+inline std::vector<std::size_t>
+unstringify_scan_list(const std::string& s)
+{
+    // accept either definite length block format, e.g., "#210(@101,102)",
+    // or indefinite length block format, e.g., "(@101,102)"
+    auto pos = s.find('(');
+    if (pos == std::string::npos)
+        throw Exception("Not a scan list");
+    if (s[++pos] != '@')
+        throw Exception("Not a scan list");
+    const auto count = s.find(')', ++pos);
+    if (count == std::string::npos)
+        throw Exception("Not a scan list");
+    const auto tokens = s.substr(pos, count);
+    boost::tokenizer<boost::escaped_list_separator<char> > tokenizer(tokens);
+    std::vector<std::size_t> scan_list;
+    for (const auto& token: tokenizer)
+        scan_list.push_back(std::stoull(token));
+    return scan_list;
+}
+
+}       // namespace
+
+inline void
+initialize_from_file(SCPI& scpi, const std::string& file)
+{
+    std::ifstream is(file);
+    if (!is)
+        throw Exception("Can't open " + file);
+    std::string command;
+    while (std::getline(is, command))
+        scpi.execute(command);
+}
+
+inline std::vector<std::size_t>
+get_scan_list(SCPI& scpi)
+{
+    return unstringify_scan_list(scpi.query<std::string>("ROUTE:SCAN?"));
+}
+
+inline std::size_t
+get_scan_size(SCPI& scpi)
+{
+    return scpi.query<std::size_t>("ROUTE:SCAN:SIZE?");
+}
+
+}       // namespace KEYS
+
+#endif  // !KEYS_SCPI_UTILITY_ICC_

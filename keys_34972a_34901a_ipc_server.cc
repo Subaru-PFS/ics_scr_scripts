@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <exception>
-#include <fstream>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -17,6 +16,7 @@
 #include "logger.hh"
 #include "keys_exception.hh"
 #include "keys_scpi.hh"
+#include "keys_scpi_utility.hh"
 
 inline std::ostream&
 operator<<(std::ostream& os, const KEYS::DAQData& data)
@@ -52,14 +52,7 @@ main(int argc, char** argv)
             try
             {
                 KEYS::SCPI scpi(address, port);
-                {
-                    std::ifstream is(initialization_file);
-                    if (!is)
-                        throw std::ios_base::failure("Failed to open " + initialization_file);
-                    std::string l;
-                    while (std::getline(is, l))
-                        scpi.execute(l);
-                }
+                KEYS::initialize_from_file(scpi, initialization_file);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
