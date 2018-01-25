@@ -229,7 +229,7 @@ main(int argc, char** argv)
     {
         // System configuration
         std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--configuration", "system.ini")));
+            new IniParser(cl.get("--config-file", "system.ini")));
         const auto device = cl.get("--device", "smc1");
         const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
         const auto slave = cl.get("--slave", ini->get<std::uint8_t>(device, "slave"));

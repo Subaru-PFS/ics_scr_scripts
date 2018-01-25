@@ -23,7 +23,7 @@ main(int argc, char** argv)
     {
         // System configuration
         std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--configuration", "system.ini")));
+            new IniParser(cl.get("--config-file", "system.ini")));
         const auto smc_device = cl.get("--smc-device", "smc1");
         const auto smc_address = cl.get("--smc-address", ini->get<std::string>(smc_device, "address"));
         const auto smc_port = cl.get("--smc-port", ini->get<std::string>(smc_device, "port"));

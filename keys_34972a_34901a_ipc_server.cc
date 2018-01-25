@@ -37,12 +37,12 @@ main(int argc, char** argv)
     {
         // System configuration
         std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--configuration", "system.ini")));
+            new IniParser(cl.get("--config-file", "system.ini")));
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "keys1");
         const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
         const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
-        const auto initialization_file = cl.get("--initialization-file", ini->get<std::string>(device, "initialization_file"));
+        const auto command_file = cl.get("--command-file", ini->get<std::string>(device, "command_file"));
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
         ini.reset();
@@ -52,7 +52,7 @@ main(int argc, char** argv)
             try
             {
                 KEYS::SCPI scpi(address, port);
-                KEYS::initialize_from_file(scpi, initialization_file);
+                KEYS::initialize_from_file(scpi, command_file);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;

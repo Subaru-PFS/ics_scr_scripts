@@ -20,7 +20,7 @@ main(int argc, char** argv)
     const CommandLine cl(argc, argv);
     // System configuration
     std::unique_ptr<IniParser> ini(
-        new IniParser(cl.get("--configuration", "system.ini")));
+        new IniParser(cl.get("--config-file", "system.ini")));
     const auto device = cl.get("--device", "smc1");
     const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
     const auto port = cl.get("--port", ini->get<std::string>(device, "port"));

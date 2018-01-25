@@ -77,7 +77,7 @@ main(int argc, char** argv)
     {
         // System configuration
         std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--configuration", "system.ini")));
+            new IniParser(cl.get("--config-file", "system.ini")));
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "smc1");
         const auto address = cl.get("--address", ini->get<std::string>(device, "address"));

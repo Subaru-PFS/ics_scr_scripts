@@ -18,7 +18,7 @@ main(int argc, char** argv)
     {
         // System configuration
         std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--configuration", "system.ini")));
+            new IniParser(cl.get("--config-file", "system.ini")));
         const std::time_t period = std::max(
             static_cast<std::time_t>(1), cl.get<std::time_t>("--period", 5));
         const auto device = cl.get("--device", "smc1");

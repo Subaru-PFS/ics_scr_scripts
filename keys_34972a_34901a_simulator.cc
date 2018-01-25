@@ -54,7 +54,7 @@ main(int argc, char** argv)
     {
         // System configuration
         std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--configuration", "system.ini")));
+            new IniParser(cl.get("--config-file", "system.ini")));
         const auto device = cl.get("--device", "keys1");
         const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
         const auto count = cl.get<std::size_t>("--count", 20);
