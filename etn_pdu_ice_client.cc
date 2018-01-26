@@ -15,7 +15,7 @@ main(int argc, char** argv)
     try
     {
         const auto host = cl.get("--host", "localhost");
-        const auto port = cl.get("--port", "55515");
+        const auto port = cl.get("--port", "55516");
         Ice::CommunicatorHolder communicator(argc, argv);
         auto base = communicator->stringToProxy(("PDU16:default -h " + host + " -p " + port).c_str());
         auto proxy = Ice::uncheckedCast<ETN::PDU16IcePrx>(base);

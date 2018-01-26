@@ -16,7 +16,7 @@ main(int argc, char** argv)
     {
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto host = cl.get("--host", "localhost");
-        const auto port = cl.get("--port", "55513");
+        const auto port = cl.get("--port", "55514");
         Ice::CommunicatorHolder communicator(argc, argv);
         auto base = communicator->stringToProxy(("HRZThermoChiller:default -h " + host + " -p " + port).c_str());
 #if 0

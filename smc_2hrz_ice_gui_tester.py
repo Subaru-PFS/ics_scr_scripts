@@ -26,8 +26,8 @@ class Relay(event.HasEvents):
         parser.add_argument('--host', metavar='<host>', default='localhost')
         parser.add_argument('--keys1-port', metavar='<keys1_port>', type=int, default=55511)
         # parser.add_argument('--keys2-port', metavar='<keys2_port>', type=int, default=55512)
-        parser.add_argument('--smc1-port', metavar='<smc1_port>', type=int, default=55513)
-        parser.add_argument('--smc2-port', metavar='<smc2_port>', type=int, default=55514)
+        parser.add_argument('--smc1-port', metavar='<smc1_port>', type=int, default=55514)
+        parser.add_argument('--smc2-port', metavar='<smc2_port>', type=int, default=55515)
         args, _ = parser.parse_known_args()
 
         self.communicator = Ice.initialize(sys.argv)

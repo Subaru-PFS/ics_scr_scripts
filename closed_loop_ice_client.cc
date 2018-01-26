@@ -24,7 +24,7 @@ main(int argc, char** argv)
     {
         const auto host = cl.get("--host", "localhost");
         const auto keys_port = cl.get("--keys-port", "55511");
-        const auto smc_port = cl.get("--smc-port", "55513");
+        const auto smc_port = cl.get("--smc-port", "55514");
         Ice::CommunicatorHolder communicator(argc, argv);
         auto keys_proxy = Ice::uncheckedCast<KEYS::SCPIIcePrx>(
             communicator->stringToProxy(("SCPI:default -h " + host + " -p " + keys_port).c_str())

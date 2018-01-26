@@ -22,8 +22,8 @@ class Relay(event.HasEvents):
 
         parser = argparse.ArgumentParser()
         parser.add_argument('--host', metavar='<host>', default='localhost')
-        parser.add_argument('--smc1-port', metavar='<smc1_port>', type=int, default=55503)
-        parser.add_argument('--smc2-port', metavar='<smc2_port>', type=int, default=55504)
+        parser.add_argument('--smc1-port', metavar='<smc1_port>', type=int, default=55504)
+        parser.add_argument('--smc2-port', metavar='<smc2_port>', type=int, default=55505)
         args, _ = parser.parse_known_args()
 
         atexit.register(self._exit_handler)

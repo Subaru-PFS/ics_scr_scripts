@@ -19,7 +19,7 @@ main(int argc, char** argv)
     {
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto host = cl.get<std::string>("--host", "localhost");
-        const auto port = cl.get<std::uint16_t>("--port", 55503);
+        const auto port = cl.get<std::uint16_t>("--port", 55504);
         rpc::client rpc(host, port);
         try
         {
