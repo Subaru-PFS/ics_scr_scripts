@@ -2,7 +2,10 @@
 #define KEYS_SCPI_UTILITY_ICC_
 
 #include <fstream>
+#include <set>
+#include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 #include <cstddef>
 #include "boost/tokenizer.hpp"
@@ -12,9 +15,6 @@
 namespace KEYS
 {
 
-namespace
-{
-
 inline std::vector<std::size_t>
 unstringify_scan_list(const std::string& s)
 {
@@ -22,21 +22,41 @@ unstringify_scan_list(const std::string& s)
     // or indefinite length block format, e.g., "(@101,102)"
     auto pos = s.find('(');
     if (pos == std::string::npos)
-        throw Exception("Not a scan list");
+        throw Exception("'(' missing");
     if (s[++pos] != '@')
-        throw Exception("Not a scan list");
+        throw Exception("'@' missing");
     const auto count = s.find(')', ++pos);
     if (count == std::string::npos)
-        throw Exception("Not a scan list");
+        throw Exception("')' missing");
     const auto tokens = s.substr(pos, count);
     boost::tokenizer<boost::escaped_list_separator<char> > tokenizer(tokens);
-    std::vector<std::size_t> scan_list;
+    std::set<std::size_t> set;
     for (const auto& token: tokenizer)
-        scan_list.push_back(std::stoull(token));
-    return scan_list;
+        try
+        {
+            pos = token.find(':');
+            if (pos != std::string::npos)
+            {
+                auto first = std::stoull(token.substr(0, pos));
+                auto last = std::stoull(token.substr(++pos));
+                if (first > last)
+                    std::swap(first, last);
+                while (first <= last)
+                    set.insert(first++);
+            }
+            else
+                set.insert(std::stoull(token));
+        }
+        catch (const std::invalid_argument& e)
+        {
+            throw Exception(e.what());
+        }
+        catch (const std::out_of_range& e)
+        {
+            throw Exception(e.what());
+        }
+    return std::vector<std::size_t>(set.cbegin(), set.cend());
 }
-
-}       // namespace
 
 inline void
 initialize_from_file(SCPI& scpi, const std::string& file)
