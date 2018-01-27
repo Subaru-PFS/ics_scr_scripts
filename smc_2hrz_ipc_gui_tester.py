@@ -24,7 +24,7 @@ class TemperatureControlSystem(ui.Widget):
 
     def init(self):
 
-        self.style = 'width: 1700px; height: 1400px;'
+        self.style = 'width: 1700px; height: 1700px;'
 
         with ui.VBox():
             ui.Label(text='<h3>Prototype PFS Temperature Control System</h3>')
@@ -34,9 +34,8 @@ class TemperatureControlSystem(ui.Widget):
                     self.process_plot = ProcessPlotWidget()
                     self.process_control = ProcessControlWidget()
                     self.process_status = ProcessStatusWidget()
+                    ERFlowStatusWidget()
                     ui.Widget(flex=1)
-                    SMC1FlowControlWidget()
-                    SMC2FlowControlWidget()
                 with ui.VBox():
                     self.smc1_plot = SMC1PlotWidget()
                     self.smc1_control = SMC1ControlWidget()
@@ -44,8 +43,8 @@ class TemperatureControlSystem(ui.Widget):
                         self.smc1_status = SMC1StatusWidget()
                         self.smc1_alarm = SMC1AlarmWidget()
                     SMC1FlowStatusWidget()
+                    SMC1FlowControlWidget()
                     ui.Widget(flex=1)
-                    ERFlowStatusWidget()
                 with ui.VBox():
                     self.smc2_plot = SMC2PlotWidget()
                     self.smc2_control = SMC2ControlWidget()
@@ -53,6 +52,7 @@ class TemperatureControlSystem(ui.Widget):
                         self.smc2_status = SMC2StatusWidget()
                         self.smc2_alarm = SMC2AlarmWidget()
                     SMC2FlowStatusWidget()
+                    SMC2FlowControlWidget()
 
     @relay.connect('system_info')  # note that we connect to relay
     def _push_info(self, *events):

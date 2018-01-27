@@ -29,6 +29,16 @@ class Widget(QtWidgets.QWidget):
         data = status['keys']
         self.ui.lineEdit_1_1.setText('%.0f' % data.readings[28])
         self.ui.lineEdit_1_2.setText('%.2f' % data.readings[29])
+        self.ui.lineEdit_2_1.setText('%.0f' % data.readings[30])
+        self.ui.lineEdit_2_2.setText('%.2f' % data.readings[31])
+        self.ui.lineEdit_3_1.setText('%.0f' % data.readings[32])
+        self.ui.lineEdit_3_2.setText('%.2f' % data.readings[33])
+        self.ui.lineEdit_4_1.setText('%.0f' % data.readings[34])
+        self.ui.lineEdit_4_2.setText('%.2f' % data.readings[35])
+        self.ui.lineEdit_5_1.setText('%.0f' % data.readings[36])
+        self.ui.lineEdit_5_2.setText('%.2f' % data.readings[37])
+        self.ui.lineEdit_6_1.setText('%.0f' % data.readings[38])
+        self.ui.lineEdit_6_2.setText('%.2f' % data.readings[39])
 
 
 if __name__ == '__main__':

@@ -86,6 +86,7 @@ main(int argc, char** argv)
                 keys3.ref_data().readings[1] = tc1;
                 keys3.ref_data().readings[2] = tc1;
                 keys3.ref_data().readings[3] = tc1;
+                keys2.ref_data().readings[2] = pv1;
                 keys2.ref_data().readings[4] = pv1;
                 keys2.ref_data().readings[6] = pv1;
                 keys2.ref_data().readings[8] = pv1;
@@ -101,6 +102,7 @@ main(int argc, char** argv)
                 keys3.ref_data().readings[1] = tc1;
                 keys3.ref_data().readings[2] = tc1;
                 keys3.ref_data().readings[3] = tc1;
+                keys2.ref_data().readings[2] = pv1;
                 keys2.ref_data().readings[4] = pv1;
                 keys2.ref_data().readings[6] = pv1;
                 keys2.ref_data().readings[8] = pv1;

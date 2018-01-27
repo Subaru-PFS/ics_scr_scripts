@@ -35,6 +35,10 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
                 ui.Label(text='Flow Rate (&#8467;/m)', style='width: 195px;')
                 ui.Label(text='Temperature (&#8451;)', style='width: 195px;')
             with ui.HBox():
+                ui.Label(text='Manifold Intake', flex=1)
+                self.manifold_intake_flow_rate = ui.LineEdit(text='', disabled=True)
+                self.manifold_intake_temperature = ui.LineEdit(text='', disabled=True)
+            with ui.HBox():
                 ui.Label(text='Manifold Return 1', flex=1)
                 self.manifold_return_1_flow_rate = ui.LineEdit(text='', disabled=True)
                 self.manifold_return_1_temperature = ui.LineEdit(text='', disabled=True)
@@ -75,8 +79,8 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
             self.chiller_intake_flow_rate.text = '%f' % event.keys1[4]
             self.chiller_intake_temperature.text = '%f' % event.keys1[5].toFixed(2)
             self.manifold_intake_pressure.text = '%f' % event.keys2[0]
-            #self.manifold_intake_flow_rate.text = '%f' % event.keys2[1]
-            #self.manifold_intake_temperature.text = '%f' % event.keys2[2]
+            self.manifold_intake_flow_rate.text = '%f' % event.keys2[1]
+            self.manifold_intake_temperature.text = '%f' % event.keys2[2].toFixed(2)
             self.manifold_return_1_flow_rate.text = '%f' % event.keys2[3]
             self.manifold_return_1_temperature.text = '%f' % event.keys2[4].toFixed(2)
             self.manifold_return_2_flow_rate.text = '%f' % event.keys2[5]
