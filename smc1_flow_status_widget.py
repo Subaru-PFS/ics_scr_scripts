@@ -35,21 +35,21 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
                 ui.Label(text='Flow Rate (&#8467;/m)', style='width: 195px;')
                 ui.Label(text='Temperature (&#8451;)', style='width: 195px;')
             with ui.HBox():
-                ui.Label(text='Manifold Supply 1', flex=1)
-                self.manifold_supply_1_flow_rate = ui.LineEdit(text='', disabled=True)
-                self.manifold_supply_1_temperature = ui.LineEdit(text='', disabled=True)
+                ui.Label(text='Manifold Return 1', flex=1)
+                self.manifold_return_1_flow_rate = ui.LineEdit(text='', disabled=True)
+                self.manifold_return_1_temperature = ui.LineEdit(text='', disabled=True)
             with ui.HBox():
-                ui.Label(text='Manifold Supply 2', flex=1)
-                self.manifold_supply_2_flow_rate = ui.LineEdit(text='', disabled=True)
-                self.manifold_supply_2_temperature = ui.LineEdit(text='', disabled=True)
+                ui.Label(text='Manifold Return 2', flex=1)
+                self.manifold_return_2_flow_rate = ui.LineEdit(text='', disabled=True)
+                self.manifold_return_2_temperature = ui.LineEdit(text='', disabled=True)
             with ui.HBox():
-                ui.Label(text='Manifold Supply 3', flex=1)
-                self.manifold_supply_3_flow_rate = ui.LineEdit(text='', disabled=True)
-                self.manifold_supply_3_temperature = ui.LineEdit(text='', disabled=True)
+                ui.Label(text='Manifold Return 3', flex=1)
+                self.manifold_return_3_flow_rate = ui.LineEdit(text='', disabled=True)
+                self.manifold_return_3_temperature = ui.LineEdit(text='', disabled=True)
             with ui.HBox():
-                ui.Label(text='Manifold Supply 4', flex=1)
-                self.manifold_supply_4_flow_rate = ui.LineEdit(text='', disabled=True)
-                self.manifold_supply_4_temperature = ui.LineEdit(text='', disabled=True)
+                ui.Label(text='Manifold Return 4', flex=1)
+                self.manifold_return_4_flow_rate = ui.LineEdit(text='', disabled=True)
+                self.manifold_return_4_temperature = ui.LineEdit(text='', disabled=True)
 
     @relay.connect('keys_info')  # note that we connect to relay
     def _push_info(self, *events):
@@ -77,13 +77,13 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
             self.manifold_intake_pressure.text = '%f' % event.keys2[0]
             #self.manifold_intake_flow_rate.text = '%f' % event.keys2[1]
             #self.manifold_intake_temperature.text = '%f' % event.keys2[2]
-            self.manifold_supply_1_flow_rate.text = '%f' % event.keys2[3]
-            self.manifold_supply_1_temperature.text = '%f' % event.keys2[4].toFixed(2)
-            self.manifold_supply_2_flow_rate.text = '%f' % event.keys2[5]
-            self.manifold_supply_2_temperature.text = '%f' % event.keys2[6].toFixed(2)
-            self.manifold_supply_3_flow_rate.text = '%f' % event.keys2[7]
-            self.manifold_supply_3_temperature.text = '%f' % event.keys2[8].toFixed(2)
-            self.manifold_supply_4_flow_rate.text = '%f' % event.keys2[9]
-            self.manifold_supply_4_temperature.text = '%f' % event.keys2[10].toFixed(2)
+            self.manifold_return_1_flow_rate.text = '%f' % event.keys2[3]
+            self.manifold_return_1_temperature.text = '%f' % event.keys2[4].toFixed(2)
+            self.manifold_return_2_flow_rate.text = '%f' % event.keys2[5]
+            self.manifold_return_2_temperature.text = '%f' % event.keys2[6].toFixed(2)
+            self.manifold_return_3_flow_rate.text = '%f' % event.keys2[7]
+            self.manifold_return_3_temperature.text = '%f' % event.keys2[8].toFixed(2)
+            self.manifold_return_4_flow_rate.text = '%f' % event.keys2[9]
+            self.manifold_return_4_temperature.text = '%f' % event.keys2[10].toFixed(2)
 
             self._nevents += 1
