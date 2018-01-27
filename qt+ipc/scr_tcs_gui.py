@@ -40,7 +40,7 @@ class Widget(QtWidgets.QWidget):
         self.ui.lineEdit_sampling_interval.returnPressed.connect(self.sampling_interval_text_changed)
 
         self.tcs_relay.status.connect(self.update_status_1)
-        self.keys_relay.status.connect(self.update_status_2)
+        self.keys_relay.status.connect(self.update_status_3)
 
     def run_button_clicked(self):
 
@@ -186,7 +186,7 @@ class Widget(QtWidgets.QWidget):
 
         self.nsignals += 1
             
-    def update_status_2(self, status):
+    def update_status_3(self, status):
 
         data = status['keys']
         self.ui.lineEdit_thermocouple_1.setText('%.2f' % data.readings[0])
@@ -199,7 +199,7 @@ if __name__ == '__main__':
 
     parser = ArgumentParser()
     parser.add_argument('--tcs-device', metavar='<tcs_device>', default='tcs')
-    parser.add_argument('--keys-device', metavar='<keys_device>', default='keys2')
+    parser.add_argument('--keys-device', metavar='<keys_device>', default='keys3')
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)

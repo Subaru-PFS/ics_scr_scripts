@@ -16,7 +16,7 @@ from scr_sps_tcs_window import Ui_MainWindow
 
 class MainWindow(QtWidgets.QMainWindow):
 
-    def __init__(self, etn1_device, etn2_device, keys1_device, keys2_device, smc1_device, smc2_device, tcs_device):
+    def __init__(self, etn1_device, etn2_device, keys1_device, keys2_device, keys3_device, smc1_device, smc2_device, tcs_device):
 
         super().__init__()
         self.ui = Ui_MainWindow()
@@ -30,7 +30,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.sps_smc = smc_hrz_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Coolant Chiller')
         self.scr_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc1_device, window_title='SCR Heat Exchanger Coolant Chiller')
         self.sps_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Coolant Chiller')
-        self.scr_tcs = scr_tcs_gui.Widget(tcs_device=tcs_device, keys_device=keys2_device)
+        self.scr_tcs = scr_tcs_gui.Widget(tcs_device=tcs_device, keys_device=keys3_device)
         self.ui.mdiArea.addSubWindow(self.scr_tcs)
         self.ui.mdiArea.addSubWindow(self.scr_smc)
         self.ui.mdiArea.addSubWindow(self.scr_smc_plot)
@@ -51,6 +51,7 @@ if __name__ == '__main__':
     parser.add_argument('--etn2-device', metavar='<etn2_device>', default='etn2')
     parser.add_argument('--keys1-device', metavar='<keys1_device>', default='keys1')
     parser.add_argument('--keys2-device', metavar='<keys2_device>', default='keys2')
+    parser.add_argument('--keys3-device', metavar='<keys3_device>', default='keys3')
     parser.add_argument('--smc1-device', metavar='<smc1_device>', default='smc1')
     parser.add_argument('--smc2-device', metavar='<smc2_device>', default='smc2')
     parser.add_argument('--tcs-device', metavar='<tcs_device>', default='tcs')
@@ -62,6 +63,7 @@ if __name__ == '__main__':
         etn2_device=args.etn2_device,
         keys1_device=args.keys1_device,
         keys2_device=args.keys2_device,
+        keys3_device=args.keys3_device,
         smc1_device=args.smc1_device,
         smc2_device=args.smc2_device,
         tcs_device=args.tcs_device

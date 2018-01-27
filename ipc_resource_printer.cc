@@ -27,6 +27,15 @@ main(int argc, char** argv)
             std::cerr << ' ' << reading;
         std::cerr << std::endl;
     }
+    if (cl.find("--keys3") != -1)
+    {
+        KEYS::DAQIPC keys3("keys3");
+        std::cerr << "timestamp = " << keys3.ref_data().timestamp << std::endl
+                  << "readings =";
+        for (const auto& reading: keys3.ref_data().readings)
+            std::cerr << ' ' << reading;
+        std::cerr << std::endl;
+    }
     if (cl.find("--sim-keys1") != -1)
     {
         KEYS::DAQIPC keys1("sim_keys1");
@@ -42,6 +51,15 @@ main(int argc, char** argv)
         std::cerr << "timestamp = " << keys2.ref_data().timestamp << std::endl
                   << "readings =";
         for (const auto& reading: keys2.ref_data().readings)
+            std::cerr << ' ' << reading;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--sim-keys3") != -1)
+    {
+        KEYS::DAQIPC keys3("sim_keys3");
+        std::cerr << "timestamp = " << keys3.ref_data().timestamp << std::endl
+                  << "readings =";
+        for (const auto& reading: keys3.ref_data().readings)
             std::cerr << ' ' << reading;
         std::cerr << std::endl;
     }

@@ -8,8 +8,10 @@ main()
 {
     KEYS::DAQIPC keys1("keys1");
     KEYS::DAQIPC keys2("keys2");
+    KEYS::DAQIPC keys3("keys3");
     KEYS::DAQIPC sim_keys1("sim_keys1");
     KEYS::DAQIPC sim_keys2("sim_keys2");
+    KEYS::DAQIPC sim_keys3("sim_keys3");
     ETN::PDUIPC etn1("etn1");
     ETN::PDUIPC etn2("etn2");
     ETN::PDUIPC sim_etn1("sim_etn1");

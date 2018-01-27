@@ -23,7 +23,7 @@ main(int argc, char** argv)
     const CommandLine cl(argc, argv);
     try
     {
-        const auto keys_device = cl.get("--keys-device", "keys2");
+        const auto keys_device = cl.get("--keys-device", "keys3");
         const auto smc_device = cl.get("--smc-device", "smc1");
         auto logger = Logger::get_logger("scr_tcs", cl.get("--log-file", "scr_tcs.log"));
         KEYS::DAQIPC keys(keys_device);
@@ -41,7 +41,6 @@ main(int argc, char** argv)
         auto control_hysteresis = cl.get("--control-hysteresis", 0.0);
         auto sampling_interval = cl.get<std::time_t>("--period", 5);
         auto system_state = SCR::TCSStateId::OPEN_LOOP;
-        const auto ipc_timeout = cl.get("--ipc-timeout", 2 * sampling_interval);
         boost::circular_buffer<std::int16_t> control_ivalue(2);
         tcs.ref_data().setpoint_value = pidc.setpoint_value();
         tcs.ref_data().offset_value = pidc.offset_value();

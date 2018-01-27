@@ -19,6 +19,7 @@ class Relay(event.HasEvents):
         parser = argparse.ArgumentParser()
         parser.add_argument('--keys1-device', metavar='<keys1_device>', default='keys1')
         parser.add_argument('--keys2-device', metavar='<keys2_device>', default='keys2')
+        parser.add_argument('--keys3-device', metavar='<keys3_device>', default='keys3')
         parser.add_argument('--smc1-device', metavar='<smc1_device>', default='smc1')
         parser.add_argument('--smc2-device', metavar='<smc2_device>', default='smc2')
         parser.add_argument('--etn1-device', metavar='<etn1_device>', default='etn1')
@@ -28,6 +29,7 @@ class Relay(event.HasEvents):
 
         self.keys1_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keys1_device)
         self.keys2_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keys2_device)
+        self.keys3_proxy = keys_34972a_34901a_ipc.DAQIPC(args.keys3_device)
         self.smc1_proxy = smc_hrz_ipc.HRZIPC(args.smc1_device)
         self.smc2_proxy = smc_hrz_ipc.HRZIPC(args.smc2_device)
         self.etn1_proxy = etn_pdu_ipc.PDUIPC(args.etn1_device)
@@ -145,7 +147,6 @@ class Relay(event.HasEvents):
             keys1=self.keys1_proxy.copy_data().readings,
         )
 
-
     @event.emitter
     def keys2_info(self):
 
@@ -154,11 +155,19 @@ class Relay(event.HasEvents):
         )
 
     @event.emitter
+    def keys3_info(self):
+
+        return dict(
+            keys3=self.keys3_proxy.copy_data().readings,
+        )
+
+    @event.emitter
     def keys_info(self):
 
         return dict(
             keys1=self.keys1_proxy.copy_data().readings,
             keys2=self.keys2_proxy.copy_data().readings,
+            keys3=self.keys3_proxy.copy_data().readings,
         )
         
     @event.emitter
@@ -219,6 +228,11 @@ class Relay(event.HasEvents):
             self.keys2_info()
         except Exception as e:
             print('Relay.refresh: keys2_info: %s' % e)
+
+        try:
+            self.keys3_info()
+        except Exception as e:
+            print('Relay.refresh: keys3_info: %s' % e)
 
         try:
             self.keys_info()

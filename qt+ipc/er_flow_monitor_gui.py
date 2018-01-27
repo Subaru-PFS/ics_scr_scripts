@@ -27,8 +27,8 @@ class Widget(QtWidgets.QWidget):
     def update_status(self, status):
 
         data = status['keys']
-        self.ui.lineEdit_1_1.setText('%.0f' % data.readings[30])
-        self.ui.lineEdit_1_2.setText('%.2f' % data.readings[31])
+        self.ui.lineEdit_1_1.setText('%.0f' % data.readings[28])
+        self.ui.lineEdit_1_2.setText('%.2f' % data.readings[29])
 
 
 if __name__ == '__main__':

@@ -38,7 +38,7 @@ class ERFlowStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.manifold_intake_flow_rate.text = '%f' % event.keys2[30]
-            self.manifold_intake_temperature.text = '%f' % event.keys2[31].toFixed(2)
+            self.manifold_intake_flow_rate.text = '%f' % event.keys2[28]
+            self.manifold_intake_temperature.text = '%f' % event.keys2[29].toFixed(2)
 
             self._nevents += 1

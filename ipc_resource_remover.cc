@@ -7,8 +7,10 @@ main()
     boost::interprocess::shared_memory_object::remove("PFS_IPC");
     boost::interprocess::message_queue::remove("keys1");
     boost::interprocess::message_queue::remove("keys2");
+    boost::interprocess::message_queue::remove("keys3");
     boost::interprocess::message_queue::remove("sim_keys1");
     boost::interprocess::message_queue::remove("sim_keys2");
+    boost::interprocess::message_queue::remove("sim_keys3");
     boost::interprocess::message_queue::remove("etn1");
     boost::interprocess::message_queue::remove("etn2");
     boost::interprocess::message_queue::remove("sim_etn1");
