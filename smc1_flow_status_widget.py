@@ -19,6 +19,10 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
                 self.cooler_intake_flow_rate = ui.LineEdit(text='', disabled=True)
                 self.cooler_intake_temperature = ui.LineEdit(text='', disabled=True)
             with ui.HBox():
+                ui.Label(text='Cooler Discharge', flex=1)
+                ui.Widget(style='width: 195px;')
+                self.cooler_discharge_temperature = ui.LineEdit(text='', disabled=True)
+            with ui.HBox():
                 ui.Label(text='Chiller Intake', flex=1)
                 self.chiller_intake_flow_rate = ui.LineEdit(text='', disabled=True)
                 self.chiller_intake_temperature = ui.LineEdit(text='', disabled=True)
@@ -76,8 +80,9 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
 
             self.cooler_intake_flow_rate.text = '%f' % event.keys1[0]
             self.cooler_intake_temperature.text = '%f' % event.keys1[1].toFixed(2)
-            self.chiller_intake_flow_rate.text = '%f' % event.keys1[4]
-            self.chiller_intake_temperature.text = '%f' % event.keys1[5].toFixed(2)
+            self.cooler_discharge_temperature.text = '%f' % event.keys1[2].toFixed(2)
+            self.chiller_intake_flow_rate.text = '%f' % event.keys1[3]
+            self.chiller_intake_temperature.text = '%f' % event.keys1[4].toFixed(2)
             self.manifold_intake_pressure.text = '%f' % event.keys2[0]
             self.manifold_intake_flow_rate.text = '%f' % event.keys2[1]
             self.manifold_intake_temperature.text = '%f' % event.keys2[2].toFixed(2)

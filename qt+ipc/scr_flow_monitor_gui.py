@@ -32,23 +32,24 @@ class Widget(QtWidgets.QWidget):
         data = status['keys']
         self.ui.lineEdit_1_1.setText('%.0f' % data.readings[0])
         self.ui.lineEdit_1_2.setText('%.2f' % data.readings[1])
-        self.ui.lineEdit_2_1.setText('%.0f' % data.readings[4])
-        self.ui.lineEdit_2_2.setText('%.2f' % data.readings[5])
+        self.ui.lineEdit_2_2.setText('%.2f' % data.readings[2])
+        self.ui.lineEdit_3_1.setText('%.0f' % data.readings[3])
+        self.ui.lineEdit_3_2.setText('%.2f' % data.readings[4])
 
     def update_status_2(self, status):
 
         data = status['keys']
-        self.ui.lineEdit_4_1.setText('%.0f' % data.readings[0])
-        self.ui.lineEdit_6_1.setText('%.0f' % data.readings[1])
-        self.ui.lineEdit_6_2.setText('%.2f' % data.readings[2])
-        self.ui.lineEdit_7_1.setText('%.0f' % data.readings[3])
-        self.ui.lineEdit_7_2.setText('%.2f' % data.readings[4])
-        self.ui.lineEdit_8_1.setText('%.0f' % data.readings[5])
-        self.ui.lineEdit_8_2.setText('%.2f' % data.readings[6])
-        self.ui.lineEdit_9_1.setText('%.0f' % data.readings[7])
-        self.ui.lineEdit_9_2.setText('%.2f' % data.readings[8])
-        self.ui.lineEdit_10_1.setText('%.0f' % data.readings[9])
-        self.ui.lineEdit_10_2.setText('%.2f' % data.readings[10])
+        self.ui.lineEdit_5_1.setText('%.0f' % data.readings[0])
+        self.ui.lineEdit_7_1.setText('%.0f' % data.readings[1])
+        self.ui.lineEdit_7_2.setText('%.2f' % data.readings[2])
+        self.ui.lineEdit_8_1.setText('%.0f' % data.readings[3])
+        self.ui.lineEdit_8_2.setText('%.2f' % data.readings[4])
+        self.ui.lineEdit_9_1.setText('%.0f' % data.readings[5])
+        self.ui.lineEdit_9_2.setText('%.2f' % data.readings[6])
+        self.ui.lineEdit_10_1.setText('%.0f' % data.readings[7])
+        self.ui.lineEdit_10_2.setText('%.2f' % data.readings[8])
+        self.ui.lineEdit_11_1.setText('%.0f' % data.readings[9])
+        self.ui.lineEdit_11_2.setText('%.2f' % data.readings[10])
 
 
 if __name__ == '__main__':
