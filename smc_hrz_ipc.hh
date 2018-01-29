@@ -45,7 +45,7 @@ struct HRZData
 struct PyHRZData
 {
     std::time_t timestamp;
-    std::array<std::uint16_t, 16> registers;
+    std::array<std::int16_t, 16> registers;
 };
 
 #endif
