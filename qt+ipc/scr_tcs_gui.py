@@ -1,12 +1,12 @@
 from argparse import ArgumentParser
 import sys
 
-import scr_tcs_relay
-import keys_34972a_34901a_relay
-
 from PyQt5 import QtWidgets
 
 from scr_tcs_widget import Ui_Widget
+import scr_tcs_relay
+import keys_34972a_34901a_relay
+from scr_sps_tcs_config import config
 
 
 class Widget(QtWidgets.QWidget):

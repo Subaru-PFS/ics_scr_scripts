@@ -1,11 +1,11 @@
 from argparse import ArgumentParser
 import sys
 
-from keys_34972a_34901a_relay import Relay
-
 from PyQt5 import QtWidgets
 
 from sps_flow_monitor_widget import Ui_Widget
+from keys_34972a_34901a_relay import Relay
+from scr_sps_tcs_config import config
 
 
 class Widget(QtWidgets.QWidget):
