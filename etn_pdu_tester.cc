@@ -4,8 +4,8 @@
 #include <string>
 #include <cstddef>
 #include <cstdint>
+#include "yaml-cpp/yaml.h"
 #include "command_line.hh"
-#include "ini_parser.hh"
 #include "etn_exception.hh"
 #include "etn_pdu.hh"
 
@@ -16,13 +16,11 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--config-file", "system.ini")));
+        const auto yaml = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
         const auto device = cl.get("--device", "etn1");
-        const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
-        const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
+        const auto address = cl.get("--address", yaml[device]["address"].as<std::string>());
+        const auto port = cl.get("--port", yaml[device]["port"].as<std::string>());
         // System configuration file is no longer needed
-        ini.reset();
         ETN::PDU<16> pdu(address, port);
         if (cl.find("--get-startup-state") != -1)
         {

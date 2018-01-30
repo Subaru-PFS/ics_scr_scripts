@@ -1,0 +1,709 @@
+###############################################################################
+#
+# PFS temperature control system configuration template
+#
+###############################################################################
+
+keys1:
+#    address: 133.40.146.231
+#    port: 5025
+    address: 127.0.0.1
+    port: 55001
+    command_file: keys1.conf
+    configuration:
+        -
+            channel: 1
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 2
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 3
+            unit: ℃
+        -
+            channel: 4
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 5
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 6
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 7
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 8
+            unit: ℃
+        -
+            channel: 9
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 10
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 41
+        -
+            channel: 42
+        -
+            channel: 43
+        -
+            channel: 44
+        -
+            channel: 45
+        -
+            channel: 46
+        -
+            channel: 47
+        -
+            channel: 48
+        -
+            channel: 49
+        -
+            channel: 50
+        -
+            channel: 51
+        -
+            channel: 52
+        -
+            channel: 53
+        -
+            channel: 54
+        -
+            channel: 55
+        -
+            channel: 56
+
+keys2:
+    address: 127.0.0.1
+    port: 55002
+    command_file: keys2.conf
+    configuration:
+        -
+            channel: 1
+            gain: 0.25
+            offset: -0.25
+            unit: MPa
+        -
+            channel: 2
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 3
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 4
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 5
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 6
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 7
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 8
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 9
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 10
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 11
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 12
+            gain: 0.25
+            offset: -0.25
+            unit: MPa
+        -
+            channel: 13
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 14
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 15
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 16
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 17
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 18
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 19
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 20
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 21
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 22
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 23
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 24
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 25
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 26
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 27
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 28
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 29
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 30
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 31
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 32
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 33
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 34
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 35
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 36
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 37
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 38
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 39
+            gain: 10
+            offset: -10
+            unit: LPM
+        -
+            channel: 40
+            gain: 25
+            offset: -25
+            unit: ℃
+        -
+            channel: 41
+        -
+            channel: 42
+        -
+            channel: 43
+        -
+            channel: 44
+        -
+            channel: 45
+        -
+            channel: 46
+        -
+            channel: 47
+        -
+            channel: 48
+
+keys3:
+    address: 127.0.0.1
+    port: 55003
+    command_file: keys3.conf
+    configuration:
+        -
+            channel: 1
+        -
+            channel: 2
+        -
+            channel: 3
+        -
+            channel: 4
+        -
+            channel: 5
+        -
+            channel: 6
+        -
+            channel: 7
+        -
+            channel: 8
+        -
+            channel: 9
+        -
+            channel: 10
+        -
+            channel: 11
+        -
+            channel: 12
+        -
+            channel: 13
+        -
+            channel: 14
+        -
+            channel: 15
+        -
+            channel: 16
+        -
+            channel: 17
+        -
+            channel: 18
+        -
+            channel: 19
+        -
+            channel: 20
+
+smc1:
+#    address: 133.40.145.91
+#    port: 2116
+    address: 127.0.0.1
+    port: 55004
+    slave: 1
+
+smc2:
+#    address: 133.40.160.207
+#    port: 2116
+    address: 127.0.0.1
+    port: 55005
+    slave: 1
+
+etn1:
+#    address: 133.40.146.214
+#    port: 23
+    address: 127.0.0.1
+    port: 55006
+
+etn2:
+    address: 127.0.0.1
+    port: 55007
+
+###############################################################################
+
+scr:
+    thermometer_1:
+        device: keys3
+        channel: 1
+    thermometer_2:
+        device: keys3
+        channel: 2
+    thermometer_3:
+        device: keys3
+        channel: 3
+    thermometer_4:
+        device: keys3
+        channel: 4
+    lytron:
+        intake_flow_rate:
+            device: keys1
+            channel: 1
+        intake_temperature:
+            device: keys1
+            channel: 2
+        discharge_temperature:
+            device: keys1
+            channel: 3
+    smc:
+        device: smc1
+        intake_flow_rate:
+            device: keys1
+            channel: 4
+        intake_temperature:
+            device: keys1
+            channel: 5
+        supply_valve_cw_limit:
+            device: keys1
+            channel: 41
+        supply_valve_ccw_limit:
+            device: keys1
+            channel: 42
+        return_valve_cw_limit:
+            device: keys1
+            channel: 43
+        return_valve_ccw_limit:
+            device: keys1
+            channel: 44
+        supply_valve_direction:
+            device: etn1
+            channel: 1
+        supply_valve_power:
+            device: etn1
+            channel: 9
+        return_valve_direction:
+            device: etn1
+            channel: 2
+        return_valve_power:
+            device: etn1
+            channel: 10
+    manifold:
+        intake_pressure:
+            device: keys2
+            channel: 1
+        intake_flow_rate:
+            device: keys2
+            channel: 2
+        intake_temperature:
+            device: keys2
+            channel: 3
+        return_1_flow_rate:
+            device: keys2
+            channel: 4
+        return_1_temperature:
+            device: keys2
+            channel: 5
+        return_2_flow_rate:
+            device: keys2
+            channel: 6
+        return_2_temperature:
+            device: keys2
+            channel: 7
+        return_3_flow_rate:
+            device: keys2
+            channel: 8
+        return_3_temperature:
+            device: keys2
+            channel: 9
+        return_4_flow_rate:
+            device: keys2
+            channel: 10
+        return_4_temperature:
+            device: keys2
+            channel: 11
+
+sps:
+    lytron:
+        intake_flow_rate:
+            device: keys1
+            channel: 6
+        intake_temperature:
+            device: keys1
+            channel: 7
+        discharge_temperature:
+            device: keys1
+            channel: 8
+    smc:
+        device: smc2
+        intake_flow_rate:
+            device: keys1
+            channel: 9
+        intake_temperature:
+            device: keys1
+            channel: 10
+        supply_valve_cw_limit:
+            device: keys1
+            channel: 45
+        supply_valve_ccw_limit:
+            device: keys1
+            channel: 46
+        return_valve_cw_limit:
+            device: keys1
+            channel: 47
+        return_valve_ccw_limit:
+            device: keys1
+            channel: 48
+        supply_valve_direction:
+            device: etn1
+            channel: 3
+        supply_valve_power:
+            device: etn1
+            channel: 11
+        return_valve_direction:
+            device: etn1
+            channel: 4
+        return_valve_power:
+            device: etn1
+            channel: 12
+    manifold:
+        intake_pressure:
+            device: keys2
+            channel: 12
+        supply_1_flow_rate:
+            device: keys2
+            channel: 13
+        supply_1_temperature:
+            device: keys2
+            channel: 14
+        supply_2_flow_rate:
+            device: keys2
+            channel: 15
+        supply_2_temperature:
+            device: keys2
+            channel: 16
+        supply_3_flow_rate:
+            device: keys2
+            channel: 17
+        supply_3_temperature:
+            device: keys2
+            channel: 18
+        supply_4_flow_rate:
+            device: keys2
+            channel: 19
+        supply_4_temperature:
+            device: keys2
+            channel: 20
+        return_1_flow_rate:
+            device: keys2
+            channel: 21
+        return_1_temperature:
+            device: keys2
+            channel: 22
+        return_2_flow_rate:
+            device: keys2
+            channel: 23
+        return_2_temperature:
+            device: keys2
+            channel: 24
+        return_3_flow_rate:
+            device: keys2
+            channel: 25
+        return_3_temperature:
+            device: keys2
+            channel: 26
+        return_4_flow_rate:
+            device: keys2
+            channel: 27
+        return_4_temperature:
+            device: keys2
+            channel: 28
+        intake_valve_cw_limit:
+            device: keys1
+            channel: 53
+        intake_valve_ccw_limit:
+            device: keys1
+            channel: 54
+        output_valve_cw_limit:
+            device: keys1
+            channel: 55
+        output_valve_ccw_limit:
+            device: keys1
+            channel: 56
+        supply_1_valve_cw_limit:
+            device: keys2
+            channel: 41
+        supply_1_valve_ccw_limit:
+            device: keys2
+            channel: 42
+        supply_2_valve_cw_limit:
+            device: keys2
+            channel: 43
+        supply_2_valve_ccw_limit:
+            device: keys2
+            channel: 44
+        supply_3_valve_cw_limit:
+            device: keys2
+            channel: 45
+        supply_3_valve_ccw_limit:
+            device: keys2
+            channel: 46
+        supply_4_valve_cw_limit:
+            device: keys2
+            channel: 47
+        supply_4_valve_ccw_limit:
+            device: keys2
+            channel: 48
+        intake_valve_direction:
+            device: etn1
+            channel: 7
+        intake_valve_power:
+            device: etn1
+            channel: 15
+        output_valve_direction:
+            device: etn1
+            channel: 8
+        output_valve_power:
+            device: etn1
+            channel: 16
+        supply_1_valve_direction:
+            device: etn2
+            channel: 1
+        supply_1_valve_power:
+            device: etn2
+            channel: 9
+        supply_2_valve_direction:
+            device: etn2
+            channel: 2
+        supply_2_valve_power:
+            device: etn2
+            channel: 10
+        supply_3_valve_direction:
+            device: etn2
+            channel: 3
+        supply_3_valve_power:
+            device: etn2
+            channel: 11
+        supply_4_valve_direction:
+            device: etn2
+            channel: 4
+        supply_4_valve_power:
+            device: etn2
+            channel: 12
+    heat_exchanger:
+        supply_valve_cw_limit:
+            device: keys1
+            channel: 49
+        supply_valve_ccw_limit:
+            device: keys1
+            channel: 50
+        return_valve_cw_limit:
+            device: keys1
+            channel: 51
+        return_valve_ccw_limit:
+            device: keys1
+            channel: 52
+        supply_valve_direction:
+            device: etn1
+            channel: 5
+        supply_valve_power:
+            device: etn1
+            channel: 13
+        return_valve_direction:
+            device: etn1
+            channel: 6
+        return_valve_power:
+            device: etn1
+            channel: 14
+
+electronics_rack:
+    manifold:
+        intake_flow_rate:
+            device: keys2
+            channel: 29
+        intake_temperature:
+            device: keys2
+            channel: 30
+        return_1_flow_rate:
+            device: keys2
+            channel: 31
+        return_1_temperature:
+            device: keys2
+            channel: 32
+        return_2_flow_rate:
+            device: keys2
+            channel: 33
+        return_2_temperature:
+            device: keys2
+            channel: 34
+        return_3_flow_rate:
+            device: keys2
+            channel: 35
+        return_3_temperature:
+            device: keys2
+            channel: 36
+        return_4_flow_rate:
+            device: keys2
+            channel: 37
+        return_4_temperature:
+            device: keys2
+            channel: 38
+        return_5_flow_rate:
+            device: keys2
+            channel: 39
+        return_5_temperature:
+            device: keys2
+            channel: 40
+
+###############################################################################

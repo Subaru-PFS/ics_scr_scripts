@@ -8,8 +8,8 @@
 #ifdef USE_EXECV
 #  include <unistd.h>
 #endif
+#include "yaml-cpp/yaml.h"
 #include "command_line.hh"
-#include "ini_parser.hh"
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "smc_modbus.hh"
@@ -19,14 +19,12 @@ main(int argc, char** argv)
 {
     const CommandLine cl(argc, argv);
     // System configuration
-    std::unique_ptr<IniParser> ini(
-        new IniParser(cl.get("--config-file", "system.ini")));
+    const auto yaml = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
     const auto device = cl.get("--device", "smc1");
-    const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
-    const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
-    const auto slave = cl.get("--slave", ini->get<std::uint8_t>(device, "slave"));
+    const auto address = cl.get("--address", yaml[device]["address"].as<std::string>());
+    const auto port = cl.get("--port", yaml[device]["port"].as<std::string>());
+    const auto slave = cl.get("--slave", yaml[device]["slave"].as<std::uint8_t>());
     // System configuration file is no longer needed
-    ini.reset();
 #ifdef USE_EXECV
     bool do_exec = false;
 #endif

@@ -6,13 +6,13 @@
 #include <vector>
 #include <cstddef>
 #include <ctime>
+#include "yaml-cpp/yaml.h"
 
 #include "aa_actuated_valve_ipc.hh"
 
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
-#include "ini_parser.hh"
 #include "logger.hh"
 #include "etn_exception.hh"
 #include "keys_exception.hh"
@@ -36,15 +36,13 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--config-file", "system.ini")));
+        const auto yaml = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "etn1");
-        const auto address = cl.get("--address", ini->get<std::string>(device, "address"));
-        const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
+        const auto address = cl.get("--address", yaml[device]["address"].as<std::string>());
+        const auto port = cl.get("--port", yaml[device]["port"].as<std::string>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
-        ini.reset();
         AA::ActuatedValveIPC ipc(device);
         for (;;)
         {

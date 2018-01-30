@@ -4,10 +4,10 @@
 #include <thread>
 #include <utility>
 #include <cstddef>
+#include "yaml-cpp/yaml.h"
 #include "socket_exception.hh"
 #include "socket.hh"
 #include "command_line.hh"
-#include "ini_parser.hh"
 #include "keys_34972a_34901a_ipc.hh"
 #include "keys_exception.hh"
 
@@ -53,13 +53,11 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        std::unique_ptr<IniParser> ini(
-            new IniParser(cl.get("--config-file", "system.ini")));
+        const auto yaml = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
         const auto device = cl.get("--device", "keys1");
-        const auto port = cl.get("--port", ini->get<std::string>(device, "port"));
+        const auto port = cl.get("--port", yaml[device]["port"].as<std::string>());
         const auto count = cl.get<std::size_t>("--count", 20);
         // System configuration file is no longer needed
-        ini.reset();
         net::socket_address<net::TCPIPv6> a(("0.0.0.0:" + port).c_str(), AI_PASSIVE);
         net::socket<net::TCPIPv6> s0;
         const int f = 1;

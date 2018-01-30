@@ -1,9 +1,9 @@
 CC = cc
-CPPFLAGS = -I/usr/include/python3.5 -I$(PYBIND11_INCLUDE) -I$(SPDLOG_INCLUDE) -I$(BOOST_INCLUDE) -I$(ICE_INCLUDE) -I$(RPCLIB_INCLUDE) -DBOOST_NO_AUTO_PTR -DNDEBUG
+CPPFLAGS = -I/usr/include/python3.5 -I$(PYBIND11_INCLUDE) -I$(YAML_CPP_INCLUDE) -I$(SPDLOG_INCLUDE) -I$(BOOST_INCLUDE) -I$(ICE_INCLUDE) -I$(RPCLIB_INCLUDE) -DBOOST_NO_AUTO_PTR -DNDEBUG
 CFLAGS = -pedantic -O3 -fPIC -pthread -Wall -Wextra
 CXX = c++
 CXXFLAGS = -pedantic -std=c++17 -O3 -fPIC -pthread -Wall -Wextra
-LDFLAGS =
+LDFLAGS = -L$(YAML_CPP_LIB) -Xlinker -rpath -Xlinker $(YAML_CPP_LIB) -lyaml-cpp
 
 COMPILE.cc = $(CXX) $(CXXFLAGS) $(CPPFLAGS) -c
 LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
@@ -28,6 +28,10 @@ PYBIND11_INCLUDE = $(PYBIND11_ROOT)/include
 
 SPDLOG_ROOT = $(HOME)/src/spdlog
 SPDLOG_INCLUDE = $(SPDLOG_ROOT)/include
+
+YAML_CPP_ROOT = $(HOME)/src/yaml-cpp
+YAML_CPP_INCLUDE = $(YAML_CPP_ROOT)/include
+YAML_CPP_LIB = $(YAML_CPP_ROOT)
 
 BOOST_ROOT = /opt/boost/1.66.0
 BOOST_INCLUDE = $(BOOST_ROOT)/include

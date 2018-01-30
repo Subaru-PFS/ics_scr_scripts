@@ -4,20 +4,20 @@ PFSHOME=$HOME/src/pfs-sbr-id
 PATH=$PFSHOME:$PATH
 PYTHONPATH=$PFSHOME
 
-SIMINI=$PFSHOME/system.ini
+CONFIG=$PFSHOME/system.yaml
 
 LOGDIR=$PFSHOME/log
 
 start_sim() {
 
     echo 1>&2 "Starting simulators"
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$SIMINI --device=keys1 --count=60 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$SIMINI --device=keys2 --count=60 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$SIMINI --device=keys3 --count=20 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_simulator --config-file=$SIMINI --device=etn1 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_simulator --config-file=$SIMINI --device=etn2 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_simulator --config-file=$SIMINI --device=smc1 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_simulator --config-file=$SIMINI --device=smc2 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys1 --count=60 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys2 --count=60 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys3 --count=20 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn1 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn2 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc1 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc2 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,9 --channels=41,42 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=2,10 --channels=43,44 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,11 --channels=45,46 1>/dev/null 2>&1 &
@@ -46,14 +46,14 @@ stop_sim() {
 start_srv() {
 
     echo 1>&2 "Starting services"
-    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$SIMINI --device=keys1 --command-file=$PFSHOME/keys1.conf --log-file=$LOGDIR/keys1.log 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$SIMINI --device=keys2 --command-file=$PFSHOME/keys2.conf --log-file=$LOGDIR/keys2.log 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$SIMINI --device=keys3 --command-file=$PFSHOME/keys3.conf --log-file=$LOGDIR/keys3.log 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_ipc_server --config-file=$SIMINI --device=etn1 --log-file=$LOGDIR/etn1.log 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_ipc_server --config-file=$SIMINI --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_ipc_server --config-file=$SIMINI --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_ipc_server --config-file=$SIMINI --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
-    $PFSHOME/scr_tcs_ipc_server --config-file=$SIMINI --log-file=$LOGDIR/scr_tcs.log 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys1 --command-file=$PFSHOME/keys1.conf --log-file=$LOGDIR/keys1.log 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys2 --command-file=$PFSHOME/keys2.conf --log-file=$LOGDIR/keys2.log 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys3 --command-file=$PFSHOME/keys3.conf --log-file=$LOGDIR/keys3.log 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn1 --log-file=$LOGDIR/etn1.log 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
+    $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
+    $PFSHOME/scr_tcs_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/scr_tcs.log 1>/dev/null 2>&1 &
 }
 
 stop_srv() {
