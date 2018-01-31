@@ -214,14 +214,14 @@
       <item>
        <layout class="QGridLayout" name="gridLayout">
         <item row="0" column="0">
-         <widget class="QLabel" name="label_thermocouple_1">
+         <widget class="QLabel" name="label_thermometer_1">
           <property name="text">
-           <string>Thermocouple 1 (℃)</string>
+           <string>Thermometer 1 (℃)</string>
           </property>
          </widget>
         </item>
         <item row="1" column="0">
-         <widget class="QLineEdit" name="lineEdit_thermocouple_1">
+         <widget class="QLineEdit" name="lineEdit_thermometer_1">
           <property name="minimumSize">
            <size>
             <width>135</width>
@@ -234,14 +234,14 @@
          </widget>
         </item>
         <item row="0" column="1">
-         <widget class="QLabel" name="label_thermocouple_2">
+         <widget class="QLabel" name="label_thermometer_2">
           <property name="text">
-           <string>Thermocouple 2 (℃)</string>
+           <string>Thermometer 2 (℃)</string>
           </property>
          </widget>
         </item>
         <item row="1" column="1">
-         <widget class="QLineEdit" name="lineEdit_thermocouple_2">
+         <widget class="QLineEdit" name="lineEdit_thermometer_2">
           <property name="minimumSize">
            <size>
             <width>135</width>
@@ -254,28 +254,28 @@
          </widget>
         </item>
         <item row="2" column="0">
-         <widget class="QLabel" name="label_thermocouple_3">
+         <widget class="QLabel" name="label_thermometer_3">
           <property name="text">
-           <string>Thermocouple 3 (℃)</string>
+           <string>Thermometer 3 (℃)</string>
           </property>
          </widget>
         </item>
         <item row="3" column="0">
-         <widget class="QLineEdit" name="lineEdit_thermocouple_3">
+         <widget class="QLineEdit" name="lineEdit_thermometer_3">
           <property name="readOnly">
            <bool>true</bool>
           </property>
          </widget>
         </item>
         <item row="2" column="1">
-         <widget class="QLabel" name="label_thermocouple_4">
+         <widget class="QLabel" name="label_thermometer_4">
           <property name="text">
-           <string>Thermocouple 4 (℃)</string>
+           <string>Thermometer 4 (℃)</string>
           </property>
          </widget>
         </item>
         <item row="3" column="1">
-         <widget class="QLineEdit" name="lineEdit_thermocouple_4">
+         <widget class="QLineEdit" name="lineEdit_thermometer_4">
           <property name="readOnly">
            <bool>true</bool>
           </property>

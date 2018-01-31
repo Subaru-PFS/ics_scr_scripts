@@ -13,19 +13,19 @@ class ProcessStatusWidget(ui.GroupWidget):
             with ui.HBox():
                 ui.Label(text='', flex=1)
                 with ui.VBox():
-                    ui.Label(text='Thermocouple 1 (&#8451;)', style='width: 195px;')
-                    self.thermocouple_1_temperature = ui.LineEdit(text='', disabled=True)
+                    ui.Label(text='Thermometer 1 (&#8451;)', style='width: 195px;')
+                    self.thermometer_1_temperature = ui.LineEdit(text='', disabled=True)
                 with ui.VBox():
-                    ui.Label(text='Thermocouple 2 (&#8451;)', style='width: 195px;')
-                    self.thermocouple_2_temperature = ui.LineEdit(text='', disabled=True)
+                    ui.Label(text='Thermometer 2 (&#8451;)', style='width: 195px;')
+                    self.thermometer_2_temperature = ui.LineEdit(text='', disabled=True)
             with ui.HBox():
                 ui.Label(text='', flex=1)
                 with ui.VBox():
-                    ui.Label(text='Thermocouple 3 (&#8451;)', style='width: 195px;')
-                    self.thermocouple_3_temperature = ui.LineEdit(text='', disabled=True)
+                    ui.Label(text='Thermometer 3 (&#8451;)', style='width: 195px;')
+                    self.thermometer_3_temperature = ui.LineEdit(text='', disabled=True)
                 with ui.VBox():
-                    ui.Label(text='Thermocouple 4 (&#8451;)', style='width: 195px;')
-                    self.thermocouple_4_temperature = ui.LineEdit(text='', disabled=True)
+                    ui.Label(text='Thermometer 4 (&#8451;)', style='width: 195px;')
+                    self.thermometer_4_temperature = ui.LineEdit(text='', disabled=True)
 
 
     @relay.connect('keys3_info')  # note that we connect to relay
@@ -47,9 +47,9 @@ class ProcessStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.thermocouple_1_temperature.text = '%f' % event.keys3[0].toFixed(2)
-            self.thermocouple_2_temperature.text = '%f' % event.keys3[1].toFixed(2)
-            self.thermocouple_3_temperature.text = '%f' % event.keys3[2].toFixed(2)
-            self.thermocouple_4_temperature.text = '%f' % event.keys3[3].toFixed(2)
+            self.thermometer_1_temperature.text = '%f' % event.keys3[0].toFixed(2)
+            self.thermometer_2_temperature.text = '%f' % event.keys3[1].toFixed(2)
+            self.thermometer_3_temperature.text = '%f' % event.keys3[2].toFixed(2)
+            self.thermometer_4_temperature.text = '%f' % event.keys3[3].toFixed(2)
 
             self._nevents += 1
