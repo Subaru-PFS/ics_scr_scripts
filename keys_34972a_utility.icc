@@ -1,7 +1,9 @@
 #ifndef KEYS_34972A_UTILITY_ICC_
 #define KEYS_34972A_UTILITY_ICC_
 
+#include <algorithm>
 #include <fstream>
+#include <iterator>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -14,6 +16,51 @@
 
 namespace KEYS
 {
+
+inline void
+initialize_from_file(SCPI& scpi, const std::string& file)
+{
+    std::ifstream is(file);
+    if (!is)
+        throw Exception("Can't open " + file);
+    std::string command;
+    while (std::getline(is, command))
+        scpi.execute(command);
+}
+
+inline void
+set_scan_list(SCPI& scpi, const std::vector<std::size_t>& v)
+{
+    scpi.execute("ROUTE:SCAN " + stringify_scan_list(v));
+}
+
+inline std::vector<std::size_t>
+get_scan_list(SCPI& scpi)
+{
+    return unstringify_scan_list(scpi.query<std::string>("ROUTE:SCAN?"));
+}
+
+inline std::size_t
+get_scan_size(SCPI& scpi)
+{
+    return scpi.query<std::size_t>("ROUTE:SCAN:SIZE?");
+}
+
+inline std::string
+stringify_scan_list(const std::vector<std::size_t>& v, bool definite /* = false */)
+{
+    if (v.size() == 0)
+        return "(@)";
+    std::string s = "(@" + std::to_string(v[0]);
+    std::for_each(std::next(v.begin()), v.end(), [&s](const auto& x){ s += ',' + std::to_string(x); });
+    s += ')';
+    if (definite)
+    {
+        const auto byte_count = std::to_string(s.size());
+        s = '#' + std::to_string(byte_count.size()) + byte_count + s;
+    }
+    return s;
+}
 
 inline std::vector<std::size_t>
 unstringify_scan_list(const std::string& s)
@@ -56,29 +103,6 @@ unstringify_scan_list(const std::string& s)
             throw Exception(e.what());
         }
     return std::vector<std::size_t>(set.cbegin(), set.cend());
-}
-
-inline void
-initialize_from_file(SCPI& scpi, const std::string& file)
-{
-    std::ifstream is(file);
-    if (!is)
-        throw Exception("Can't open " + file);
-    std::string command;
-    while (std::getline(is, command))
-        scpi.execute(command);
-}
-
-inline std::vector<std::size_t>
-get_scan_list(SCPI& scpi)
-{
-    return unstringify_scan_list(scpi.query<std::string>("ROUTE:SCAN?"));
-}
-
-inline std::size_t
-get_scan_size(SCPI& scpi)
-{
-    return scpi.query<std::size_t>("ROUTE:SCAN:SIZE?");
 }
 
 }       // namespace KEYS

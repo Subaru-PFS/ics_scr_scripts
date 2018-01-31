@@ -16,7 +16,7 @@
 #include "logger.hh"
 #include "keys_exception.hh"
 #include "keys_scpi.hh"
-#include "keys_34972a_utility.hh"
+#include "keys_34972a_34901a_utility.hh"
 
 inline std::ostream&
 operator<<(std::ostream& os, const KEYS::DAQData& data)
@@ -51,6 +51,7 @@ main(int argc, char** argv)
             {
                 KEYS::SCPI scpi(address, port);
                 KEYS::initialize_from_file(scpi, command_file);
+                const auto scan_list = KEYS::to_index(KEYS::get_scan_list(scpi));
                 __BeginSignalExceptionTryContext1(SIGINT)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
@@ -63,7 +64,13 @@ main(int argc, char** argv)
                         ::clock_gettime(CLOCK_REALTIME, &sample_time);
                         scpi.execute("TRIGGER:COUNT 1");
                         const auto readings = scpi.query<std::vector<double> >("READ?");
-                        std::copy(readings.cbegin(), readings.cend(), ipc.ref_data().readings);
+                        if (readings.size() > scan_list.size())
+                            throw KEYS::Exception("Too many readings");
+                        else if (readings.size() < scan_list.size())
+                            throw KEYS::Exception("Too few readings");
+                        auto it = scan_list.cbegin();
+                        for (const auto& reading: readings)
+                            ipc.ref_data().readings[*it++] = reading;
                         ipc.ref_data().timestamp = sample_time.tv_sec;
                         logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, ipc.ref_data());
                     }

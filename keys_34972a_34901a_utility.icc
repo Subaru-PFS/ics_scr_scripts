@@ -1,0 +1,75 @@
+#ifndef KEYS_34972A_34901A_UTILITY_ICC_
+#define KEYS_34972A_34901A_UTILITY_ICC_
+
+#include <algorithm>
+#include <stdexcept>
+#include <vector>
+#include <cstddef>
+#include "keys_34972a_34901a_utility.hh"
+#include "keys_exception.hh"
+
+namespace KEYS
+{
+#if 0
+}
+#endif
+
+inline std::size_t
+to_index(std::size_t x)
+{
+    // [101,120] -> [0,19]
+    // [201,220] -> [20,39]
+    // [301,320] -> [40,59]
+    if (101 <= x && x <= 120)
+        return x - 101;
+    else if (201 <= x && x <= 220)
+        return x - 181;
+    else if (301 <= x && x <= 320)
+        return x - 261;
+    throw Exception("Invalid argument");
+}
+
+inline std::size_t
+to_channel(std::size_t x)
+{
+    // [101,120] <- [0,19]
+    // [201,220] <- [20,39]
+    // [301,320] <- [40,59]
+    if (x < 20)
+        return x + 101;
+    else if (x < 40)
+        return x + 181;
+    else if (x < 60)
+        return x + 261;
+    throw Exception("Invalid argument");
+}
+
+inline std::vector<std::size_t>
+to_index(std::vector<std::size_t> /* copy */ v)
+{
+    to_index_inplace(v);
+    return v;
+}
+
+inline std::vector<std::size_t>
+to_channel(std::vector<std::size_t> /* copy */ v)
+{
+    to_channel_inplace(v);
+    return v;
+}
+
+inline void
+to_index_inplace(std::vector<std::size_t>& v)
+{
+    std::for_each(v.begin(), v.end(), [](auto& x){ x = to_index(x); });
+}
+
+inline void
+to_channel_inplace(std::vector<std::size_t>& v)
+{
+    std::for_each(v.begin(), v.end(), [](auto& x){ x = to_channel(x); });
+}
+
+}       // namespace KEYS
+
+#endif  // !KEYS_34972A_34901A_UTILITY_ICC_

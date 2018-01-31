@@ -11,9 +11,9 @@ LOGDIR=$PFSHOME/log
 start_sim() {
 
     echo 1>&2 "Starting simulators"
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys1 --count=60 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys2 --count=60 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys3 --count=20 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys1 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys2 1>/dev/null 2>&1 &
+    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys3 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn1 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn2 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc1 1>/dev/null 2>&1 &
