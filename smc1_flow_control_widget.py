@@ -14,14 +14,14 @@ class SMC1FlowControlWidget(ui.GroupWidget):
                 ui.Label(text='Chiller Supply', flex=1)
                 self.chiller_supply_valve_open_button = ui.Button(text='Open', style='width: 72px; height: 24px;')
                 self.chiller_supply_valve_open_button.connect('mouse_down', self._chiller_supply_valve_open_button_clicked)
-                self.chiller_supply_valve = ui.LineEdit(text='')
+                self.chiller_supply_valve = ui.Label(text='', style='width: 195px; border: solid 1px; text-align: center;')
                 self.chiller_supply_valve_close_button = ui.Button(text='Close', style='width: 72px; height: 24px;')
                 self.chiller_supply_valve_close_button.connect('mouse_down', self._chiller_supply_valve_close_button_clicked)
             with ui.HBox():
                 ui.Label(text='Chiller Return', flex=1)
                 self.chiller_return_valve_open_button = ui.Button(text='Open', style='width: 72px; height: 24px;')
                 self.chiller_return_valve_open_button.connect('mouse_down', self._chiller_return_valve_open_button_clicked)
-                self.chiller_return_valve = ui.LineEdit(text='')
+                self.chiller_return_valve = ui.Label(text='', style='width: 195px; border: solid 1px; text-align: center;')
                 self.chiller_return_valve_close_button = ui.Button(text='Close', style='width: 72px; height: 24px;')
                 self.chiller_return_valve_close_button.connect('mouse_down', self._chiller_return_valve_close_button_clicked)
         
