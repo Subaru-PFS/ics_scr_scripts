@@ -31,8 +31,6 @@ class Widget(QtWidgets.QWidget):
         self.ui.plotWidget.titleY = 'Temperature (℃)'
         self.ui.plotWidget.legend = 'SV'
         self.ui.plotWidget.legend2 = 'PV'
-        self.ui.plotWidget.lineWidth2 = 1.0
-        self.ui.plotWidget.markerSize2 = 4.0
         
     def connect_signals(self):
 
