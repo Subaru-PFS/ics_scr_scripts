@@ -58,10 +58,10 @@ class Widget(QtWidgets.QWidget):
         smc = config['scr']['smc']
         chiller_supply_valve_state = self._valve_state(data.readings[smc['supply_valve_cw_limit']['channel'] - 1], data.readings[smc['supply_valve_ccw_limit']['channel'] - 1])
         chiller_return_valve_state = self._valve_state(data.readings[smc['return_valve_cw_limit']['channel'] - 1], data.readings[smc['return_valve_ccw_limit']['channel'] - 1])
-        self.ui.lineEdit_0_2.setText(self._valve_state_text[chiller_supply_valve_state])
-        self.ui.lineEdit_0_2.setStyleSheet(self._valve_state_style_sheet[chiller_supply_valve_state])
-        self.ui.lineEdit_1_2.setText(self._valve_state_text[chiller_return_valve_state])
-        self.ui.lineEdit_1_2.setStyleSheet(self._valve_state_style_sheet[chiller_return_valve_state])
+        self.ui.label_0_2.setText(self._valve_state_text[chiller_supply_valve_state])
+        self.ui.label_0_2.setStyleSheet(self._valve_state_style_sheet[chiller_supply_valve_state])
+        self.ui.label_1_2.setText(self._valve_state_text[chiller_return_valve_state])
+        self.ui.label_1_2.setStyleSheet(self._valve_state_style_sheet[chiller_return_valve_state])
 
     _valve_state_text = ('INTERMEDIATE', 'CLOSED', 'OPEN', 'ERROR')
     _valve_state_style_sheet = (

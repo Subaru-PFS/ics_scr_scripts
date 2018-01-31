@@ -44,15 +44,15 @@
          </widget>
         </item>
         <item row="0" column="2">
-         <widget class="QLineEdit" name="lineEdit_0_2">
+         <widget class="QLabel" name="label_0_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -78,15 +78,15 @@
          </widget>
         </item>
         <item row="1" column="2">
-         <widget class="QLineEdit" name="lineEdit_1_2">
+         <widget class="QLabel" name="label_1_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -112,15 +112,15 @@
          </widget>
         </item>
         <item row="2" column="2">
-         <widget class="QLineEdit" name="lineEdit_2_2">
+         <widget class="QLabel" name="label_2_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -146,15 +146,15 @@
          </widget>
         </item>
         <item row="3" column="2">
-         <widget class="QLineEdit" name="lineEdit_3_2">
+         <widget class="QLabel" name="label_3_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -180,15 +180,15 @@
          </widget>
         </item>
         <item row="4" column="2">
-         <widget class="QLineEdit" name="lineEdit_4_2">
+         <widget class="QLabel" name="label_4_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -214,15 +214,15 @@
          </widget>
         </item>
         <item row="5" column="2">
-         <widget class="QLineEdit" name="lineEdit_5_2">
+         <widget class="QLabel" name="label_5_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -248,15 +248,15 @@
          </widget>
         </item>
         <item row="6" column="2">
-         <widget class="QLineEdit" name="lineEdit_6_2">
+         <widget class="QLabel" name="label_6_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -282,15 +282,15 @@
          </widget>
         </item>
         <item row="7" column="2">
-         <widget class="QLineEdit" name="lineEdit_7_2">
+         <widget class="QLabel" name="label_7_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -316,15 +316,15 @@
          </widget>
         </item>
         <item row="8" column="2">
-         <widget class="QLineEdit" name="lineEdit_8_2">
+         <widget class="QLabel" name="label_8_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
@@ -350,15 +350,15 @@
          </widget>
         </item>
         <item row="9" column="2">
-         <widget class="QLineEdit" name="lineEdit_9_2">
+         <widget class="QLabel" name="label_9_2">
           <property name="minimumSize">
            <size>
             <width>120</width>
             <height>0</height>
            </size>
           </property>
-          <property name="readOnly">
-           <bool>true</bool>
+          <property name="frameShape">
+           <enum>QFrame::Box</enum>
           </property>
          </widget>
         </item>
