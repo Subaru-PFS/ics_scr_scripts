@@ -17,7 +17,7 @@ class PlotWidget(FigureCanvas):
         self.dataY = []
         self.rangeX = None
         self.rangeY = None
-        self.lineColor = 'r'
+        self.lineColor = 'C0'
         self.lineStyle = None
         self.lineWidth = None
         self.markerStyle = 'o'

@@ -8,7 +8,7 @@ class PlotWidget2(PlotWidget):
         super().__init__(parent=parent)
 
         self.dataY2 = []
-        self.lineColor2 = 'b'
+        self.lineColor2 = 'C1'
         self.lineStyle2 = None
         self.lineWidth2 = None
         self.markerStyle2 = 'o'
