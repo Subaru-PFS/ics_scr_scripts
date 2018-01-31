@@ -1,0 +1,68 @@
+from argparse import ArgumentParser
+import sys
+
+from PyQt5 import QtWidgets
+
+from scr_tcs_plot_widget import Ui_Widget
+from keys_34972a_34901a_relay import Relay
+from scr_sps_tcs_config import config
+
+
+class Widget(QtWidgets.QWidget):
+
+    def __init__(self, keys_device):
+
+        super().__init__()
+        self.ui = Ui_Widget()
+        self.ui.setupUi(self)
+        self.setup_plot()
+        self.show()
+        self.keys_relay = Relay(device=keys_device)
+        self.connect_signals()
+        self.keys_relay.start()
+
+    def setup_plot(self):
+
+        self.size = 100
+        self.ui.plotWidget.dateTimeX = True
+        self.ui.plotWidget.titleX = 'Time (UTC)'
+        self.ui.plotWidget.titleY = 'Temperature (℃)'
+        self.ui.plotWidget.legend = 'RTD1'
+        self.ui.plotWidget.legend2 = 'RTD2'
+        self.ui.plotWidget.legend3 = 'RTD3'
+        self.ui.plotWidget.legend4 = 'RTD4'
+        
+    def connect_signals(self):
+
+        self.keys_relay.status.connect(self.update_plot)
+
+    def update_plot(self, status):
+
+        print('update_plot: status = %s' % str(status))
+        data = status['keys']
+
+        import datetime, time
+        epoch = datetime.date(1970, 1, 1).toordinal()
+        self.ui.plotWidget.dataX.append(epoch + time.time() / 86400.0)
+        self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.size:]
+        scr = config['scr']
+        self.ui.plotWidget.dataY.append(data.readings[scr['thermometer_1']['channel'] - 1])
+        self.ui.plotWidget.dataY = self.ui.plotWidget.dataY[-self.size:]
+        self.ui.plotWidget.dataY2.append(data.readings[scr['thermometer_2']['channel'] - 1])
+        self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.size:]
+        self.ui.plotWidget.dataY3.append(data.readings[scr['thermometer_3']['channel'] - 1])
+        self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.size:]
+        self.ui.plotWidget.dataY4.append(data.readings[scr['thermometer_4']['channel'] - 1])
+        self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.size:]
+        self.ui.plotWidget.plot()
+
+
+if __name__ == '__main__':
+
+    parser = ArgumentParser()
+    parser.add_argument('--keys-device', metavar='<keys_device>', default='keys3')
+    args, argv = parser.parse_known_args()
+        
+    application = QtWidgets.QApplication(sys.argv[:1] + argv)
+    widget = Widget(keys_device=args.keys_device)
+    sys.exit(application.exec_())

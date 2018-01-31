@@ -7,6 +7,7 @@ import er_flow_monitor_gui
 import scr_flow_control_gui
 import scr_flow_monitor_gui
 import scr_tcs_gui
+import scr_tcs_plot_gui
 import smc_hrz_gui
 import smc_hrz_plot_gui
 import sps_flow_control_gui
@@ -31,7 +32,9 @@ class MainWindow(QtWidgets.QMainWindow):
         self.scr_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc1_device, window_title='SCR Heat Exchanger Coolant Chiller')
         self.sps_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Coolant Chiller')
         self.scr_tcs = scr_tcs_gui.Widget(tcs_device=tcs_device, keys_device=keys3_device)
+        self.scr_tcs_plot = scr_tcs_plot_gui.Widget(keys_device=keys3_device)
         self.ui.mdiArea.addSubWindow(self.scr_tcs)
+        self.ui.mdiArea.addSubWindow(self.scr_tcs_plot)
         self.ui.mdiArea.addSubWindow(self.scr_smc)
         self.ui.mdiArea.addSubWindow(self.scr_smc_plot)
         self.ui.mdiArea.addSubWindow(self.scr_flow_monitor)
