@@ -1,6 +1,6 @@
 from PyQt5 import QtCore, QtGui, QtWidgets
 
-from plot_widget2 import PlotWidget2
+from plot_widget_2 import PlotWidget2
 
 class Ui_MainWindow(object):
     def setupUi(self, mainWindow):

@@ -21,7 +21,7 @@ clean:
 
 smc_hrz_plot_widget.py:	smc_hrz_plot_widget.ui
 	$(PYUIC) $(PYUICFLAGS) -o $@ $<
-	sed -e '/from PyQt5/a from plot_widget2 import PlotWidget2' -e 's/\(self.plotWidget = \)QtWidgets.QWidget\((self.groupBox)\)/\1PlotWidget2\2/g' < $@ > $@.sed
+	sed -e '/from PyQt5/a from plot_widget_2 import PlotWidget2' -e 's/\(self.plotWidget = \)QtWidgets.QWidget\((self.groupBox)\)/\1PlotWidget2\2/g' < $@ > $@.sed
 	mv $@.sed $@
 
 # DO NOT DELETE
