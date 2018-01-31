@@ -27,18 +27,19 @@ class Widget(QtWidgets.QWidget):
     def update_status(self, status):
 
         data = status['keys']
-        self.ui.lineEdit_1_1.setText('%.0f' % data.readings[28])
-        self.ui.lineEdit_1_2.setText('%.2f' % data.readings[29])
-        self.ui.lineEdit_2_1.setText('%.0f' % data.readings[30])
-        self.ui.lineEdit_2_2.setText('%.2f' % data.readings[31])
-        self.ui.lineEdit_3_1.setText('%.0f' % data.readings[32])
-        self.ui.lineEdit_3_2.setText('%.2f' % data.readings[33])
-        self.ui.lineEdit_4_1.setText('%.0f' % data.readings[34])
-        self.ui.lineEdit_4_2.setText('%.2f' % data.readings[35])
-        self.ui.lineEdit_5_1.setText('%.0f' % data.readings[36])
-        self.ui.lineEdit_5_2.setText('%.2f' % data.readings[37])
-        self.ui.lineEdit_6_1.setText('%.0f' % data.readings[38])
-        self.ui.lineEdit_6_2.setText('%.2f' % data.readings[39])
+        manifold = config['electronics_rack']['manifold']
+        self.ui.lineEdit_1_1.setText('%.0f' % data.readings[manifold['intake_flow_rate']['channel'] - 1])
+        self.ui.lineEdit_1_2.setText('%.2f' % data.readings[manifold['intake_temperature']['channel'] - 1])
+        self.ui.lineEdit_2_1.setText('%.0f' % data.readings[manifold['return_1_flow_rate']['channel'] - 1])
+        self.ui.lineEdit_2_2.setText('%.2f' % data.readings[manifold['return_1_temperature']['channel'] - 1])
+        self.ui.lineEdit_3_1.setText('%.0f' % data.readings[manifold['return_2_flow_rate']['channel'] - 1])
+        self.ui.lineEdit_3_2.setText('%.2f' % data.readings[manifold['return_2_temperature']['channel'] - 1])
+        self.ui.lineEdit_4_1.setText('%.0f' % data.readings[manifold['return_3_flow_rate']['channel'] - 1])
+        self.ui.lineEdit_4_2.setText('%.2f' % data.readings[manifold['return_3_temperature']['channel'] - 1])
+        self.ui.lineEdit_5_1.setText('%.0f' % data.readings[manifold['return_4_flow_rate']['channel'] - 1])
+        self.ui.lineEdit_5_2.setText('%.2f' % data.readings[manifold['return_4_temperature']['channel'] - 1])
+        self.ui.lineEdit_6_1.setText('%.0f' % data.readings[manifold['return_5_flow_rate']['channel'] - 1])
+        self.ui.lineEdit_6_2.setText('%.2f' % data.readings[manifold['return_5_temperature']['channel'] - 1])
 
 
 if __name__ == '__main__':

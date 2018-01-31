@@ -156,12 +156,15 @@ class Widget(QtWidgets.QWidget):
     def update_status_1(self, status):
 
         data = status['keys']
-        chiller_supply_valve_state = self._valve_state(data.readings[45 - 1], data.readings[46 - 1])
-        chiller_return_valve_state = self._valve_state(data.readings[47 - 1], data.readings[48 - 1])
-        heat_exchanger_supply_valve_state = self._valve_state(data.readings[49 - 1], data.readings[50 - 1])
-        heat_exchanger_return_valve_state = self._valve_state(data.readings[51 - 1], data.readings[52 - 1])
-        manifold_intake_valve_state = self._valve_state(data.readings[53 - 1], data.readings[54 - 1])
-        manifold_output_valve_state = self._valve_state(data.readings[55 - 1], data.readings[56 - 1])
+        smc = config['sps']['smc']
+        heat_exchanger = config['sps']['heat_exchanger']
+        manifold = config['sps']['manifold']
+        chiller_supply_valve_state = self._valve_state(data.readings[smc['supply_valve_cw_limit']['channel'] - 1], data.readings[smc['supply_valve_ccw_limit']['channel'] - 1])
+        chiller_return_valve_state = self._valve_state(data.readings[smc['return_valve_cw_limit']['channel'] - 1], data.readings[smc['return_valve_ccw_limit']['channel'] - 1])
+        heat_exchanger_supply_valve_state = self._valve_state(data.readings[heat_exchanger['supply_valve_cw_limit']['channel'] - 1], data.readings[heat_exchanger['supply_valve_ccw_limit']['channel'] - 1])
+        heat_exchanger_return_valve_state = self._valve_state(data.readings[heat_exchanger['return_valve_cw_limit']['channel'] - 1], data.readings[heat_exchanger['return_valve_ccw_limit']['channel'] - 1])
+        manifold_intake_valve_state = self._valve_state(data.readings[manifold['intake_valve_cw_limit']['channel'] - 1], data.readings[manifold['intake_valve_ccw_limit']['channel'] - 1])
+        manifold_output_valve_state = self._valve_state(data.readings[manifold['output_valve_cw_limit']['channel'] - 1], data.readings[manifold['output_valve_ccw_limit']['channel'] - 1])
         self.ui.lineEdit_0_2.setText(self._valve_state_text[chiller_supply_valve_state])
         self.ui.lineEdit_0_2.setStyleSheet(self._valve_state_style_sheet[chiller_supply_valve_state])
         self.ui.lineEdit_1_2.setText(self._valve_state_text[chiller_return_valve_state])
@@ -178,10 +181,11 @@ class Widget(QtWidgets.QWidget):
     def update_status_2(self, status):
 
         data = status['keys']
-        manifold_supply_1_valve_state = self._valve_state(data.readings[41 - 1], data.readings[42 - 1])
-        manifold_supply_2_valve_state = self._valve_state(data.readings[43 - 1], data.readings[44 - 1])
-        manifold_supply_3_valve_state = self._valve_state(data.readings[45 - 1], data.readings[46 - 1])
-        manifold_supply_4_valve_state = self._valve_state(data.readings[47 - 1], data.readings[48 - 1])
+        manifold = config['sps']['manifold']
+        manifold_supply_1_valve_state = self._valve_state(data.readings[manifold['supply_1_valve_cw_limit']['channel'] - 1], data.readings[manifold['supply_1_valve_ccw_limit']['channel'] - 1])
+        manifold_supply_2_valve_state = self._valve_state(data.readings[manifold['supply_2_valve_cw_limit']['channel'] - 1], data.readings[manifold['supply_2_valve_ccw_limit']['channel'] - 1])
+        manifold_supply_3_valve_state = self._valve_state(data.readings[manifold['supply_3_valve_cw_limit']['channel'] - 1], data.readings[manifold['supply_3_valve_ccw_limit']['channel'] - 1])
+        manifold_supply_4_valve_state = self._valve_state(data.readings[manifold['supply_4_valve_cw_limit']['channel'] - 1], data.readings[manifold['supply_4_valve_ccw_limit']['channel'] - 1])
         self.ui.lineEdit_6_2.setText(self._valve_state_text[manifold_supply_1_valve_state])
         self.ui.lineEdit_6_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_1_valve_state])
         self.ui.lineEdit_7_2.setText(self._valve_state_text[manifold_supply_2_valve_state])

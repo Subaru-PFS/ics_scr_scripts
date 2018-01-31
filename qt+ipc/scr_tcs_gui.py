@@ -189,10 +189,11 @@ class Widget(QtWidgets.QWidget):
     def update_status_3(self, status):
 
         data = status['keys']
-        self.ui.lineEdit_thermocouple_1.setText('%.2f' % data.readings[0])
-        self.ui.lineEdit_thermocouple_2.setText('%.2f' % data.readings[1])
-        self.ui.lineEdit_thermocouple_3.setText('%.2f' % data.readings[2])
-        self.ui.lineEdit_thermocouple_4.setText('%.2f' % data.readings[3])
+        scr = config['scr']
+        self.ui.lineEdit_thermocouple_1.setText('%.2f' % data.readings[scr['thermometer_1']['channel'] - 1])
+        self.ui.lineEdit_thermocouple_2.setText('%.2f' % data.readings[scr['thermometer_2']['channel'] - 1])
+        self.ui.lineEdit_thermocouple_3.setText('%.2f' % data.readings[scr['thermometer_3']['channel'] - 1])
+        self.ui.lineEdit_thermocouple_4.setText('%.2f' % data.readings[scr['thermometer_4']['channel'] - 1])
 
 
 if __name__ == '__main__':
