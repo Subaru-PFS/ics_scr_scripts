@@ -1,5 +1,5 @@
-#ifndef KEYS_SCPI_UTILITY_HH_
-#define KEYS_SCPI_UTILITY_HH_
+#ifndef KEYS_34972A_UTILITY_HH_
+#define KEYS_34972A_UTILITY_HH_
 
 #include <string>
 #include <vector>
@@ -17,6 +17,6 @@ std::size_t get_scan_size(SCPI& scpi);
 
 }       // namespace KEYS
 
-#include "keys_scpi_utility.icc"
+#include "keys_34972a_utility.icc"
 
-#endif  // !KEYS_SCPI_UTILITY_HH_
+#endif  // !KEYS_34972A_UTILITY_HH_

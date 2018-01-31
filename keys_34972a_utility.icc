@@ -1,5 +1,5 @@
-#ifndef KEYS_SCPI_UTILITY_ICC_
-#define KEYS_SCPI_UTILITY_ICC_
+#ifndef KEYS_34972A_UTILITY_ICC_
+#define KEYS_34972A_UTILITY_ICC_
 
 #include <fstream>
 #include <set>
@@ -10,7 +10,7 @@
 #include <cstddef>
 #include "boost/tokenizer.hpp"
 #include "keys_exception.hh"
-#include "keys_scpi_utility.hh"
+#include "keys_34972a_utility.hh"
 
 namespace KEYS
 {
@@ -83,4 +83,4 @@ get_scan_size(SCPI& scpi)
 
 }       // namespace KEYS
 
-#endif  // !KEYS_SCPI_UTILITY_ICC_
+#endif  // !KEYS_34972A_UTILITY_ICC_

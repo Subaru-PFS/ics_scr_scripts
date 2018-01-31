@@ -16,7 +16,7 @@
 #include "logger.hh"
 #include "keys_exception.hh"
 #include "keys_scpi.hh"
-#include "keys_scpi_utility.hh"
+#include "keys_34972a_utility.hh"
 
 inline std::ostream&
 operator<<(std::ostream& os, const KEYS::DAQData& data)
