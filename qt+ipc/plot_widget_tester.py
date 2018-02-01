@@ -62,7 +62,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ui.widget.dateTimeX = True
         self.ui.widget.titleX = 'Time (UTC)'
         self.ui.widget.titleY = 'Temperature (℃)'
-        self.ui.widget.legend = 'SV'
+        self.ui.widget.legend = 'RTD1'
         
     def plot(self):
 
@@ -70,7 +70,7 @@ class MainWindow(QtWidgets.QMainWindow):
         epoch = datetime.date(1970, 1, 1).toordinal()
         self.ui.widget.dataX.append(epoch + time.time() / 86400.0)
         self.ui.widget.dataX = self.ui.widget.dataX[-self.size:]
-        self.ui.widget.dataY.append(10.0 * random.random())
+        self.ui.widget.dataY.append(10.0 * random.random() - 5.0)
         self.ui.widget.dataY = self.ui.widget.dataY[-self.size:]
         self.ui.widget.plot()
 

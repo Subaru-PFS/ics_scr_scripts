@@ -19,9 +19,9 @@ class PlotWidget(FigureCanvas):
         self.rangeY = None
         self.lineColor = 'C0'
         self.lineStyle = None
-        self.lineWidth = None
+        self.lineWidth = 1.0
         self.markerStyle = 'o'
-        self.markerSize = None
+        self.markerSize = 4.0
         self.legend = ''
         self.titleX = ''
         self.titleY = ''
@@ -77,7 +77,7 @@ class PlotWidget(FigureCanvas):
     def markerStyle1(self, markerStyle1):
 
         self.markerStyle = markerStyle1
-        
+
     @property
     def markerSize1(self):
 
@@ -87,7 +87,7 @@ class PlotWidget(FigureCanvas):
     def markerSize1(self, markerSize1):
 
         self.markerSize = markerSize1
-        
+
     @property
     def legend1(self):
 
@@ -102,7 +102,7 @@ class PlotWidget(FigureCanvas):
 
         self._plot()
         self.draw()
-        
+
     def _plot(self):
 
         self.axes.clear()
@@ -133,12 +133,50 @@ class PlotWidget(FigureCanvas):
             self.axes.legend()
 
 
+# Programmatically define PlotWidget2 through PlotWidget10 classes
+for n in range(1, 10):
+
+    exec(
+"""
+class PlotWidget{0}(PlotWidget{1}):
+
+    def __init__(self, parent=None):
+
+        super().__init__(parent=parent)
+
+        self.dataY{0} = []
+        self.lineColor{0} = 'C{2}'
+        self.lineStyle{0} = None
+        self.lineWidth{0} = 1.0
+        self.markerStyle{0} = 'o'
+        self.markerSize{0} = 4.0
+        self.legend{0} = ''
+
+    def _plot(self):
+
+        super()._plot()
+        if self.dataX and self.dataY{0}:
+            self.axes.plot(
+                self.dataX,
+                self.dataY{0},
+                color=self.lineColor{0},
+                linestyle=self.lineStyle{0},
+                linewidth=self.lineWidth{0},
+                marker=self.markerStyle{0},
+                markersize=self.markerSize{0},
+                label=self.legend{0}
+            )
+        if self.legend{0}:
+            self.axes.legend()
+""".format(n + 1, str(n) if n > 1 else '', n)
+        )
+
+
 if __name__ == '__main__':
 
     import sys
 
     from PyQt5 import QtWidgets
-
 
     application = QtWidgets.QApplication(sys.argv)
     window = QtWidgets.QMainWindow()

@@ -1,6 +1,6 @@
 from PyQt5 import QtCore, QtGui, QtWidgets
 
-from plot_widget_3 import PlotWidget3
+from plot_widget import PlotWidget3
 
 class Ui_MainWindow(object):
     def setupUi(self, mainWindow):
@@ -64,9 +64,9 @@ class MainWindow(QtWidgets.QMainWindow):
         epoch = datetime.date(1970, 1, 1).toordinal()
         self.ui.widget.dataX.append(epoch + time.time() / 86400.0)
         self.ui.widget.dataX = self.ui.widget.dataX[-self.size:]
-        self.ui.widget.dataY.append(10.0 * random.random())
+        self.ui.widget.dataY.append(10.0 * random.random() - 5.0)
         self.ui.widget.dataY = self.ui.widget.dataY[-self.size:]
-        self.ui.widget.dataY2.append(-10.0 * random.random())
+        self.ui.widget.dataY2.append(10.0 * random.random() - 5.0)
         self.ui.widget.dataY2 = self.ui.widget.dataY2[-self.size:]
         self.ui.widget.dataY3.append(10.0 * random.random() - 5.0)
         self.ui.widget.dataY3 = self.ui.widget.dataY3[-self.size:]
