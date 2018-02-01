@@ -1,7 +1,7 @@
 from argparse import ArgumentParser
 import sys
 
-from PyQt5 import QtWidgets
+from PyQt5 import QtCore, QtWidgets
 
 import er_flow_monitor_gui
 import scr_flow_control_gui
@@ -33,17 +33,18 @@ class MainWindow(QtWidgets.QMainWindow):
         self.sps_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Coolant Chiller')
         self.scr_tcs = scr_tcs_gui.Widget(tcs_device=tcs_device, keys_device=keys3_device)
         self.scr_tcs_plot = scr_tcs_plot_gui.Widget(keys_device=keys3_device)
-        self.ui.mdiArea.addSubWindow(self.scr_tcs)
-        self.ui.mdiArea.addSubWindow(self.scr_tcs_plot)
-        self.ui.mdiArea.addSubWindow(self.scr_smc)
-        self.ui.mdiArea.addSubWindow(self.scr_smc_plot)
-        self.ui.mdiArea.addSubWindow(self.scr_flow_monitor)
-        self.ui.mdiArea.addSubWindow(self.scr_flow_control)
-        self.ui.mdiArea.addSubWindow(self.sps_smc)
-        self.ui.mdiArea.addSubWindow(self.sps_smc_plot)
-        self.ui.mdiArea.addSubWindow(self.sps_flow_monitor)
-        self.ui.mdiArea.addSubWindow(self.sps_flow_control)
-        self.ui.mdiArea.addSubWindow(self.er_flow_monitor)
+        margin = QtCore.QSize(8, 28)
+        self.ui.mdiArea.addSubWindow(self.scr_tcs).setFixedSize(self.scr_tcs.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.scr_tcs_plot).setFixedSize(self.scr_tcs_plot.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.scr_smc).setFixedSize(self.scr_smc.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.scr_smc_plot).setFixedSize(self.scr_smc_plot.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.scr_flow_monitor).setFixedSize(self.scr_flow_monitor.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.scr_flow_control).setFixedSize(self.scr_flow_control.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.sps_smc).setFixedSize(self.sps_smc.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.sps_smc_plot).setFixedSize(self.sps_smc_plot.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.sps_flow_monitor).setFixedSize(self.sps_flow_monitor.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.sps_flow_control).setFixedSize(self.sps_flow_control.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.er_flow_monitor).setFixedSize(self.er_flow_monitor.size() + margin)
         self.show()
 
 

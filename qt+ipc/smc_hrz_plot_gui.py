@@ -25,7 +25,7 @@ class Widget(QtWidgets.QWidget):
 
     def setup_plot(self):
 
-        self.size = 100
+        self.data_size = 100
         self.ui.plotWidget.dateTimeX = True
         self.ui.plotWidget.titleX = 'Time (UTC)'
         self.ui.plotWidget.titleY = 'Temperature (℃)'
@@ -44,11 +44,11 @@ class Widget(QtWidgets.QWidget):
         import datetime, time
         epoch = datetime.date(1970, 1, 1).toordinal()
         self.ui.plotWidget.dataX.append(epoch + time.time() / 86400.0)
-        self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.size:]
+        self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.data_size:]
         self.ui.plotWidget.dataY.append(1e-1 * data.registers[11])
-        self.ui.plotWidget.dataY = self.ui.plotWidget.dataY[-self.size:]
+        self.ui.plotWidget.dataY = self.ui.plotWidget.dataY[-self.data_size:]
         self.ui.plotWidget.dataY2.append(1e-1 * data.registers[0])
-        self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.size:]
+        self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.data_size:]
         self.ui.plotWidget.plot()
 
 

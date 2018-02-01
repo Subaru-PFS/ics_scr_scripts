@@ -58,7 +58,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def setupPlot(self):
 
-        self.size = 100
+        self.data_size = 100
         self.ui.widget.dateTimeX = True
         self.ui.widget.titleX = 'Time (UTC)'
         self.ui.widget.titleY = 'Temperature (℃)'
@@ -69,9 +69,9 @@ class MainWindow(QtWidgets.QMainWindow):
         import datetime, random, time
         epoch = datetime.date(1970, 1, 1).toordinal()
         self.ui.widget.dataX.append(epoch + time.time() / 86400.0)
-        self.ui.widget.dataX = self.ui.widget.dataX[-self.size:]
+        self.ui.widget.dataX = self.ui.widget.dataX[-self.data_size:]
         self.ui.widget.dataY.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY = self.ui.widget.dataY[-self.size:]
+        self.ui.widget.dataY = self.ui.widget.dataY[-self.data_size:]
         self.ui.widget.plot()
 
 if __name__ == "__main__":

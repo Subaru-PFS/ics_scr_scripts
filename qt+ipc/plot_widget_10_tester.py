@@ -50,7 +50,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def setupPlot(self):
 
-        self.size = 100
+        self.data_size = 100
         self.ui.widget.dateTimeX = True
         self.ui.widget.titleX = 'Time (UTC)'
         self.ui.widget.titleY = 'Temperature (℃)'
@@ -70,27 +70,27 @@ class MainWindow(QtWidgets.QMainWindow):
         import datetime, random, time
         epoch = datetime.date(1970, 1, 1).toordinal()
         self.ui.widget.dataX.append(epoch + time.time() / 86400.0)
-        self.ui.widget.dataX = self.ui.widget.dataX[-self.size:]
+        self.ui.widget.dataX = self.ui.widget.dataX[-self.data_size:]
         self.ui.widget.dataY.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY = self.ui.widget.dataY[-self.size:]
+        self.ui.widget.dataY = self.ui.widget.dataY[-self.data_size:]
         self.ui.widget.dataY2.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY2 = self.ui.widget.dataY2[-self.size:]
+        self.ui.widget.dataY2 = self.ui.widget.dataY2[-self.data_size:]
         self.ui.widget.dataY3.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY3 = self.ui.widget.dataY3[-self.size:]
+        self.ui.widget.dataY3 = self.ui.widget.dataY3[-self.data_size:]
         self.ui.widget.dataY4.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY4 = self.ui.widget.dataY4[-self.size:]
+        self.ui.widget.dataY4 = self.ui.widget.dataY4[-self.data_size:]
         self.ui.widget.dataY5.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY5 = self.ui.widget.dataY5[-self.size:]
+        self.ui.widget.dataY5 = self.ui.widget.dataY5[-self.data_size:]
         self.ui.widget.dataY6.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY6 = self.ui.widget.dataY6[-self.size:]
+        self.ui.widget.dataY6 = self.ui.widget.dataY6[-self.data_size:]
         self.ui.widget.dataY7.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY7 = self.ui.widget.dataY7[-self.size:]
+        self.ui.widget.dataY7 = self.ui.widget.dataY7[-self.data_size:]
         self.ui.widget.dataY8.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY8 = self.ui.widget.dataY8[-self.size:]
+        self.ui.widget.dataY8 = self.ui.widget.dataY8[-self.data_size:]
         self.ui.widget.dataY9.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY9 = self.ui.widget.dataY9[-self.size:]
+        self.ui.widget.dataY9 = self.ui.widget.dataY9[-self.data_size:]
         self.ui.widget.dataY10.append(10.0 * random.random() - 5.0)
-        self.ui.widget.dataY10 = self.ui.widget.dataY10[-self.size:]
+        self.ui.widget.dataY10 = self.ui.widget.dataY10[-self.data_size:]
         self.ui.widget.plot()
 
 if __name__ == "__main__":

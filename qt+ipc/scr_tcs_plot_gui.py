@@ -23,7 +23,7 @@ class Widget(QtWidgets.QWidget):
 
     def setup_plot(self):
 
-        self.size = 100
+        self.data_size = 100
         self.ui.plotWidget.dateTimeX = True
         self.ui.plotWidget.titleX = 'Time (UTC)'
         self.ui.plotWidget.titleY = 'Temperature (℃)'
@@ -44,16 +44,16 @@ class Widget(QtWidgets.QWidget):
         import datetime, time
         epoch = datetime.date(1970, 1, 1).toordinal()
         self.ui.plotWidget.dataX.append(epoch + time.time() / 86400.0)
-        self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.size:]
+        self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.data_size:]
         scr = config.scr
         self.ui.plotWidget.dataY.append(data.readings[scr.thermometer_1.channel - 1])
-        self.ui.plotWidget.dataY = self.ui.plotWidget.dataY[-self.size:]
+        self.ui.plotWidget.dataY = self.ui.plotWidget.dataY[-self.data_size:]
         self.ui.plotWidget.dataY2.append(data.readings[scr.thermometer_2.channel - 1])
-        self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.size:]
+        self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.data_size:]
         self.ui.plotWidget.dataY3.append(data.readings[scr.thermometer_3.channel - 1])
-        self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.size:]
+        self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.data_size:]
         self.ui.plotWidget.dataY4.append(data.readings[scr.thermometer_4.channel - 1])
-        self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.size:]
+        self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.data_size:]
         self.ui.plotWidget.plot()
 
 
