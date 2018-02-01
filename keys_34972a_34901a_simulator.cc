@@ -90,9 +90,9 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        const auto yaml = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
+        const auto config = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
         const auto device = cl.get("--device", "keys1");
-        const auto port = cl.get("--port", yaml[device]["port"].as<std::string>());
+        const auto port = cl.get("--port", config[device]["port"].as<std::string>());
         // System configuration file is no longer needed
         net::socket_address<net::TCPIPv6> a(("0.0.0.0:" + port).c_str(), AI_PASSIVE);
         net::socket<net::TCPIPv6> s0;

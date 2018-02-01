@@ -19,14 +19,14 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        const auto yaml = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
+        const auto config = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
         const auto smc_device = cl.get("--smc-device", "smc1");
-        const auto smc_address = cl.get("--smc-address", yaml[smc_device]["address"].as<std::string>());
-        const auto smc_port = cl.get("--smc-port", yaml[smc_device]["port"].as<std::string>());
-        const auto smc_slave = cl.get("--slave", yaml[smc_device]["slave"].as<std::uint8_t>());
+        const auto smc_address = cl.get("--smc-address", config[smc_device]["address"].as<std::string>());
+        const auto smc_port = cl.get("--smc-port", config[smc_device]["port"].as<std::string>());
+        const auto smc_slave = cl.get("--slave", config[smc_device]["slave"].as<std::uint8_t>());
         const auto keys_device = cl.get("--keys-device", "keys1");
-        const auto keys_address = cl.get("--keys-address", yaml[keys_device]["address"].as<std::string>());
-        const auto keys_port = cl.get("--keys-port", yaml[keys_device]["port"].as<std::string>());
+        const auto keys_address = cl.get("--keys-address", config[keys_device]["address"].as<std::string>());
+        const auto keys_port = cl.get("--keys-port", config[keys_device]["port"].as<std::string>());
         // System configuration file is no longer needed
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto step_delay = cl.get<std::time_t>("--step_delay", 600);

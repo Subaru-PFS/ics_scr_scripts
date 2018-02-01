@@ -79,11 +79,11 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        const auto yaml = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
+        const auto config = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "etn1");
-        const auto address = cl.get("--address", yaml[device]["address"].as<std::string>());
-        const auto port = cl.get("--port", yaml[device]["port"].as<std::string>());
+        const auto address = cl.get("--address", config[device]["address"].as<std::string>());
+        const auto port = cl.get("--port", config[device]["port"].as<std::string>());
         // System configuration file is no longer needed
         boost::thread server_thread(server, argc, argv);
         for (;;)
