@@ -1,10 +1,13 @@
 #include <exception>
 #include <iostream>
+#include <map>
 #include <random>
 #include <string>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <ctime>
+#include "yaml-cpp/yaml.h"
 #include "signal_exception.hh"
 #include "command_line.hh"
 #include "keys_34972a_34901a_ipc.hh"
@@ -55,22 +58,41 @@ main(int argc, char** argv)
     CommandLine cl(argc, argv);
     try
     {
+        // System configuration
+        const auto config = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
+        const auto keys1_device = cl.get<std::string>("--keys1-device", "keys1");
+        const auto keys2_device = cl.get<std::string>("--keys2-device", "keys2");
+        const auto keys3_device = cl.get<std::string>("--keys3-device", "keys3");
+        const auto smc1_device = cl.get<std::string>("--smc1-device", "smc1");
+        const auto smc2_device = cl.get<std::string>("--smc2-device", "smc2");
         const auto period = cl.get<std::time_t>("--period", 1);
         const auto ambient_temperature = cl.get("--ambient-temperature", 10.0);
+        const auto facility_temperature = cl.get("--facility-temperature", 5.0);
         std::normal_distribution<> r(0.0, 1.0);
         std::default_random_engine e;
-        SMC::HRZIPC smc1("sim_smc1");
-        SMC::HRZIPC smc2("sim_smc2");
-        KEYS::DAQIPC keys1("sim_keys1");
-        KEYS::DAQIPC keys2("sim_keys2");
-        KEYS::DAQIPC keys3("sim_keys3");
+        SMC::HRZIPC smc1("sim_" + smc1_device);
+        SMC::HRZIPC smc2("sim_" + smc2_device);
+        KEYS::DAQIPC keys1("sim_" + keys1_device);
+        KEYS::DAQIPC keys2("sim_" + keys2_device);
+        KEYS::DAQIPC keys3("sim_" + keys3_device);
+        double& rtd1 = keys3.ref_data().readings[config["scr"]["thermometer_1"]["channel"].as<std::size_t>() - 1];
+        double& rtd2 = keys3.ref_data().readings[config["scr"]["thermometer_2"]["channel"].as<std::size_t>() - 1];
+        double& rtd3 = keys3.ref_data().readings[config["scr"]["thermometer_3"]["channel"].as<std::size_t>() - 1];
+        double& rtd4 = keys3.ref_data().readings[config["scr"]["thermometer_4"]["channel"].as<std::size_t>() - 1];
         struct ::timespec previous_time = { 0, 0 };
         double pv1 = ambient_temperature;
         double pv2 = ambient_temperature;
-        double rtd1 = ambient_temperature;
-        double rtd2 = ambient_temperature;
-        double rtd3 = ambient_temperature;
-        double rtd4 = ambient_temperature;
+        rtd1 = ambient_temperature;
+        rtd2 = ambient_temperature;
+        rtd3 = ambient_temperature;
+        rtd4 = ambient_temperature;
+        keys1.ref_data().readings[config["scr"]["lytron"]["intake_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
+        keys1.ref_data().readings[config["sps"]["lytron"]["intake_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["intake_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_1_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_2_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_3_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_4_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
         __BeginSignalExceptionTryContext1(SIGINT)
         for (;;)
         {
@@ -96,15 +118,11 @@ main(int argc, char** argv)
             rtd3 = heat_transfer(pv1, rtd3, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
             rtd4 = heat_transfer(pv1, rtd4, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
             smc1.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv1)));
-            keys3.ref_data().readings[0] = rtd1;
-            keys3.ref_data().readings[1] = rtd2;
-            keys3.ref_data().readings[2] = rtd3;
-            keys3.ref_data().readings[3] = rtd4;
-            keys2.ref_data().readings[2] = pv1;
-            keys2.ref_data().readings[4] = pv1;
-            keys2.ref_data().readings[6] = pv1;
-            keys2.ref_data().readings[8] = pv1;
-            keys2.ref_data().readings[10] = pv1;
+            keys2.ref_data().readings[config["scr"]["manifold"]["intake_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
+            keys2.ref_data().readings[config["scr"]["manifold"]["return_1_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
+            keys2.ref_data().readings[config["scr"]["manifold"]["return_2_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
+            keys2.ref_data().readings[config["scr"]["manifold"]["return_3_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
+            keys2.ref_data().readings[config["scr"]["manifold"]["return_4_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
             if (smc2.ref_data().registers[0x0004] & 0x0001)
             {
                 // running
@@ -117,14 +135,14 @@ main(int argc, char** argv)
                 pv2 = heat_transfer(ambient_temperature, pv2, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
             }
             smc2.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv2)));
-            keys2.ref_data().readings[13] = pv2;
-            keys2.ref_data().readings[15] = pv2;
-            keys2.ref_data().readings[17] = pv2;
-            keys2.ref_data().readings[19] = pv2;
-            keys2.ref_data().readings[21] = pv2;
-            keys2.ref_data().readings[23] = pv2;
-            keys2.ref_data().readings[25] = pv2;
-            keys2.ref_data().readings[27] = pv2;
+            keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
+            keys2.ref_data().readings[config["sps"]["manifold"]["supply_2_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
+            keys2.ref_data().readings[config["sps"]["manifold"]["supply_3_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
+            keys2.ref_data().readings[config["sps"]["manifold"]["supply_4_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
+            keys2.ref_data().readings[config["sps"]["manifold"]["return_1_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
+            keys2.ref_data().readings[config["sps"]["manifold"]["return_2_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
+            keys2.ref_data().readings[config["sps"]["manifold"]["return_3_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
+            keys2.ref_data().readings[config["sps"]["manifold"]["return_4_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
 
             previous_time = current_time;
             const struct ::timespec delay = { period, 0 };
