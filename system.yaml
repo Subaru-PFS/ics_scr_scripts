@@ -447,6 +447,24 @@ scr:
     thermometer_4:
         device: keys3
         channel: 4
+    thermometer_5:
+        device: keys3
+        channel: 5
+    thermometer_6:
+        device: keys3
+        channel: 6
+    thermometer_7:
+        device: keys3
+        channel: 7
+    thermometer_8:
+        device: keys3
+        channel: 8
+    thermometer_9:
+        device: keys3
+        channel: 9
+    thermometer_10:
+        device: keys3
+        channel: 10
     lytron:
         intake_flow_rate:
             device: keys1

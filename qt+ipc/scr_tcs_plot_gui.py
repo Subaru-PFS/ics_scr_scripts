@@ -31,6 +31,12 @@ class Widget(QtWidgets.QWidget):
         self.ui.plotWidget.legend2 = 'RTD2'
         self.ui.plotWidget.legend3 = 'RTD3'
         self.ui.plotWidget.legend4 = 'RTD4'
+        self.ui.plotWidget.legend5 = 'RTD5'
+        self.ui.plotWidget.legend6 = 'RTD6'
+        self.ui.plotWidget.legend7 = 'RTD7'
+        self.ui.plotWidget.legend8 = 'RTD8'
+        self.ui.plotWidget.legend9 = 'RTD9'
+        self.ui.plotWidget.legend10 = 'RTD10'
         
     def connect_signals(self):
 
@@ -54,6 +60,18 @@ class Widget(QtWidgets.QWidget):
         self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.data_size:]
         self.ui.plotWidget.dataY4.append(data.readings[scr.thermometer_4.channel - 1])
         self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.data_size:]
+        self.ui.plotWidget.dataY5.append(data.readings[scr.thermometer_5.channel - 1])
+        self.ui.plotWidget.dataY5 = self.ui.plotWidget.dataY5[-self.data_size:]
+        self.ui.plotWidget.dataY6.append(data.readings[scr.thermometer_6.channel - 1])
+        self.ui.plotWidget.dataY6 = self.ui.plotWidget.dataY6[-self.data_size:]
+        self.ui.plotWidget.dataY7.append(data.readings[scr.thermometer_7.channel - 1])
+        self.ui.plotWidget.dataY7 = self.ui.plotWidget.dataY7[-self.data_size:]
+        self.ui.plotWidget.dataY8.append(data.readings[scr.thermometer_8.channel - 1])
+        self.ui.plotWidget.dataY8 = self.ui.plotWidget.dataY8[-self.data_size:]
+        self.ui.plotWidget.dataY9.append(data.readings[scr.thermometer_9.channel - 1])
+        self.ui.plotWidget.dataY9 = self.ui.plotWidget.dataY9[-self.data_size:]
+        self.ui.plotWidget.dataY10.append(data.readings[scr.thermometer_10.channel - 1])
+        self.ui.plotWidget.dataY10 = self.ui.plotWidget.dataY10[-self.data_size:]
         self.ui.plotWidget.plot()
 
 

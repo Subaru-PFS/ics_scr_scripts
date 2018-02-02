@@ -32,6 +32,12 @@ class Widget(QtWidgets.QWidget):
         self.ui.lineEdit_thermometer_2.setText('%.2f' % data.readings[scr.thermometer_2.channel - 1])
         self.ui.lineEdit_thermometer_3.setText('%.2f' % data.readings[scr.thermometer_3.channel - 1])
         self.ui.lineEdit_thermometer_4.setText('%.2f' % data.readings[scr.thermometer_4.channel - 1])
+        self.ui.lineEdit_thermometer_5.setText('%.2f' % data.readings[scr.thermometer_5.channel - 1])
+        self.ui.lineEdit_thermometer_6.setText('%.2f' % data.readings[scr.thermometer_6.channel - 1])
+        self.ui.lineEdit_thermometer_7.setText('%.2f' % data.readings[scr.thermometer_7.channel - 1])
+        self.ui.lineEdit_thermometer_8.setText('%.2f' % data.readings[scr.thermometer_8.channel - 1])
+        self.ui.lineEdit_thermometer_9.setText('%.2f' % data.readings[scr.thermometer_9.channel - 1])
+        self.ui.lineEdit_thermometer_10.setText('%.2f' % data.readings[scr.thermometer_10.channel - 1])
 
 
 if __name__ == '__main__':
