@@ -6,7 +6,8 @@ from PyQt5 import QtCore, QtWidgets
 import er_flow_monitor_gui
 import scr_flow_control_gui
 import scr_flow_monitor_gui
-import scr_tcs_gui
+import scr_tcs_control_gui
+import scr_tcs_monitor_gui
 import scr_tcs_plot_gui
 import smc_hrz_gui
 import smc_hrz_plot_gui
@@ -31,10 +32,12 @@ class MainWindow(QtWidgets.QMainWindow):
         self.sps_smc = smc_hrz_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Chiller')
         self.scr_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc1_device, window_title='SCR Heat Exchanger Chiller Plot')
         self.sps_smc_plot = smc_hrz_plot_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Chiller Plot')
-        self.scr_tcs = scr_tcs_gui.Widget(tcs_device=tcs_device, keys_device=keys3_device)
+        self.scr_tcs_control = scr_tcs_control_gui.Widget(tcs_device=tcs_device)
+        self.scr_tcs_monitor = scr_tcs_monitor_gui.Widget(keys_device=keys3_device)
         self.scr_tcs_plot = scr_tcs_plot_gui.Widget(keys_device=keys3_device)
         margin = QtCore.QSize(8, 28)
-        self.ui.mdiArea.addSubWindow(self.scr_tcs).setFixedSize(self.scr_tcs.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.scr_tcs_monitor).setFixedSize(self.scr_tcs_monitor.size() + margin)
+        self.ui.mdiArea.addSubWindow(self.scr_tcs_control).setFixedSize(self.scr_tcs_control.size() + margin)
         self.ui.mdiArea.addSubWindow(self.scr_tcs_plot).setFixedSize(self.scr_tcs_plot.size() + margin)
         self.ui.mdiArea.addSubWindow(self.scr_smc).setFixedSize(self.scr_smc.size() + margin)
         self.ui.mdiArea.addSubWindow(self.scr_smc_plot).setFixedSize(self.scr_smc_plot.size() + margin)

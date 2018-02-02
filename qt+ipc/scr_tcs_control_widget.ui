@@ -7,26 +7,26 @@
     <x>0</x>
     <y>0</y>
     <width>492</width>
-    <height>482</height>
+    <height>343</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>SCR Temperature Control &amp; Monitor</string>
+   <string>SCR Temperature Control</string>
   </property>
   <property name="styleSheet">
    <string notr="true">color: rgb(0, 0, 0);
-        background-color: rgb(255, 255, 255);</string>
+      background-color: rgb(255, 255, 255);</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QGroupBox" name="groupBox_control">
+    <widget class="QGroupBox" name="groupBox">
      <property name="windowTitle">
       <string>GroupBox</string>
      </property>
      <property name="title">
       <string>SCR Temperature Control</string>
      </property>
-     <layout class="QHBoxLayout" name="horizontalLayout_control">
+     <layout class="QHBoxLayout" name="horizontalLayout">
       <item>
        <widget class="QPushButton" name="pushButton_run">
         <property name="text">
@@ -183,103 +183,6 @@
         </item>
         <item row="11" column="1">
          <widget class="QLineEdit" name="lineEdit_sampling_interval"/>
-        </item>
-       </layout>
-      </item>
-     </layout>
-    </widget>
-   </item>
-   <item>
-    <widget class="QGroupBox" name="groupBox_monitor">
-     <property name="windowTitle">
-      <string>GroupBox</string>
-     </property>
-     <property name="title">
-      <string>SCR Temperature Monitor</string>
-     </property>
-     <layout class="QHBoxLayout" name="horizontalLayout_monitor">
-      <item>
-       <spacer name="horizontalSpacer">
-        <property name="orientation">
-         <enum>Qt::Horizontal</enum>
-        </property>
-        <property name="sizeHint" stdset="0">
-         <size>
-          <width>20</width>
-          <height>40</height>
-         </size>
-        </property>
-       </spacer>
-      </item>
-      <item>
-       <layout class="QGridLayout" name="gridLayout">
-        <item row="0" column="0">
-         <widget class="QLabel" name="label_thermometer_1">
-          <property name="text">
-           <string>Thermometer 1 (℃)</string>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="0">
-         <widget class="QLineEdit" name="lineEdit_thermometer_1">
-          <property name="minimumSize">
-           <size>
-            <width>135</width>
-            <height>0</height>
-           </size>
-          </property>
-          <property name="readOnly">
-           <bool>true</bool>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="1">
-         <widget class="QLabel" name="label_thermometer_2">
-          <property name="text">
-           <string>Thermometer 2 (℃)</string>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="1">
-         <widget class="QLineEdit" name="lineEdit_thermometer_2">
-          <property name="minimumSize">
-           <size>
-            <width>135</width>
-            <height>0</height>
-           </size>
-          </property>
-          <property name="readOnly">
-           <bool>true</bool>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="0">
-         <widget class="QLabel" name="label_thermometer_3">
-          <property name="text">
-           <string>Thermometer 3 (℃)</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="0">
-         <widget class="QLineEdit" name="lineEdit_thermometer_3">
-          <property name="readOnly">
-           <bool>true</bool>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="1">
-         <widget class="QLabel" name="label_thermometer_4">
-          <property name="text">
-           <string>Thermometer 4 (℃)</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="1">
-         <widget class="QLineEdit" name="lineEdit_thermometer_4">
-          <property name="readOnly">
-           <bool>true</bool>
-          </property>
-         </widget>
         </item>
        </layout>
       </item>
