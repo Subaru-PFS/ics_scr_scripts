@@ -63,7 +63,7 @@ class Widget(QtWidgets.QWidget):
         self.ui.label_1_2.setText(self._valve_state_text[chiller_return_valve_state])
         self.ui.label_1_2.setStyleSheet(self._valve_state_style_sheet[chiller_return_valve_state])
 
-    _valve_state_text = ('INTERMEDIATE', 'CLOSED', 'OPEN', 'ERROR')
+    _valve_state_text = ('Intermediate', 'Closed', 'Open', 'Error')
     _valve_state_style_sheet = (
         'background-color: rgb(255, 255, 255);',
         'background-color: rgb(255, 255, 0);',

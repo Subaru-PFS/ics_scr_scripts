@@ -195,8 +195,8 @@ class Widget(QtWidgets.QWidget):
         self.ui.label_9_2.setText(self._valve_state_text[manifold_supply_4_valve_state])
         self.ui.label_9_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_4_valve_state])
 
-    _valve_state_text = ('INTERMEDIATE', 'CLOSED', 'OPEN', 'ERROR')
-    _3_way_valve_state_text = ('INTERMEDIATE', 'HEAT EXCHANGER', 'CHILLER', 'ERROR')
+    _valve_state_text = ('Intermediate', 'Closed', 'Open', 'Error')
+    _3_way_valve_state_text = ('Intermediate', 'Heat Exchanger', 'Chiller', 'Error')
     _valve_state_style_sheet = (
         'background-color: rgb(255, 255, 255);',
         'background-color: rgb(255, 255, 0);',

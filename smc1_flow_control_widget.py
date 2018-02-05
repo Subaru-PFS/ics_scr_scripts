@@ -14,14 +14,14 @@ class SMC1FlowControlWidget(ui.GroupWidget):
                 ui.Label(text='Chiller Supply', flex=1)
                 self.chiller_supply_valve_open_button = ui.Button(text='Open', style='width: 72px; height: 24px;')
                 self.chiller_supply_valve_open_button.connect('mouse_down', self._chiller_supply_valve_open_button_clicked)
-                self.chiller_supply_valve = ui.Label(text='', style='width: 195px; border: solid 1px; text-align: center;')
+                self.chiller_supply_valve = ui.Label(text='', style='width: 120px; border: solid 1px;')
                 self.chiller_supply_valve_close_button = ui.Button(text='Close', style='width: 72px; height: 24px;')
                 self.chiller_supply_valve_close_button.connect('mouse_down', self._chiller_supply_valve_close_button_clicked)
             with ui.HBox():
                 ui.Label(text='Chiller Return', flex=1)
                 self.chiller_return_valve_open_button = ui.Button(text='Open', style='width: 72px; height: 24px;')
                 self.chiller_return_valve_open_button.connect('mouse_down', self._chiller_return_valve_open_button_clicked)
-                self.chiller_return_valve = ui.Label(text='', style='width: 195px; border: solid 1px; text-align: center;')
+                self.chiller_return_valve = ui.Label(text='', style='width: 120px; border: solid 1px;')
                 self.chiller_return_valve_close_button = ui.Button(text='Close', style='width: 72px; height: 24px;')
                 self.chiller_return_valve_close_button.connect('mouse_down', self._chiller_return_valve_close_button_clicked)
         
@@ -65,7 +65,7 @@ class SMC1FlowControlWidget(ui.GroupWidget):
             event = events[-1]
 
             threshold = 60.0
-            valve_text = ('INTERMEDIATE', 'CLOSED', 'OPEN', 'ERROR')
+            valve_text = ('Intermediate', 'Closed', 'Open', 'Error')
             valve_style = ('background: #fff;', 'background: #ff0;', 'background: #0f0;', 'background: #f00;')
             chiller_supply_valve = 2 * (event.keys1[42 - 1] > threshold) + (event.keys1[41 - 1] > threshold)
             chiller_return_valve = 2 * (event.keys1[44 - 1] > threshold) + (event.keys1[43 - 1] > threshold)
