@@ -107,6 +107,7 @@ main(int argc, char** argv)
         keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_2_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
         keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_3_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
         keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_4_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_5_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
         __BeginSignalExceptionTryContext1(SIGINT)
         for (;;)
         {
