@@ -41,13 +41,13 @@ operator-(const struct ::timespec& lhs, const struct ::timespec& rhs)
 }
 
 inline double
-heat_transfer(double t1, double t2, double q2)
+heat_transfer(double t, double dt, double te, double t0)
 {
-    // t1 coolant temperature
-    // t2 room temperature
-    // q2 coefficient
-    const auto e = t2 - t1;
-    return e < - q2 ? t2 + q2 : q2 < e ? t2 - q2 : t1;
+    // t  last body temperature
+    // dt elapsed time since last temperature measurement
+    // te environmental temperature
+    // t0 characteristic time constant
+    return te + (t - te) * std::exp(- dt / t0);
 }
     
 }       // namespace
@@ -68,6 +68,8 @@ main(int argc, char** argv)
         const auto period = cl.get<std::time_t>("--period", 1);
         const auto ambient_temperature = cl.get("--ambient-temperature", 10.0);
         const auto facility_temperature = cl.get("--facility-temperature", 5.0);
+        const auto scr_time_constant = cl.get("--scr-time-constant", 1e2);
+        const auto sps_time_constant = cl.get("--sps-time-constant", 1e2);
         std::normal_distribution<> r(0.0, 1.0);
         std::default_random_engine e;
         SMC::HRZIPC smc1("sim_" + smc1_device);
@@ -118,23 +120,23 @@ main(int argc, char** argv)
             {
                 // running
                 const auto sv = 1e-1 * static_cast<std::int16_t>(smc1.ref_data().registers[0x000b]);
-                pv1 = heat_transfer(sv, pv1, (1e-1 + 1e-2 * r(e)) * elapsed_time_in_seconds);
+                pv1 = heat_transfer(pv1, elapsed_time_in_seconds, sv, scr_time_constant * (1e0 + 1e-1 * r(e)));
             }
             else
             {
                 // not running
-                pv1 = heat_transfer(ambient_temperature, pv1, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
+                pv1 = heat_transfer(pv1, elapsed_time_in_seconds, ambient_temperature, scr_time_constant * (1e0 + 1e-1 * r(e)));
             }
-            rtd1 = heat_transfer(pv1, rtd1, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd2 = heat_transfer(pv1, rtd2, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd3 = heat_transfer(pv1, rtd3, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd4 = heat_transfer(pv1, rtd4, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd5 = heat_transfer(pv1, rtd5, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd6 = heat_transfer(pv1, rtd6, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd7 = heat_transfer(pv1, rtd7, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd8 = heat_transfer(pv1, rtd8, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd9 = heat_transfer(pv1, rtd9, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
-            rtd10 = heat_transfer(pv1, rtd10, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
+            rtd1 = heat_transfer(rtd1, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd2 = heat_transfer(rtd2, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd3 = heat_transfer(rtd3, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd4 = heat_transfer(rtd4, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd5 = heat_transfer(rtd5, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd6 = heat_transfer(rtd6, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd7 = heat_transfer(rtd7, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd8 = heat_transfer(rtd8, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd9 = heat_transfer(rtd9, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
+            rtd10 = heat_transfer(rtd10, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
             smc1.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv1)));
             keys2.ref_data().readings[config["scr"]["manifold"]["intake_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
             keys2.ref_data().readings[config["scr"]["manifold"]["return_1_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
@@ -145,12 +147,12 @@ main(int argc, char** argv)
             {
                 // running
                 const auto sv = 1e-1 * static_cast<std::int16_t>(smc2.ref_data().registers[0x000b]);
-                pv2 = heat_transfer(sv, pv2, (1e-1 + 1e-2 * r(e)) * elapsed_time_in_seconds);
+                pv2 = heat_transfer(pv2, elapsed_time_in_seconds, sv, sps_time_constant * (1e0 + 1e-1 * r(e)));
             }
             else
             {
                 // not running
-                pv2 = heat_transfer(ambient_temperature, pv2, (1e-2 + 1e-3 * r(e)) * elapsed_time_in_seconds);
+                pv2 = heat_transfer(pv2, elapsed_time_in_seconds, ambient_temperature, sps_time_constant * (1e0 + 1e-1 * r(e)));
             }
             smc2.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv2)));
             keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
