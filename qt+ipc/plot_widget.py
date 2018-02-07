@@ -144,6 +144,7 @@ class PlotWidget{0}(PlotWidget{1}):
 
         super().__init__(parent=parent)
 
+        self.dataX{0} = []
         self.dataY{0} = []
         self.lineColor{0} = 'C{2}'
         self.lineStyle{0} = None
@@ -155,10 +156,10 @@ class PlotWidget{0}(PlotWidget{1}):
     def _plot(self):
 
         super()._plot()
-        if self.dataX and self.dataY{0}:
+        if (self.dataX{0} or self.dataY{0}) and (self.dataX or self.dataX{0}) and (self.dataY or self.dataY{0}):
             self.axes.plot(
-                self.dataX,
-                self.dataY{0},
+                self.dataX{0} if self.dataX{0} else self.dataX,
+                self.dataY{0} if self.dataY{0} else self.dataY,
                 color=self.lineColor{0},
                 linestyle=self.lineStyle{0},
                 linewidth=self.lineWidth{0},
