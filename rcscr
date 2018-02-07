@@ -137,9 +137,9 @@ case "$1" in
                     ;;
             esac
         else
-            stop_sim
-            stop_srv
             stop_gui
+            stop_srv
+            stop_sim
         fi
         ;;
     restart)
