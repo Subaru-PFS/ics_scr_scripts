@@ -42,9 +42,8 @@ class Widget(QtWidgets.QWidget):
         print('update_plot: status = %s' % str(status))
         data = status['smc']
 
-        import datetime, time
-        epoch = datetime.date(1970, 1, 1).toordinal()
-        self.ui.plotWidget.dataX.append(epoch + time.time() / 86400.0)
+        import datetime
+        self.ui.plotWidget.dataX.append(datetime.datetime.utcfromtimestamp(data.timestamp))
         self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.data_size:]
         self.ui.plotWidget.dataY.append(1e-1 * data.registers[11])
         self.ui.plotWidget.dataY = self.ui.plotWidget.dataY[-self.data_size:]

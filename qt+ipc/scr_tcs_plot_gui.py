@@ -48,9 +48,8 @@ class Widget(QtWidgets.QWidget):
         print('update_plot: status = %s' % str(status))
         data = status['keys']
 
-        import datetime, time
-        epoch = datetime.date(1970, 1, 1).toordinal()
-        self.ui.plotWidget.dataX.append(epoch + time.time() / 86400.0)
+        import datetime
+        self.ui.plotWidget.dataX.append(datetime.datetime.utcfromtimestamp(data.timestamp))
         self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.data_size:]
         scr = config.scr
         self.ui.plotWidget.dataY.append(data.readings[scr.thermometer_1.channel - 1])
