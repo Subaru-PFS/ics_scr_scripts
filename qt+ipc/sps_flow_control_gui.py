@@ -157,43 +157,43 @@ class Widget(QtWidgets.QWidget):
 
         data = status['keys']
         smc = config.sps.smc
-        heat_exchanger = config.sps.heat_exchanger
-        manifold = config.sps.manifold
-        chiller_supply_valve_state = self._valve_state(data.readings[smc.supply_valve_cw_limit.channel - 1], data.readings[smc.supply_valve_ccw_limit.channel - 1])
-        chiller_return_valve_state = self._valve_state(data.readings[smc.return_valve_cw_limit.channel - 1], data.readings[smc.return_valve_ccw_limit.channel - 1])
-        heat_exchanger_supply_valve_state = self._valve_state(data.readings[heat_exchanger.supply_valve_cw_limit.channel - 1], data.readings[heat_exchanger.supply_valve_ccw_limit.channel - 1])
-        heat_exchanger_return_valve_state = self._valve_state(data.readings[heat_exchanger.return_valve_cw_limit.channel - 1], data.readings[heat_exchanger.return_valve_ccw_limit.channel - 1])
-        manifold_intake_valve_state = self._valve_state(data.readings[manifold.intake_valve_cw_limit.channel - 1], data.readings[manifold.intake_valve_ccw_limit.channel - 1])
-        manifold_output_valve_state = self._valve_state(data.readings[manifold.output_valve_cw_limit.channel - 1], data.readings[manifold.output_valve_ccw_limit.channel - 1])
-        self.ui.label_0_2.setText(self._valve_state_text[chiller_supply_valve_state])
-        self.ui.label_0_2.setStyleSheet(self._valve_state_style_sheet[chiller_supply_valve_state])
-        self.ui.label_1_2.setText(self._valve_state_text[chiller_return_valve_state])
-        self.ui.label_1_2.setStyleSheet(self._valve_state_style_sheet[chiller_return_valve_state])
-        self.ui.label_2_2.setText(self._valve_state_text[heat_exchanger_supply_valve_state])
-        self.ui.label_2_2.setStyleSheet(self._nc_valve_state_style_sheet[heat_exchanger_supply_valve_state])
-        self.ui.label_3_2.setText(self._valve_state_text[heat_exchanger_return_valve_state])
-        self.ui.label_3_2.setStyleSheet(self._nc_valve_state_style_sheet[heat_exchanger_return_valve_state])
-        self.ui.label_4_2.setText(self._3_way_valve_state_text[manifold_intake_valve_state])
-        self.ui.label_4_2.setStyleSheet(self._valve_state_style_sheet[manifold_intake_valve_state])
-        self.ui.label_5_2.setText(self._3_way_valve_state_text[manifold_output_valve_state])
-        self.ui.label_5_2.setStyleSheet(self._valve_state_style_sheet[manifold_output_valve_state])
+        hex = config.sps.heat_exchanger
+        manf = config.sps.manifold
+        smc_supply_valve_state = self._valve_state(data.readings[smc.supply_valve_cw_limit.channel - 1], data.readings[smc.supply_valve_ccw_limit.channel - 1])
+        smc_return_valve_state = self._valve_state(data.readings[smc.return_valve_cw_limit.channel - 1], data.readings[smc.return_valve_ccw_limit.channel - 1])
+        hex_supply_valve_state = self._valve_state(data.readings[hex.supply_valve_cw_limit.channel - 1], data.readings[hex.supply_valve_ccw_limit.channel - 1])
+        hex_return_valve_state = self._valve_state(data.readings[hex.return_valve_cw_limit.channel - 1], data.readings[hex.return_valve_ccw_limit.channel - 1])
+        manf_intake_valve_state = self._valve_state(data.readings[manf.intake_valve_cw_limit.channel - 1], data.readings[manf.intake_valve_ccw_limit.channel - 1])
+        manf_output_valve_state = self._valve_state(data.readings[manf.output_valve_cw_limit.channel - 1], data.readings[manf.output_valve_ccw_limit.channel - 1])
+        self.ui.label_0_2.setText(self._valve_state_text[smc_supply_valve_state])
+        self.ui.label_0_2.setStyleSheet(self._valve_state_style_sheet[smc_supply_valve_state])
+        self.ui.label_1_2.setText(self._valve_state_text[smc_return_valve_state])
+        self.ui.label_1_2.setStyleSheet(self._valve_state_style_sheet[smc_return_valve_state])
+        self.ui.label_2_2.setText(self._valve_state_text[hex_supply_valve_state])
+        self.ui.label_2_2.setStyleSheet(self._nc_valve_state_style_sheet[hex_supply_valve_state])
+        self.ui.label_3_2.setText(self._valve_state_text[hex_return_valve_state])
+        self.ui.label_3_2.setStyleSheet(self._nc_valve_state_style_sheet[hex_return_valve_state])
+        self.ui.label_4_2.setText(self._3_way_valve_state_text[manf_intake_valve_state])
+        self.ui.label_4_2.setStyleSheet(self._valve_state_style_sheet[manf_intake_valve_state])
+        self.ui.label_5_2.setText(self._3_way_valve_state_text[manf_output_valve_state])
+        self.ui.label_5_2.setStyleSheet(self._valve_state_style_sheet[manf_output_valve_state])
 
     def update_status_2(self, status):
 
         data = status['keys']
-        manifold = config.sps.manifold
-        manifold_supply_1_valve_state = self._valve_state(data.readings[manifold.supply_1_valve_cw_limit.channel - 1], data.readings[manifold.supply_1_valve_ccw_limit.channel - 1])
-        manifold_supply_2_valve_state = self._valve_state(data.readings[manifold.supply_2_valve_cw_limit.channel - 1], data.readings[manifold.supply_2_valve_ccw_limit.channel - 1])
-        manifold_supply_3_valve_state = self._valve_state(data.readings[manifold.supply_3_valve_cw_limit.channel - 1], data.readings[manifold.supply_3_valve_ccw_limit.channel - 1])
-        manifold_supply_4_valve_state = self._valve_state(data.readings[manifold.supply_4_valve_cw_limit.channel - 1], data.readings[manifold.supply_4_valve_ccw_limit.channel - 1])
-        self.ui.label_6_2.setText(self._valve_state_text[manifold_supply_1_valve_state])
-        self.ui.label_6_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_1_valve_state])
-        self.ui.label_7_2.setText(self._valve_state_text[manifold_supply_2_valve_state])
-        self.ui.label_7_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_2_valve_state])
-        self.ui.label_8_2.setText(self._valve_state_text[manifold_supply_3_valve_state])
-        self.ui.label_8_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_3_valve_state])
-        self.ui.label_9_2.setText(self._valve_state_text[manifold_supply_4_valve_state])
-        self.ui.label_9_2.setStyleSheet(self._valve_state_style_sheet[manifold_supply_4_valve_state])
+        manf = config.sps.manifold
+        manf_supply_1_valve_state = self._valve_state(data.readings[manf.supply_1_valve_cw_limit.channel - 1], data.readings[manf.supply_1_valve_ccw_limit.channel - 1])
+        manf_supply_2_valve_state = self._valve_state(data.readings[manf.supply_2_valve_cw_limit.channel - 1], data.readings[manf.supply_2_valve_ccw_limit.channel - 1])
+        manf_supply_3_valve_state = self._valve_state(data.readings[manf.supply_3_valve_cw_limit.channel - 1], data.readings[manf.supply_3_valve_ccw_limit.channel - 1])
+        manf_supply_4_valve_state = self._valve_state(data.readings[manf.supply_4_valve_cw_limit.channel - 1], data.readings[manf.supply_4_valve_ccw_limit.channel - 1])
+        self.ui.label_6_2.setText(self._valve_state_text[manf_supply_1_valve_state])
+        self.ui.label_6_2.setStyleSheet(self._valve_state_style_sheet[manf_supply_1_valve_state])
+        self.ui.label_7_2.setText(self._valve_state_text[manf_supply_2_valve_state])
+        self.ui.label_7_2.setStyleSheet(self._valve_state_style_sheet[manf_supply_2_valve_state])
+        self.ui.label_8_2.setText(self._valve_state_text[manf_supply_3_valve_state])
+        self.ui.label_8_2.setStyleSheet(self._valve_state_style_sheet[manf_supply_3_valve_state])
+        self.ui.label_9_2.setText(self._valve_state_text[manf_supply_4_valve_state])
+        self.ui.label_9_2.setStyleSheet(self._valve_state_style_sheet[manf_supply_4_valve_state])
 
     _valve_state_text = ('Intermediate', 'Closed', 'Open', 'Error')
     _3_way_valve_state_text = ('Intermediate', 'Heat Exchanger', 'Chiller', 'Error')
