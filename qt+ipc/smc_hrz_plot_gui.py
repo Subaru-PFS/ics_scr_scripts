@@ -25,7 +25,7 @@ class Widget(QtWidgets.QWidget):
 
     def setup_plot(self):
 
-        self.data_size = 100
+        self.data_size = 60
         self.ui.plotWidget.grid = True
         self.ui.plotWidget.dateTimeX = True
         self.ui.plotWidget.titleX = 'Time (UTC)'
