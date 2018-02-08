@@ -51,6 +51,7 @@ class MainWindow(QtWidgets.QMainWindow):
     def setupPlot(self):
 
         self.data_size = 100
+        self.ui.widget.grid = True
         self.ui.widget.dateTimeX = True
         self.ui.widget.titleX = 'Time (UTC)'
         self.ui.widget.titleY = 'Temperature (℃)'

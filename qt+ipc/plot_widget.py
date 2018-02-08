@@ -26,6 +26,7 @@ class PlotWidget(FigureCanvas):
         self.titleX = ''
         self.titleY = ''
         self.title = ''
+        self.grid = False
         self.dateTimeX = False
 
     @property
@@ -106,7 +107,7 @@ class PlotWidget(FigureCanvas):
     def _plot(self):
 
         self.axes.clear()
-        self.axes.grid(True)
+        self.axes.grid(self.grid)
         self.axes.set_title(self.title)
         self.axes.set_xlabel(self.titleX)
         self.axes.set_ylabel(self.titleY)

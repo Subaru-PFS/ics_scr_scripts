@@ -26,6 +26,7 @@ class Widget(QtWidgets.QWidget):
     def setup_plot(self):
 
         self.data_size = 100
+        self.ui.plotWidget.grid = True
         self.ui.plotWidget.dateTimeX = True
         self.ui.plotWidget.titleX = 'Time (UTC)'
         self.ui.plotWidget.titleY = 'Temperature (℃)'
