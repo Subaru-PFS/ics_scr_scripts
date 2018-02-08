@@ -55,16 +55,16 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ui.widget.dateTimeX = True
         self.ui.widget.titleX = 'Time (UTC)'
         self.ui.widget.titleY = 'Temperature (℃)'
-        self.ui.widget.legend = 'RTD1'
-        self.ui.widget.legend2 = 'RTD2'
-        self.ui.widget.legend3 = 'RTD3'
-        self.ui.widget.legend4 = 'RTD4'
-        self.ui.widget.legend5 = 'RTD5'
-        self.ui.widget.legend6 = 'RTD6'
-        self.ui.widget.legend7 = 'RTD7'
-        self.ui.widget.legend8 = 'RTD8'
-        self.ui.widget.legend9 = 'RTD9'
-        self.ui.widget.legend10 = 'RTD10'
+        self.ui.widget.legend = 'RTD 1'
+        self.ui.widget.legend2 = 'RTD 2'
+        self.ui.widget.legend3 = 'RTD 3'
+        self.ui.widget.legend4 = 'RTD 4'
+        self.ui.widget.legend5 = 'RTD 5'
+        self.ui.widget.legend6 = 'RTD 6'
+        self.ui.widget.legend7 = 'RTD 7'
+        self.ui.widget.legend8 = 'RTD 8'
+        self.ui.widget.legend9 = 'RTD 9'
+        self.ui.widget.legend10 = 'RTD 10'
         
     def plot(self):
 

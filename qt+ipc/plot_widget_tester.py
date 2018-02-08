@@ -63,7 +63,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.ui.widget.dateTimeX = True
         self.ui.widget.titleX = 'Time (UTC)'
         self.ui.widget.titleY = 'Temperature (℃)'
-        self.ui.widget.legend = 'RTD1'
+        self.ui.widget.legend = 'RTD 1'
         
     def plot(self):
 

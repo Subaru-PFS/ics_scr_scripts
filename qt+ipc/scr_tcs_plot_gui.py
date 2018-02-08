@@ -28,16 +28,16 @@ class Widget(QtWidgets.QWidget):
         self.ui.plotWidget.dateTimeX = True
         self.ui.plotWidget.titleX = 'Time (UTC)'
         self.ui.plotWidget.titleY = 'Temperature (℃)'
-        self.ui.plotWidget.legend = 'RTD1'
-        self.ui.plotWidget.legend2 = 'RTD2'
-        self.ui.plotWidget.legend3 = 'RTD3'
-        self.ui.plotWidget.legend4 = 'RTD4'
-        self.ui.plotWidget.legend5 = 'RTD5'
-        self.ui.plotWidget.legend6 = 'RTD6'
-        self.ui.plotWidget.legend7 = 'RTD7'
-        self.ui.plotWidget.legend8 = 'RTD8'
-        self.ui.plotWidget.legend9 = 'RTD9'
-        self.ui.plotWidget.legend10 = 'RTD10'
+        self.ui.plotWidget.legend = 'RTD 1'
+        self.ui.plotWidget.legend2 = 'RTD 2'
+        self.ui.plotWidget.legend3 = 'RTD 3'
+        self.ui.plotWidget.legend4 = 'RTD 4'
+        self.ui.plotWidget.legend5 = 'RTD 5'
+        self.ui.plotWidget.legend6 = 'RTD 6'
+        self.ui.plotWidget.legend7 = 'RTD 7'
+        self.ui.plotWidget.legend8 = 'RTD 8'
+        self.ui.plotWidget.legend9 = 'RTD 9'
+        self.ui.plotWidget.legend10 = 'RTD 10'
         
     def connect_signals(self):
 
