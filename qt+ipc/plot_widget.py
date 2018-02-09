@@ -167,6 +167,7 @@ class PlotWidget{0}(PlotWidget{1}):
     def _plot(self):
 
         super()._plot()
+
         if (self.dataX{0} or self.dataY{0}) and (self.dataX or self.dataX{0}) and (self.dataY or self.dataY{0}):
             self.axes.plot(
                 self.dataX{0} if self.dataX{0} else self.dataX,
