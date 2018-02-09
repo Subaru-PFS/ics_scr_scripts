@@ -131,7 +131,7 @@ class PlotWidget(FigureCanvas):
                 label=self.legend
             )
         if self.legend:
-            self.axes.legend()
+            self.axes.legend(labelspacing=0.0)
 
 
 # Programmatically define PlotWidget2 through PlotWidget10 classes
@@ -169,7 +169,7 @@ class PlotWidget{0}(PlotWidget{1}):
                 label=self.legend{0}
             )
         if self.legend{0}:
-            self.axes.legend()
+            self.axes.legend(labelspacing=0.0)
 """.format(n + 1, str(n) if n > 1 else '', n)
         )
 
