@@ -30,6 +30,16 @@ class PlotWidget(FigureCanvas):
         self.dateTimeX = False
 
     @property
+    def dataX1(self):
+
+        return self.dataX
+
+    @dataX1.setter
+    def dataX1(self, dataX1):
+
+        self.dataX = dataX1
+
+    @property
     def dataY1(self):
 
         return self.dataY
