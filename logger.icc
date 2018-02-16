@@ -31,14 +31,14 @@ struct CustomDailyFileNameCalculator_
     static spdlog::filename_t
     calc_filename(const spdlog::filename_t& file_name)
     {
-        const auto time = spdlog::details::os::localtime();
+        const auto time = spdlog::details::os::gmtime();
         const auto splitext = spdlog::details::file_helper::split_by_extenstion(file_name);
         std::conditional<
             std::is_same<spdlog::filename_t::value_type, char>::value,
             fmt::MemoryWriter,
             fmt::WMemoryWriter>::type writer;
         writer.write(
-            SPDLOG_FILENAME_T("{}-{:04d}{:02d}{:02d}{:02d}{:02d}{:02d}{}"),
+            SPDLOG_FILENAME_T("{}-{:04d}-{:02d}-{:02d}T{:02d}:{:02d}:{:02d}{}"),
             std::get<0>(splitext),
             time.tm_year + 1900,
             time.tm_mon + 1,
@@ -61,7 +61,7 @@ public:
 inline void
 CustomFormatter_::format(spdlog::details::log_msg& msg)
 {
-    const auto time = spdlog::details::os::localtime(spdlog::log_clock::to_time_t(msg.time));
+    const auto time = spdlog::details::os::gmtime(spdlog::log_clock::to_time_t(msg.time));
     const auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(msg.time.time_since_epoch()).count() % 1000;
     std::string level = spdlog::level::to_str(msg.level);
     std::transform(std::cbegin(level), std::cend(level), std::begin(level), [](unsigned char c){ return std::toupper(c); });
@@ -72,7 +72,7 @@ CustomFormatter_::format(spdlog::details::log_msg& msg)
                   << ':' << fmt::pad(static_cast<unsigned int>(time.tm_min), 2, '0')
                   << ':' << fmt::pad(static_cast<unsigned int>(time.tm_sec), 2, '0')
                   << '.' << fmt::pad(static_cast<unsigned int>(milliseconds), 3, '0')
-                  << ' ' << *msg.logger_name
+                  << "Z " << *msg.logger_name
                   << " [" << level
                   << "]: " << fmt::StringRef(msg.raw.data(), msg.raw.size());
     msg.formatted.write(spdlog::details::os::eol, spdlog::details::os::eol_size);
