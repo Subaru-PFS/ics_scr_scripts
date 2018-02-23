@@ -55,8 +55,17 @@ class CustomFormatter_
     : public spdlog::formatter
 {
 public:
+    CustomFormatter_();
     virtual void format(spdlog::details::log_msg& msg) override;
+private:
+    const std::string eol_;
 };
+
+inline
+CustomFormatter_::CustomFormatter_()
+    : eol_(spdlog::details::os::default_eol)
+{
+}
 
 inline void
 CustomFormatter_::format(spdlog::details::log_msg& msg)
@@ -75,7 +84,7 @@ CustomFormatter_::format(spdlog::details::log_msg& msg)
                   << "Z " << *msg.logger_name
                   << " [" << level
                   << "]: " << fmt::StringRef(msg.raw.data(), msg.raw.size());
-    msg.formatted.write(spdlog::details::os::eol, spdlog::details::os::eol_size);
+    msg.formatted.write(eol_.data(), eol_.size());
 }
 
 }       // namespace
