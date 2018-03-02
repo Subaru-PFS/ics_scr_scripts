@@ -5,6 +5,7 @@ from PyQt5 import QtWidgets
 
 from scr_tcs_control_widget import Ui_Widget
 import scr_tcs_relay
+from scr_tcs_ipc import TCSStateId
 from scr_sps_tcs_config import config
 
 
@@ -197,6 +198,8 @@ class Widget(QtWidgets.QWidget):
             self.ui.lineEdit_sampling_interval.setText('%f' % data.sampling_interval)
         self.ui.lineEdit_pv.setText('%.2f' % data.process_value)
         self.ui.lineEdit_cv.setText('%.2f' % data.control_value)
+        self.ui.label_run_state_flag.setStyleSheet('background-color: rgb(0, 255, 0);' \
+                if data.system_state == int(TCSStateId.CLOSED_LOOP) else 'background-color: rgb(255, 255, 255);')
 
 
 if __name__ == '__main__':
