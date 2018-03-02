@@ -62,7 +62,7 @@ class Widget(QtWidgets.QWidget):
 
         try:
             value = float(self.ui.lineEdit_sv_offset.text())
-            self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 255, 255);')
+            self.ui.lineEdit_sv_offset.setStyleSheet('background-color: rgb(255, 255, 255);')
             self.tcs_relay.emit(('offset_value', value))
         except ValueError:
             self.ui.lineEdit_sv_offset.setStyleSheet('background-color: rgb(255, 0, 0);')
