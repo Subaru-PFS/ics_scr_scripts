@@ -45,8 +45,8 @@ class Widget(QtWidgets.QWidget):
             if value < -5 or 25 < value:
                 self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
-                self.ui.lineEdit_sv.setText('')
                 self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_sv.clearFocus()
                 self.smc_relay.emit(('set_temperature', value))
         except ValueError:
             self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -56,7 +56,8 @@ class Widget(QtWidgets.QWidget):
         print('update_status: status = %s' % str(status))
         data = status['smc']
 
-        #self.ui.lineEdit_sv.setText('%.1f' % (1e-1 * data.registers[11]))
+        if not self.ui.lineEdit_sv.hasFocus():
+            self.ui.lineEdit_sv.setText('%.1f' % (1e-1 * data.registers[11]))
         self.ui.lineEdit_pv.setText('%.1f' % (1e-1 * data.registers[0]))
 
         self.ui.lineEdit_discharging_temperature.setText('%.1f' % (1e-1 * data.registers[0]))

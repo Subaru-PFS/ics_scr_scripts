@@ -18,7 +18,6 @@ class Widget(QtWidgets.QWidget):
         self.show()
         self.tcs_relay = scr_tcs_relay.Relay(device=tcs_device)
         self.connect_signals()
-        self.nsignals = 0
         self.tcs_relay.start()
 
     def connect_signals(self):
@@ -54,6 +53,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_sv.clearFocus()
                 self.tcs_relay.emit(('setpoint_value', value))
         except ValueError:
             self.ui.lineEdit_sv.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -63,6 +63,7 @@ class Widget(QtWidgets.QWidget):
         try:
             value = float(self.ui.lineEdit_sv_offset.text())
             self.ui.lineEdit_sv_offset.setStyleSheet('background-color: rgb(255, 255, 255);')
+            self.ui.lineEdit_sv_offset.clearFocus()
             self.tcs_relay.emit(('offset_value', value))
         except ValueError:
             self.ui.lineEdit_sv_offset.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -75,6 +76,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_proportional_gain.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_proportional_gain.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_proportional_gain.clearFocus()
                 self.tcs_relay.emit(('proportional_gain', value))
         except ValueError:
             self.ui.lineEdit_proportional_gain.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -87,6 +89,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_integral_gain.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_integral_gain.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_integral_gain.clearFocus()
                 self.tcs_relay.emit(('integral_gain', value))
         except ValueError:
             self.ui.lineEdit_integral_gain.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -99,6 +102,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_derivative_gain.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_derivative_gain.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_derivative_gain.clearFocus()
                 self.tcs_relay.emit(('derivative_gain', value))
         except ValueError:
             self.ui.lineEdit_derivative_gain.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -111,6 +115,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_back_calculation_gain.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_back_calculation_gain.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_back_calculation_gain.clearFocus()
                 self.tcs_relay.emit(('back_calculation_gain', value))
         except ValueError:
             self.ui.lineEdit_back_calculation_gain.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -123,6 +128,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_integral_limit.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_integral_limit.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_integral_limit.clearFocus()
                 self.tcs_relay.emit(('integral_limit', value))
         except ValueError:
             self.ui.lineEdit_integral_limit.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -135,6 +141,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_control_limit.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_control_limit.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_control_limit.clearFocus()
                 self.tcs_relay.emit(('control_limit', value))
         except ValueError:
             self.ui.lineEdit_control_limit.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -147,6 +154,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_control_hysteresis.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_control_hysteresis.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_control_hysteresis.clearFocus()
                 self.tcs_relay.emit(('control_hysteresis', value))
         except ValueError:
             self.ui.lineEdit_control_hysteresis.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -159,6 +167,7 @@ class Widget(QtWidgets.QWidget):
                 self.ui.lineEdit_sampling_interval.setStyleSheet('background-color: rgb(255, 0, 0);')
             else:
                 self.ui.lineEdit_sampling_interval.setStyleSheet('background-color: rgb(255, 255, 255);')
+                self.ui.lineEdit_sampling_interval.clearFocus()
                 self.tcs_relay.emit(('sampling_interval', value))
         except ValueError:
             self.ui.lineEdit_sampling_interval.setStyleSheet('background-color: rgb(255, 0, 0);')
@@ -166,21 +175,28 @@ class Widget(QtWidgets.QWidget):
     def update_status(self, status):
 
         data = status['tcs']
-        if not self.nsignals:
+        if not self.ui.lineEdit_sv.hasFocus():
             self.ui.lineEdit_sv.setText('%.2f' % data.setpoint_value)
+        if not self.ui.lineEdit_sv_offset.hasFocus():
             self.ui.lineEdit_sv_offset.setText('%.2f' % data.offset_value)
+        if not self.ui.lineEdit_proportional_gain.hasFocus():
             self.ui.lineEdit_proportional_gain.setText('%f' % data.proportional_gain)
+        if not self.ui.lineEdit_integral_gain.hasFocus():
             self.ui.lineEdit_integral_gain.setText('%f' % data.integral_gain)
+        if not self.ui.lineEdit_derivative_gain.hasFocus():
             self.ui.lineEdit_derivative_gain.setText('%f' % data.derivative_gain)
+        if not self.ui.lineEdit_back_calculation_gain.hasFocus():
             self.ui.lineEdit_back_calculation_gain.setText('%f' % data.back_calculation_gain)
+        if not self.ui.lineEdit_integral_limit.hasFocus():
             self.ui.lineEdit_integral_limit.setText('%f' % data.integral_limit)
+        if not self.ui.lineEdit_control_limit.hasFocus():
             self.ui.lineEdit_control_limit.setText('%.2f' % data.control_limit)
+        if not self.ui.lineEdit_control_hysteresis.hasFocus():
             self.ui.lineEdit_control_hysteresis.setText('%.2f' % data.control_hysteresis)
+        if not self.ui.lineEdit_sampling_interval.hasFocus():
             self.ui.lineEdit_sampling_interval.setText('%f' % data.sampling_interval)
         self.ui.lineEdit_pv.setText('%.2f' % data.process_value)
         self.ui.lineEdit_cv.setText('%.2f' % data.control_value)
-
-        self.nsignals += 1
 
 
 if __name__ == '__main__':
