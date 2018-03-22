@@ -2,7 +2,7 @@
 
 PFSHOME=$HOME/src/pfs-sbr-id
 PATH=$PFSHOME:$PATH
-PYTHONPATH=$PFSHOME:$HOME/src/matplotlib/build/lib.linux-x86_64-3.5:$HOME/src/kiwi/build/lib.linux-x86_64-3.5
+PYTHONPATH=$PFSHOME:$HOME/src/matplotlib/build/lib.linux-x86_64-3.6:$HOME/src/kiwi/build/lib.linux-x86_64-3.6
 
 CONFIG=$PFSHOME/system.yaml
 

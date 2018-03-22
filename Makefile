@@ -1,5 +1,5 @@
 CC = cc
-CPPFLAGS = -I/usr/include/python3.5 -I$(PYBIND11_INCLUDE) -I$(YAML_CPP_INCLUDE) -I$(SPDLOG_INCLUDE) -I$(BOOST_INCLUDE) -I$(ICE_INCLUDE) -I$(RPCLIB_INCLUDE) -DBOOST_NO_AUTO_PTR -DNDEBUG
+CPPFLAGS = -I$(PYTHON_INCLUDE) -I$(PYBIND11_INCLUDE) -I$(YAML_CPP_INCLUDE) -I$(SPDLOG_INCLUDE) -I$(BOOST_INCLUDE) -I$(ICE_INCLUDE) -I$(RPCLIB_INCLUDE) -DBOOST_NO_AUTO_PTR -DNDEBUG
 CFLAGS = -pedantic -O3 -fPIC -pthread -Wall -Wextra
 CXX = c++
 CXXFLAGS = -pedantic -std=c++17 -O3 -fPIC -pthread -Wall -Wextra
@@ -23,6 +23,10 @@ GENERATED_FILES = keys_scpi_ice.hh keys_scpi_ice.cc keys_scpi_iceI.hh keys_scpi_
 
 GENERATED_DIRECTORIES = __pycache__ SMC KEYS ETN
 
+PYTHON_ROOT = $(HOME)/miniconda3
+PYTHON_INCLUDE = $(PYTHON_ROOT)/include/python3.6m
+PYTHON_LIB = $(PYTHON_ROOT)/lib
+
 PYBIND11_ROOT = $(HOME)/src/pybind11
 PYBIND11_INCLUDE = $(PYBIND11_ROOT)/include
 
@@ -33,7 +37,7 @@ YAML_CPP_ROOT = $(HOME)/src/yaml-cpp
 YAML_CPP_INCLUDE = $(YAML_CPP_ROOT)/include
 YAML_CPP_LIB = $(YAML_CPP_ROOT)
 
-BOOST_ROOT = /opt/boost/1.66.0
+BOOST_ROOT = /opt/boost/1.66.0+python3.6
 BOOST_INCLUDE = $(BOOST_ROOT)/include
 BOOST_LIB = $(BOOST_ROOT)/lib
 
@@ -320,49 +324,49 @@ etn_pdu_rpclib_client:	etn_pdu_rpclib_client.o
 
 keys_34972a_34901a_ipc.so:	keys_34972a_34901a_ipc_py.o
 	$(LINK.cc) -shared -o $@ keys_34972a_34901a_ipc_py.o \
-		-lpython3.5m -lrt
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m -lrt
 
 keys_34972a_34901a_ipc_py.o:	keys_34972a_34901a_ipc_py.cc keys_34972a_34901a_ipc.hh keys_34972a_34901a_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ keys_34972a_34901a_ipc_py.cc
 
 smc_modbus.so:	smc_modbus_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_modbus_py.o smc_modbus.o \
-		-lpython3.5m
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m
 
 smc_modbus_py.o:	smc_modbus_py.cc smc_modbus.hh smc_modbus.icc smc_modbus.cc
 	$(COMPILE.cc) -o $@ smc_modbus_py.cc
 
 smc_hrs.so:	smc_hrs_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_hrs_py.o smc_modbus.o \
-		-lpython3.5m
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m
 
 smc_hrs_py.o:	smc_hrs_py.cc smc_hrs.hh smc_hrs.icc
 	$(COMPILE.cc) -o $@ smc_hrs_py.cc
 
 smc_hrz.so:	smc_hrz_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_hrz_py.o smc_modbus.o \
-		-lpython3.5m
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m
 
 smc_hrz_py.o:	smc_hrz_py.cc smc_hrz.hh smc_hrz.icc
 	$(COMPILE.cc) -o $@ smc_hrz_py.cc
 
 smc_hrz_ipc.so:	smc_hrz_ipc_py.o
 	$(LINK.cc) -shared -o $@ smc_hrz_ipc_py.o \
-		-lpython3.5m -lrt
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m -lrt
 
 smc_hrz_ipc_py.o:	smc_hrz_ipc_py.cc smc_hrz_ipc.hh smc_hrz_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ smc_hrz_ipc_py.cc
 
 scr_tcs_ipc.so:	scr_tcs_ipc_py.o
 	$(LINK.cc) -shared -o $@ scr_tcs_ipc_py.o \
-		-lpython3.5m -lrt
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m -lrt
 
 scr_tcs_ipc_py.o:	scr_tcs_ipc_py.cc scr_tcs_ipc.hh scr_tcs_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ scr_tcs_ipc_py.cc
 
 etn_pdu_ipc.so:	etn_pdu_ipc_py.o
 	$(LINK.cc) -shared -o $@ etn_pdu_ipc_py.o \
-		-lpython3.5m -lrt
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m -lrt
 
 etn_pdu_ipc_py.o:	etn_pdu_ipc_py.cc etn_pdu_ipc.hh etn_pdu_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ etn_pdu_ipc_py.cc
@@ -371,7 +375,7 @@ etn_pdu_ipc_py.o:	etn_pdu_ipc_py.cc etn_pdu_ipc.hh etn_pdu_ipc.icc
 
 smc_modbus_boost.so:	smc_modbus_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_modbus_boost_py.o smc_modbus.o \
-		-lpython3.5m \
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m \
 		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python3
 
 smc_modbus_boost_py.o:	smc_modbus_boost_py.cc smc_modbus.hh smc_modbus.icc smc_modbus.cc
@@ -379,7 +383,7 @@ smc_modbus_boost_py.o:	smc_modbus_boost_py.cc smc_modbus.hh smc_modbus.icc smc_m
 
 smc_hrs_boost.so:	smc_hrs_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_hrs_boost_py.o smc_modbus.o \
-		-lpython3.5m \
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m \
 		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python3
 
 smc_hrs_boost_py.o:	smc_hrs_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrs.hh smc_hrs.icc
@@ -387,7 +391,7 @@ smc_hrs_boost_py.o:	smc_hrs_boost_py.cc boost_python_type_converter.hh boost_pyt
 
 smc_hrz_boost.so:	smc_hrz_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_hrz_boost_py.o smc_modbus.o \
-		-lpython3.5m \
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m \
 		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python3
 
 smc_hrz_boost_py.o:	smc_hrz_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrz.hh smc_hrz.icc
