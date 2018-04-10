@@ -432,6 +432,19 @@ etn2:
         -
             channel: 12
 
+etn3:
+    address: 127.0.0.1
+    port: 55008
+    configuration:
+        -
+            channel: 1
+        -
+            channel: 2
+        -
+            channel: 3
+        -
+            channel: 4
+
 ###############################################################################
 
 scr:
@@ -466,6 +479,9 @@ scr:
         device: keys3
         channel: 10
     lytron:
+        power:
+            device: etn3
+            channel: 1
         intake_flow_rate:
             device: keys1
             channel: 1
@@ -477,6 +493,9 @@ scr:
             channel: 3
     smc:
         device: smc1
+        power:
+            device: etn3
+            channel: 2
         intake_flow_rate:
             device: keys1
             channel: 4
@@ -544,6 +563,9 @@ scr:
 
 sps:
     lytron:
+        power:
+            device: etn3
+            channel: 3
         intake_flow_rate:
             device: keys1
             channel: 6
@@ -555,6 +577,9 @@ sps:
             channel: 8
     smc:
         device: smc2
+        power:
+            device: etn3
+            channel: 4
         intake_flow_rate:
             device: keys1
             channel: 9

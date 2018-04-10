@@ -81,6 +81,15 @@ main(int argc, char** argv)
             std::cerr << ' ' << state;
         std::cerr << std::endl;
     }
+    if (cl.find("--etn3") != -1)
+    {
+        ETN::PDUIPC etn3("etn3");
+        std::cerr << "timestamp = " << etn3.ref_data().timestamp << std::endl
+                  << "states =";
+        for (const auto& state: etn3.ref_data().states)
+            std::cerr << ' ' << state;
+        std::cerr << std::endl;
+    }
     if (cl.find("--sim-etn1") != -1)
     {
         ETN::PDUIPC etn1("sim_etn1");
@@ -96,6 +105,15 @@ main(int argc, char** argv)
         std::cerr << "timestamp = " << etn2.ref_data().timestamp << std::endl
                   << "states =";
         for (const auto& state: etn2.ref_data().states)
+            std::cerr << ' ' << state;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--sim-etn3") != -1)
+    {
+        ETN::PDUIPC etn3("sim_etn3");
+        std::cerr << "timestamp = " << etn3.ref_data().timestamp << std::endl
+                  << "states =";
+        for (const auto& state: etn3.ref_data().states)
             std::cerr << ' ' << state;
         std::cerr << std::endl;
     }

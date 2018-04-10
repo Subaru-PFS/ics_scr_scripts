@@ -4,7 +4,7 @@ PYUICFLAGS = -x
 %.py:	%.ui
 	$(PYUIC) $(PYUICFLAGS) -o $@ $<
 
-TARGETS = smc_hrz_widget.py smc_hrz_plot_widget.py scr_flow_monitor_widget.py sps_flow_monitor_widget.py er_flow_monitor_widget.py scr_flow_control_widget.py sps_flow_control_widget.py scr_tcs_control_widget.py scr_tcs_monitor_widget.py scr_tcs_plot_widget.py scr_sps_tcs_window.py scr_sps_er_facility_temperature_plot_widget.py scr_sps_er_facility_flow_rate_plot_widget.py scr_sps_lytron_temperature_plot_widget.py scr_sps_lytron_flow_rate_plot_widget.py scr_flow_temperature_plot_widget.py scr_flow_rate_pressure_plot_widget.py sps_flow_temperature_plot_widget.py sps_flow_rate_pressure_plot_widget.py
+TARGETS = smc_hrz_widget.py smc_hrz_plot_widget.py scr_flow_monitor_widget.py sps_flow_monitor_widget.py er_flow_monitor_widget.py scr_flow_control_widget.py sps_flow_control_widget.py scr_tcs_control_widget.py scr_tcs_monitor_widget.py scr_tcs_plot_widget.py scr_sps_tcs_window.py scr_sps_er_facility_temperature_plot_widget.py scr_sps_er_facility_flow_rate_plot_widget.py scr_sps_lytron_temperature_plot_widget.py scr_sps_lytron_flow_rate_plot_widget.py scr_flow_temperature_plot_widget.py scr_flow_rate_pressure_plot_widget.py sps_flow_temperature_plot_widget.py sps_flow_rate_pressure_plot_widget.py scr_sps_power_control_widget.py
 
 GENERATED_FILES =
 
