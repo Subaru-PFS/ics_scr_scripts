@@ -37,7 +37,7 @@ YAML_CPP_ROOT = $(HOME)/src/yaml-cpp
 YAML_CPP_INCLUDE = $(YAML_CPP_ROOT)/include
 YAML_CPP_LIB = $(YAML_CPP_ROOT)
 
-BOOST_ROOT = /opt/boost/1.66.0+python3.6
+BOOST_ROOT = /opt/boost/1.67.0+python3.6
 BOOST_INCLUDE = $(BOOST_ROOT)/include
 BOOST_LIB = $(BOOST_ROOT)/lib
 
@@ -376,7 +376,7 @@ etn_pdu_ipc_py.o:	etn_pdu_ipc_py.cc etn_pdu_ipc.hh etn_pdu_ipc.icc
 smc_modbus_boost.so:	smc_modbus_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_modbus_boost_py.o smc_modbus.o \
 		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python3
+		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python36
 
 smc_modbus_boost_py.o:	smc_modbus_boost_py.cc smc_modbus.hh smc_modbus.icc smc_modbus.cc
 	$(COMPILE.cc) -o $@ smc_modbus_boost_py.cc
@@ -384,7 +384,7 @@ smc_modbus_boost_py.o:	smc_modbus_boost_py.cc smc_modbus.hh smc_modbus.icc smc_m
 smc_hrs_boost.so:	smc_hrs_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_hrs_boost_py.o smc_modbus.o \
 		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python3
+		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python36
 
 smc_hrs_boost_py.o:	smc_hrs_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrs.hh smc_hrs.icc
 	$(COMPILE.cc) -o $@ smc_hrs_boost_py.cc
@@ -392,7 +392,7 @@ smc_hrs_boost_py.o:	smc_hrs_boost_py.cc boost_python_type_converter.hh boost_pyt
 smc_hrz_boost.so:	smc_hrz_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_hrz_boost_py.o smc_modbus.o \
 		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.6m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python3
+		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python36
 
 smc_hrz_boost_py.o:	smc_hrz_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrz.hh smc_hrz.icc
 	$(COMPILE.cc) -o $@ smc_hrz_boost_py.cc
