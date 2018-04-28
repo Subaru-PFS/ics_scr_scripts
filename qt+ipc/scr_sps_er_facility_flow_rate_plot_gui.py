@@ -77,18 +77,17 @@ class Widget(QtWidgets.QWidget):
         self.ui.plotWidget.dataX6 = self.ui.plotWidget.dataX3
         self.ui.plotWidget.dataX7 = self.ui.plotWidget.dataX3
         self.ui.plotWidget.dataX8 = self.ui.plotWidget.dataX3
-        manf = config.electronics_rack.manifold
-        self.ui.plotWidget.dataY3.append(data.readings[manf.intake_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY3.append(data.readings[config.electronics_rack.manifold.intake_flow_rate.channel - 1])
         self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.data_size:]
-        self.ui.plotWidget.dataY4.append(data.readings[manf.return_1_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY4.append(data.readings[config.electronics_rack.manifold.return_1_flow_rate.channel - 1])
         self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.data_size:]
-        self.ui.plotWidget.dataY5.append(data.readings[manf.return_2_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY5.append(data.readings[config.electronics_rack.manifold.return_2_flow_rate.channel - 1])
         self.ui.plotWidget.dataY5 = self.ui.plotWidget.dataY5[-self.data_size:]
-        self.ui.plotWidget.dataY6.append(data.readings[manf.return_3_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY6.append(data.readings[config.electronics_rack.manifold.return_3_flow_rate.channel - 1])
         self.ui.plotWidget.dataY6 = self.ui.plotWidget.dataY6[-self.data_size:]
-        self.ui.plotWidget.dataY7.append(data.readings[manf.return_4_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY7.append(data.readings[config.electronics_rack.manifold.return_4_flow_rate.channel - 1])
         self.ui.plotWidget.dataY7 = self.ui.plotWidget.dataY7[-self.data_size:]
-        self.ui.plotWidget.dataY8.append(data.readings[manf.return_5_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY8.append(data.readings[config.electronics_rack.manifold.return_5_flow_rate.channel - 1])
         self.ui.plotWidget.dataY8 = self.ui.plotWidget.dataY8[-self.data_size:]
         self.ui.plotWidget.plot()
 

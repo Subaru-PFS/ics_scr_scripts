@@ -78,22 +78,21 @@ class Widget(QtWidgets.QWidget):
         self.ui.plotWidget.dataX7 = self.ui.plotWidget.dataX2
         self.ui.plotWidget.dataX8 = self.ui.plotWidget.dataX2
         self.ui.plotWidget.dataX9 = self.ui.plotWidget.dataX2
-        manf = config.sps.manifold
-        self.ui.plotWidget.dataY2.append(data.readings[manf.supply_1_temperature.channel - 1])
+        self.ui.plotWidget.dataY2.append(data.readings[config.sps.manifold.supply_1_temperature.channel - 1])
         self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.data_size:]
-        self.ui.plotWidget.dataY3.append(data.readings[manf.return_1_temperature.channel - 1])
+        self.ui.plotWidget.dataY3.append(data.readings[config.sps.manifold.return_1_temperature.channel - 1])
         self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.data_size:]
-        self.ui.plotWidget.dataY4.append(data.readings[manf.supply_2_temperature.channel - 1])
+        self.ui.plotWidget.dataY4.append(data.readings[config.sps.manifold.supply_2_temperature.channel - 1])
         self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.data_size:]
-        self.ui.plotWidget.dataY5.append(data.readings[manf.return_2_temperature.channel - 1])
+        self.ui.plotWidget.dataY5.append(data.readings[config.sps.manifold.return_2_temperature.channel - 1])
         self.ui.plotWidget.dataY5 = self.ui.plotWidget.dataY5[-self.data_size:]
-        self.ui.plotWidget.dataY6.append(data.readings[manf.supply_3_temperature.channel - 1])
+        self.ui.plotWidget.dataY6.append(data.readings[config.sps.manifold.supply_3_temperature.channel - 1])
         self.ui.plotWidget.dataY6 = self.ui.plotWidget.dataY6[-self.data_size:]
-        self.ui.plotWidget.dataY7.append(data.readings[manf.return_3_temperature.channel - 1])
+        self.ui.plotWidget.dataY7.append(data.readings[config.sps.manifold.return_3_temperature.channel - 1])
         self.ui.plotWidget.dataY7 = self.ui.plotWidget.dataY7[-self.data_size:]
-        self.ui.plotWidget.dataY8.append(data.readings[manf.supply_4_temperature.channel - 1])
+        self.ui.plotWidget.dataY8.append(data.readings[config.sps.manifold.supply_4_temperature.channel - 1])
         self.ui.plotWidget.dataY8 = self.ui.plotWidget.dataY8[-self.data_size:]
-        self.ui.plotWidget.dataY9.append(data.readings[manf.return_4_temperature.channel - 1])
+        self.ui.plotWidget.dataY9.append(data.readings[config.sps.manifold.return_4_temperature.channel - 1])
         self.ui.plotWidget.dataY9 = self.ui.plotWidget.dataY9[-self.data_size:]
         self.ui.plotWidget.plot()
 

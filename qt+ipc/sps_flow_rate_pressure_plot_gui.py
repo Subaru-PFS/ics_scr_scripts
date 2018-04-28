@@ -53,24 +53,23 @@ class Widget(QtWidgets.QWidget):
         import datetime
         self.ui.plotWidget.dataX.append(datetime.datetime.utcfromtimestamp(data.timestamp))
         self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.data_size:]
-        manf = config.sps.manifold
-        self.ui.plotWidget.dataY.append(data.readings[manf.supply_1_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY.append(data.readings[config.sps.manifold.supply_1_flow_rate.channel - 1])
         self.ui.plotWidget.dataY = self.ui.plotWidget.dataY[-self.data_size:]
-        self.ui.plotWidget.dataY2.append(data.readings[manf.return_1_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY2.append(data.readings[config.sps.manifold.return_1_flow_rate.channel - 1])
         self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.data_size:]
-        self.ui.plotWidget.dataY3.append(data.readings[manf.supply_2_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY3.append(data.readings[config.sps.manifold.supply_2_flow_rate.channel - 1])
         self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.data_size:]
-        self.ui.plotWidget.dataY4.append(data.readings[manf.return_2_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY4.append(data.readings[config.sps.manifold.return_2_flow_rate.channel - 1])
         self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.data_size:]
-        self.ui.plotWidget.dataY5.append(data.readings[manf.supply_3_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY5.append(data.readings[config.sps.manifold.supply_3_flow_rate.channel - 1])
         self.ui.plotWidget.dataY5 = self.ui.plotWidget.dataY5[-self.data_size:]
-        self.ui.plotWidget.dataY6.append(data.readings[manf.return_3_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY6.append(data.readings[config.sps.manifold.return_3_flow_rate.channel - 1])
         self.ui.plotWidget.dataY6 = self.ui.plotWidget.dataY6[-self.data_size:]
-        self.ui.plotWidget.dataY7.append(data.readings[manf.supply_4_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY7.append(data.readings[config.sps.manifold.supply_4_flow_rate.channel - 1])
         self.ui.plotWidget.dataY7 = self.ui.plotWidget.dataY7[-self.data_size:]
-        self.ui.plotWidget.dataY8.append(data.readings[manf.return_4_flow_rate.channel - 1])
+        self.ui.plotWidget.dataY8.append(data.readings[config.sps.manifold.return_4_flow_rate.channel - 1])
         self.ui.plotWidget.dataY8 = self.ui.plotWidget.dataY8[-self.data_size:]
-        self.ui.plotWidget.dataY9.append(data.readings[manf.intake_pressure.channel - 1])
+        self.ui.plotWidget.dataY9.append(data.readings[config.sps.manifold.intake_pressure.channel - 1])
         self.ui.plotWidget.dataY9 = self.ui.plotWidget.dataY9[-self.data_size:]
         self.ui.plotWidget.plot()
 

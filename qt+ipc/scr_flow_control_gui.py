@@ -34,30 +34,29 @@ class Widget(QtWidgets.QWidget):
 
     def button_0_1_clicked(self):
 
-        self.etn_relay.emit(('set_state', 1, 1))
-        self.etn_relay.emit(('set_state', 9, 1))
+        self.etn_relay.emit(('set_state', config.scr.smc.supply_valve_direction.channel, 1))
+        self.etn_relay.emit(('set_state', config.scr.smc.supply_valve_power.channel, 1))
 
     def button_0_3_clicked(self):
 
-        self.etn_relay.emit(('set_state', 1, 0))
-        self.etn_relay.emit(('set_state', 9, 1))
+        self.etn_relay.emit(('set_state', config.scr.smc.supply_valve_direction.channel, 0))
+        self.etn_relay.emit(('set_state', config.scr.smc.supply_valve_power.channel, 1))
 
     def button_1_1_clicked(self):
 
-        self.etn_relay.emit(('set_state', 2, 1))
-        self.etn_relay.emit(('set_state', 10, 1))
+        self.etn_relay.emit(('set_state', config.scr.smc.return_valve_direction.channel, 1))
+        self.etn_relay.emit(('set_state', config.scr.smc.return_valve_power.channel, 1))
 
     def button_1_3_clicked(self):
 
-        self.etn_relay.emit(('set_state', 2, 0))
-        self.etn_relay.emit(('set_state', 10, 1))
+        self.etn_relay.emit(('set_state', config.scr.smc.return_valve_direction.channel, 0))
+        self.etn_relay.emit(('set_state', config.scr.smc.return_valve_power.channel, 1))
 
     def update_status(self, status):
 
         data = status['keys']
-        smc = config.scr.smc
-        smc_supply_valve_state = self._valve_state(data.readings[smc.supply_valve_cw_limit.channel - 1], data.readings[smc.supply_valve_ccw_limit.channel - 1])
-        smc_return_valve_state = self._valve_state(data.readings[smc.return_valve_cw_limit.channel - 1], data.readings[smc.return_valve_ccw_limit.channel - 1])
+        smc_supply_valve_state = self._valve_state(data.readings[config.scr.smc.supply_valve_cw_limit.channel - 1], data.readings[config.scr.smc.supply_valve_ccw_limit.channel - 1])
+        smc_return_valve_state = self._valve_state(data.readings[config.scr.smc.return_valve_cw_limit.channel - 1], data.readings[config.scr.smc.return_valve_ccw_limit.channel - 1])
         self.ui.label_0_2.setText(self._valve_state_text[smc_supply_valve_state])
         self.ui.label_0_2.setStyleSheet(self._valve_state_style_sheet[smc_supply_valve_state])
         self.ui.label_1_2.setText(self._valve_state_text[smc_return_valve_state])

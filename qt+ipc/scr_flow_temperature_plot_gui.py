@@ -72,16 +72,15 @@ class Widget(QtWidgets.QWidget):
         self.ui.plotWidget.dataX4 = self.ui.plotWidget.dataX2
         self.ui.plotWidget.dataX5 = self.ui.plotWidget.dataX2
         self.ui.plotWidget.dataX6 = self.ui.plotWidget.dataX2
-        manf = config.scr.manifold
-        self.ui.plotWidget.dataY2.append(data.readings[manf.intake_temperature.channel - 1])
+        self.ui.plotWidget.dataY2.append(data.readings[config.scr.manifold.intake_temperature.channel - 1])
         self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.data_size:]
-        self.ui.plotWidget.dataY3.append(data.readings[manf.return_1_temperature.channel - 1])
+        self.ui.plotWidget.dataY3.append(data.readings[config.scr.manifold.return_1_temperature.channel - 1])
         self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.data_size:]
-        self.ui.plotWidget.dataY4.append(data.readings[manf.return_2_temperature.channel - 1])
+        self.ui.plotWidget.dataY4.append(data.readings[config.scr.manifold.return_2_temperature.channel - 1])
         self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.data_size:]
-        self.ui.plotWidget.dataY5.append(data.readings[manf.return_3_temperature.channel - 1])
+        self.ui.plotWidget.dataY5.append(data.readings[config.scr.manifold.return_3_temperature.channel - 1])
         self.ui.plotWidget.dataY5 = self.ui.plotWidget.dataY5[-self.data_size:]
-        self.ui.plotWidget.dataY6.append(data.readings[manf.return_4_temperature.channel - 1])
+        self.ui.plotWidget.dataY6.append(data.readings[config.scr.manifold.return_4_temperature.channel - 1])
         self.ui.plotWidget.dataY6 = self.ui.plotWidget.dataY6[-self.data_size:]
         self.ui.plotWidget.plot()
 

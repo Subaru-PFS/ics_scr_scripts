@@ -30,35 +30,32 @@ class Widget(QtWidgets.QWidget):
     def update_status_1(self, status):
 
         data = status['keys']
-        lytron = config.sps.lytron
-        smc = config.sps.smc
-        self.ui.lineEdit_1_1.setText('%.0f' % data.readings[lytron.intake_flow_rate.channel - 1])
-        self.ui.lineEdit_1_2.setText('%.2f' % data.readings[lytron.intake_temperature.channel - 1])
-        self.ui.lineEdit_2_2.setText('%.2f' % data.readings[lytron.discharge_temperature.channel - 1])
-        self.ui.lineEdit_3_1.setText('%.0f' % data.readings[smc.intake_flow_rate.channel - 1])
-        self.ui.lineEdit_3_2.setText('%.2f' % data.readings[smc.intake_temperature.channel - 1])
+        self.ui.lineEdit_1_1.setText('%.0f' % data.readings[config.sps.lytron.intake_flow_rate.channel - 1])
+        self.ui.lineEdit_1_2.setText('%.2f' % data.readings[config.sps.lytron.intake_temperature.channel - 1])
+        self.ui.lineEdit_2_2.setText('%.2f' % data.readings[config.sps.lytron.discharge_temperature.channel - 1])
+        self.ui.lineEdit_3_1.setText('%.0f' % data.readings[config.sps.smc.intake_flow_rate.channel - 1])
+        self.ui.lineEdit_3_2.setText('%.2f' % data.readings[config.sps.smc.intake_temperature.channel - 1])
 
     def update_status_2(self, status):
 
         data = status['keys']
-        manf = config.sps.manifold
-        self.ui.lineEdit_5_1.setText('%.0f' % data.readings[manf.intake_pressure.channel - 1])
-        self.ui.lineEdit_7_1.setText('%.0f' % data.readings[manf.supply_1_flow_rate.channel - 1])
-        self.ui.lineEdit_7_2.setText('%.2f' % data.readings[manf.supply_1_temperature.channel - 1])
-        self.ui.lineEdit_8_1.setText('%.0f' % data.readings[manf.return_1_flow_rate.channel - 1])
-        self.ui.lineEdit_8_2.setText('%.2f' % data.readings[manf.return_1_temperature.channel - 1])
-        self.ui.lineEdit_9_1.setText('%.0f' % data.readings[manf.supply_2_flow_rate.channel - 1])
-        self.ui.lineEdit_9_2.setText('%.2f' % data.readings[manf.supply_2_temperature.channel - 1])
-        self.ui.lineEdit_10_1.setText('%.0f' % data.readings[manf.return_2_flow_rate.channel - 1])
-        self.ui.lineEdit_10_2.setText('%.2f' % data.readings[manf.return_2_temperature.channel - 1])
-        self.ui.lineEdit_11_1.setText('%.0f' % data.readings[manf.supply_3_flow_rate.channel - 1])
-        self.ui.lineEdit_11_2.setText('%.2f' % data.readings[manf.supply_3_temperature.channel - 1])
-        self.ui.lineEdit_12_1.setText('%.0f' % data.readings[manf.return_3_flow_rate.channel - 1])
-        self.ui.lineEdit_12_2.setText('%.2f' % data.readings[manf.return_3_temperature.channel - 1])
-        self.ui.lineEdit_13_1.setText('%.0f' % data.readings[manf.supply_4_flow_rate.channel - 1])
-        self.ui.lineEdit_13_2.setText('%.2f' % data.readings[manf.supply_4_temperature.channel - 1])
-        self.ui.lineEdit_14_1.setText('%.0f' % data.readings[manf.return_4_flow_rate.channel - 1])
-        self.ui.lineEdit_14_2.setText('%.2f' % data.readings[manf.return_4_temperature.channel - 1])
+        self.ui.lineEdit_5_1.setText('%.0f' % data.readings[config.sps.manifold.intake_pressure.channel - 1])
+        self.ui.lineEdit_7_1.setText('%.0f' % data.readings[config.sps.manifold.supply_1_flow_rate.channel - 1])
+        self.ui.lineEdit_7_2.setText('%.2f' % data.readings[config.sps.manifold.supply_1_temperature.channel - 1])
+        self.ui.lineEdit_8_1.setText('%.0f' % data.readings[config.sps.manifold.return_1_flow_rate.channel - 1])
+        self.ui.lineEdit_8_2.setText('%.2f' % data.readings[config.sps.manifold.return_1_temperature.channel - 1])
+        self.ui.lineEdit_9_1.setText('%.0f' % data.readings[config.sps.manifold.supply_2_flow_rate.channel - 1])
+        self.ui.lineEdit_9_2.setText('%.2f' % data.readings[config.sps.manifold.supply_2_temperature.channel - 1])
+        self.ui.lineEdit_10_1.setText('%.0f' % data.readings[config.sps.manifold.return_2_flow_rate.channel - 1])
+        self.ui.lineEdit_10_2.setText('%.2f' % data.readings[config.sps.manifold.return_2_temperature.channel - 1])
+        self.ui.lineEdit_11_1.setText('%.0f' % data.readings[config.sps.manifold.supply_3_flow_rate.channel - 1])
+        self.ui.lineEdit_11_2.setText('%.2f' % data.readings[config.sps.manifold.supply_3_temperature.channel - 1])
+        self.ui.lineEdit_12_1.setText('%.0f' % data.readings[config.sps.manifold.return_3_flow_rate.channel - 1])
+        self.ui.lineEdit_12_2.setText('%.2f' % data.readings[config.sps.manifold.return_3_temperature.channel - 1])
+        self.ui.lineEdit_13_1.setText('%.0f' % data.readings[config.sps.manifold.supply_4_flow_rate.channel - 1])
+        self.ui.lineEdit_13_2.setText('%.2f' % data.readings[config.sps.manifold.supply_4_temperature.channel - 1])
+        self.ui.lineEdit_14_1.setText('%.0f' % data.readings[config.sps.manifold.return_4_flow_rate.channel - 1])
+        self.ui.lineEdit_14_2.setText('%.2f' % data.readings[config.sps.manifold.return_4_temperature.channel - 1])
 
 
 if __name__ == '__main__':

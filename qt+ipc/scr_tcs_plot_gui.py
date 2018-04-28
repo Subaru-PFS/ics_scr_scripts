@@ -51,26 +51,25 @@ class Widget(QtWidgets.QWidget):
         import datetime
         self.ui.plotWidget.dataX.append(datetime.datetime.utcfromtimestamp(data.timestamp))
         self.ui.plotWidget.dataX = self.ui.plotWidget.dataX[-self.data_size:]
-        scr = config.scr
-        self.ui.plotWidget.dataY.append(data.readings[scr.thermometer_1.channel - 1])
+        self.ui.plotWidget.dataY.append(data.readings[config.scr.thermometer_1.channel - 1])
         self.ui.plotWidget.dataY = self.ui.plotWidget.dataY[-self.data_size:]
-        self.ui.plotWidget.dataY2.append(data.readings[scr.thermometer_2.channel - 1])
+        self.ui.plotWidget.dataY2.append(data.readings[config.scr.thermometer_2.channel - 1])
         self.ui.plotWidget.dataY2 = self.ui.plotWidget.dataY2[-self.data_size:]
-        self.ui.plotWidget.dataY3.append(data.readings[scr.thermometer_3.channel - 1])
+        self.ui.plotWidget.dataY3.append(data.readings[config.scr.thermometer_3.channel - 1])
         self.ui.plotWidget.dataY3 = self.ui.plotWidget.dataY3[-self.data_size:]
-        self.ui.plotWidget.dataY4.append(data.readings[scr.thermometer_4.channel - 1])
+        self.ui.plotWidget.dataY4.append(data.readings[config.scr.thermometer_4.channel - 1])
         self.ui.plotWidget.dataY4 = self.ui.plotWidget.dataY4[-self.data_size:]
-        self.ui.plotWidget.dataY5.append(data.readings[scr.thermometer_5.channel - 1])
+        self.ui.plotWidget.dataY5.append(data.readings[config.scr.thermometer_5.channel - 1])
         self.ui.plotWidget.dataY5 = self.ui.plotWidget.dataY5[-self.data_size:]
-        self.ui.plotWidget.dataY6.append(data.readings[scr.thermometer_6.channel - 1])
+        self.ui.plotWidget.dataY6.append(data.readings[config.scr.thermometer_6.channel - 1])
         self.ui.plotWidget.dataY6 = self.ui.plotWidget.dataY6[-self.data_size:]
-        self.ui.plotWidget.dataY7.append(data.readings[scr.thermometer_7.channel - 1])
+        self.ui.plotWidget.dataY7.append(data.readings[config.scr.thermometer_7.channel - 1])
         self.ui.plotWidget.dataY7 = self.ui.plotWidget.dataY7[-self.data_size:]
-        self.ui.plotWidget.dataY8.append(data.readings[scr.thermometer_8.channel - 1])
+        self.ui.plotWidget.dataY8.append(data.readings[config.scr.thermometer_8.channel - 1])
         self.ui.plotWidget.dataY8 = self.ui.plotWidget.dataY8[-self.data_size:]
-        self.ui.plotWidget.dataY9.append(data.readings[scr.thermometer_9.channel - 1])
+        self.ui.plotWidget.dataY9.append(data.readings[config.scr.thermometer_9.channel - 1])
         self.ui.plotWidget.dataY9 = self.ui.plotWidget.dataY9[-self.data_size:]
-        self.ui.plotWidget.dataY10.append(data.readings[scr.thermometer_10.channel - 1])
+        self.ui.plotWidget.dataY10.append(data.readings[config.scr.thermometer_10.channel - 1])
         self.ui.plotWidget.dataY10 = self.ui.plotWidget.dataY10[-self.data_size:]
         self.ui.plotWidget.plot()
 
