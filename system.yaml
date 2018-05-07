@@ -58,30 +58,6 @@ keys1:
             offset: -25
             unit: ℃
         -
-            channel: 41
-        -
-            channel: 42
-        -
-            channel: 43
-        -
-            channel: 44
-        -
-            channel: 45
-        -
-            channel: 46
-        -
-            channel: 47
-        -
-            channel: 48
-        -
-            channel: 49
-        -
-            channel: 50
-        -
-            channel: 51
-        -
-            channel: 52
-        -
             channel: 53
         -
             channel: 54
@@ -389,12 +365,6 @@ etn1:
         -
             channel: 5
         -
-            channel: 6
-        -
-            channel: 7
-        -
-            channel: 8
-        -
             channel: 9
         -
             channel: 10
@@ -424,6 +394,14 @@ etn2:
         -
             channel: 4
         -
+            channel: 5
+        -
+            channel: 6
+        -
+            channel: 7
+        -
+            channel: 8
+        -
             channel: 9
         -
             channel: 10
@@ -431,19 +409,10 @@ etn2:
             channel: 11
         -
             channel: 12
-
-etn3:
-    address: 127.0.0.1
-    port: 55008
-    configuration:
         -
-            channel: 1
+            channel: 13
         -
-            channel: 2
-        -
-            channel: 3
-        -
-            channel: 4
+            channel: 14
 
 ###############################################################################
 
@@ -480,7 +449,7 @@ scr:
         channel: 10
     lytron:
         power:
-            device: etn3
+            device: etn1
             channel: 1
         intake_flow_rate:
             device: keys1
@@ -494,7 +463,7 @@ scr:
     smc:
         device: smc1
         power:
-            device: etn3
+            device: etn1
             channel: 2
         intake_flow_rate:
             device: keys1
@@ -502,30 +471,12 @@ scr:
         intake_temperature:
             device: keys1
             channel: 5
-        supply_valve_cw_limit:
-            device: keys1
-            channel: 41
-        supply_valve_ccw_limit:
-            device: keys1
-            channel: 42
-        return_valve_cw_limit:
-            device: keys1
-            channel: 43
-        return_valve_ccw_limit:
-            device: keys1
-            channel: 44
-        supply_valve_direction:
-            device: etn1
-            channel: 1
         supply_valve_power:
             device: etn1
-            channel: 9
-        return_valve_direction:
-            device: etn1
-            channel: 2
+            channel: 3
         return_valve_power:
             device: etn1
-            channel: 10
+            channel: 4
     manifold:
         intake_pressure:
             device: keys2
@@ -564,8 +515,8 @@ scr:
 sps:
     lytron:
         power:
-            device: etn3
-            channel: 3
+            device: etn1
+            channel: 9
         intake_flow_rate:
             device: keys1
             channel: 6
@@ -578,35 +529,17 @@ sps:
     smc:
         device: smc2
         power:
-            device: etn3
-            channel: 4
+            device: etn1
+            channel: 10
         intake_flow_rate:
             device: keys1
             channel: 9
         intake_temperature:
             device: keys1
             channel: 10
-        supply_valve_cw_limit:
-            device: keys1
-            channel: 45
-        supply_valve_ccw_limit:
-            device: keys1
-            channel: 46
-        return_valve_cw_limit:
-            device: keys1
-            channel: 47
-        return_valve_ccw_limit:
-            device: keys1
-            channel: 48
-        supply_valve_direction:
-            device: etn1
-            channel: 3
         supply_valve_power:
             device: etn1
             channel: 11
-        return_valve_direction:
-            device: etn1
-            channel: 4
         return_valve_power:
             device: etn1
             channel: 12
@@ -700,13 +633,13 @@ sps:
             channel: 48
         intake_valve_direction:
             device: etn1
-            channel: 7
+            channel: 13
         intake_valve_power:
             device: etn1
-            channel: 15
+            channel: 14
         output_valve_direction:
             device: etn1
-            channel: 8
+            channel: 15
         output_valve_power:
             device: etn1
             channel: 16
@@ -715,50 +648,25 @@ sps:
             channel: 1
         supply_1_valve_power:
             device: etn2
-            channel: 9
+            channel: 2
         supply_2_valve_direction:
             device: etn2
-            channel: 2
+            channel: 3
         supply_2_valve_power:
             device: etn2
-            channel: 10
+            channel: 4
         supply_3_valve_direction:
             device: etn2
-            channel: 3
+            channel: 5
         supply_3_valve_power:
             device: etn2
-            channel: 11
+            channel: 6
         supply_4_valve_direction:
             device: etn2
-            channel: 4
+            channel: 7
         supply_4_valve_power:
             device: etn2
-            channel: 12
-    heat_exchanger:
-        supply_valve_cw_limit:
-            device: keys1
-            channel: 49
-        supply_valve_ccw_limit:
-            device: keys1
-            channel: 50
-        return_valve_cw_limit:
-            device: keys1
-            channel: 51
-        return_valve_ccw_limit:
-            device: keys1
-            channel: 52
-        supply_valve_direction:
-            device: etn1
-            channel: 5
-        supply_valve_power:
-            device: etn1
-            channel: 13
-        return_valve_direction:
-            device: etn1
-            channel: 6
-        return_valve_power:
-            device: etn1
-            channel: 14
+            channel: 8
 
 electronics_rack:
     manifold:

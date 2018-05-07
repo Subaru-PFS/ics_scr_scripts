@@ -26,7 +26,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.scr_flow_monitor = scr_flow_monitor_gui.Widget(keys1_device=keys1_device, keys2_device=keys2_device)
         self.sps_flow_monitor = sps_flow_monitor_gui.Widget(keys1_device=keys1_device, keys2_device=keys2_device)
         self.er_flow_monitor = er_flow_monitor_gui.Widget(keys_device=keys2_device)
-        self.scr_flow_control = scr_flow_control_gui.Widget(etn_device=etn1_device, keys_device=keys1_device)
+        self.scr_flow_control = scr_flow_control_gui.Widget(etn_device=etn1_device)
         self.sps_flow_control = sps_flow_control_gui.Widget(etn1_device=etn1_device, etn2_device=etn2_device, keys1_device=keys1_device, keys2_device=keys2_device)
         self.scr_smc = smc_hrz_gui.Widget(smc_device=smc1_device, window_title='SCR Heat Exchanger Chiller')
         self.sps_smc = smc_hrz_gui.Widget(smc_device=smc2_device, window_title='Spectrograph Chiller')

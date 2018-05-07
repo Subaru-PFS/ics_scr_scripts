@@ -45,151 +45,120 @@ class Widget(QtWidgets.QWidget):
         self.ui.pushButton_6_3.clicked.connect(self.button_6_3_clicked)
         self.ui.pushButton_7_1.clicked.connect(self.button_7_1_clicked)
         self.ui.pushButton_7_3.clicked.connect(self.button_7_3_clicked)
-        self.ui.pushButton_8_1.clicked.connect(self.button_8_1_clicked)
-        self.ui.pushButton_8_3.clicked.connect(self.button_8_3_clicked)
-        self.ui.pushButton_9_1.clicked.connect(self.button_9_1_clicked)
-        self.ui.pushButton_9_3.clicked.connect(self.button_9_3_clicked)
 
+        self.etn1_relay.status.connect(self.update_status_0)
         self.keys1_relay.status.connect(self.update_status_1)
         self.keys2_relay.status.connect(self.update_status_2)
 
     def button_0_1_clicked(self):
 
-        self.etn1_relay.emit(('set_state', config.sps.smc.supply_valve_direction.channel, 1))
         self.etn1_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 1))
 
     def button_0_3_clicked(self):
 
-        self.etn1_relay.emit(('set_state', config.sps.smc.supply_valve_direction.channel, 0))
-        self.etn1_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 1))
+        self.etn1_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 0))
 
     def button_1_1_clicked(self):
 
-        self.etn1_relay.emit(('set_state', config.sps.smc.return_valve_direction.channel, 1))
         self.etn1_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 1))
 
     def button_1_3_clicked(self):
 
-        self.etn1_relay.emit(('set_state', config.sps.smc.return_valve_direction.channel, 0))
-        self.etn1_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 1))
+        self.etn1_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 0))
 
     def button_2_1_clicked(self):
-
-        self.etn1_relay.emit(('set_state', config.sps.heat_exchanger.supply_valve_direction.channel, 0)) # close
-        self.etn1_relay.emit(('set_state', config.sps.heat_exchanger.supply_valve_power.channel, 1))
-
-    def button_2_3_clicked(self):
-
-        self.etn1_relay.emit(('set_state', config.sps.heat_exchanger.supply_valve_direction.channel, 1)) # open
-        self.etn1_relay.emit(('set_state', config.sps.heat_exchanger.supply_valve_power.channel, 1))
-
-    def button_3_1_clicked(self):
-
-        self.etn1_relay.emit(('set_state', config.sps.heat_exchanger.return_valve_direction.channel, 0)) # close
-        self.etn1_relay.emit(('set_state', config.sps.heat_exchanger.return_valve_power.channel, 1))
-
-    def button_3_3_clicked(self):
-
-        self.etn1_relay.emit(('set_state', config.sps.heat_exchanger.return_valve_direction.channel, 1)) # open
-        self.etn1_relay.emit(('set_state', config.sps.heat_exchanger.return_valve_power.channel, 1))
-
-    def button_4_1_clicked(self):
 
         self.etn1_relay.emit(('set_state', config.sps.manifold.intake_valve_direction.channel, 1))
         self.etn1_relay.emit(('set_state', config.sps.manifold.intake_valve_power.channel, 1))
 
-    def button_4_3_clicked(self):
+    def button_2_3_clicked(self):
 
         self.etn1_relay.emit(('set_state', config.sps.manifold.intake_valve_direction.channel, 0))
         self.etn1_relay.emit(('set_state', config.sps.manifold.intake_valve_power.channel, 1))
 
-    def button_5_1_clicked(self):
+    def button_3_1_clicked(self):
 
         self.etn1_relay.emit(('set_state', config.sps.manifold.output_valve_direction.channel, 1))
         self.etn1_relay.emit(('set_state', config.sps.manifold.output_valve_power.channel, 1))
 
-    def button_5_3_clicked(self):
+    def button_3_3_clicked(self):
 
         self.etn1_relay.emit(('set_state', config.sps.manifold.output_valve_direction.channel, 0))
         self.etn1_relay.emit(('set_state', config.sps.manifold.output_valve_power.channel, 1))
 
-    def button_6_1_clicked(self):
+    def button_4_1_clicked(self):
 
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_1_valve_direction.channel, 1))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_1_valve_power.channel, 1))
 
-    def button_6_3_clicked(self):
+    def button_4_3_clicked(self):
 
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_1_valve_direction.channel, 0))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_1_valve_power.channel, 1))
 
-    def button_7_1_clicked(self):
+    def button_5_1_clicked(self):
 
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_2_valve_direction.channel, 1))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_2_valve_power.channel, 1))
 
-    def button_7_3_clicked(self):
+    def button_5_3_clicked(self):
 
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_2_valve_direction.channel, 0))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_2_valve_power.channel, 1))
 
-    def button_8_1_clicked(self):
+    def button_6_1_clicked(self):
 
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_3_valve_direction.channel, 1))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_3_valve_power.channel, 1))
 
-    def button_8_3_clicked(self):
+    def button_6_3_clicked(self):
 
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_3_valve_direction.channel, 0))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_3_valve_power.channel, 1))
 
-    def button_9_1_clicked(self):
+    def button_7_1_clicked(self):
 
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_direction.channel, 1))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
 
-    def button_9_3_clicked(self):
+    def button_7_3_clicked(self):
 
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_direction.channel, 0))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
 
+    def update_status_0(self, status):
+
+        data = status['etn']
+        self.ui.label_0_2.setText(self._valve_state_text[data.states[config.sps.smc.supply_valve_power.channel - 1] + 1])
+        self.ui.label_0_2.setStyleSheet(self._valve_state_style_sheet[data.states[config.sps.smc.supply_valve_power.channel - 1] + 1])
+        self.ui.label_1_2.setText(self._valve_state_text[data.states[config.sps.smc.return_valve_power.channel - 1] + 1])
+        self.ui.label_1_2.setStyleSheet(self._valve_state_style_sheet[data.states[config.sps.smc.return_valve_power.channel - 1] + 1])
+        
     def update_status_1(self, status):
 
         data = status['keys']
-        smc_supply_valve_state = self._valve_state(data.readings[config.sps.smc.supply_valve_cw_limit.channel - 1], data.readings[config.sps.smc.supply_valve_ccw_limit.channel - 1])
-        smc_return_valve_state = self._valve_state(data.readings[config.sps.smc.return_valve_cw_limit.channel - 1], data.readings[config.sps.smc.return_valve_ccw_limit.channel - 1])
-        hex_supply_valve_state = self._valve_state(data.readings[config.sps.heat_exchanger.supply_valve_cw_limit.channel - 1], data.readings[config.sps.heat_exchanger.supply_valve_ccw_limit.channel - 1])
-        hex_return_valve_state = self._valve_state(data.readings[config.sps.heat_exchanger.return_valve_cw_limit.channel - 1], data.readings[config.sps.heat_exchanger.return_valve_ccw_limit.channel - 1])
-        manf_intake_valve_state = self._valve_state(data.readings[config.sps.manifold.intake_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.intake_valve_ccw_limit.channel - 1])
-        manf_output_valve_state = self._valve_state(data.readings[config.sps.manifold.output_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.output_valve_ccw_limit.channel - 1])
-        self.ui.label_0_2.setText(self._valve_state_text[smc_supply_valve_state])
-        self.ui.label_0_2.setStyleSheet(self._valve_state_style_sheet[smc_supply_valve_state])
-        self.ui.label_1_2.setText(self._valve_state_text[smc_return_valve_state])
-        self.ui.label_1_2.setStyleSheet(self._valve_state_style_sheet[smc_return_valve_state])
-        self.ui.label_2_2.setText(self._valve_state_text[hex_supply_valve_state])
-        self.ui.label_2_2.setStyleSheet(self._nc_valve_state_style_sheet[hex_supply_valve_state])
-        self.ui.label_3_2.setText(self._valve_state_text[hex_return_valve_state])
-        self.ui.label_3_2.setStyleSheet(self._nc_valve_state_style_sheet[hex_return_valve_state])
-        self.ui.label_4_2.setText(self._3_way_valve_state_text[manf_intake_valve_state])
-        self.ui.label_4_2.setStyleSheet(self._valve_state_style_sheet[manf_intake_valve_state])
-        self.ui.label_5_2.setText(self._3_way_valve_state_text[manf_output_valve_state])
-        self.ui.label_5_2.setStyleSheet(self._valve_state_style_sheet[manf_output_valve_state])
+        intake_valve_state = self._valve_state(data.readings[config.sps.manifold.intake_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.intake_valve_ccw_limit.channel - 1])
+        output_valve_state = self._valve_state(data.readings[config.sps.manifold.output_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.output_valve_ccw_limit.channel - 1])
+        self.ui.label_2_2.setText(self._3_way_valve_state_text[intake_valve_state])
+        self.ui.label_2_2.setStyleSheet(self._valve_state_style_sheet[intake_valve_state])
+        self.ui.label_3_2.setText(self._3_way_valve_state_text[output_valve_state])
+        self.ui.label_3_2.setStyleSheet(self._valve_state_style_sheet[output_valve_state])
 
     def update_status_2(self, status):
 
         data = status['keys']
-        manf_supply_1_valve_state = self._valve_state(data.readings[config.sps.manifold.supply_1_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.supply_1_valve_ccw_limit.channel - 1])
-        manf_supply_2_valve_state = self._valve_state(data.readings[config.sps.manifold.supply_2_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.supply_2_valve_ccw_limit.channel - 1])
-        manf_supply_3_valve_state = self._valve_state(data.readings[config.sps.manifold.supply_3_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.supply_3_valve_ccw_limit.channel - 1])
-        manf_supply_4_valve_state = self._valve_state(data.readings[config.sps.manifold.supply_4_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.supply_4_valve_ccw_limit.channel - 1])
-        self.ui.label_6_2.setText(self._valve_state_text[manf_supply_1_valve_state])
-        self.ui.label_6_2.setStyleSheet(self._valve_state_style_sheet[manf_supply_1_valve_state])
-        self.ui.label_7_2.setText(self._valve_state_text[manf_supply_2_valve_state])
-        self.ui.label_7_2.setStyleSheet(self._valve_state_style_sheet[manf_supply_2_valve_state])
-        self.ui.label_8_2.setText(self._valve_state_text[manf_supply_3_valve_state])
-        self.ui.label_8_2.setStyleSheet(self._valve_state_style_sheet[manf_supply_3_valve_state])
-        self.ui.label_9_2.setText(self._valve_state_text[manf_supply_4_valve_state])
-        self.ui.label_9_2.setStyleSheet(self._valve_state_style_sheet[manf_supply_4_valve_state])
+        supply_1_valve_state = self._valve_state(data.readings[config.sps.manifold.supply_1_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.supply_1_valve_ccw_limit.channel - 1])
+        supply_2_valve_state = self._valve_state(data.readings[config.sps.manifold.supply_2_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.supply_2_valve_ccw_limit.channel - 1])
+        supply_3_valve_state = self._valve_state(data.readings[config.sps.manifold.supply_3_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.supply_3_valve_ccw_limit.channel - 1])
+        supply_4_valve_state = self._valve_state(data.readings[config.sps.manifold.supply_4_valve_cw_limit.channel - 1], data.readings[config.sps.manifold.supply_4_valve_ccw_limit.channel - 1])
+        self.ui.label_4_2.setText(self._valve_state_text[supply_1_valve_state])
+        self.ui.label_4_2.setStyleSheet(self._valve_state_style_sheet[supply_1_valve_state])
+        self.ui.label_5_2.setText(self._valve_state_text[supply_2_valve_state])
+        self.ui.label_5_2.setStyleSheet(self._valve_state_style_sheet[supply_2_valve_state])
+        self.ui.label_6_2.setText(self._valve_state_text[supply_3_valve_state])
+        self.ui.label_6_2.setStyleSheet(self._valve_state_style_sheet[supply_3_valve_state])
+        self.ui.label_7_2.setText(self._valve_state_text[supply_4_valve_state])
+        self.ui.label_7_2.setStyleSheet(self._valve_state_style_sheet[supply_4_valve_state])
 
     _valve_state_text = ('Intermediate', 'Closed', 'Open', 'Error')
     _3_way_valve_state_text = ('Intermediate', 'Heat Exchanger', 'Chiller', 'Error')

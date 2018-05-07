@@ -14,10 +14,8 @@ main()
     KEYS::DAQIPC sim_keys3("sim_keys3");
     ETN::PDUIPC etn1("etn1");
     ETN::PDUIPC etn2("etn2");
-    ETN::PDUIPC etn3("etn3");
     ETN::PDUIPC sim_etn1("sim_etn1");
     ETN::PDUIPC sim_etn2("sim_etn2");
-    ETN::PDUIPC sim_etn3("sim_etn3");
     SMC::HRZIPC smc1("smc1");
     SMC::HRZIPC smc2("smc2");
     SMC::HRZIPC sim_smc1("sim_smc1");
