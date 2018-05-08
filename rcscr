@@ -18,8 +18,8 @@ start_sim() {
     $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn2 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc1 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc2 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=13,14 --channels=53,54 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=15,16 --channels=55,56 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=13,14 --channels=41,42 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=15,16 --channels=43,44 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=5,6 --channels=45,46 1>/dev/null 2>&1 &

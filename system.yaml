@@ -58,13 +58,13 @@ keys1:
             offset: -25
             unit: ℃
         -
-            channel: 53
+            channel: 41
         -
-            channel: 54
+            channel: 42
         -
-            channel: 55
+            channel: 43
         -
-            channel: 56
+            channel: 44
 
 keys2:
     address: 127.0.0.1
@@ -597,16 +597,16 @@ sps:
             channel: 28
         intake_valve_cw_limit:
             device: keys1
-            channel: 53
+            channel: 41
         intake_valve_ccw_limit:
             device: keys1
-            channel: 54
+            channel: 42
         output_valve_cw_limit:
             device: keys1
-            channel: 55
+            channel: 43
         output_valve_ccw_limit:
             device: keys1
-            channel: 56
+            channel: 44
         supply_1_valve_cw_limit:
             device: keys2
             channel: 41
