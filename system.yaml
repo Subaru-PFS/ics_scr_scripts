@@ -365,6 +365,8 @@ etn1:
         -
             channel: 5
         -
+            channel: 8
+        -
             channel: 9
         -
             channel: 10
