@@ -84,7 +84,7 @@ class Widget(QtWidgets.QWidget):
 if __name__ == '__main__':
 
     parser = ArgumentParser()
-    parser.add_argument('--etn-device', metavar='<etn_device>', default='etn1')
+    parser.add_argument('--etn-device', metavar='<etn_device>', default='etn3')
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)

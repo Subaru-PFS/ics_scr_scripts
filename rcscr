@@ -16,10 +16,11 @@ start_sim() {
     $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys3 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn1 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn2 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn3 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc1 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc2 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=13,14 --channels=41,42 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=15,16 --channels=43,44 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=5,6 --channels=45,46 1>/dev/null 2>&1 &
@@ -45,6 +46,7 @@ start_srv() {
     $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys3 --command-file=$PFSHOME/keys3.conf --log-file=$LOGDIR/keys3.log 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn1 --log-file=$LOGDIR/etn1.log 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn3 --log-file=$LOGDIR/etn3.log 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
     $PFSHOME/scr_tcs_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/scr_tcs.log 1>/dev/null 2>&1 &

@@ -11,7 +11,7 @@ from scr_sps_tcs_config import config
 
 class Widget(QtWidgets.QWidget):
 
-    def __init__(self, etn1_device, etn2_device, keys1_device, keys2_device):
+    def __init__(self, etn1_device, etn2_device, etn3_device, keys1_device, keys2_device):
 
         super().__init__()
         self.ui = Ui_Widget()
@@ -19,11 +19,13 @@ class Widget(QtWidgets.QWidget):
         self.show()
         self.etn1_relay = etn_pdu_relay.Relay(device=etn1_device)
         self.etn2_relay = etn_pdu_relay.Relay(device=etn2_device)
+        self.etn3_relay = etn_pdu_relay.Relay(device=etn3_device)
         self.keys1_relay = keys_34972a_34901a_relay.Relay(device=keys1_device)
         self.keys2_relay = keys_34972a_34901a_relay.Relay(device=keys2_device)
         self.connect_signals()
         self.etn1_relay.start()
         self.etn2_relay.start()
+        self.etn3_relay.start()
         self.keys1_relay.start()
         self.keys2_relay.start()
 
@@ -52,19 +54,19 @@ class Widget(QtWidgets.QWidget):
 
     def button_0_1_clicked(self):
 
-        self.etn1_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 1))
 
     def button_0_3_clicked(self):
 
-        self.etn1_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 0))
+        self.etn3_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 0))
 
     def button_1_1_clicked(self):
 
-        self.etn1_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 1))
 
     def button_1_3_clicked(self):
 
-        self.etn1_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 0))
+        self.etn3_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 0))
 
     def button_2_1_clicked(self):
 
@@ -186,10 +188,11 @@ if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('--etn1-device', metavar='<etn1_device>', default='etn1')
     parser.add_argument('--etn2-device', metavar='<etn2_device>', default='etn2')
+    parser.add_argument('--etn3-device', metavar='<etn3_device>', default='etn3')
     parser.add_argument('--keys1-device', metavar='<keys1_device>', default='keys1')
     parser.add_argument('--keys2-device', metavar='<keys2_device>', default='keys2')
     args, argv = parser.parse_known_args()
         
     application = QtWidgets.QApplication(sys.argv[:1] + argv)
-    widget = Widget(etn1_device=args.etn1_device, etn2_device=args.etn2_device, keys1_device=args.keys1_device, keys2_device=args.keys2_device)
+    widget = Widget(etn1_device=args.etn1_device, etn2_device=args.etn2_device, etn3_device=args.etn3_device, keys1_device=args.keys1_device, keys2_device=args.keys2_device)
     sys.exit(application.exec_())

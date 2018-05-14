@@ -13,8 +13,10 @@ main()
     boost::interprocess::message_queue::remove("sim_keys3");
     boost::interprocess::message_queue::remove("etn1");
     boost::interprocess::message_queue::remove("etn2");
+    boost::interprocess::message_queue::remove("etn3");
     boost::interprocess::message_queue::remove("sim_etn1");
     boost::interprocess::message_queue::remove("sim_etn2");
+    boost::interprocess::message_queue::remove("sim_etn3");
     boost::interprocess::message_queue::remove("smc1");
     boost::interprocess::message_queue::remove("smc2");
     boost::interprocess::message_queue::remove("sim_smc1");

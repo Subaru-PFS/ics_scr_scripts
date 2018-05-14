@@ -365,23 +365,7 @@ etn1:
         -
             channel: 5
         -
-            channel: 8
-        -
-            channel: 9
-        -
-            channel: 10
-        -
-            channel: 11
-        -
-            channel: 12
-        -
-            channel: 13
-        -
-            channel: 14
-        -
-            channel: 15
-        -
-            channel: 16
+            channel: 6
 
 etn2:
     address: 127.0.0.1
@@ -415,6 +399,27 @@ etn2:
             channel: 13
         -
             channel: 14
+
+etn3:
+    address: 127.0.0.1
+    port: 55008
+    configuration:
+        -
+            channel: 1
+        -
+            channel: 2
+        -
+            channel: 3
+        -
+            channel: 4
+        -
+            channel: 5
+        -
+            channel: 6
+        -
+            channel: 7
+        -
+            channel: 8
 
 ###############################################################################
 
@@ -451,7 +456,7 @@ scr:
         channel: 10
     lytron:
         power:
-            device: etn1
+            device: etn3
             channel: 1
         intake_flow_rate:
             device: keys1
@@ -465,7 +470,7 @@ scr:
     smc:
         device: smc1
         power:
-            device: etn1
+            device: etn3
             channel: 2
         intake_flow_rate:
             device: keys1
@@ -474,10 +479,10 @@ scr:
             device: keys1
             channel: 5
         supply_valve_power:
-            device: etn1
+            device: etn3
             channel: 3
         return_valve_power:
-            device: etn1
+            device: etn3
             channel: 4
     manifold:
         intake_pressure:
@@ -517,8 +522,8 @@ scr:
 sps:
     lytron:
         power:
-            device: etn1
-            channel: 9
+            device: etn3
+            channel: 5
         intake_flow_rate:
             device: keys1
             channel: 6
@@ -531,8 +536,8 @@ sps:
     smc:
         device: smc2
         power:
-            device: etn1
-            channel: 10
+            device: etn3
+            channel: 6
         intake_flow_rate:
             device: keys1
             channel: 9
@@ -540,11 +545,11 @@ sps:
             device: keys1
             channel: 10
         supply_valve_power:
-            device: etn1
-            channel: 11
+            device: etn3
+            channel: 7
         return_valve_power:
-            device: etn1
-            channel: 12
+            device: etn3
+            channel: 8
     manifold:
         intake_pressure:
             device: keys2
@@ -635,16 +640,16 @@ sps:
             channel: 48
         intake_valve_direction:
             device: etn1
-            channel: 13
+            channel: 1
         intake_valve_power:
             device: etn1
-            channel: 14
+            channel: 2
         output_valve_direction:
             device: etn1
-            channel: 15
+            channel: 3
         output_valve_power:
             device: etn1
-            channel: 16
+            channel: 4
         supply_1_valve_direction:
             device: etn2
             channel: 1
