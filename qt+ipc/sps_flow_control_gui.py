@@ -48,7 +48,7 @@ class Widget(QtWidgets.QWidget):
         self.ui.pushButton_7_1.clicked.connect(self.button_7_1_clicked)
         self.ui.pushButton_7_3.clicked.connect(self.button_7_3_clicked)
 
-        self.etn1_relay.status.connect(self.update_status_0)
+        self.etn3_relay.status.connect(self.update_status_3)
         self.keys1_relay.status.connect(self.update_status_1)
         self.keys2_relay.status.connect(self.update_status_2)
 
@@ -128,7 +128,7 @@ class Widget(QtWidgets.QWidget):
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_direction.channel, 0))
         self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
 
-    def update_status_0(self, status):
+    def update_status_3(self, status):
 
         data = status['etn']
         self.ui.label_0_2.setText(self._valve_state_text[data.states[config.sps.smc.supply_valve_power.channel - 1] + 1])
