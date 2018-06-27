@@ -3,6 +3,7 @@
 
 #include <string>
 #include <tuple>
+#include <type_traits>
 #include <cstddef>
 #include <ctime>
 #include "etn_pdu.hh"
