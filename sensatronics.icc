@@ -1,0 +1,63 @@
+#ifndef SENSATRONICS_ICC_
+#define SENSATRONICS_ICC_
+
+#include <array>
+#include <sstream>
+#include <string>
+#include <cstddef>
+#include <cmath>
+#include <ctime>
+#include "socket.hh"
+#include "boost/property_tree/ptree.hpp"
+#include "boost/property_tree/xml_parser.hpp"
+#include "sensatronics.hh"
+
+namespace Sensatronics
+{
+#if 0
+}
+#endif
+
+template<std::size_t N>
+template<typename /* = typename std::enable_if<N == 4 || N == 16>::type */>
+inline
+U<N>::U(const std::string& host, std::time_t timeout /* = TIMEOUT */)
+    : a_(host.c_str(), "80"), tv_({ timeout, 0 })
+{
+}
+
+template<std::size_t N>
+inline std::array<double, N>
+U<N>::get_data()
+{
+    net::socket<net::TCPIPv6> s;
+    s.connect(a_);
+    s.setsockopt(SOL_SOCKET, SO_RCVTIMEO, &tv_, sizeof (tv_));
+    s.write("GET /xmldata HTTP/1.0\r\n\r\n");
+    std::string response;
+    for (;;)
+    {
+        const std::size_t m = 1024;
+        char l[m];
+        const std::size_t n = s.recv(l, m, 0);
+        if (n == 0)
+            break;
+        response += std::string(l, l + n);
+    }
+    s.close();
+    std::istringstream is(response);
+    boost::property_tree::ptree root;
+    boost::property_tree::xml_parser::read_xml(is, root);
+    const auto group = root.get_child("Sensatronics.Group");
+    std::array<double, N> data;
+    for (auto& v: data)
+        v = std::numeric_limits<double>::quiet_NaN();
+    for (auto i = group.begin(); i != group.end(); ++i)
+        if (i->first == "Probe")
+            data[i->second.get<std::size_t>("<xmlattr>.id") - 1] = i->second.get<double>("Value");
+    return data;
+}
+
+}       // namespace Sensatronics
+
+#endif  // !SENSATRONICS_ICC_
