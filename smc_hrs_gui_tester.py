@@ -51,7 +51,7 @@ class Relay(event.HasEvents):
                 print('smc1: run_start')
             elif command[0] == 'smc1_stop':
                 print('smc1: run_stop')
-            elif command[0] == 'smc1_sv_change':
+            elif command[0] == 'smc1_set_temperature':
                 print('smc1: set_temperature(%d)' % round(command[1] * 10))
                 self.smc1.set_temperature = round(command[1] * 10)
 
@@ -345,7 +345,7 @@ class TemperatureControlSystem(ui.Widget):
                 self.smc1_sv.style = 'background: #f00;'
             else:
                 self.smc1_sv.style = 'background: #fff;'
-                relay.commands.put(('smc1_sv_change', value))
+                relay.commands.put(('smc1_set_temperature', value))
         except ValueError:
             self.smc1_sv.style = 'background: #f00;'
 

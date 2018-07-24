@@ -38,19 +38,19 @@ class SMC1FlowControlWidget(ui.GroupWidget):
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_state_change', config.scr.smc.supply_valve_power.channel, 1))
+        relay.commands.put(('etn3_set_state', config.scr.smc.supply_valve_power.channel, 1))
 
     def _chiller_supply_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_state_change', config.scr.smc.supply_valve_power.channel, 0))
+        relay.commands.put(('etn3_set_state', config.scr.smc.supply_valve_power.channel, 0))
 
     def _chiller_return_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_state_change', config.scr.smc.return_valve_power.channel, 1))
+        relay.commands.put(('etn3_set_state', config.scr.smc.return_valve_power.channel, 1))
 
     def _chiller_return_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_state_change', config.scr.smc.return_valve_power.channel, 0))
+        relay.commands.put(('etn3_set_state', config.scr.smc.return_valve_power.channel, 0))
 
     class JS:
 

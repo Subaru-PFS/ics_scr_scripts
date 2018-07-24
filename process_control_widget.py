@@ -98,7 +98,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.setpoint_value.style = 'background-color: #ff0000;'
             else:
                 self.setpoint_value.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_setpoint_value_change', value))
+                relay.commands.put(('pid_set_setpoint_value', value))
         except ValueError:
             self.setpoint_value.style = 'background-color: #ff0000;'
 
@@ -110,7 +110,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.offset_value.style = 'background-color: #ff0000;'
             else:
                 self.offset_value.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_offset_value_change', value))
+                relay.commands.put(('pid_set_offset_value', value))
         except ValueError:
             self.offset_value.style = 'background-color: #ff0000;'
 
@@ -122,7 +122,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.proportional_gain.style = 'background-color: #ff0000;'
             else:
                 self.proportional_gain.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_proportional_gain_change', value))
+                relay.commands.put(('pid_set_proportional_gain', value))
         except ValueError:
             self.proportional_gain.style = 'background-color: #ff0000;'
 
@@ -134,7 +134,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.integral_gain.style = 'background-color: #ff0000;'
             else:
                 self.integral_gain.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_integral_gain_change', value))
+                relay.commands.put(('pid_set_integral_gain', value))
         except ValueError:
             self.integral_gain.style = 'background-color: #ff0000;'
 
@@ -146,7 +146,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.derivative_gain.style = 'background-color: #ff0000;'
             else:
                 self.derivative_gain.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_derivative_gain_change', value))
+                relay.commands.put(('pid_set_derivative_gain', value))
         except ValueError:
             self.derivative_gain.style = 'background-color: #ff0000;'
 
@@ -158,7 +158,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.integral_limit.style = 'background-color: #ff0000;'
             else:
                 self.integral_limit.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_integral_limit_change', value))
+                relay.commands.put(('pid_set_integral_limit', value))
         except ValueError:
             self.integral_limit.style = 'background-color: #ff0000;'
 
@@ -170,7 +170,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.back_calculation_gain.style = 'background-color: #ff0000;'
             else:
                 self.back_calculation_gain.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_back_calculation_gain_change', value))
+                relay.commands.put(('pid_set_back_calculation_gain', value))
         except ValueError:
             self.back_calculation_gain.style = 'background-color: #ff0000;'
 
@@ -182,7 +182,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.control_limit.style = 'background-color: #ff0000;'
             else:
                 self.control_limit.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_control_limit_change', value))
+                relay.commands.put(('pid_set_control_limit', value))
         except ValueError:
             self.control_limit.style = 'background-color: #ff0000;'
 
@@ -194,7 +194,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.control_hysteresis.style = 'background-color: #ff0000;'
             else:
                 self.control_hysteresis.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_control_hysteresis_change', value))
+                relay.commands.put(('pid_set_control_hysteresis', value))
         except ValueError:
             self.control_hysteresis.style = 'background-color: #ff0000;'
 
@@ -206,7 +206,7 @@ class ProcessControlWidget(ui.GroupWidget):
                 self.sampling_interval.style = 'background-color: #ff0000;'
             else:
                 self.sampling_interval.style = 'background-color: #ffffff;'
-                relay.commands.put(('pid_sampling_interval_change', value))
+                relay.commands.put(('pid_set_sampling_interval', value))
         except ValueError:
             self.sampling_interval.style = 'background-color: #ff0000;'
 

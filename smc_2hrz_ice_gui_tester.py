@@ -83,7 +83,7 @@ class Relay(event.HasEvents):
             elif command[0] == 'smc1_stop':
                 print('smc1: run_stop')
                 self.smc1_proxy.run_stop()
-            elif command[0] == 'smc1_sv_change':
+            elif command[0] == 'smc1_set_temperature':
                 print('smc1: set_temperature(%d)' % round(command[1] * 10))
                 self.smc1_proxy.set_temperature_setter(round(command[1] * 10))
             elif command[0] == 'smc2_run':
@@ -92,7 +92,7 @@ class Relay(event.HasEvents):
             elif command[0] == 'smc2_stop':
                 print('smc2: run_stop')
                 self.smc2_proxy.run_stop()
-            elif command[0] == 'smc2_sv_change':
+            elif command[0] == 'smc2_set_temperature':
                 print('smc2: set_temperature(%d)' % round(command[1] * 10))
                 self.smc2_proxy.set_temperature_setter(round(command[1] * 10))
 
@@ -447,7 +447,7 @@ class TemperatureControlSystem(ui.Widget):
                 self.smc1_sv.style = 'background: #f00;'
             else:
                 self.smc1_sv.style = 'background: #fff;'
-                relay.commands.put(('smc1_sv_change', value))
+                relay.commands.put(('smc1_set_temperature', value))
         except ValueError:
             self.smc1_sv.style = 'background: #f00;'
 
@@ -459,7 +459,7 @@ class TemperatureControlSystem(ui.Widget):
                 self.smc2_sv.style = 'background: #f00;'
             else:
                 self.smc2_sv.style = 'background: #fff;'
-                relay.commands.put(('smc2_sv_change', value))
+                relay.commands.put(('smc2_set_temperature', value))
         except ValueError:
             self.smc2_sv.style = 'background: #f00;'
 

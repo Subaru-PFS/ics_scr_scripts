@@ -94,79 +94,79 @@ class SMC2FlowControlWidget(ui.GroupWidget):
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_state_change', config.sps.smc.supply_valve_power.channel, 1))
+        relay.commands.put(('etn3_set_state', config.sps.smc.supply_valve_power.channel, 1))
 
     def _chiller_supply_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_state_change', config.sps.smc.supply_valve_power.channel, 0))
+        relay.commands.put(('etn3_set_state', config.sps.smc.supply_valve_power.channel, 0))
 
     def _chiller_return_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_state_change', config.sps.smc.return_valve_power.channel, 1))
+        relay.commands.put(('etn3_set_state', config.sps.smc.return_valve_power.channel, 1))
 
     def _chiller_return_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_state_change', config.sps.smc.return_valve_power.channel, 0))
+        relay.commands.put(('etn3_set_state', config.sps.smc.return_valve_power.channel, 0))
 
     def _manifold_intake_valve_normal_button_clicked(self, *events):
 
-        relay.commands.put(('etn1_state_change', config.sps.manifold.intake_valve_direction.channel, 1))
-        relay.commands.put(('etn1_state_change', config.sps.manifold.intake_valve_power.channel, 1))
+        relay.commands.put(('etn1_set_state', config.sps.manifold.intake_valve_direction.channel, 1))
+        relay.commands.put(('etn1_set_state', config.sps.manifold.intake_valve_power.channel, 1))
 
     def _manifold_intake_valve_backup_button_clicked(self, *events):
 
-        relay.commands.put(('etn1_state_change', config.sps.manifold.intake_valve_direction.channel, 0))
-        relay.commands.put(('etn1_state_change', config.sps.manifold.intake_valve_power.channel, 1))
+        relay.commands.put(('etn1_set_state', config.sps.manifold.intake_valve_direction.channel, 0))
+        relay.commands.put(('etn1_set_state', config.sps.manifold.intake_valve_power.channel, 1))
 
     def _manifold_output_valve_normal_button_clicked(self, *events):
 
-        relay.commands.put(('etn1_state_change', config.sps.manifold.output_valve_direction.channel, 1))
-        relay.commands.put(('etn1_state_change', config.sps.manifold.output_valve_power.channel, 1))
+        relay.commands.put(('etn1_set_state', config.sps.manifold.output_valve_direction.channel, 1))
+        relay.commands.put(('etn1_set_state', config.sps.manifold.output_valve_power.channel, 1))
 
     def _manifold_output_valve_backup_button_clicked(self, *events):
 
-        relay.commands.put(('etn1_state_change', config.sps.manifold.output_valve_direction.channel, 0))
-        relay.commands.put(('etn1_state_change', config.sps.manifold.output_valve_power.channel, 1))
+        relay.commands.put(('etn1_set_state', config.sps.manifold.output_valve_direction.channel, 0))
+        relay.commands.put(('etn1_set_state', config.sps.manifold.output_valve_power.channel, 1))
 
     def _manifold_supply_1_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_1_valve_direction.channel, 1))
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_1_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_1_valve_direction.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_1_valve_power.channel, 1))
 
     def _manifold_supply_1_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_1_valve_direction.channel, 0))
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_1_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_1_valve_direction.channel, 0))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_1_valve_power.channel, 1))
 
     def _manifold_supply_2_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_2_valve_direction.channel, 1))
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_2_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_2_valve_direction.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_2_valve_power.channel, 1))
 
     def _manifold_supply_2_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_2_valve_direction.channel, 0))
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_2_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_2_valve_direction.channel, 0))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_2_valve_power.channel, 1))
 
     def _manifold_supply_3_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_3_valve_direction.channel, 1))
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_3_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_3_valve_direction.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_3_valve_power.channel, 1))
 
     def _manifold_supply_3_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_3_valve_direction.channel, 0))
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_3_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_3_valve_direction.channel, 0))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_3_valve_power.channel, 1))
 
     def _manifold_supply_4_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_4_valve_direction.channel, 1))
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_4_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_4_valve_direction.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
 
     def _manifold_supply_4_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_4_valve_direction.channel, 0))
-        relay.commands.put(('etn2_state_change', config.sps.manifold.supply_4_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_4_valve_direction.channel, 0))
+        relay.commands.put(('etn2_set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
 
     class JS:
 

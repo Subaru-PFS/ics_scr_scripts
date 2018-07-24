@@ -48,7 +48,7 @@ class SMC2ControlWidget(ui.GroupWidget):
                 self.sv.style = 'background-color: #ff0000;'
             else:
                 self.sv.style = 'background-color: #ffffff;'
-                relay.commands.put(('smc2_sv_change', value))
+                relay.commands.put(('smc2_set_temperature', value))
         except ValueError:
             self.sv.style = 'background-color: #ff0000;'
 

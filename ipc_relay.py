@@ -69,43 +69,43 @@ class Relay(event.HasEvents):
                 print('tcs: run_stop')
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.RUN_STOP, 0, 0.0)
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_setpoint_value_change':
+            elif command[0] == 'pid_set_setpoint_value':
                 print('tcs: setpoint_value(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.SETPOINT_VALUE, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_offset_value_change':
+            elif command[0] == 'pid_set_offset_value':
                 print('tcs: offset_value(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.OFFSET_VALUE, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_proportional_gain_change':
+            elif command[0] == 'pid_set_proportional_gain':
                 print('tcs: proportional_gain(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.PROPORTIONAL_GAIN, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_integral_gain_change':
+            elif command[0] == 'pid_set_integral_gain':
                 print('tcs: integral_gain(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.INTEGRAL_GAIN, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_derivative_gain_change':
+            elif command[0] == 'pid_set_derivative_gain':
                 print('tcs: derivative_gain(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.DERIVATIVE_GAIN, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_integral_limit_change':
+            elif command[0] == 'pid_set_integral_limit':
                 print('tcs: integral_limit(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.INTEGRAL_LIMIT, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_back_calculation_gain_change':
+            elif command[0] == 'pid_set_back_calculation_gain':
                 print('tcs: back_calculation_gain(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.BACK_CALCULATION_GAIN, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_control_limit_change':
+            elif command[0] == 'pid_set_control_limit':
                 print('tcs: control_limit(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.CONTROL_LIMIT, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_control_hysteresis_change':
+            elif command[0] == 'pid_set_control_hysteresis':
                 print('tcs: control_hysteresis(%f)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.CONTROL_HYSTERESIS, 0, command[1])
                 self.tcs_proxy.enqueue_command(command, 0)
-            elif command[0] == 'pid_sampling_interval_change':
+            elif command[0] == 'pid_set_sampling_interval':
                 print('tcs: sampling_interval(%d)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.SAMPLING_INTERVAL, command[1], 0.0)
                 self.tcs_proxy.enqueue_command(command, 0)
@@ -117,7 +117,7 @@ class Relay(event.HasEvents):
                 print('smc1: run_stop')
                 command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.RUN_STOP, 0)
                 self.smc1_proxy.enqueue_command(command, 0)
-            elif command[0] == 'smc1_sv_change':
+            elif command[0] == 'smc1_set_temperature':
                 print('smc1: set_temperature(%d)' % round(command[1] * 10))
                 command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.SET_TEMPERATURE, round(command[1] * 10))
                 self.smc1_proxy.enqueue_command(command, 0)
@@ -129,19 +129,19 @@ class Relay(event.HasEvents):
                 print('smc2: run_stop')
                 command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.RUN_STOP, 0)
                 self.smc2_proxy.enqueue_command(command, 0)
-            elif command[0] == 'smc2_sv_change':
+            elif command[0] == 'smc2_set_temperature':
                 print('smc2: set_temperature(%d)' % round(command[1] * 10))
                 command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.SET_TEMPERATURE, round(command[1] * 10))
                 self.smc2_proxy.enqueue_command(command, 0)
-            elif command[0] == 'etn1_state_change':
+            elif command[0] == 'etn1_set_state':
                 print('etn1: set_state(%d,%d)' % (command[1], command[2]))
                 command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
                 self.etn1_proxy.enqueue_command(command, 0)
-            elif command[0] == 'etn2_state_change':
+            elif command[0] == 'etn2_set_state':
                 print('etn2: set_state(%d,%d)' % (command[1], command[2]))
                 command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
                 self.etn2_proxy.enqueue_command(command, 0)
-            elif command[0] == 'etn3_state_change':
+            elif command[0] == 'etn3_set_state':
                 print('etn3: set_state(%d,%d)' % (command[1], command[2]))
                 command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
                 self.etn3_proxy.enqueue_command(command, 0)
