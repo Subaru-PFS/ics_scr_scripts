@@ -7,12 +7,14 @@ from smc1_plot_widget import SMC1PlotWidget
 from smc1_control_widget import SMC1ControlWidget
 from smc1_status_widget import SMC1StatusWidget
 from smc1_alarm_widget import SMC1AlarmWidget
+from smc1_lytron1_power_control_widget import SMC1Lytron1PowerControlWidget
 from smc1_flow_control_widget import SMC1FlowControlWidget
 from smc1_flow_status_widget import SMC1FlowStatusWidget
 from smc2_plot_widget import SMC2PlotWidget
 from smc2_control_widget import SMC2ControlWidget
 from smc2_status_widget import SMC2StatusWidget
 from smc2_alarm_widget import SMC2AlarmWidget
+from smc2_lytron2_power_control_widget import SMC2Lytron2PowerControlWidget
 from smc2_flow_control_widget import SMC2FlowControlWidget
 from smc2_flow_status_widget import SMC2FlowStatusWidget
 from process_plot_widget import ProcessPlotWidget
@@ -35,6 +37,8 @@ class TemperatureControlSystem(ui.Widget):
                     self.process_control = ProcessControlWidget()
                     self.process_status = ProcessStatusWidget()
                     ERFlowStatusWidget()
+                    SMC1Lytron1PowerControlWidget()
+                    SMC2Lytron2PowerControlWidget()
                     ui.Widget(flex=1)
                 with ui.VBox():
                     self.smc1_plot = SMC1PlotWidget()
