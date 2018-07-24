@@ -2,6 +2,10 @@ from flexx import ui, event
 
 from ipc_relay import relay
 
+import os, sys
+sys.path.append(os.path.abspath('./qt+ipc'))
+from scr_sps_tcs_config import config
+
 
 class ProcessStatusWidget(ui.GroupWidget):
 
@@ -53,7 +57,7 @@ class ProcessStatusWidget(ui.GroupWidget):
 
 
     @relay.connect('keys3_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    def _push_keys3_info(self, *events):
 
         if not self.session.status:
             return relay.disconnect('keys3_info:' + self.id)
@@ -67,19 +71,19 @@ class ProcessStatusWidget(ui.GroupWidget):
             self._nevents = 0
             
         @event.connect('!keys3_info')
-        def _update_info(self, *events):
+        def _update_keys3_info(self, *events):
 
             event = events[-1]
 
-            self.thermometer_1_temperature.text = '%f' % event.keys3[0].toFixed(2)
-            self.thermometer_2_temperature.text = '%f' % event.keys3[1].toFixed(2)
-            self.thermometer_3_temperature.text = '%f' % event.keys3[2].toFixed(2)
-            self.thermometer_4_temperature.text = '%f' % event.keys3[3].toFixed(2)
-            self.thermometer_5_temperature.text = '%f' % event.keys3[4].toFixed(2)
-            self.thermometer_6_temperature.text = '%f' % event.keys3[5].toFixed(2)
-            self.thermometer_7_temperature.text = '%f' % event.keys3[6].toFixed(2)
-            self.thermometer_8_temperature.text = '%f' % event.keys3[7].toFixed(2)
-            self.thermometer_9_temperature.text = '%f' % event.keys3[8].toFixed(2)
-            self.thermometer_10_temperature.text = '%f' % event.keys3[9].toFixed(2)
+            self.thermometer_1_temperature.text = '%f' % event.keys3[config.scr.thermometer_1.channel - 1].toFixed(2)
+            self.thermometer_2_temperature.text = '%f' % event.keys3[config.scr.thermometer_2.channel - 1].toFixed(2)
+            self.thermometer_3_temperature.text = '%f' % event.keys3[config.scr.thermometer_3.channel - 1].toFixed(2)
+            self.thermometer_4_temperature.text = '%f' % event.keys3[config.scr.thermometer_4.channel - 1].toFixed(2)
+            self.thermometer_5_temperature.text = '%f' % event.keys3[config.scr.thermometer_5.channel - 1].toFixed(2)
+            self.thermometer_6_temperature.text = '%f' % event.keys3[config.scr.thermometer_6.channel - 1].toFixed(2)
+            self.thermometer_7_temperature.text = '%f' % event.keys3[config.scr.thermometer_7.channel - 1].toFixed(2)
+            self.thermometer_8_temperature.text = '%f' % event.keys3[config.scr.thermometer_8.channel - 1].toFixed(2)
+            self.thermometer_9_temperature.text = '%f' % event.keys3[config.scr.thermometer_9.channel - 1].toFixed(2)
+            self.thermometer_10_temperature.text = '%f' % event.keys3[config.scr.thermometer_10.channel - 1].toFixed(2)
 
             self._nevents += 1

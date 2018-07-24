@@ -76,7 +76,7 @@ class ProcessControlWidget(ui.GroupWidget):
                     self.sampling_interval.connect('submit', self._sampling_interval_submitted)
 
     @relay.connect('tcs_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    def _push_tcs_info(self, *events):
 
         if not self.session.status:
             return relay.disconnect('tcs_info:' + self.id)
@@ -95,120 +95,120 @@ class ProcessControlWidget(ui.GroupWidget):
         try:
             value = float(self.setpoint_value.text)
             if value < -5 or 25 < value:
-                self.setpoint_value.style = 'background: #f00;'
+                self.setpoint_value.style = 'background-color: #ff0000;'
             else:
-                self.setpoint_value.style = 'background: #fff;'
+                self.setpoint_value.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_setpoint_value_change', value))
         except ValueError:
-            self.setpoint_value.style = 'background: #f00;'
+            self.setpoint_value.style = 'background-color: #ff0000;'
 
     def _offset_value_submitted(self, *events):
 
         try:
             value = float(self.offset_value.text)
             if value < -5 or 25 < value:
-                self.offset_value.style = 'background: #f00;'
+                self.offset_value.style = 'background-color: #ff0000;'
             else:
-                self.offset_value.style = 'background: #fff;'
+                self.offset_value.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_offset_value_change', value))
         except ValueError:
-            self.offset_value.style = 'background: #f00;'
+            self.offset_value.style = 'background-color: #ff0000;'
 
     def _proportional_gain_submitted(self, *events):
 
         try:
             value = float(self.proportional_gain.text)
             if value < 0:
-                self.proportional_gain.style = 'background: #f00;'
+                self.proportional_gain.style = 'background-color: #ff0000;'
             else:
-                self.proportional_gain.style = 'background: #fff;'
+                self.proportional_gain.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_proportional_gain_change', value))
         except ValueError:
-            self.proportional_gain.style = 'background: #f00;'
+            self.proportional_gain.style = 'background-color: #ff0000;'
 
     def _integral_gain_submitted(self, *events):
 
         try:
             value = float(self.integral_gain.text)
             if value < 0:
-                self.integral_gain.style = 'background: #f00;'
+                self.integral_gain.style = 'background-color: #ff0000;'
             else:
-                self.integral_gain.style = 'background: #fff;'
+                self.integral_gain.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_integral_gain_change', value))
         except ValueError:
-            self.integral_gain.style = 'background: #f00;'
+            self.integral_gain.style = 'background-color: #ff0000;'
 
     def _derivative_gain_submitted(self, *events):
 
         try:
             value = float(self.derivative_gain.text)
             if value < 0:
-                self.derivative_gain.style = 'background: #f00;'
+                self.derivative_gain.style = 'background-color: #ff0000;'
             else:
-                self.derivative_gain.style = 'background: #fff;'
+                self.derivative_gain.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_derivative_gain_change', value))
         except ValueError:
-            self.derivative_gain.style = 'background: #f00;'
+            self.derivative_gain.style = 'background-color: #ff0000;'
 
     def _integral_limit_submitted(self, *events):
 
         try:
             value = float(self.integral_limit.text)
             if value < 0:
-                self.integral_limit.style = 'background: #f00;'
+                self.integral_limit.style = 'background-color: #ff0000;'
             else:
-                self.integral_limit.style = 'background: #fff;'
+                self.integral_limit.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_integral_limit_change', value))
         except ValueError:
-            self.integral_limit.style = 'background: #f00;'
+            self.integral_limit.style = 'background-color: #ff0000;'
 
     def _back_calculation_gain_submitted(self, *events):
 
         try:
             value = float(self.back_calculation_gain.text)
             if value < 0:
-                self.back_calculation_gain.style = 'background: #f00;'
+                self.back_calculation_gain.style = 'background-color: #ff0000;'
             else:
-                self.back_calculation_gain.style = 'background: #fff;'
+                self.back_calculation_gain.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_back_calculation_gain_change', value))
         except ValueError:
-            self.back_calculation_gain.style = 'background: #f00;'
+            self.back_calculation_gain.style = 'background-color: #ff0000;'
 
     def _control_limit_submitted(self, *events):
 
         try:
             value = float(self.control_limit.text)
             if value < 0:
-                self.control_limit.style = 'background: #f00;'
+                self.control_limit.style = 'background-color: #ff0000;'
             else:
-                self.control_limit.style = 'background: #fff;'
+                self.control_limit.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_control_limit_change', value))
         except ValueError:
-            self.control_limit.style = 'background: #f00;'
+            self.control_limit.style = 'background-color: #ff0000;'
 
     def _control_hysteresis_submitted(self, *events):
 
         try:
             value = float(self.control_hysteresis.text)
             if value < 0:
-                self.control_hysteresis.style = 'background: #f00;'
+                self.control_hysteresis.style = 'background-color: #ff0000;'
             else:
-                self.control_hysteresis.style = 'background: #fff;'
+                self.control_hysteresis.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_control_hysteresis_change', value))
         except ValueError:
-            self.control_hysteresis.style = 'background: #f00;'
+            self.control_hysteresis.style = 'background-color: #ff0000;'
 
     def _sampling_interval_submitted(self, *events):
 
         try:
             value = int(self.sampling_interval.text)
             if value < 0:
-                self.sampling_interval.style = 'background: #f00;'
+                self.sampling_interval.style = 'background-color: #ff0000;'
             else:
-                self.sampling_interval.style = 'background: #fff;'
+                self.sampling_interval.style = 'background-color: #ffffff;'
                 relay.commands.put(('pid_sampling_interval_change', value))
         except ValueError:
-            self.sampling_interval.style = 'background: #f00;'
+            self.sampling_interval.style = 'background-color: #ff0000;'
 
     class JS:
 
@@ -218,7 +218,7 @@ class ProcessControlWidget(ui.GroupWidget):
             self._nevents = 0
             
         @event.connect('!tcs_info')
-        def _update_info(self, *events):
+        def _update_tcs_info(self, *events):
 
             event = events[-1]
 
