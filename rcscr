@@ -64,7 +64,7 @@ stop_srv() {
 start_gui() {
 
     echo 1>&2 "Starting GUIs"
-    # PYTHONPATH=$PYTHONPATH:$HOME/src/flexx python3 $PFSHOME/smc_2hrz_ipc_gui_tester.py --server-address=`hostname -I` 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$HOME/src/flexx python3 $PFSHOME/smc_2hrz_ipc_gui_tester.py --server-address=0.0.0.0 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_tcs_gui.py 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc1 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc2 1>/dev/null 2>&1 &
@@ -112,7 +112,7 @@ stop_gui() {
     # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_plot_gui\.py.*"
     # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui\.py.*"
     pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_tcs_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/smc_2hrz_ipc_gui_tester\.py.*"
+    pkill -KILL -f "python3 $PFSHOME/smc_2hrz_ipc_gui_tester\.py.*"
 }
 
 case "$1" in
