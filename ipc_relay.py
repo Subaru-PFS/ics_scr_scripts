@@ -24,6 +24,7 @@ class Relay(event.HasEvents):
         parser.add_argument('--smc2-device', metavar='<smc2_device>', default='smc2')
         parser.add_argument('--etn1-device', metavar='<etn1_device>', default='etn1')
         parser.add_argument('--etn2-device', metavar='<etn2_device>', default='etn2')
+        parser.add_argument('--etn3-device', metavar='<etn3_device>', default='etn3')
         parser.add_argument('--tcs-device', metavar='<tcs_device>', default='tcs')
         args, _ = parser.parse_known_args()
 
@@ -34,6 +35,7 @@ class Relay(event.HasEvents):
         self.smc2_proxy = smc_hrz_ipc.HRZIPC(args.smc2_device)
         self.etn1_proxy = etn_pdu_ipc.PDUIPC(args.etn1_device)
         self.etn2_proxy = etn_pdu_ipc.PDUIPC(args.etn2_device)
+        self.etn3_proxy = etn_pdu_ipc.PDUIPC(args.etn3_device)
         self.tcs_proxy = scr_tcs_ipc.TCSIPC(args.tcs_device)
         self.commands = queue.Queue()
 
@@ -139,6 +141,10 @@ class Relay(event.HasEvents):
                 print('etn2: set_state(%d,%d)' % (command[1], command[2]))
                 command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
                 self.etn2_proxy.enqueue_command(command, 0)
+            elif command[0] == 'etn3_state_change':
+                print('etn3: set_state(%d,%d)' % (command[1], command[2]))
+                command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, command[1], command[2])
+                self.etn3_proxy.enqueue_command(command, 0)
 
     @event.emitter
     def keys1_info(self):
@@ -182,6 +188,33 @@ class Relay(event.HasEvents):
 
         return dict(
             smc2=self.smc2_proxy.copy_data().registers,
+        )
+
+    @event.emitter
+    def etn1_status(self):
+
+        data = self.etn1_proxy.copy_data()
+        return dict(
+            timestamp=data.timestamp,
+            data=data.states,
+        )
+
+    @event.emitter
+    def etn2_status(self):
+
+        data = self.etn2_proxy.copy_data()
+        return dict(
+            timestamp=data.timestamp,
+            data=data.states,
+        )
+
+    @event.emitter
+    def etn3_status(self):
+
+        data = self.etn3_proxy.copy_data()
+        return dict(
+            timestamp=data.timestamp,
+            data=data.states,
         )
 
     @event.emitter
@@ -248,6 +281,21 @@ class Relay(event.HasEvents):
             self.smc2_info()
         except Exception as e:
             print('Relay.refresh: smc2_info: %s' % e)
+
+        try:
+            self.etn1_status()
+        except Exception as e:
+            print('Relay.refresh: etn1_status: %s' % e)
+
+        try:
+            self.etn2_status()
+        except Exception as e:
+            print('Relay.refresh: etn2_status: %s' % e)
+
+        try:
+            self.etn3_status()
+        except Exception as e:
+            print('Relay.refresh: etn3_status: %s' % e)
 
         try:
             self.tcs_info()

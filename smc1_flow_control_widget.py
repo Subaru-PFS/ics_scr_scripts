@@ -2,6 +2,10 @@ from flexx import ui, event
 
 from ipc_relay import relay
 
+import os, sys
+sys.path.append(os.path.abspath('./qt+ipc'))
+from scr_sps_tcs_config import config
+
 
 class SMC1FlowControlWidget(ui.GroupWidget):
 
@@ -25,32 +29,28 @@ class SMC1FlowControlWidget(ui.GroupWidget):
                 self.chiller_return_valve_close_button = ui.Button(text='Close', style='width: 72px; height: 24px;')
                 self.chiller_return_valve_close_button.connect('mouse_down', self._chiller_return_valve_close_button_clicked)
         
-    @relay.connect('keys1_info')  # note that we connect to relay
+    @relay.connect('etn3_status')  # note that we connect to relay
     def _push_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keys1_info:' + self.id)
-        self.emit('keys1_info', events[-1])
+            return relay.disconnect('etn3_status:' + self.id)
+        self.emit('etn3_status', events[-1])
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn1_state_change', 1, 1))
-        relay.commands.put(('etn1_state_change', 9, 1))
+        relay.commands.put(('etn3_state_change', config.scr.smc.supply_valve_power.channel, 1))
 
     def _chiller_supply_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn1_state_change', 1, 0))
-        relay.commands.put(('etn1_state_change', 9, 1))
+        relay.commands.put(('etn3_state_change', config.scr.smc.supply_valve_power.channel, 0))
 
     def _chiller_return_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn1_state_change', 2, 1))
-        relay.commands.put(('etn1_state_change', 10, 1))
+        relay.commands.put(('etn3_state_change', config.scr.smc.return_valve_power.channel, 1))
 
     def _chiller_return_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn1_state_change', 2, 0))
-        relay.commands.put(('etn1_state_change', 10, 1))
+        relay.commands.put(('etn3_state_change', config.scr.smc.return_valve_power.channel, 0))
 
     class JS:
 
@@ -59,20 +59,17 @@ class SMC1FlowControlWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!keys1_info')
+        @event.connect('!etn3_status')
         def _update_info(self, *events):
 
             event = events[-1]
 
-            threshold = 60.0
-            valve_text = ('Intermediate', 'Closed', 'Open', 'Error')
-            valve_style = ('background: #fff;', 'background: #ff0;', 'background: #0f0;', 'background: #f00;')
-            chiller_supply_valve = 2 * (event.keys1[42 - 1] > threshold) + (event.keys1[41 - 1] > threshold)
-            chiller_return_valve = 2 * (event.keys1[44 - 1] > threshold) + (event.keys1[43 - 1] > threshold)
+            _valve_state_text = ('Closed', 'Open')
+            _valve_state_style_sheet = ('background-color: #ffff00;', 'background-color: #00ff00;')
             
-            self.chiller_supply_valve.text = valve_text[chiller_supply_valve]
-            self.chiller_supply_valve.style = valve_style[chiller_supply_valve]
-            self.chiller_return_valve.text = valve_text[chiller_return_valve]
-            self.chiller_return_valve.style = valve_style[chiller_return_valve]
+            self.chiller_supply_valve.text = _valve_state_text[event.data[config.scr.smc.supply_valve_power.channel - 1]]
+            self.chiller_supply_valve.style = _valve_state_style_sheet[event.data[config.scr.smc.supply_valve_power.channel - 1]]
+            self.chiller_return_valve.text = _valve_state_text[event.data[config.scr.smc.return_valve_power.channel - 1]]
+            self.chiller_return_valve.style = _valve_state_style_sheet[event.data[config.scr.smc.return_valve_power.channel - 1]]
 
             self._nevents += 1
