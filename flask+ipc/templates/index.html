@@ -1,0 +1,201 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>PFS SCR &amp; Spectrograph Temperature Control System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="//d3js.org/d3.v5.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/socket.io/1.4.5/socket.io.min.js"></script>
+  </head>
+  <body>
+    <h1>PFS SCR &amp; Spectrograph Temperature Control System</h1>
+    <p>Async mode is: <b>{{ async_mode }}</b></p>
+    <p>Average ping/pong latency: <b><span id="ping-pong"></span>ms</b></p>
+    <h2>Send:</h2>
+    <form id="emit" method="POST" action='#'>
+      <input type="text" name="emit_data" id="emit_data" placeholder="Message">
+      <input type="submit" value="Echo">
+    </form>
+    <form id="broadcast" method="POST" action='#'>
+      <input type="text" name="broadcast_data" id="broadcast_data" placeholder="Message">
+      <input type="submit" value="Broadcast">
+    </form>
+    <form id="join" method="POST" action='#'>
+      <input type="text" name="join_room" id="join_room" placeholder="Room Name">
+      <input type="submit" value="Join Room">
+    </form>
+    <form id="leave" method="POST" action='#'>
+      <input type="text" name="leave_room" id="leave_room" placeholder="Room Name">
+      <input type="submit" value="Leave Room">
+    </form>
+    <form id="send_room" method="POST" action='#'>
+      <input type="text" name="room_name" id="room_name" placeholder="Room Name">
+      <input type="text" name="room_data" id="room_data" placeholder="Message">
+      <input type="submit" value="Send to Room">
+    </form>
+    <form id="close" method="POST" action="#">
+      <input type="text" name="close_room" id="close_room" placeholder="Room Name">
+      <input type="submit" value="Close Room">
+    </form>
+    <form id="disconnect" method="POST" action="#">
+      <input type="submit" value="Disconnect">
+    </form>
+    <table>
+      <tr>
+        <th></th><th>PV (&#8451;)</th><th>SV (&#8451;)</th>
+      </tr>
+      <tr>
+        <th>SMC1</th>
+        <td style="color: blue; font-size: 400%;"><span id="smc1-pv"></span></td>
+        <td style="color: blue; font-size: 400%;"><span id="smc1-sv"></span></td>
+        <td>
+          <form id="smc1-set" method="POST" action="#">
+            <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)" size=10>
+            <input type="submit" style="visibility: hidden;">
+          </form>
+        </td>
+      </tr>
+      <tr>
+        <th>SMC2</th>
+        <td style="color: blue; font-size: 400%;"><span id="smc2-pv"></span></td>
+        <td style="color: blue; font-size: 400%;"><span id="smc2-sv"></span></td>
+        <td>
+          <form id="smc2-set" method="POST" action="#">
+            <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)" size=10>
+            <input type="submit" style="visibility: hidden;">
+          </form>
+        </td>
+      </tr>
+    </table>
+    <h2>Receive:</h2>
+    <div id="log"></div>
+    <script>
+      var w = 500, h = 50;
+      var dataset = [5, 10, 15, 20, 25];
+      var svg = d3.select("body").append("svg").attr("width", w).attr("height", h);
+      svg.selectAll("circle")
+          .data(dataset)
+          .enter()
+          .append("circle")
+          .attr("cx", function(d, i) { return 50 * i + 25; })
+          .attr("cy", h / 2)
+          .attr("r", function(d) { return d; })
+          .attr("fill", "yellow")
+          .attr("stroke", "orange")
+          .attr("stroke-width", function(d) { return d / 2; });
+      // Use a "/test" namespace.
+      // An application can open a connection on multiple namespaces, and
+      // Socket.IO will multiplex all those connections on a single
+      // physical channel. If you don't care about multiple channels, you
+      // can set the namespace to an empty string.
+      namespace = '/test';
+
+      // Connect to the Socket.IO server.
+      // The connection URL has the following format:
+      //     http[s]://<domain>:<port>[/<namespace>]
+      var socket = io.connect(location.protocol + '//' + document.domain + ':' + location.port + namespace);
+
+      // Event handler for new connections.
+      // The callback function is invoked when a connection with the
+      // server is established.
+      socket.on('connect', function() {
+          socket.emit('my_event', {data: 'I\'m connected!'});
+      });
+
+      // Event handler for server sent data.
+      // The callback function is invoked whenever the server emits data
+      // to the client. The data is then displayed in the "Received"
+      // section of the page.
+      socket.on('my_response', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+      });
+
+      // Interval function that tests message latency by sending a "ping"
+      // message. The server then responds with a "pong" message and the
+      // round trip time is measured.
+      var ping_pong_times = [];
+      var start_time;
+      window.setInterval(function() {
+          start_time = (new Date).getTime();
+          socket.emit('my_ping');
+      }, 1000);
+
+      // Handler for the "pong" message. When the pong is received, the
+      // time from the ping is stored, and the average of the last 30
+      // samples is average and displayed.
+      socket.on('my_pong', function() {
+          var latency = (new Date).getTime() - start_time;
+          ping_pong_times.push(latency);
+          ping_pong_times = ping_pong_times.slice(-30); // keep last 30 samples
+          var sum = 0;
+          for (var i = 0; i < ping_pong_times.length; i++)
+              sum += ping_pong_times[i];
+          d3.select('#ping-pong').text(Math.round(10 * sum / ping_pong_times.length) / 10);
+      });
+
+      // Handlers for the different forms in the page.
+      // These accept data from the user and send it to the server in a
+      // variety of ways
+      d3.select('form#emit').on('submit', function() {
+          d3.event.preventDefault();
+          socket.emit('my_event', {data: d3.select('#emit_data').property('value')});
+          return false;
+      });
+      d3.select('form#broadcast').on('submit', function() {
+          d3.event.preventDefault();
+          socket.emit('my_broadcast_event', {data: d3.select('#broadcast_data').property('value')});
+          return false;
+      });
+      d3.select('form#join').on('submit', function() {
+          d3.event.preventDefault();
+          socket.emit('join', {room: d3.select('#join_room').property('value')});
+          return false;
+      });
+      d3.select('form#leave').on('submit', function() {
+          d3.event.preventDefault();
+          socket.emit('leave', {room: d3.select('#leave_room').property('value')});
+          return false;
+      });
+      d3.select('form#send_room').on('submit', function() {
+          d3.event.preventDefault();
+          socket.emit('my_room_event', {room: d3.select('#room_name').property('value'), data: d3.select('#room_data').property('value')});
+          return false;
+      });
+      d3.select('form#close').on('submit', function() {
+          d3.event.preventDefault();
+          socket.emit('close_room', {room: d3.select('#close_room').property('value')});
+          return false;
+      });
+      d3.select('form#disconnect').on('submit', function() {
+          d3.event.preventDefault();
+          socket.emit('disconnect_request');
+          return false;
+      });
+      //
+      socket.on('smc1', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+          d3.select('#smc1-sv').text((data['data'][11] / 10.0).toFixed(1));
+          d3.select('#smc1-pv').text((data['data'][0] / 10.0).toFixed(1));
+      });
+      socket.on('smc2', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+          d3.select('#smc2-sv').text((data['data'][11] / 10.0).toFixed(1));
+          d3.select('#smc2-pv').text((data['data'][0] / 10.0).toFixed(1));
+      });
+      d3.select('form#smc1-set').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('smc1-set', {temperature: d3.select('#smc1-setpoint').property('value')});
+          return false;
+      });
+      d3.select('form#smc2-set').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('smc2-set', {temperature: d3.select('#smc2-setpoint').property('value')});
+          return false;
+      });
+    </script>
+  </body>
+</html>
