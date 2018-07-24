@@ -26,7 +26,7 @@ class SMC2PlotWidget(ui.GroupWidget):
             )
         
     @relay.connect('smc2_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    def _push_smc2_info(self, *events):
 
         if not self.session.status:
             return relay.disconnect('smc2_info:' + self.id)
@@ -43,7 +43,7 @@ class SMC2PlotWidget(ui.GroupWidget):
             self._nevents = 0
             
         @event.connect('!smc2_info')
-        def _update_info(self, *events):
+        def _update_smc2_info(self, *events):
 
             event = events[-1]
 

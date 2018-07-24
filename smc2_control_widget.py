@@ -26,7 +26,7 @@ class SMC2ControlWidget(ui.GroupWidget):
                     self.pv = ui.LineEdit(text='', disabled=True)
         
     @relay.connect('smc2_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    def _push_smc2_info(self, *events):
 
         if not self.session.status:
             return relay.disconnect('smc2_info:' + self.id)
@@ -45,12 +45,12 @@ class SMC2ControlWidget(ui.GroupWidget):
         try:
             value = float(self.sv.text)
             if value < -5 or 25 < value:
-                self.sv.style = 'background: #f00;'
+                self.sv.style = 'background-color: #ff0000;'
             else:
-                self.sv.style = 'background: #fff;'
+                self.sv.style = 'background-color: #ffffff;'
                 relay.commands.put(('smc2_sv_change', value))
         except ValueError:
-            self.sv.style = 'background: #f00;'
+            self.sv.style = 'background-color: #ff0000;'
 
     class JS:
 
@@ -60,7 +60,7 @@ class SMC2ControlWidget(ui.GroupWidget):
             self._nevents = 0
             
         @event.connect('!smc2_info')
-        def _update_info(self, *events):
+        def _update_smc2_info(self, *events):
 
             event = events[-1]
 

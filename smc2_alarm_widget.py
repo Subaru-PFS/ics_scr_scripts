@@ -61,7 +61,7 @@ class SMC2AlarmWidget(ui.GroupWidget):
                     )
 
     @relay.connect('smc2_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    def _push_smc2_info(self, *events):
 
         if not self.session.status:
             return relay.disconnect('smc2_info:' + self.id)
@@ -75,32 +75,32 @@ class SMC2AlarmWidget(ui.GroupWidget):
             self._nevents = 0
             
         @event.connect('!smc2_info')
-        def _update_info(self, *events):
+        def _update_smc2_info(self, *events):
 
             event = events[-1]
 
-            self.alarm_flag_1_0.style = 'background: #f00;' if event.smc2[5] & (1 << 0) else 'background: #fff;'
-            self.alarm_flag_1_1.style = 'background: #f00;' if event.smc2[5] & (1 << 1) else 'background: #fff;'
-            self.alarm_flag_1_2.style = 'background: #f00;' if event.smc2[5] & (1 << 2) else 'background: #fff;'
-            self.alarm_flag_1_3.style = 'background: #f00;' if event.smc2[5] & (1 << 3) else 'background: #fff;'
-            self.alarm_flag_1_4.style = 'background: #f00;' if event.smc2[5] & (1 << 4) else 'background: #fff;'
-            self.alarm_flag_1_5.style = 'background: #ff0;' if event.smc2[5] & (1 << 5) else 'background: #fff;'
-            self.alarm_flag_1_6.style = 'background: #ff0;' if event.smc2[5] & (1 << 6) else 'background: #fff;'
-            self.alarm_flag_1_7.style = 'background: #f00;' if event.smc2[5] & (1 << 7) else 'background: #fff;'
-            self.alarm_flag_1_8.style = 'background: #f00;' if event.smc2[5] & (1 << 8) else 'background: #fff;'
-            self.alarm_flag_1_10.style = 'background: #ff0;' if event.smc2[5] & (1 << 10) else 'background: #fff;'
-            self.alarm_flag_1_11.style = 'background: #f00;' if event.smc2[5] & (1 << 11) else 'background: #fff;'
-            self.alarm_flag_1_12.style = 'background: #ff0;' if event.smc2[5] & (1 << 12) else 'background: #fff;'
-            self.alarm_flag_1_13.style = 'background: #f00;' if event.smc2[5] & (1 << 13) else 'background: #fff;'
-            self.alarm_flag_1_14.style = 'background: #f00;' if event.smc2[5] & (1 << 14) else 'background: #fff;'
-            self.alarm_flag_1_15.style = 'background: #f00;' if event.smc2[5] & (1 << 15) else 'background: #fff;'
+            self.alarm_flag_1_0.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 0) else 'background-color: #ffffff;'
+            self.alarm_flag_1_1.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 1) else 'background-color: #ffffff;'
+            self.alarm_flag_1_2.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 2) else 'background-color: #ffffff;'
+            self.alarm_flag_1_3.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 3) else 'background-color: #ffffff;'
+            self.alarm_flag_1_4.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 4) else 'background-color: #ffffff;'
+            self.alarm_flag_1_5.style = 'background-color: #ffff00;' if event.smc2[5] & (1 << 5) else 'background-color: #ffffff;'
+            self.alarm_flag_1_6.style = 'background-color: #ffff00;' if event.smc2[5] & (1 << 6) else 'background-color: #ffffff;'
+            self.alarm_flag_1_7.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 7) else 'background-color: #ffffff;'
+            self.alarm_flag_1_8.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 8) else 'background-color: #ffffff;'
+            self.alarm_flag_1_10.style = 'background-color: #ffff00;' if event.smc2[5] & (1 << 10) else 'background-color: #ffffff;'
+            self.alarm_flag_1_11.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 11) else 'background-color: #ffffff;'
+            self.alarm_flag_1_12.style = 'background-color: #ffff00;' if event.smc2[5] & (1 << 12) else 'background-color: #ffffff;'
+            self.alarm_flag_1_13.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 13) else 'background-color: #ffffff;'
+            self.alarm_flag_1_14.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 14) else 'background-color: #ffffff;'
+            self.alarm_flag_1_15.style = 'background-color: #ff0000;' if event.smc2[5] & (1 << 15) else 'background-color: #ffffff;'
 
-            self.alarm_flag_2_0.style = 'background: #f00;' if event.smc2[6] & (1 << 0) else 'background: #fff;'
-            self.alarm_flag_2_1.style = 'background: #ff0;' if event.smc2[6] & (1 << 1) else 'background: #fff;'
-            self.alarm_flag_2_2.style = 'background: #ff0;' if event.smc2[6] & (1 << 2) else 'background: #fff;'
-            self.alarm_flag_2_3.style = 'background: #ff0;' if event.smc2[6] & (1 << 3) else 'background: #fff;'
-            self.alarm_flag_2_4.style = 'background: #f00;' if event.smc2[6] & (1 << 4) else 'background: #fff;'
-            self.alarm_flag_2_5.style = 'background: #f00;' if event.smc2[6] & (1 << 5) else 'background: #fff;'
-            self.alarm_flag_2_6.style = 'background: #ff0;' if event.smc2[6] & (1 << 6) else 'background: #fff;'
+            self.alarm_flag_2_0.style = 'background-color: #ff0000;' if event.smc2[6] & (1 << 0) else 'background-color: #ffffff;'
+            self.alarm_flag_2_1.style = 'background-color: #ffff00;' if event.smc2[6] & (1 << 1) else 'background-color: #ffffff;'
+            self.alarm_flag_2_2.style = 'background-color: #ffff00;' if event.smc2[6] & (1 << 2) else 'background-color: #ffffff;'
+            self.alarm_flag_2_3.style = 'background-color: #ffff00;' if event.smc2[6] & (1 << 3) else 'background-color: #ffffff;'
+            self.alarm_flag_2_4.style = 'background-color: #ff0000;' if event.smc2[6] & (1 << 4) else 'background-color: #ffffff;'
+            self.alarm_flag_2_5.style = 'background-color: #ff0000;' if event.smc2[6] & (1 << 5) else 'background-color: #ffffff;'
+            self.alarm_flag_2_6.style = 'background-color: #ffff00;' if event.smc2[6] & (1 << 6) else 'background-color: #ffffff;'
 
             self._nevents += 1

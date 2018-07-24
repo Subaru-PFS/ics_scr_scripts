@@ -50,7 +50,7 @@ class SMC2StatusWidget(ui.GroupWidget):
             self.fluid_set_temperature = ui.LineEdit(text='', disabled=True)
 
     @relay.connect('smc2_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    def _push_smc2_info(self, *events):
 
         if not self.session.status:
             return relay.disconnect('smc2_info:' + self.id)
@@ -64,7 +64,7 @@ class SMC2StatusWidget(ui.GroupWidget):
             self._nevents = 0
             
         @event.connect('!smc2_info')
-        def _update_info(self, *events):
+        def _update_smc2_info(self, *events):
 
             event = events[-1]
 
@@ -82,9 +82,9 @@ class SMC2StatusWidget(ui.GroupWidget):
                 self.fluid_discharging_pressure.text = '%f' % (event.smc2[2] / 10.0)
             self.fluid_set_temperature.text = '%f' % (event.smc2[11] / 10.0).toFixed(1)
 
-            self.status_flag_1_0.style = 'background: #0f0;' if event.smc2[4] & (1 << 0) else 'background: #fff;'
-            self.status_flag_1_1.style = 'background: #f00;' if event.smc2[4] & (1 << 1) else 'background: #fff;'
-            self.status_flag_1_2.style = 'background: #ff0;' if event.smc2[4] & (1 << 2) else 'background: #fff;'
-            self.status_flag_1_5.style = 'background: #0f0;' if event.smc2[4] & (1 << 5) else 'background: #fff;'
+            self.status_flag_1_0.style = 'background-color: #00ff00;' if event.smc2[4] & (1 << 0) else 'background-color: #ffffff;'
+            self.status_flag_1_1.style = 'background-color: #ff0000;' if event.smc2[4] & (1 << 1) else 'background-color: #ffffff;'
+            self.status_flag_1_2.style = 'background-color: #ffff00;' if event.smc2[4] & (1 << 2) else 'background-color: #ffffff;'
+            self.status_flag_1_5.style = 'background-color: #00ff00;' if event.smc2[4] & (1 << 5) else 'background-color: #ffffff;'
 
             self._nevents += 1
