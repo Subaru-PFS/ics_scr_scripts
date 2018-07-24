@@ -2,6 +2,10 @@ from flexx import ui, event
 
 from ipc_relay import relay
 
+import os, sys
+sys.path.append(os.path.abspath('./qt+ipc'))
+from scr_sps_tcs_config import config
+
 
 class SMC1FlowStatusWidget(ui.GroupWidget):
 
@@ -59,12 +63,19 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
                 self.manifold_return_4_flow_rate = ui.LineEdit(text='', disabled=True)
                 self.manifold_return_4_temperature = ui.LineEdit(text='', disabled=True)
 
-    @relay.connect('keys_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    @relay.connect('keys1_info')  # note that we connect to relay
+    def _push_keys1_info(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keys_info:' + self.id)
-        self.emit('keys_info', events[-1])
+            return relay.disconnect('keys1_info:' + self.id)
+        self.emit('keys1_info', events[-1])
+
+    @relay.connect('keys2_info')  # note that we connect to relay
+    def _push_keys2_info(self, *events):
+
+        if not self.session.status:
+            return relay.disconnect('keys2_info:' + self.id)
+        self.emit('keys2_info', events[-1])
 
     class JS:
 
@@ -73,26 +84,34 @@ class SMC1FlowStatusWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!keys_info')
-        def _update_info(self, *events):
+        @event.connect('!keys1_info')
+        def _update_keys1_info(self, *events):
 
             event = events[-1]
 
-            self.cooler_intake_flow_rate.text = '%f' % event.keys1[0]
-            self.cooler_intake_temperature.text = '%f' % event.keys1[1].toFixed(2)
-            self.cooler_discharge_temperature.text = '%f' % event.keys1[2].toFixed(2)
-            self.chiller_intake_flow_rate.text = '%f' % event.keys1[3]
-            self.chiller_intake_temperature.text = '%f' % event.keys1[4].toFixed(2)
-            self.manifold_intake_pressure.text = '%f' % event.keys2[0]
-            self.manifold_intake_flow_rate.text = '%f' % event.keys2[1]
-            self.manifold_intake_temperature.text = '%f' % event.keys2[2].toFixed(2)
-            self.manifold_return_1_flow_rate.text = '%f' % event.keys2[3]
-            self.manifold_return_1_temperature.text = '%f' % event.keys2[4].toFixed(2)
-            self.manifold_return_2_flow_rate.text = '%f' % event.keys2[5]
-            self.manifold_return_2_temperature.text = '%f' % event.keys2[6].toFixed(2)
-            self.manifold_return_3_flow_rate.text = '%f' % event.keys2[7]
-            self.manifold_return_3_temperature.text = '%f' % event.keys2[8].toFixed(2)
-            self.manifold_return_4_flow_rate.text = '%f' % event.keys2[9]
-            self.manifold_return_4_temperature.text = '%f' % event.keys2[10].toFixed(2)
+            self.cooler_intake_flow_rate.text = '%f' % event.keys1[config.scr.lytron.intake_flow_rate.channel - 1].toFixed(0)
+            self.cooler_intake_temperature.text = '%f' % event.keys1[config.scr.lytron.intake_temperature.channel - 1].toFixed(2)
+            self.cooler_discharge_temperature.text = '%f' % event.keys1[config.scr.lytron.discharge_temperature.channel - 1].toFixed(2)
+            self.chiller_intake_flow_rate.text = '%f' % event.keys1[config.scr.smc.intake_flow_rate.channel - 1].toFixed(0)
+            self.chiller_intake_temperature.text = '%f' % event.keys1[config.scr.smc.intake_temperature.channel - 1].toFixed(2)
+
+            self._nevents += 1
+            
+        @event.connect('!keys2_info')
+        def _update_keys2_info(self, *events):
+
+            event = events[-1]
+
+            self.manifold_intake_pressure.text = '%f' % event.keys2[config.scr.manifold.intake_pressure.channel - 1].toFixed(0)
+            self.manifold_intake_flow_rate.text = '%f' % event.keys2[config.scr.manifold.intake_flow_rate.channel - 1].toFixed(0)
+            self.manifold_intake_temperature.text = '%f' % event.keys2[config.scr.manifold.intake_temperature.channel - 1].toFixed(2)
+            self.manifold_return_1_flow_rate.text = '%f' % event.keys2[config.scr.manifold.return_1_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_1_temperature.text = '%f' % event.keys2[config.scr.manifold.return_1_temperature.channel - 1].toFixed(2)
+            self.manifold_return_2_flow_rate.text = '%f' % event.keys2[config.scr.manifold.return_2_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_2_temperature.text = '%f' % event.keys2[config.scr.manifold.return_2_temperature.channel - 1].toFixed(2)
+            self.manifold_return_3_flow_rate.text = '%f' % event.keys2[config.scr.manifold.return_3_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_3_temperature.text = '%f' % event.keys2[config.scr.manifold.return_3_temperature.channel - 1].toFixed(2)
+            self.manifold_return_4_flow_rate.text = '%f' % event.keys2[config.scr.manifold.return_4_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_4_temperature.text = '%f' % event.keys2[config.scr.manifold.return_4_temperature.channel - 1].toFixed(2)
 
             self._nevents += 1

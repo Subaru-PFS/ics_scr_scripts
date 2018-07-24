@@ -168,15 +168,6 @@ class Relay(event.HasEvents):
         )
 
     @event.emitter
-    def keys_info(self):
-
-        return dict(
-            keys1=self.keys1_proxy.copy_data().readings,
-            keys2=self.keys2_proxy.copy_data().readings,
-            keys3=self.keys3_proxy.copy_data().readings,
-        )
-        
-    @event.emitter
     def smc1_info(self):
 
         return dict(
@@ -266,11 +257,6 @@ class Relay(event.HasEvents):
             self.keys3_info()
         except Exception as e:
             print('Relay.refresh: keys3_info: %s' % e)
-
-        try:
-            self.keys_info()
-        except Exception as e:
-            print('Relay.refresh: keys_info: %s' % e)
 
         try:
             self.smc1_info()
