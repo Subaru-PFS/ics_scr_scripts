@@ -61,11 +61,12 @@ class TemperatureControlSystem(ui.Widget):
             return relay.disconnect('system_status:' + self.id)
         self.emit('system_status', events[-1])
 
-    def _do_work(self, *events):
+    @relay.connect('tcs_status')  # note that we connect to relay
+    def _push_tcs_status(self, *events):
 
-        etime = time() + len(events)
-        while time() < etime:
-            pass
+        if not self.session.status:
+            return relay.disconnect('tcs_status:' + self.id)
+        self.emit('tcs_status', events[-1])
 
     class JS:
 
@@ -85,15 +86,26 @@ class TemperatureControlSystem(ui.Widget):
             line1 = 'There is %d connected client.<br />' % n[0] if n[0] < 2 else 'There are %i connected clients.<br />' % n[0]
             line2 = 'And in total %i connection was served.<br />' % n[1] if n[1] < 2 else 'And in total %i connections were served.<br />' % n[1]
             self.info.text = line1 + line2
+            
+            self._nevents += 1
+
+        @event.connect('!tcs_status')
+        def _update_tcs_status(self, *events):
+
+            event = events[-1]
 
             if self.process_control.system_state == 2:
                 self.smc1_control.sv.disabled = True
                 self.smc1_control.run_button.disabled = True
                 self.smc1_control.stop_button.disabled = True
+                self.smc1_control.run_button.style = 'opacity: 0.2;'
+                self.smc1_control.stop_button.style = 'opacity: 0.2;'
             elif self.process_control.system_state == 1:
                 self.smc1_control.sv.disabled = False
                 self.smc1_control.run_button.disabled = False
                 self.smc1_control.stop_button.disabled = False
+                self.smc1_control.run_button.style = 'opacity: 1.0;'
+                self.smc1_control.stop_button.style = 'opacity: 1.0;'
             
             self._nevents += 1
 

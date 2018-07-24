@@ -62,17 +62,17 @@ class ERFlowStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.manifold_intake_flow_rate.text = '%f' % event.keys2[config.electronics_rack.manifold.intake_flow_rate.channel - 1].toFixed(0)
-            self.manifold_intake_temperature.text = '%f' % event.keys2[config.electronics_rack.manifold.intake_temperature.channel - 1].toFixed(2)
-            self.manifold_return_1_flow_rate.text = '%f' % event.keys2[config.electronics_rack.manifold.return_1_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_1_temperature.text = '%f' % event.keys2[config.electronics_rack.manifold.return_1_temperature.channel - 1].toFixed(2)
-            self.manifold_return_2_flow_rate.text = '%f' % event.keys2[config.electronics_rack.manifold.return_2_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_2_temperature.text = '%f' % event.keys2[config.electronics_rack.manifold.return_2_temperature.channel - 1].toFixed(2)
-            self.manifold_return_3_flow_rate.text = '%f' % event.keys2[config.electronics_rack.manifold.return_3_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_3_temperature.text = '%f' % event.keys2[config.electronics_rack.manifold.return_3_temperature.channel - 1].toFixed(2)
-            self.manifold_return_4_flow_rate.text = '%f' % event.keys2[config.electronics_rack.manifold.return_4_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_4_temperature.text = '%f' % event.keys2[config.electronics_rack.manifold.return_4_temperature.channel - 1].toFixed(2)
-            self.manifold_return_5_flow_rate.text = '%f' % event.keys2[config.electronics_rack.manifold.return_5_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_5_temperature.text = '%f' % event.keys2[config.electronics_rack.manifold.return_5_temperature.channel - 1].toFixed(2)
+            self.manifold_intake_flow_rate.text = '%f' % event.data[config.electronics_rack.manifold.intake_flow_rate.channel - 1].toFixed(0)
+            self.manifold_intake_temperature.text = '%f' % event.data[config.electronics_rack.manifold.intake_temperature.channel - 1].toFixed(2)
+            self.manifold_return_1_flow_rate.text = '%f' % event.data[config.electronics_rack.manifold.return_1_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_1_temperature.text = '%f' % event.data[config.electronics_rack.manifold.return_1_temperature.channel - 1].toFixed(2)
+            self.manifold_return_2_flow_rate.text = '%f' % event.data[config.electronics_rack.manifold.return_2_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_2_temperature.text = '%f' % event.data[config.electronics_rack.manifold.return_2_temperature.channel - 1].toFixed(2)
+            self.manifold_return_3_flow_rate.text = '%f' % event.data[config.electronics_rack.manifold.return_3_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_3_temperature.text = '%f' % event.data[config.electronics_rack.manifold.return_3_temperature.channel - 1].toFixed(2)
+            self.manifold_return_4_flow_rate.text = '%f' % event.data[config.electronics_rack.manifold.return_4_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_4_temperature.text = '%f' % event.data[config.electronics_rack.manifold.return_4_temperature.channel - 1].toFixed(2)
+            self.manifold_return_5_flow_rate.text = '%f' % event.data[config.electronics_rack.manifold.return_5_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_5_temperature.text = '%f' % event.data[config.electronics_rack.manifold.return_5_temperature.channel - 1].toFixed(2)
 
             self._nevents += 1

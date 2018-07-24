@@ -53,11 +53,11 @@ class SMC1PlotWidget(ui.GroupWidget):
 
             self.plot.xdata = times
             temps = self.plot.ydata
-            temps.append(event.smc1[11] / 10.0)
+            temps.append(event.data[11] / 10.0)
             temps = temps[-self.nsamples:]
             self.plot.ydata = temps
             temps = self.plot.y2data
-            temps.append(event.smc1[0] / 10.0)
+            temps.append(event.data[0] / 10.0)
             temps = temps[-self.nsamples:]
             self.plot.y2data = temps
 

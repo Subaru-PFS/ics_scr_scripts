@@ -180,8 +180,8 @@ class SMC2FlowControlWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            intake_valve_state = self._valve_state(event.keys1[config.sps.manifold.intake_valve_cw_limit.channel - 1], event.keys1[config.sps.manifold.intake_valve_ccw_limit.channel - 1])
-            output_valve_state = self._valve_state(event.keys1[config.sps.manifold.output_valve_cw_limit.channel - 1], event.keys1[config.sps.manifold.output_valve_ccw_limit.channel - 1])
+            intake_valve_state = self._valve_state(event.data[config.sps.manifold.intake_valve_cw_limit.channel - 1], event.data[config.sps.manifold.intake_valve_ccw_limit.channel - 1])
+            output_valve_state = self._valve_state(event.data[config.sps.manifold.output_valve_cw_limit.channel - 1], event.data[config.sps.manifold.output_valve_ccw_limit.channel - 1])
             self.manifold_intake_valve.text = self._3_way_valve_state_text[intake_valve_state]
             self.manifold_intake_valve.style = self._valve_state_style_sheet[intake_valve_state]
             self.manifold_output_valve.text = self._3_way_valve_state_text[output_valve_state]
@@ -194,10 +194,10 @@ class SMC2FlowControlWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            supply_1_valve_state = self._valve_state(event.keys2[config.sps.manifold.supply_1_valve_cw_limit.channel - 1], event.keys2[config.sps.manifold.supply_1_valve_ccw_limit.channel - 1])
-            supply_2_valve_state = self._valve_state(event.keys2[config.sps.manifold.supply_2_valve_cw_limit.channel - 1], event.keys2[config.sps.manifold.supply_2_valve_ccw_limit.channel - 1])
-            supply_3_valve_state = self._valve_state(event.keys2[config.sps.manifold.supply_3_valve_cw_limit.channel - 1], event.keys2[config.sps.manifold.supply_3_valve_ccw_limit.channel - 1])
-            supply_4_valve_state = self._valve_state(event.keys2[config.sps.manifold.supply_4_valve_cw_limit.channel - 1], event.keys2[config.sps.manifold.supply_4_valve_ccw_limit.channel - 1])
+            supply_1_valve_state = self._valve_state(event.data[config.sps.manifold.supply_1_valve_cw_limit.channel - 1], event.data[config.sps.manifold.supply_1_valve_ccw_limit.channel - 1])
+            supply_2_valve_state = self._valve_state(event.data[config.sps.manifold.supply_2_valve_cw_limit.channel - 1], event.data[config.sps.manifold.supply_2_valve_ccw_limit.channel - 1])
+            supply_3_valve_state = self._valve_state(event.data[config.sps.manifold.supply_3_valve_cw_limit.channel - 1], event.data[config.sps.manifold.supply_3_valve_ccw_limit.channel - 1])
+            supply_4_valve_state = self._valve_state(event.data[config.sps.manifold.supply_4_valve_cw_limit.channel - 1], event.data[config.sps.manifold.supply_4_valve_ccw_limit.channel - 1])
             self.manifold_supply_1_valve.text = self._valve_state_text[supply_1_valve_state]
             self.manifold_supply_1_valve.style = self._valve_state_style_sheet[supply_1_valve_state]
             self.manifold_supply_2_valve.text = self._valve_state_text[supply_2_valve_state]

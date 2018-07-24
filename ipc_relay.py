@@ -149,36 +149,46 @@ class Relay(event.HasEvents):
     @event.emitter
     def keys1_status(self):
 
+        data = self.keys1_proxy.copy_data()
         return dict(
-            keys1=self.keys1_proxy.copy_data().readings,
+            timestamp=data.timestamp,
+            data=data.readings,
         )
 
     @event.emitter
     def keys2_status(self):
 
+        data = self.keys2_proxy.copy_data()
         return dict(
-            keys2=self.keys2_proxy.copy_data().readings,
+            timestamp=data.timestamp,
+            data=data.readings,
         )
 
     @event.emitter
     def keys3_status(self):
 
+        data = self.keys3_proxy.copy_data()
         return dict(
-            keys3=self.keys3_proxy.copy_data().readings,
+            timestamp=data.timestamp,
+            data=data.readings,
         )
 
     @event.emitter
     def smc1_status(self):
 
+        data = self.smc1_proxy.copy_data()
         return dict(
-            smc1=self.smc1_proxy.copy_data().registers,
+            timestamp=data.timestamp,
+            data=data.registers,
         )
 
     @event.emitter
     def smc2_status(self):
 
+        data = self.smc2_proxy.copy_data()
         return dict(
-            smc2=self.smc2_proxy.copy_data().registers,
+            timestamp=data.timestamp,
+            data=data.registers,
         )
 
     @event.emitter

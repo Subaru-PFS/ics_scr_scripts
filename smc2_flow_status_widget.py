@@ -101,11 +101,11 @@ class SMC2FlowStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.cooler_intake_flow_rate.text = '%f' % event.keys1[config.sps.lytron.intake_flow_rate.channel - 1].toFixed(0)
-            self.cooler_intake_temperature.text = '%f' % event.keys1[config.sps.lytron.intake_temperature.channel - 1].toFixed(2)
-            self.cooler_discharge_temperature.text = '%f' % event.keys1[config.sps.lytron.discharge_temperature.channel - 1].toFixed(2)
-            self.chiller_intake_flow_rate.text = '%f' % event.keys1[config.sps.smc.intake_flow_rate.channel - 1].toFixed(0)
-            self.chiller_intake_temperature.text = '%f' % event.keys1[config.sps.smc.intake_temperature.channel - 1].toFixed(2)
+            self.cooler_intake_flow_rate.text = '%f' % event.data[config.sps.lytron.intake_flow_rate.channel - 1].toFixed(0)
+            self.cooler_intake_temperature.text = '%f' % event.data[config.sps.lytron.intake_temperature.channel - 1].toFixed(2)
+            self.cooler_discharge_temperature.text = '%f' % event.data[config.sps.lytron.discharge_temperature.channel - 1].toFixed(2)
+            self.chiller_intake_flow_rate.text = '%f' % event.data[config.sps.smc.intake_flow_rate.channel - 1].toFixed(0)
+            self.chiller_intake_temperature.text = '%f' % event.data[config.sps.smc.intake_temperature.channel - 1].toFixed(2)
 
             self._nevents += 1
             
@@ -114,22 +114,22 @@ class SMC2FlowStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.manifold_intake_pressure.text = '%f' % event.keys2[config.sps.manifold.intake_pressure.channel - 1].toFixed(0)
-            self.manifold_supply_1_flow_rate.text = '%f' % event.keys2[config.sps.manifold.supply_1_flow_rate.channel - 1].toFixed(0)
-            self.manifold_supply_1_temperature.text = '%f' % event.keys2[config.sps.manifold.supply_1_temperature.channel - 1].toFixed(2)
-            self.manifold_return_1_flow_rate.text = '%f' % event.keys2[config.sps.manifold.return_1_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_1_temperature.text = '%f' % event.keys2[config.sps.manifold.return_1_temperature.channel - 1].toFixed(2)
-            self.manifold_supply_2_flow_rate.text = '%f' % event.keys2[config.sps.manifold.supply_2_flow_rate.channel - 1].toFixed(0)
-            self.manifold_supply_2_temperature.text = '%f' % event.keys2[config.sps.manifold.supply_2_temperature.channel - 1].toFixed(2)
-            self.manifold_return_2_flow_rate.text = '%f' % event.keys2[config.sps.manifold.return_2_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_2_temperature.text = '%f' % event.keys2[config.sps.manifold.return_2_temperature.channel - 1].toFixed(2)
-            self.manifold_supply_3_flow_rate.text = '%f' % event.keys2[config.sps.manifold.supply_3_flow_rate.channel - 1].toFixed(0)
-            self.manifold_supply_3_temperature.text = '%f' % event.keys2[config.sps.manifold.supply_3_temperature.channel - 1].toFixed(2)
-            self.manifold_return_3_flow_rate.text = '%f' % event.keys2[config.sps.manifold.return_3_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_3_temperature.text = '%f' % event.keys2[config.sps.manifold.return_3_temperature.channel - 1].toFixed(2)
-            self.manifold_supply_4_flow_rate.text = '%f' % event.keys2[config.sps.manifold.supply_4_flow_rate.channel - 1].toFixed(0)
-            self.manifold_supply_4_temperature.text = '%f' % event.keys2[config.sps.manifold.supply_4_temperature.channel - 1].toFixed(2)
-            self.manifold_return_4_flow_rate.text = '%f' % event.keys2[config.sps.manifold.return_4_flow_rate.channel - 1].toFixed(0)
-            self.manifold_return_4_temperature.text = '%f' % event.keys2[config.sps.manifold.return_4_temperature.channel - 1].toFixed(2)
+            self.manifold_intake_pressure.text = '%f' % event.data[config.sps.manifold.intake_pressure.channel - 1].toFixed(0)
+            self.manifold_supply_1_flow_rate.text = '%f' % event.data[config.sps.manifold.supply_1_flow_rate.channel - 1].toFixed(0)
+            self.manifold_supply_1_temperature.text = '%f' % event.data[config.sps.manifold.supply_1_temperature.channel - 1].toFixed(2)
+            self.manifold_return_1_flow_rate.text = '%f' % event.data[config.sps.manifold.return_1_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_1_temperature.text = '%f' % event.data[config.sps.manifold.return_1_temperature.channel - 1].toFixed(2)
+            self.manifold_supply_2_flow_rate.text = '%f' % event.data[config.sps.manifold.supply_2_flow_rate.channel - 1].toFixed(0)
+            self.manifold_supply_2_temperature.text = '%f' % event.data[config.sps.manifold.supply_2_temperature.channel - 1].toFixed(2)
+            self.manifold_return_2_flow_rate.text = '%f' % event.data[config.sps.manifold.return_2_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_2_temperature.text = '%f' % event.data[config.sps.manifold.return_2_temperature.channel - 1].toFixed(2)
+            self.manifold_supply_3_flow_rate.text = '%f' % event.data[config.sps.manifold.supply_3_flow_rate.channel - 1].toFixed(0)
+            self.manifold_supply_3_temperature.text = '%f' % event.data[config.sps.manifold.supply_3_temperature.channel - 1].toFixed(2)
+            self.manifold_return_3_flow_rate.text = '%f' % event.data[config.sps.manifold.return_3_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_3_temperature.text = '%f' % event.data[config.sps.manifold.return_3_temperature.channel - 1].toFixed(2)
+            self.manifold_supply_4_flow_rate.text = '%f' % event.data[config.sps.manifold.supply_4_flow_rate.channel - 1].toFixed(0)
+            self.manifold_supply_4_temperature.text = '%f' % event.data[config.sps.manifold.supply_4_temperature.channel - 1].toFixed(2)
+            self.manifold_return_4_flow_rate.text = '%f' % event.data[config.sps.manifold.return_4_flow_rate.channel - 1].toFixed(0)
+            self.manifold_return_4_temperature.text = '%f' % event.data[config.sps.manifold.return_4_temperature.channel - 1].toFixed(2)
 
             self._nevents += 1

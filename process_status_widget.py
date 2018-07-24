@@ -75,15 +75,15 @@ class ProcessStatusWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.thermometer_1_temperature.text = '%f' % event.keys3[config.scr.thermometer_1.channel - 1].toFixed(2)
-            self.thermometer_2_temperature.text = '%f' % event.keys3[config.scr.thermometer_2.channel - 1].toFixed(2)
-            self.thermometer_3_temperature.text = '%f' % event.keys3[config.scr.thermometer_3.channel - 1].toFixed(2)
-            self.thermometer_4_temperature.text = '%f' % event.keys3[config.scr.thermometer_4.channel - 1].toFixed(2)
-            self.thermometer_5_temperature.text = '%f' % event.keys3[config.scr.thermometer_5.channel - 1].toFixed(2)
-            self.thermometer_6_temperature.text = '%f' % event.keys3[config.scr.thermometer_6.channel - 1].toFixed(2)
-            self.thermometer_7_temperature.text = '%f' % event.keys3[config.scr.thermometer_7.channel - 1].toFixed(2)
-            self.thermometer_8_temperature.text = '%f' % event.keys3[config.scr.thermometer_8.channel - 1].toFixed(2)
-            self.thermometer_9_temperature.text = '%f' % event.keys3[config.scr.thermometer_9.channel - 1].toFixed(2)
-            self.thermometer_10_temperature.text = '%f' % event.keys3[config.scr.thermometer_10.channel - 1].toFixed(2)
+            self.thermometer_1_temperature.text = '%f' % event.data[config.scr.thermometer_1.channel - 1].toFixed(2)
+            self.thermometer_2_temperature.text = '%f' % event.data[config.scr.thermometer_2.channel - 1].toFixed(2)
+            self.thermometer_3_temperature.text = '%f' % event.data[config.scr.thermometer_3.channel - 1].toFixed(2)
+            self.thermometer_4_temperature.text = '%f' % event.data[config.scr.thermometer_4.channel - 1].toFixed(2)
+            self.thermometer_5_temperature.text = '%f' % event.data[config.scr.thermometer_5.channel - 1].toFixed(2)
+            self.thermometer_6_temperature.text = '%f' % event.data[config.scr.thermometer_6.channel - 1].toFixed(2)
+            self.thermometer_7_temperature.text = '%f' % event.data[config.scr.thermometer_7.channel - 1].toFixed(2)
+            self.thermometer_8_temperature.text = '%f' % event.data[config.scr.thermometer_8.channel - 1].toFixed(2)
+            self.thermometer_9_temperature.text = '%f' % event.data[config.scr.thermometer_9.channel - 1].toFixed(2)
+            self.thermometer_10_temperature.text = '%f' % event.data[config.scr.thermometer_10.channel - 1].toFixed(2)
 
             self._nevents += 1

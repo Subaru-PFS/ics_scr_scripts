@@ -64,8 +64,8 @@ class SMC2ControlWidget(ui.GroupWidget):
 
             event = events[-1]
 
-            self.pv.text = '%f' % (event.smc2[0] / 10.0).toFixed(1)
+            self.pv.text = '%f' % (event.data[0] / 10.0).toFixed(1)
             if not self._nevents:
-                self.sv.text = '%f' % (event.smc2[11] / 10.0)
+                self.sv.text = '%f' % (event.data[11] / 10.0)
 
             self._nevents += 1
