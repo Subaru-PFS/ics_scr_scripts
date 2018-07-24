@@ -54,12 +54,12 @@ class TemperatureControlSystem(ui.Widget):
                     SMC2FlowStatusWidget()
                     SMC2FlowControlWidget()
 
-    @relay.connect('system_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    @relay.connect('system_status')  # note that we connect to relay
+    def _push_system_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('system_info:' + self.id)
-        self.emit('system_info', events[-1])
+            return relay.disconnect('system_status:' + self.id)
+        self.emit('system_status', events[-1])
 
     def _do_work(self, *events):
 
@@ -76,8 +76,8 @@ class TemperatureControlSystem(ui.Widget):
 
             self._nevents = 0
             
-        @event.connect('!system_info')
-        def _update_info(self, *events):
+        @event.connect('!system_status')
+        def _update_system_status(self, *events):
 
             event = events[-1]
 

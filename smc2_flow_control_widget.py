@@ -71,19 +71,19 @@ class SMC2FlowControlWidget(ui.GroupWidget):
                 self.manifold_supply_4_valve_close_button = ui.Button(text='Close', style='width: 72px; height: 24px;')
                 self.manifold_supply_4_valve_close_button.connect('mouse_down', self._manifold_supply_4_valve_close_button_clicked)
         
-    @relay.connect('keys1_info')  # note that we connect to relay
-    def _push_keys1_info(self, *events):
+    @relay.connect('keys1_status')  # note that we connect to relay
+    def _push_keys1_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keys1_info:' + self.id)
-        self.emit('keys1_info', events[-1])
+            return relay.disconnect('keys1_status:' + self.id)
+        self.emit('keys1_status', events[-1])
 
-    @relay.connect('keys2_info')  # note that we connect to relay
-    def _push_keys2_info(self, *events):
+    @relay.connect('keys2_status')  # note that we connect to relay
+    def _push_keys2_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keys2_info:' + self.id)
-        self.emit('keys2_info', events[-1])
+            return relay.disconnect('keys2_status:' + self.id)
+        self.emit('keys2_status', events[-1])
 
     @relay.connect('etn3_status')  # note that we connect to relay
     def _push_etn3_status(self, *events):
@@ -175,8 +175,8 @@ class SMC2FlowControlWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!keys1_info')
-        def _update_keys1_info(self, *events):
+        @event.connect('!keys1_status')
+        def _update_keys1_status(self, *events):
 
             event = events[-1]
 
@@ -189,8 +189,8 @@ class SMC2FlowControlWidget(ui.GroupWidget):
 
             self._nevents += 1
 
-        @event.connect('!keys2_info')
-        def _update_keys2_info(self, *events):
+        @event.connect('!keys2_status')
+        def _update_keys2_status(self, *events):
 
             event = events[-1]
 

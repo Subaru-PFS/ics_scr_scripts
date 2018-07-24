@@ -60,12 +60,12 @@ class SMC1AlarmWidget(ui.GroupWidget):
                         ui.Label(text=SMC1AlarmWidget.hrz_alarm_flag_2_labels[i], style='border: solid 1px;')
                     )
 
-    @relay.connect('smc1_info')  # note that we connect to relay
-    def _push_smc1_info(self, *events):
+    @relay.connect('smc1_status')  # note that we connect to relay
+    def _push_smc1_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('smc1_info:' + self.id)
-        self.emit('smc1_info', events[-1])
+            return relay.disconnect('smc1_status:' + self.id)
+        self.emit('smc1_status', events[-1])
 
     class JS:
 
@@ -74,8 +74,8 @@ class SMC1AlarmWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!smc1_info')
-        def _update_smc1_info(self, *events):
+        @event.connect('!smc1_status')
+        def _update_smc1_status(self, *events):
 
             event = events[-1]
 

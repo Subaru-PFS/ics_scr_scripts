@@ -43,12 +43,12 @@ class ERFlowStatusWidget(ui.GroupWidget):
                 self.manifold_return_5_flow_rate = ui.LineEdit(text='', disabled=True)
                 self.manifold_return_5_temperature = ui.LineEdit(text='', disabled=True)
 
-    @relay.connect('keys2_info')  # note that we connect to relay
-    def _push_keys2_info(self, *events):
+    @relay.connect('keys2_status')  # note that we connect to relay
+    def _push_keys2_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keys2_info:' + self.id)
-        self.emit('keys2_info', events[-1])
+            return relay.disconnect('keys2_status:' + self.id)
+        self.emit('keys2_status', events[-1])
 
     class JS:
 
@@ -57,8 +57,8 @@ class ERFlowStatusWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!keys2_info')
-        def _update_keys2_info(self, *events):
+        @event.connect('!keys2_status')
+        def _update_keys2_status(self, *events):
 
             event = events[-1]
 

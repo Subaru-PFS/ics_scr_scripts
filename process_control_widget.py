@@ -75,12 +75,12 @@ class ProcessControlWidget(ui.GroupWidget):
                     self.sampling_interval = ui.LineEdit(text='')
                     self.sampling_interval.connect('submit', self._sampling_interval_submitted)
 
-    @relay.connect('tcs_info')  # note that we connect to relay
-    def _push_tcs_info(self, *events):
+    @relay.connect('tcs_status')  # note that we connect to relay
+    def _push_tcs_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('tcs_info:' + self.id)
-        self.emit('tcs_info', events[-1])
+            return relay.disconnect('tcs_status:' + self.id)
+        self.emit('tcs_status', events[-1])
 
     def _run_button_clicked(self, *events):
 
@@ -217,8 +217,8 @@ class ProcessControlWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!tcs_info')
-        def _update_tcs_info(self, *events):
+        @event.connect('!tcs_status')
+        def _update_tcs_status(self, *events):
 
             event = events[-1]
 

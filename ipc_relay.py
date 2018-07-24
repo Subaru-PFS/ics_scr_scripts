@@ -54,7 +54,7 @@ class Relay(event.HasEvents):
             proxies = app.manager.get_connections(name)
             n += len(proxies)
         self._n_connections = n
-        self.system_info()
+        self.system_status()
 
     def _process_command(self):
 
@@ -147,35 +147,35 @@ class Relay(event.HasEvents):
                 self.etn3_proxy.enqueue_command(command, 0)
 
     @event.emitter
-    def keys1_info(self):
+    def keys1_status(self):
 
         return dict(
             keys1=self.keys1_proxy.copy_data().readings,
         )
 
     @event.emitter
-    def keys2_info(self):
+    def keys2_status(self):
 
         return dict(
             keys2=self.keys2_proxy.copy_data().readings,
         )
 
     @event.emitter
-    def keys3_info(self):
+    def keys3_status(self):
 
         return dict(
             keys3=self.keys3_proxy.copy_data().readings,
         )
 
     @event.emitter
-    def smc1_info(self):
+    def smc1_status(self):
 
         return dict(
             smc1=self.smc1_proxy.copy_data().registers,
         )
 
     @event.emitter
-    def smc2_info(self):
+    def smc2_status(self):
 
         return dict(
             smc2=self.smc2_proxy.copy_data().registers,
@@ -209,7 +209,7 @@ class Relay(event.HasEvents):
         )
 
     @event.emitter
-    def tcs_info(self):
+    def tcs_status(self):
 
         return dict(
             timestamp=self.tcs_proxy.copy_data().timestamp,
@@ -229,7 +229,7 @@ class Relay(event.HasEvents):
         )
 
     @event.emitter
-    def system_info(self):
+    def system_status(self):
 
         return dict(
             sessions=self._n_connections,
@@ -244,29 +244,29 @@ class Relay(event.HasEvents):
             print('Relay.refresh: _process_command: %s' % e)
 
         try:
-            self.keys1_info()
+            self.keys1_status()
         except Exception as e:
-            print('Relay.refresh: keys1_info: %s' % e)
+            print('Relay.refresh: keys1_status: %s' % e)
 
         try:
-            self.keys2_info()
+            self.keys2_status()
         except Exception as e:
-            print('Relay.refresh: keys2_info: %s' % e)
+            print('Relay.refresh: keys2_status: %s' % e)
 
         try:
-            self.keys3_info()
+            self.keys3_status()
         except Exception as e:
-            print('Relay.refresh: keys3_info: %s' % e)
+            print('Relay.refresh: keys3_status: %s' % e)
 
         try:
-            self.smc1_info()
+            self.smc1_status()
         except Exception as e:
-            print('Relay.refresh: smc1_info: %s' % e)
+            print('Relay.refresh: smc1_status: %s' % e)
 
         try:
-            self.smc2_info()
+            self.smc2_status()
         except Exception as e:
-            print('Relay.refresh: smc2_info: %s' % e)
+            print('Relay.refresh: smc2_status: %s' % e)
 
         try:
             self.etn1_status()
@@ -284,14 +284,14 @@ class Relay(event.HasEvents):
             print('Relay.refresh: etn3_status: %s' % e)
 
         try:
-            self.tcs_info()
+            self.tcs_status()
         except Exception as e:
-            print('Relay.refresh: tcs_info: %s' % e)
+            print('Relay.refresh: tcs_status: %s' % e)
 
         try:
-            self.system_info()
+            self.system_status()
         except Exception as e:
-            print('Relay.refresh: system_info: %s' % e)
+            print('Relay.refresh: system_status: %s' % e)
 
         app.call_later(1, self.refresh)
 

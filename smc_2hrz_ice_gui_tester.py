@@ -69,10 +69,10 @@ class Relay(event.HasEvents):
             proxies = app.manager.get_connections(name)
             n += len(proxies)
         self._n_connections = n
-        #self.system_info()
+        #self.system_status()
 
     @event.emitter
-    def system_info(self):
+    def system_status(self):
 
         while not self.commands.empty():
             command = self.commands.get()
@@ -108,9 +108,9 @@ class Relay(event.HasEvents):
     def refresh(self):
 
         try:
-            self.system_info()
+            self.system_status()
         except Ice.Exception as e:
-            print('Relay.refresh: system_info: %s' % e)
+            print('Relay.refresh: system_status: %s' % e)
 
         app.call_later(1, self.refresh)
 
@@ -410,12 +410,12 @@ class TemperatureControlSystem(ui.Widget):
                 #
                 ui.Widget(flex=1)
 
-    @relay.connect('system_info')  # note that we connect to relay
-    def _push_info(self, *events):
+    @relay.connect('system_status')  # note that we connect to relay
+    def _push_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('system_info:' + self.id)
-        self.emit('system_info', events[-1])
+            return relay.disconnect('system_status:' + self.id)
+        self.emit('system_status', events[-1])
 
     def _do_work(self, *events):
 
@@ -474,8 +474,8 @@ class TemperatureControlSystem(ui.Widget):
 
             self._nevents = 0
             
-        @event.connect('!system_info')
-        def _update_info(self, *events):
+        @event.connect('!system_status')
+        def _update_status(self, *events):
 
             ev = events[-1]
 

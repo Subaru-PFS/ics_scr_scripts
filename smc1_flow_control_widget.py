@@ -30,7 +30,7 @@ class SMC1FlowControlWidget(ui.GroupWidget):
                 self.chiller_return_valve_close_button.connect('mouse_down', self._chiller_return_valve_close_button_clicked)
         
     @relay.connect('etn3_status')  # note that we connect to relay
-    def _push_info(self, *events):
+    def _push_etn3_status(self, *events):
 
         if not self.session.status:
             return relay.disconnect('etn3_status:' + self.id)
@@ -60,7 +60,7 @@ class SMC1FlowControlWidget(ui.GroupWidget):
             self._nevents = 0
             
         @event.connect('!etn3_status')
-        def _update_info(self, *events):
+        def _update_etn3_status(self, *events):
 
             event = events[-1]
 

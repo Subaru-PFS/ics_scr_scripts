@@ -56,12 +56,12 @@ class ProcessStatusWidget(ui.GroupWidget):
                     self.thermometer_10_temperature = ui.LineEdit(text='', disabled=True)
 
 
-    @relay.connect('keys3_info')  # note that we connect to relay
-    def _push_keys3_info(self, *events):
+    @relay.connect('keys3_status')  # note that we connect to relay
+    def _push_keys3_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('keys3_info:' + self.id)
-        self.emit('keys3_info', events[-1])
+            return relay.disconnect('keys3_status:' + self.id)
+        self.emit('keys3_status', events[-1])
 
     class JS:
 
@@ -70,8 +70,8 @@ class ProcessStatusWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!keys3_info')
-        def _update_keys3_info(self, *events):
+        @event.connect('!keys3_status')
+        def _update_keys3_status(self, *events):
 
             event = events[-1]
 

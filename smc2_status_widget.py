@@ -49,12 +49,12 @@ class SMC2StatusWidget(ui.GroupWidget):
             ui.Label(text='Set Temperature (&#8451;)')
             self.fluid_set_temperature = ui.LineEdit(text='', disabled=True)
 
-    @relay.connect('smc2_info')  # note that we connect to relay
-    def _push_smc2_info(self, *events):
+    @relay.connect('smc2_status')  # note that we connect to relay
+    def _push_smc2_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('smc2_info:' + self.id)
-        self.emit('smc2_info', events[-1])
+            return relay.disconnect('smc2_status:' + self.id)
+        self.emit('smc2_status', events[-1])
 
     class JS:
 
@@ -63,8 +63,8 @@ class SMC2StatusWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!smc2_info')
-        def _update_smc2_info(self, *events):
+        @event.connect('!smc2_status')
+        def _update_smc2_status(self, *events):
 
             event = events[-1]
 
