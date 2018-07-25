@@ -14,10 +14,12 @@ class ProcessControlWidget(ui.GroupWidget):
 
         with ui.VBox():
             with ui.HBox():
-                self.run_button = ui.Button(text='Run', flex=(1, 1))
-                self.run_button.connect('mouse_down', self._run_button_clicked)
-                self.stop_button = ui.Button(text='Stop', flex=(1, 1))
-                self.stop_button.connect('mouse_down', self._stop_button_clicked)
+                with ui.VBox(flex=1):
+                    self.run_button = ui.Button(text='Run', flex=(1, 1))
+                    self.run_button.connect('mouse_down', self._run_button_clicked)
+                with ui.VBox(flex=1):
+                    self.stop_button = ui.Button(text='Stop', flex=(1, 1))
+                    self.stop_button.connect('mouse_down', self._stop_button_clicked)
                 with ui.VBox():
                     ui.Label(text='SV (&#8451;)')
                     self.setpoint_value = ui.LineEdit(text='')
@@ -26,7 +28,10 @@ class ProcessControlWidget(ui.GroupWidget):
                     ui.Label(text='PV (&#8451;)')
                     self.process_value = ui.LineEdit(text='', disabled=True)
             with ui.HBox():
-                ui.Widget(flex=1)
+                with ui.VBox(flex=1, spacing=-1):
+                    self.run_flag = ui.Label(text='&nbsp;Run', style='border: solid 1px;')
+                    self.ready_flag = ui.Label(text='&nbsp;Ready', style='border: solid 1px;')
+                    ui.Widget(flex=1)
                 with ui.VBox():
                     ui.Label(text='SV Offset (&#8451;)')
                     self.offset_value = ui.LineEdit(text='')
@@ -224,6 +229,7 @@ class ProcessControlWidget(ui.GroupWidget):
 
             self.timestamp = event.timestamp
             self.system_state = event.system_state
+            self.run_flag.style = 'background-color: #00ff00;' if event.system_state == 2 else 'background-color: #ffffff;'
             self.process_value.text = '%f' % event.process_value.toFixed(2)
             self.control_value.text = '%f' % event.control_value.toFixed(2)
             if not self._nevents:
