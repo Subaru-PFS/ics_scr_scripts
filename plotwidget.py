@@ -163,7 +163,7 @@ class PlotWidget(CanvasWidget):
             ctx.textAlign = 'center'
             ctx.textBaseline = 'top'
             for x, sx in zip(x_ticks, sx_ticks):
-                ctx.fillText(x, sx, h - bpad + 8)
+                ctx.fillText(Date(int(x)).toLocaleTimeString('en-US', {hour12: False}), sx, h - bpad + 8)
             ctx.textAlign = 'end'
             ctx.textBaseline = 'middle'
             for y, sy in zip(y_ticks, sy_ticks):
@@ -230,7 +230,7 @@ class PlotWidget(CanvasWidget):
                 ticks.append(t)
                 t += tick_unit
             for i in range(len(ticks)):
-                t = ticks[i].toPrecision(4)
+                t = ticks[i].toPrecision()
                 if '.' in t:
                     t = t.replace(window.RegExp('[0]+$'), '')
                 if t[-1] == '.':

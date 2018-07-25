@@ -39,7 +39,6 @@ class ProcessPlotWidget(ui.GroupWidget):
         def init(self):
 
             super().init()
-            self.start_time = time()
             self._nevents = 0
             
         @event.connect('!tcs_status')
@@ -48,7 +47,7 @@ class ProcessPlotWidget(ui.GroupWidget):
             event = events[-1]
 
             times = self.plot.xdata.copy()
-            times.append(time() - self.start_time)
+            times.append(1000 * time())
             times = times[-self.nsamples:]
 
             self.plot.xdata = times
