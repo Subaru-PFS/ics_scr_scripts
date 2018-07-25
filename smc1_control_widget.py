@@ -11,11 +11,11 @@ class SMC1ControlWidget(ui.GroupWidget):
 
         with ui.VBox():
             with ui.HBox():
-                with ui.VBox():
-                    self.run_button = ui.Button(text='Run', flex=(1, 1))
+                with ui.VBox(flex=1):
+                    self.run_button = ui.Button(text='Run', flex=1)
                     self.run_button.connect('mouse_down', self._run_button_clicked)
-                with ui.VBox():
-                    self.stop_button = ui.Button(text='Stop', flex=(1, 1))
+                with ui.VBox(flex=1):
+                    self.stop_button = ui.Button(text='Stop', flex=1)
                     self.stop_button.connect('mouse_down', self._stop_button_clicked)
                 with ui.VBox():
                     ui.Label(text='SV (&#8451;)')
