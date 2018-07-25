@@ -121,7 +121,7 @@ class PlotWidget(CanvasWidget):
 
             # Define ticks
             x_ticks = self._get_ticks(scale_x, xmin, xmax)
-            y_ticks = self._get_ticks(scale_y, ymin, ymax)
+            y_ticks = self._get_ticks(scale_y, ymin, ymax, 3)
             sx_ticks = [lpad + (x - xmin) * scale_x for x in x_ticks]
             sy_ticks = [bpad + (y - ymin) * scale_y for y in y_ticks]
 
@@ -214,7 +214,7 @@ class PlotWidget(CanvasWidget):
                     ctx.arc(x, h - y, ms / 2, 0, 2 * window.Math.PI)
                     ctx.fill()
 
-        def _get_ticks(self, scale, t1, t2, min_tick_dist=40):
+        def _get_ticks(self, scale, t1, t2, prec=None, min_tick_dist=40):
             # Get tick unit
             for tick_unit in self._tick_units:
                 if tick_unit * scale >= min_tick_dist:
@@ -230,7 +230,7 @@ class PlotWidget(CanvasWidget):
                 ticks.append(t)
                 t += tick_unit
             for i in range(len(ticks)):
-                t = ticks[i].toPrecision()
+                t = ticks[i].toPrecision() if prec is None else ticks[i].toPrecision(prec)
                 if '.' in t:
                     t = t.replace(window.RegExp('[0]+$'), '')
                 if t[-1] == '.':
