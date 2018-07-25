@@ -44,7 +44,7 @@ class SMC1AlarmWidget(ui.GroupWidget):
 
     def init(self):
 
-        self.title = 'Heat Exchanger Chiller Alarm'
+        self.title = 'SCR Chiller Alarm'
 
         with ui.VBox(spacing=-1):
             for i in range(len(SMC1AlarmWidget.hrz_alarm_flag_1_labels)):

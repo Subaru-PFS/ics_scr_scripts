@@ -11,7 +11,7 @@ class SMC1PlotWidget(ui.GroupWidget):
 
     def init(self):
 
-        self.title = 'Heat Exchanger Chiller Plot'
+        self.title = 'SCR Chiller Plot'
 
         with ui.VBox():
             self.plot = PlotWidget2(

@@ -11,7 +11,7 @@ class SMC1FlowControlWidget(ui.GroupWidget):
 
     def init(self):
 
-        self.title = 'Heat Exchanger Coolant Flow Control'
+        self.title = 'SCR Coolant Flow Control'
 
         with ui.VBox():
             with ui.HBox():

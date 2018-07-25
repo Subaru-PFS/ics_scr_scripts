@@ -26,7 +26,7 @@ class SMC1StatusWidget(ui.GroupWidget):
         
     def init(self):
 
-        self.title = 'Heat Exchanger Chiller Status'
+        self.title = 'SCR Chiller Status'
 
         with ui.VBox():
             with ui.VBox(spacing=-1):

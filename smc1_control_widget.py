@@ -7,7 +7,7 @@ class SMC1ControlWidget(ui.GroupWidget):
 
     def init(self):
 
-        self.title = 'Heat Exchanger Chiller Control'
+        self.title = 'SCR Chiller Control'
 
         with ui.VBox():
             with ui.HBox():
