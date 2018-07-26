@@ -2,7 +2,6 @@
 #include <iostream>
 #include <tuple>
 #include <cstddef>
-#include "boost/tokenizer.hpp"
 #include "command_line.hh"
 #include "etn_exception.hh"
 #include "keys_exception.hh"
@@ -13,11 +12,13 @@ template<>
 inline std::tuple<std::string, std::string>
 CommandLine::get(const std::string& key, const std::tuple<std::string, std::string>& values) const
 {
-    boost::tokenizer<boost::escaped_list_separator<char> > tokenizer(get<std::string>(key, ""));
-    std::vector<std::string> tokens;
-    for (const auto& token: tokenizer)
-        tokens.push_back(token);
-    return tokens.size() == 2 ? std::make_tuple(tokens[0], tokens[1]) : values;
+    const auto tokens = get<std::string>(key, "");
+    const auto i = tokens.find(',');
+    if (i == std::string::npos)
+        return values;
+    if (tokens.find(',', i + 1) != std::string::npos)
+        return values;
+    return std::make_tuple(tokens.substr(0, i), tokens.substr(i + 1));
 }
 
 template<>
