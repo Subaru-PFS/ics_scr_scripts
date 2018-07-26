@@ -1,8 +1,11 @@
 #!/bin/sh
 
 PFSHOME=$HOME/src/pfs-sbr-id
+
+. $PFSHOME/env/bin/activate
+
 PATH=$PFSHOME:$PATH
-PYTHONPATH=$PFSHOME:$HOME/src/matplotlib/build/lib.linux-x86_64-3.6:$HOME/src/kiwi/build/lib.linux-x86_64-3.6
+PYTHONPATH=$PFSHOME
 
 CONFIG=$PFSHOME/system.yaml
 
@@ -64,55 +67,55 @@ stop_srv() {
 start_gui() {
 
     echo 1>&2 "Starting GUIs"
-    PYTHONPATH=$PYTHONPATH:$HOME/src/flexx python3 $PFSHOME/smc_2hrz_ipc_gui_tester.py --server-address=0.0.0.0 1>/dev/null 2>&1 &
-    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_tcs_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc1 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc2 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_plot_gui.py --smc-device=smc1 --window-title='SCR Heat Exchanger Chiller Plot' 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/smc_hrz_plot_gui.py --smc-device=smc2 --window-title='Spectrograph Chiller Plot' 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_flow_monitor_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_flow_control_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_monitor_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_control_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/er_flow_monitor_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_tcs_monitor_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_tcs_control_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_tcs_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_er_facility_temperature_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_er_facility_flow_rate_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_lytron_temperature_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_lytron_flow_rate_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_flow_temperature_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_flow_rate_pressure_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_temperature_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/sps_flow_rate_pressure_plot_gui.py 1>/dev/null 2>&1 &
-    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python3 $PFSHOME/qt+ipc/scr_sps_power_control_gui.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$HOME/src/flexx:$PFSHOME/flexx+ipc:$PFSHOME/qt+ipc python $PFSHOME/flexx+ipc/smc_2hrz_ipc_gui_tester.py --server-address=0.0.0.0 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_sps_tcs_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc1 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc2 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/smc_hrz_plot_gui.py --smc-device=smc1 --window-title='SCR Heat Exchanger Chiller Plot' 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/smc_hrz_plot_gui.py --smc-device=smc2 --window-title='Spectrograph Chiller Plot' 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_flow_monitor_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_flow_control_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/sps_flow_monitor_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/sps_flow_control_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/er_flow_monitor_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_tcs_monitor_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_tcs_control_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_tcs_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_sps_er_facility_temperature_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_sps_er_facility_flow_rate_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_sps_lytron_temperature_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_sps_lytron_flow_rate_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_flow_temperature_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_flow_rate_pressure_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/sps_flow_temperature_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/sps_flow_rate_pressure_plot_gui.py 1>/dev/null 2>&1 &
+    # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_sps_power_control_gui.py 1>/dev/null 2>&1 &
 }
 
 stop_gui() {
 
     echo 1>&2 "Stopping GUIs"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_power_control_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_rate_pressure_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_temperature_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_rate_pressure_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_temperature_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_lytron_flow_rate_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_lytron_temperature_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_er_facility_flow_rate_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_er_facility_temperature_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_tcs_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_tcs_control_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_tcs_monitor_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/er_flow_monitor_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_control_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/sps_flow_monitor_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_control_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_flow_monitor_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_plot_gui\.py.*"
-    # pkill -KILL -f "python3 $PFSHOME/qt\+ipc/smc_hrz_gui\.py.*"
-    pkill -KILL -f "python3 $PFSHOME/qt\+ipc/scr_sps_tcs_gui\.py.*"
-    pkill -KILL -f "python3 $PFSHOME/smc_2hrz_ipc_gui_tester\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_sps_power_control_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/sps_flow_rate_pressure_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/sps_flow_temperature_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_flow_rate_pressure_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_flow_temperature_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_sps_lytron_flow_rate_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_sps_lytron_temperature_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_sps_er_facility_flow_rate_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_sps_er_facility_temperature_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_tcs_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_tcs_control_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_tcs_monitor_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/er_flow_monitor_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/sps_flow_control_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/sps_flow_monitor_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_flow_control_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_flow_monitor_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/smc_hrz_plot_gui\.py.*"
+    # pkill -KILL -f "python $PFSHOME/qt\+ipc/smc_hrz_gui\.py.*"
+    pkill -KILL -f "python $PFSHOME/qt\+ipc/scr_sps_tcs_gui\.py.*"
+    pkill -KILL -f "python $PFSHOME/flexx\+ipc/smc_2hrz_ipc_gui_tester\.py.*"
 }
 
 case "$1" in
