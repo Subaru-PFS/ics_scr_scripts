@@ -1,9 +1,6 @@
 from flexx import ui, event
 
 from ipc_relay import relay
-
-import os, sys
-sys.path.append(os.path.abspath('./qt+ipc'))
 from scr_sps_tcs_config import config
 
 
