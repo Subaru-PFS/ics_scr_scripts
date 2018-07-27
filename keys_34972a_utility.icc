@@ -10,7 +10,6 @@
 #include <utility>
 #include <vector>
 #include <cstddef>
-#include "boost/tokenizer.hpp"
 #include "keys_exception.hh"
 #include "keys_34972a_utility.hh"
 
@@ -72,20 +71,24 @@ unstringify_scan_list(const std::string& s)
         throw Exception("'(' missing");
     if (s[++pos] != '@')
         throw Exception("'@' missing");
-    const auto count = s.find(')', ++pos);
-    if (count == std::string::npos)
+    auto epos = s.find(')', ++pos);
+    if (epos == std::string::npos)
         throw Exception("')' missing");
-    const auto tokens = s.substr(pos, count);
-    boost::tokenizer<boost::escaped_list_separator<char> > tokenizer(tokens);
+    const auto tokens = s.substr(pos, epos - pos);
+    if (tokens.size() == 0)
+        return std::vector<std::size_t>();
     std::set<std::size_t> set;
-    for (const auto& token: tokenizer)
+    for (pos = 0;;)
+    {
+        epos = tokens.find(',', pos);
+        const auto token = epos == std::string::npos ? tokens.substr(pos) : tokens.substr(pos, epos - pos);
         try
         {
-            pos = token.find(':');
-            if (pos != std::string::npos)
+            const auto cpos = token.find(':');
+            if (cpos != std::string::npos)
             {
-                auto first = std::stoull(token.substr(0, pos));
-                auto last = std::stoull(token.substr(++pos));
+                auto first = std::stoull(token.substr(0, cpos));
+                auto last = std::stoull(token.substr(cpos + 1));
                 if (first > last)
                     std::swap(first, last);
                 while (first <= last)
@@ -102,6 +105,10 @@ unstringify_scan_list(const std::string& s)
         {
             throw Exception(e.what());
         }
+        if (epos == std::string::npos)
+            break;
+        pos = epos + 1;
+    }
     return std::vector<std::size_t>(set.cbegin(), set.cend());
 }
 
