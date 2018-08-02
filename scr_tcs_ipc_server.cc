@@ -1,5 +1,6 @@
 #include <exception>
 #include <iostream>
+#include <numeric>
 #include <string>
 #include <cmath>
 #include <cstddef>
@@ -68,10 +69,7 @@ main(int argc, char** argv)
                         struct ::timespec sample_time;
                         ::clock_gettime(CLOCK_REALTIME, &sample_time);
                         const auto process_temperature
-                            = (keys.ref_data().readings[0]
-                               + keys.ref_data().readings[1]
-                               + keys.ref_data().readings[2]
-                               + keys.ref_data().readings[3]) / 4.0;
+                            = std::accumulate(keys.ref_data().readings, keys.ref_data().readings + 20, 0.0) / 20.0;
                         pidc.process_value(process_temperature, sample_time);
                         tcs.ref_data().process_value = process_temperature;
                         tcs.ref_data().control_value = pidc.control_value();
