@@ -53,7 +53,6 @@ class Widget(QtWidgets.QWidget):
     
     def update_status(self, status):
 
-        print('update_status: status = %s' % str(status))
         data = status['smc']
 
         if not self.ui.lineEdit_sv.hasFocus():

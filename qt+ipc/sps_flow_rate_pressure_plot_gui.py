@@ -47,7 +47,6 @@ class Widget(QtWidgets.QWidget):
 
     def update_plot(self, status):
 
-        print('update_plot: status = %s' % str(status))
         data = status['keys']
 
         import datetime

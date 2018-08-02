@@ -26,7 +26,7 @@ smc_hrz_plot_widget.py:	smc_hrz_plot_widget.ui Makefile
 
 scr_tcs_plot_widget.py:	scr_tcs_plot_widget.ui Makefile
 	$(PYUIC) $(PYUICFLAGS) -o $@ $<
-	sed -e '/from PyQt5/a from plot_widget import PlotWidget10' -e 's/\(self.plotWidget = \)QtWidgets.QWidget\((self.groupBox)\)/\1PlotWidget10\2/g' < $@ > $@.sed
+	sed -e '/from PyQt5/a from plot_widget import PlotWidget20' -e 's/\(self.plotWidget = \)QtWidgets.QWidget\((self.groupBox)\)/\1PlotWidget20\2/g' < $@ > $@.sed
 	mv $@.sed $@
 
 

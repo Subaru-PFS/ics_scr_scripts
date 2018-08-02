@@ -144,8 +144,8 @@ class PlotWidget(FigureCanvas):
             self.axes.legend(labelspacing=0.0)
 
 
-# Programmatically define PlotWidget2 through PlotWidget10 classes
-for n in range(1, 10):
+# Programmatically define PlotWidget2 through PlotWidget20 classes
+for n in range(1, 20):
 
     exec(
 """
@@ -181,7 +181,7 @@ class PlotWidget{0}(PlotWidget{1}):
             )
         if self.legend{0}:
             self.axes.legend(labelspacing=0.0)
-""".format(n + 1, str(n) if n > 1 else '', n)
+""".format(n + 1, str(n) if n > 1 else '', n % 10)
         )
 
 

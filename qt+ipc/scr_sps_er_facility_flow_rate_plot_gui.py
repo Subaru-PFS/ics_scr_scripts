@@ -47,7 +47,6 @@ class Widget(QtWidgets.QWidget):
 
     def update_plot_1(self, status):
 
-        print('update_plot_1: status = %s' % str(status))
         data = status['keys']
 
         lock = QtCore.QMutexLocker(self.mutex)
@@ -64,7 +63,6 @@ class Widget(QtWidgets.QWidget):
 
     def update_plot_2(self, status):
 
-        print('update_plot_2: status = %s' % str(status))
         data = status['keys']
 
         lock = QtCore.QMutexLocker(self.mutex)

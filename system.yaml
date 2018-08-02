@@ -454,6 +454,36 @@ scr:
     thermometer_10:
         device: keys3
         channel: 10
+    thermometer_11:
+        device: keys3
+        channel: 11
+    thermometer_12:
+        device: keys3
+        channel: 12
+    thermometer_13:
+        device: keys3
+        channel: 13
+    thermometer_14:
+        device: keys3
+        channel: 14
+    thermometer_15:
+        device: keys3
+        channel: 15
+    thermometer_16:
+        device: keys3
+        channel: 16
+    thermometer_17:
+        device: keys3
+        channel: 17
+    thermometer_18:
+        device: keys3
+        channel: 18
+    thermometer_19:
+        device: keys3
+        channel: 19
+    thermometer_20:
+        device: keys3
+        channel: 20
     lytron:
         power:
             device: etn3
