@@ -196,6 +196,36 @@
           socket.emit('smc2-set', {temperature: d3.select('#smc2-setpoint').property('value')});
           return false;
       });
+      socket.on('keys1', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+      });
+      socket.on('keys2', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+      });
+      socket.on('keys3', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+      });
+      socket.on('etn1', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+      });
+      socket.on('etn2', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+      });
+      socket.on('etn3', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+      });
     </script>
   </body>
 </html>

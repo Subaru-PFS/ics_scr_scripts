@@ -16,11 +16,29 @@ thread = None
 thread_lock = Lock()
 
 
-from smc_hrz_relay import Relay
-relay1 = Relay('smc1')
-relay1.start()
-relay2 = Relay('smc2')
-relay2.start()
+import smc_hrz_relay
+smc1 = smc_hrz_relay.Relay('smc1')
+smc1.start()
+smc2 = smc_hrz_relay.Relay('smc2')
+smc2.start()
+
+
+import keys_34972a_34901a_relay
+keys1 = keys_34972a_34901a_relay.Relay('keys1')
+keys1.start()
+keys2 = keys_34972a_34901a_relay.Relay('keys2')
+keys2.start()
+keys3 = keys_34972a_34901a_relay.Relay('keys3')
+keys3.start()
+
+
+import etn_pdu_relay
+etn1 = etn_pdu_relay.Relay('etn1')
+etn1.start()
+etn2 = etn_pdu_relay.Relay('etn2')
+etn2.start()
+etn3 = etn_pdu_relay.Relay('etn3')
+etn3.start()
 
 
 def background_thread():
@@ -28,14 +46,38 @@ def background_thread():
     count = 0
     while True:
         socketio.sleep(1)
-        status = relay1.status()
+        status = smc1.status()
         if status is not None:
             count += 1
             socketio.emit('smc1', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = relay2.status()
+        status = smc2.status()
         if status is not None:
             count += 1
             socketio.emit('smc2', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = keys1.status()
+        if status is not None:
+            count += 1
+            socketio.emit('keys1', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = keys2.status()
+        if status is not None:
+            count += 1
+            socketio.emit('keys2', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = keys3.status()
+        if status is not None:
+            count += 1
+            socketio.emit('keys3', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = etn1.status()
+        if status is not None:
+            count += 1
+            socketio.emit('etn1', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = etn2.status()
+        if status is not None:
+            count += 1
+            socketio.emit('etn2', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = etn3.status()
+        if status is not None:
+            count += 1
+            socketio.emit('etn3', {'data': json.dumps(status), 'count': count}, namespace='/test')
 
 
 @socketio.on('smc1-set', namespace='/test')
@@ -48,7 +90,7 @@ def smc1_set(message):
         }
     )
     temperature = float(message['temperature'])
-    relay1.execute(('set_temperature', temperature))
+    smc1.execute(('set_temperature', temperature))
 
 
 @socketio.on('smc2-set', namespace='/test')
@@ -61,7 +103,7 @@ def smc2_set(message):
         }
     )
     temperature = float(message['temperature'])
-    relay2.execute(('set_temperature', temperature))
+    smc2.execute(('set_temperature', temperature))
 
 
 @app.route('/')
@@ -164,4 +206,4 @@ def test_disconnect():
 if __name__ == '__main__':
     import signal
     signal.signal(signal.SIGINT, signal.SIG_DFL)
-    socketio.run(app, host='0.0.0.0', port=15000, debug=True)
+    socketio.run(app, host='0.0.0.0', port=25000, debug=True)
