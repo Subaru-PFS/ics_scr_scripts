@@ -115,6 +115,19 @@ def smc2_set(message):
     smc2.execute(('set_temperature', temperature))
 
 
+@socketio.on('tcs-set', namespace='/test')
+def tcs_set(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit(
+        'my_response', {
+            'data': 'TCS Setpoint = ' + message['temperature'],
+            'count': session['receive_count']
+        }
+    )
+    temperature = float(message['temperature'])
+    tcs.execute(('setpoint_value', temperature))
+
+
 @app.route('/')
 def index():
     return render_template('index.html', async_mode=socketio.async_mode)

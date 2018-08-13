@@ -5,6 +5,24 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="//d3js.org/d3.v5.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/socket.io/1.4.5/socket.io.min.js"></script>
+    <style>
+      table {
+        border: 1px solid #1f1f1f;
+        border-collapse: collapse;
+        margin: 5px;
+        width: 100%;
+      }
+      .right {
+        text-align: right;
+      }
+      .center {
+        text-align: center;
+      }
+      .value {
+        font-size: 200%;
+        color: blue;
+      }
+    </style>
   </head>
   <body>
     <h1>PFS SCR &amp; Spectrograph Temperature Control System</h1>
@@ -39,30 +57,60 @@
     <form id="disconnect" method="POST" action="#">
       <input type="submit" value="Disconnect">
     </form>
-    <div style="display: grid; grid-template-columns: auto auto;">
+    <div style="display: grid; grid-template-columns: auto auto auto; gap: 5px;">
+      <div>
+        <div>
+          <table>
+            <tr>
+              <th colspan="5">SMC1</th>
+            </tr>
+            <tr>
+              <th class="right">PV (&#8451;)</th>
+              <td class="right value" id="smc1-pv"></td>
+              <th class="right">SV (&#8451;)</th>
+              <td class="right value" id="smc1-sv"></td>
+              <td class="center">
+                <form id="smc1-set" method="POST" action="#">
+                  <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)">
+                  <input type="submit" style="visibility: hidden;">
+                </form>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div>
+          <table>
+            <tr>
+              <th colspan="5">SMC2</th>
+            </tr>
+            <tr>
+              <th class="right">PV (&#8451;)</th>
+              <td class="right value" id="smc2-pv"></td>
+              <th class="right">SV (&#8451;)</th>
+              <td class="right value" id="smc2-sv"></td>
+              <td class="center">
+                <form id="smc2-set" method="POST" action="#">
+                  <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)">
+                  <input type="submit" style="visibility: hidden;">
+                </form>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
       <div>
         <table>
           <tr>
-            <th></th><th>PV (&#8451;)</th><th>SV (&#8451;)</th>
+            <th colspan="5">TCS</th>
           </tr>
           <tr>
-            <th>SMC1</th>
-            <td style="color: blue; font-size: 400%; text-align: right;"><span id="smc1-pv"></span></td>
-            <td style="color: blue; font-size: 400%; text-align: right;"><span id="smc1-sv"></span></td>
-            <td>
-              <form id="smc1-set" method="POST" action="#">
-                <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)" size=10>
-                <input type="submit" style="visibility: hidden;">
-              </form>
-            </td>
-          </tr>
-          <tr>
-            <th>SMC2</th>
-            <td style="color: blue; font-size: 400%; text-align: right;"><span id="smc2-pv"></span></td>
-            <td style="color: blue; font-size: 400%; text-align: right;"><span id="smc2-sv"></span></td>
-            <td>
-              <form id="smc2-set" method="POST" action="#">
-                <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)" size=10>
+            <th class="right">PV (&#8451;)</th>
+            <td class="right value" id="tcs-pv"></td>
+            <th class="right">SV (&#8451;)</th>
+            <td class="right value" id="tcs-sv"></td>
+            <td class="center">
+              <form id="tcs-set" method="POST" action="#">
+                <input type="text" name="tcs-setpoint" id="tcs-setpoint" placeholder="New SV (&#8451;)">
                 <input type="submit" style="visibility: hidden;">
               </form>
             </td>
@@ -74,46 +122,38 @@
           <tr>
             <th></th><th>Temp. (&#8451;)</th>
             <th></th><th>Temp. (&#8451;)</th>
+            <th></th><th>Temp. (&#8451;)</th>
+            <th></th><th>Temp. (&#8451;)</th>
           </tr>
           <tr>
-            <th>TC 1</th><td style="color: blue; font-size: 200%;" id="keys3-tc1"></td>
-            <th>TC 2</th><td style="color: blue; font-size: 200%;" id="keys3-tc2"></td>
+            <th class="right">TC 1</th><td class="right value" id="keys3-tc1"></td>
+            <th class="right">TC 2</th><td class="right value" id="keys3-tc2"></td>
+            <th class="right">TC 3</th><td class="right value" id="keys3-tc3"></td>
+            <th class="right">TC 4</th><td class="right value" id="keys3-tc4"></td>
           </tr>
           <tr>
-            <th>TC 3</th><td style="color: blue; font-size: 200%;" id="keys3-tc3"></td>
-            <th>TC 4</th><td style="color: blue; font-size: 200%;" id="keys3-tc4"></td>
+            <th class="right">TC 5</th><td class="right value" id="keys3-tc5"></td>
+            <th class="right">TC 6</th><td class="right value" id="keys3-tc6"></td>
+            <th class="right">TC 7</th><td class="right value" id="keys3-tc7"></td>
+            <th class="right">TC 8</th><td class="right value" id="keys3-tc8"></td>
           </tr>
           <tr>
-            <th>TC 5</th><td style="color: blue; font-size: 200%;" id="keys3-tc5"></td>
-            <th>TC 6</th><td style="color: blue; font-size: 200%;" id="keys3-tc6"></td>
+            <th class="right">TC 9</th><td class="right value" id="keys3-tc9"></td>
+            <th class="right">TC 10</th><td class="right value" id="keys3-tc10"></td>
+            <th class="right">TC 11</th><td class="right value" id="keys3-tc11"></td>
+            <th class="right">TC 12</th><td class="right value" id="keys3-tc12"></td>
           </tr>
           <tr>
-            <th>TC 7</th><td style="color: blue; font-size: 200%;" id="keys3-tc7"></td>
-            <th>TC 8</th><td style="color: blue; font-size: 200%;" id="keys3-tc8"></td>
+            <th class="right">TC 13</th><td class="right value" id="keys3-tc13"></td>
+            <th class="right">TC 14</th><td class="right value" id="keys3-tc14"></td>
+            <th class="right">TC 15</th><td class="right value" id="keys3-tc15"></td>
+            <th class="right">TC 16</th><td class="right value" id="keys3-tc16"></td>
           </tr>
           <tr>
-            <th>TC 9</th><td style="color: blue; font-size: 200%;" id="keys3-tc9"></td>
-            <th>TC 10</th><td style="color: blue; font-size: 200%;" id="keys3-tc10"></td>
-          </tr>
-          <tr>
-            <th>TC 11</th><td style="color: blue; font-size: 200%;" id="keys3-tc11"></td>
-            <th>TC 12</th><td style="color: blue; font-size: 200%;" id="keys3-tc12"></td>
-          </tr>
-          <tr>
-            <th>TC 13</th><td style="color: blue; font-size: 200%;" id="keys3-tc13"></td>
-            <th>TC 14</th><td style="color: blue; font-size: 200%;" id="keys3-tc14"></td>
-          </tr>
-          <tr>
-            <th>TC 15</th><td style="color: blue; font-size: 200%;" id="keys3-tc15"></td>
-            <th>TC 16</th><td style="color: blue; font-size: 200%;" id="keys3-tc16"></td>
-          </tr>
-          <tr>
-            <th>TC 17</th><td style="color: blue; font-size: 200%;" id="keys3-tc17"></td>
-            <th>TC 18</th><td style="color: blue; font-size: 200%;" id="keys3-tc18"></td>
-          </tr>
-          <tr>
-            <th>TC 19</th><td style="color: blue; font-size: 200%;" id="keys3-tc19"></td>
-            <th>TC 20</th><td style="color: blue; font-size: 200%;" id="keys3-tc20"></td>
+            <th class="right">TC 17</th><td class="right value" id="keys3-tc17"></td>
+            <th class="right">TC 18</th><td class="right value" id="keys3-tc18"></td>
+            <th class="right">TC 19</th><td class="right value" id="keys3-tc19"></td>
+            <th class="right">TC 20</th><td class="right value" id="keys3-tc20"></td>
           </tr>
         </table>
       </div>
@@ -302,6 +342,13 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
           var data = JSON.parse(msg.data);
+          d3.select('#tcs-sv').text((data['setpoint_value']).toFixed(2));
+          d3.select('#tcs-pv').text((data['process_value']).toFixed(2));
+      });
+      d3.select('form#tcs-set').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set', {temperature: d3.select('#tcs-setpoint').property('value')});
+          return false;
       });
     </script>
   </body>
