@@ -41,6 +41,11 @@ etn3 = etn_pdu_relay.Relay('etn3')
 etn3.start()
 
 
+import scr_tcs_relay
+tcs = scr_tcs_relay.Relay('tcs')
+tcs.start()
+
+
 def background_thread():
     """Example of how to send server generated events to clients."""
     count = 0
@@ -78,6 +83,10 @@ def background_thread():
         if status is not None:
             count += 1
             socketio.emit('etn3', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = tcs.status()
+        if status is not None:
+            count += 1
+            socketio.emit('tcs', {'data': json.dumps(status), 'count': count}, namespace='/test')
 
 
 @socketio.on('smc1-set', namespace='/test')

@@ -39,33 +39,85 @@
     <form id="disconnect" method="POST" action="#">
       <input type="submit" value="Disconnect">
     </form>
-    <table>
-      <tr>
-        <th></th><th>PV (&#8451;)</th><th>SV (&#8451;)</th>
-      </tr>
-      <tr>
-        <th>SMC1</th>
-        <td style="color: blue; font-size: 400%;"><span id="smc1-pv"></span></td>
-        <td style="color: blue; font-size: 400%;"><span id="smc1-sv"></span></td>
-        <td>
-          <form id="smc1-set" method="POST" action="#">
-            <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)" size=10>
-            <input type="submit" style="visibility: hidden;">
-          </form>
-        </td>
-      </tr>
-      <tr>
-        <th>SMC2</th>
-        <td style="color: blue; font-size: 400%;"><span id="smc2-pv"></span></td>
-        <td style="color: blue; font-size: 400%;"><span id="smc2-sv"></span></td>
-        <td>
-          <form id="smc2-set" method="POST" action="#">
-            <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)" size=10>
-            <input type="submit" style="visibility: hidden;">
-          </form>
-        </td>
-      </tr>
-    </table>
+    <div style="display: grid; grid-template-columns: auto auto;">
+      <div>
+        <table>
+          <tr>
+            <th></th><th>PV (&#8451;)</th><th>SV (&#8451;)</th>
+          </tr>
+          <tr>
+            <th>SMC1</th>
+            <td style="color: blue; font-size: 400%; text-align: right;"><span id="smc1-pv"></span></td>
+            <td style="color: blue; font-size: 400%; text-align: right;"><span id="smc1-sv"></span></td>
+            <td>
+              <form id="smc1-set" method="POST" action="#">
+                <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)" size=10>
+                <input type="submit" style="visibility: hidden;">
+              </form>
+            </td>
+          </tr>
+          <tr>
+            <th>SMC2</th>
+            <td style="color: blue; font-size: 400%; text-align: right;"><span id="smc2-pv"></span></td>
+            <td style="color: blue; font-size: 400%; text-align: right;"><span id="smc2-sv"></span></td>
+            <td>
+              <form id="smc2-set" method="POST" action="#">
+                <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)" size=10>
+                <input type="submit" style="visibility: hidden;">
+              </form>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div>
+        <table>
+          <tr>
+            <th></th><th>Temp. (&#8451;)</th>
+            <th></th><th>Temp. (&#8451;)</th>
+          </tr>
+          <tr>
+            <th>TC 1</th><td style="color: blue; font-size: 200%;" id="keys3-tc1"></td>
+            <th>TC 2</th><td style="color: blue; font-size: 200%;" id="keys3-tc2"></td>
+          </tr>
+          <tr>
+            <th>TC 3</th><td style="color: blue; font-size: 200%;" id="keys3-tc3"></td>
+            <th>TC 4</th><td style="color: blue; font-size: 200%;" id="keys3-tc4"></td>
+          </tr>
+          <tr>
+            <th>TC 5</th><td style="color: blue; font-size: 200%;" id="keys3-tc5"></td>
+            <th>TC 6</th><td style="color: blue; font-size: 200%;" id="keys3-tc6"></td>
+          </tr>
+          <tr>
+            <th>TC 7</th><td style="color: blue; font-size: 200%;" id="keys3-tc7"></td>
+            <th>TC 8</th><td style="color: blue; font-size: 200%;" id="keys3-tc8"></td>
+          </tr>
+          <tr>
+            <th>TC 9</th><td style="color: blue; font-size: 200%;" id="keys3-tc9"></td>
+            <th>TC 10</th><td style="color: blue; font-size: 200%;" id="keys3-tc10"></td>
+          </tr>
+          <tr>
+            <th>TC 11</th><td style="color: blue; font-size: 200%;" id="keys3-tc11"></td>
+            <th>TC 12</th><td style="color: blue; font-size: 200%;" id="keys3-tc12"></td>
+          </tr>
+          <tr>
+            <th>TC 13</th><td style="color: blue; font-size: 200%;" id="keys3-tc13"></td>
+            <th>TC 14</th><td style="color: blue; font-size: 200%;" id="keys3-tc14"></td>
+          </tr>
+          <tr>
+            <th>TC 15</th><td style="color: blue; font-size: 200%;" id="keys3-tc15"></td>
+            <th>TC 16</th><td style="color: blue; font-size: 200%;" id="keys3-tc16"></td>
+          </tr>
+          <tr>
+            <th>TC 17</th><td style="color: blue; font-size: 200%;" id="keys3-tc17"></td>
+            <th>TC 18</th><td style="color: blue; font-size: 200%;" id="keys3-tc18"></td>
+          </tr>
+          <tr>
+            <th>TC 19</th><td style="color: blue; font-size: 200%;" id="keys3-tc19"></td>
+            <th>TC 20</th><td style="color: blue; font-size: 200%;" id="keys3-tc20"></td>
+          </tr>
+        </table>
+      </div>
+    </div>
     <h2>Receive:</h2>
     <div id="log"></div>
     <script>
@@ -210,6 +262,26 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
           var data = JSON.parse(msg.data);
+          d3.select('#keys3-tc1').text((data['data'][0]).toFixed(2));
+          d3.select('#keys3-tc2').text((data['data'][1]).toFixed(2));
+          d3.select('#keys3-tc3').text((data['data'][2]).toFixed(2));
+          d3.select('#keys3-tc4').text((data['data'][3]).toFixed(2));
+          d3.select('#keys3-tc5').text((data['data'][4]).toFixed(2));
+          d3.select('#keys3-tc6').text((data['data'][5]).toFixed(2));
+          d3.select('#keys3-tc7').text((data['data'][6]).toFixed(2));
+          d3.select('#keys3-tc8').text((data['data'][7]).toFixed(2));
+          d3.select('#keys3-tc9').text((data['data'][8]).toFixed(2));
+          d3.select('#keys3-tc10').text((data['data'][9]).toFixed(2));
+          d3.select('#keys3-tc11').text((data['data'][10]).toFixed(2));
+          d3.select('#keys3-tc12').text((data['data'][11]).toFixed(2));
+          d3.select('#keys3-tc13').text((data['data'][12]).toFixed(2));
+          d3.select('#keys3-tc14').text((data['data'][13]).toFixed(2));
+          d3.select('#keys3-tc15').text((data['data'][14]).toFixed(2));
+          d3.select('#keys3-tc16').text((data['data'][15]).toFixed(2));
+          d3.select('#keys3-tc17').text((data['data'][16]).toFixed(2));
+          d3.select('#keys3-tc18').text((data['data'][17]).toFixed(2));
+          d3.select('#keys3-tc19').text((data['data'][18]).toFixed(2));
+          d3.select('#keys3-tc20').text((data['data'][19]).toFixed(2));
       });
       socket.on('etn1', function(msg) {
           var element = d3.select('#log');
@@ -222,6 +294,11 @@
           var data = JSON.parse(msg.data);
       });
       socket.on('etn3', function(msg) {
+          var element = d3.select('#log');
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          var data = JSON.parse(msg.data);
+      });
+      socket.on('tcs', function(msg) {
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
           var data = JSON.parse(msg.data);
