@@ -3,7 +3,6 @@
 
 #ifdef PYTHON_BINDING
 #  include <algorithm>
-#  include <array>
 #  include <iterator>
 #endif
 #include <iostream>

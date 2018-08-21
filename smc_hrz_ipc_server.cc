@@ -20,11 +20,13 @@
 inline std::ostream&
 operator<<(std::ostream& os, const SMC::HRZData& data)
 {
-    os << data.registers[0x0000] << ' ' << data.registers[0x0001]
-       << ' ' << data.registers[0x0002] << ' ' << data.registers[0x0003]
-       << ' ' << data.registers[0x0004] << ' ' << data.registers[0x0005]
-       << ' ' << data.registers[0x0006] << ' ' << data.registers[0x000b]
-       << ' ' << data.registers[0x000c] << ' ' << data.registers[0x000d];
+    for (const auto& register_: data.registers)
+        if (&register_ == &data.registers[0x0000])
+            os << static_cast<std::int16_t>(register_);
+        else if (&register_ == &data.registers[0x000b])
+            os << ' ' << static_cast<std::int16_t>(register_);
+        else
+            os << ' ' << register_;
     return os;
 }
 
