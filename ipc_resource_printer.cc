@@ -4,6 +4,7 @@
 #include "smc_hrz_ipc.hh"
 #include "etn_pdu_ipc.hh"
 #include "scr_tcs_ipc.hh"
+#include "mhs_enu_ipc.hh"
 
 int
 main(int argc, char** argv)
@@ -171,6 +172,42 @@ main(int argc, char** argv)
                   << "sampling_interval = " << tcs.ref_data().sampling_interval << std::endl
                   << "system_state = " << static_cast<int>(tcs.ref_data().system_state) << std::endl
                   << "pad_ = " << tcs.ref_data().pad_ << std::endl;
+    }
+    if (cl.find("--enu1") != -1)
+    {
+        MHS::ENUIPC enu1("enu1");
+        std::cerr << "timestamp = {" << enu1.ref_data().timestamp.tv_sec << ", " << enu1.ref_data().timestamp.tv_nsec << "}" << std::endl
+                  << "temps =";
+        for (const auto& temp: enu1.ref_data().temps)
+            std::cerr << ' ' << temp;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--enu2") != -1)
+    {
+        MHS::ENUIPC enu2("enu2");
+        std::cerr << "timestamp = {" << enu2.ref_data().timestamp.tv_sec << ", " << enu2.ref_data().timestamp.tv_nsec << "}" << std::endl
+                  << "temps =";
+        for (const auto& temp: enu2.ref_data().temps)
+            std::cerr << ' ' << temp;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--enu3") != -1)
+    {
+        MHS::ENUIPC enu3("enu3");
+        std::cerr << "timestamp = {" << enu3.ref_data().timestamp.tv_sec << ", " << enu3.ref_data().timestamp.tv_nsec << "}" << std::endl
+                  << "temps =";
+        for (const auto& temp: enu3.ref_data().temps)
+            std::cerr << ' ' << temp;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--enu4") != -1)
+    {
+        MHS::ENUIPC enu4("enu4");
+        std::cerr << "timestamp = {" << enu4.ref_data().timestamp.tv_sec << ", " << enu4.ref_data().timestamp.tv_nsec << "}" << std::endl
+                  << "temps =";
+        for (const auto& temp: enu4.ref_data().temps)
+            std::cerr << ' ' << temp;
+        std::cerr << std::endl;
     }
     return 0;
 }
