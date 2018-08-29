@@ -38,6 +38,22 @@ operator<<(std::ostream& os, PDUCommandId id)
     return os;
 }
 
+inline std::ostream&
+operator<<(std::ostream& os, const PDUCommand& command)
+{
+    os << command.id << ' ' << command.data1 << ' ' << command.data2;
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const PDUData& data)
+{
+    os << data.timestamp;
+    for (const auto& state: data.states)
+        os << ' ' << state;
+    return os;
+}
+
 inline
 PDUIPC::PDUIPC(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),

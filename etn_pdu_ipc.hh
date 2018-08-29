@@ -34,11 +34,15 @@ struct PDUCommand
     std::int32_t data2;
 };
 
+std::ostream& operator<<(std::ostream& os, const PDUCommand& command);
+
 struct PDUData
 {
     std::time_t timestamp;
     std::int32_t states[16];
 };
+
+std::ostream& operator<<(std::ostream& os, const PDUData& data);
 
 #ifdef PYTHON_BINDING
 

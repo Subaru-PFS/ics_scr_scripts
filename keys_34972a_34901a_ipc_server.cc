@@ -18,17 +18,6 @@
 #include "keys_scpi.hh"
 #include "keys_34972a_34901a_utility.hh"
 
-inline std::ostream&
-operator<<(std::ostream& os, const KEYS::DAQData& data)
-{
-    for (const auto& reading: data.readings)
-        if (&reading == &data.readings[0])
-            os << reading;
-        else
-            os << ' ' << reading;
-    return os;
-}
-
 int
 main(int argc, char** argv)
 {
@@ -80,7 +69,7 @@ main(int argc, char** argv)
                     KEYS::DAQCommand command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
-                        logger->info("command = ({}, {})", command.id, command.data);
+                        logger->info("command = {}", command);
                     ::nanosleep(&delay, 0);
                 }
             }

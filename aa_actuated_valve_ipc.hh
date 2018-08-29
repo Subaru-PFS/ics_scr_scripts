@@ -35,11 +35,15 @@ struct ActuatedValveCommand
     std::int32_t data3; // power state
 };
 
+std::ostream& operator<<(std::ostream& os, const ActuatedValveCommand& command);
+
 struct ActuatedValveData
 {
     std::time_t timestamp;
     std::int32_t states[8];     // (power << 1) | valve
 };
+
+std::ostream& operator<<(std::ostream& os, const ActuatedValveData& data);
 
 #ifdef PYTHON_BINDING
 

@@ -39,6 +39,22 @@ operator<<(std::ostream& os, ActuatedValveCommandId id)
     return os;
 }
 
+inline std::ostream&
+operator<<(std::ostream& os, const ActuatedValveCommand& command)
+{
+    os << command.id << ' ' << command.data1 << ' ' << command.data2 << ' ' << command.data3;
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const ActuatedValveData& data)
+{
+    os << data.timestamp;
+    for (const auto& state: data.states)
+        os << ' ' << state;
+    return os;
+}
+
 inline
 ActuatedValveIPC::ActuatedValveIPC(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),

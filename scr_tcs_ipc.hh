@@ -52,6 +52,8 @@ struct TCSCommand
     double data;
 };
 
+std::ostream& operator<<(std::ostream& os, const TCSCommand& command);
+
 struct TCSData
 {
     std::time_t timestamp;
@@ -70,6 +72,8 @@ struct TCSData
     TCSStateId system_state;
     std::int32_t pad_;
 };
+
+std::ostream& operator<<(std::ostream& os, const TCSData& data);
 
 #ifdef PYTHON_BINDING
 

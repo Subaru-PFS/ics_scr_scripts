@@ -18,17 +18,6 @@
 #include "keys_exception.hh"
 #include "aa_actuated_valve.hh"
 
-inline std::ostream&
-operator<<(std::ostream& os, const AA::ActuatedValveData& data)
-{
-    for (const auto& state: data.states)
-        if (&state == &data.states[0])
-            os << state;
-        else
-            os << ' ' << state;
-    return os;
-}
-
 int
 main(int argc, char** argv)
 {
@@ -75,7 +64,7 @@ main(int argc, char** argv)
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
-                        logger->info("command = ({}, {}, {}, {})", command.id, command.data1, command.data2, command.data3);
+                        logger->info("command = {}", command);
                         if (command.id == AA::ActuatedValveCommandId::SET_VALVE_STATE)
                             av.set_valve_state(command.data1, !!command.data2);
                         else if (command.id == AA::ActuatedValveCommandId::SET_POWER_STATE)

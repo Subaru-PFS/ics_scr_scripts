@@ -31,11 +31,15 @@ struct DAQCommand
     std::int32_t data;
 };
 
+std::ostream& operator<<(std::ostream& os, const DAQCommand& command);
+
 struct DAQData
 {
     std::time_t timestamp;
     double readings[60];
 };
+
+std::ostream& operator<<(std::ostream& os, const DAQData& data);
 
 #ifdef PYTHON_BINDING
 

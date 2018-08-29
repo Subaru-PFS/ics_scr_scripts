@@ -34,11 +34,15 @@ struct HRZCommand
     std::int32_t data;
 };
 
+std::ostream& operator<<(std::ostream& os, const HRZCommand& command);
+
 struct HRZData
 {
     std::time_t timestamp;
     std::uint16_t registers[16];
 };
+
+std::ostream& operator<<(std::ostream& os, const HRZData& data);
 
 #ifdef PYTHON_BINDING
 

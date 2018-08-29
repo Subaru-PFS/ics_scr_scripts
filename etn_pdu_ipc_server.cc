@@ -15,17 +15,6 @@
 #include "etn_exception.hh"
 #include "etn_pdu.hh"
 
-inline std::ostream&
-operator<<(std::ostream& os, const ETN::PDUData& data)
-{
-    for (const auto& state: data.states)
-        if (&state == &data.states[0])
-            os << (state ? '1' : '0');
-        else
-            os << (state ? " 1" : " 0");
-    return os;
-}
-
 int
 main(int argc, char** argv)
 {
@@ -72,7 +61,7 @@ main(int argc, char** argv)
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
-                        logger->info("command = ({}, {}, {})", command.id, command.data1, command.data2);
+                        logger->info("command = {}", command);
                         if (command.id == ETN::PDUCommandId::SET_STATE)
                             pdu.set_state(command.data1, !!command.data2);
                         else if (command.id == ETN::PDUCommandId::TURN_ON)

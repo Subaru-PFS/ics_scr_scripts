@@ -32,6 +32,22 @@ operator<<(std::ostream& os, DAQCommandId id)
     return os;
 }
 
+inline std::ostream&
+operator<<(std::ostream& os, const DAQCommand& command)
+{
+    os << command.id << ' ' << command.data;
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const DAQData& data)
+{
+    os << data.timestamp;
+    for (const auto& reading: data.readings)
+        os << ' ' << reading;
+    return os;
+}
+
 inline
 DAQIPC::DAQIPC(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),

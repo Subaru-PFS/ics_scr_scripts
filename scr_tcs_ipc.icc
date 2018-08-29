@@ -82,6 +82,33 @@ operator<<(std::ostream& os, TCSCommandId id)
     return os;
 }
 
+inline std::ostream&
+operator<<(std::ostream& os, const TCSCommand& command)
+{
+    os << command.id << ' ' << command.idata << ' ' << command.data;
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCSData& data)
+{
+    os << data.timestamp
+       << ' ' << data.process_value
+       << ' ' << data.setpoint_value
+       << ' ' << data.offset_value
+       << ' ' << data.control_value
+       << ' ' << data.proportional_gain
+       << ' ' << data.integral_gain
+       << ' ' << data.derivative_gain
+       << ' ' << data.integral_limit
+       << ' ' << data.back_calculation_gain
+       << ' ' << data.control_limit
+       << ' ' << data.control_hysteresis
+       << ' ' << data.sampling_interval
+       << ' ' << data.system_state;
+    return os;
+}
+
 inline
 TCSIPC::TCSIPC(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),

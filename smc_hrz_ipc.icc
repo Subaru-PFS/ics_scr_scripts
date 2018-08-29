@@ -41,6 +41,25 @@ operator<<(std::ostream& os, HRZCommandId id)
     return os;
 }
 
+inline std::ostream&
+operator<<(std::ostream& os, const HRZCommand& command)
+{
+    os << command.id << ' ' << command.data;
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HRZData& data)
+{
+    os << data.timestamp;
+    for (const auto& register_: data.registers)
+        if (&register_ == &data.registers[0x0] || &register_ == &data.registers[0xb])
+            os << ' ' << static_cast<std::int16_t>(register_);
+        else
+            os << ' ' << register_;
+    return os;
+}
+
 inline
 HRZIPC::HRZIPC(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),

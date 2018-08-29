@@ -17,19 +17,6 @@
 #include "smc_exception.hh"
 #include "smc_hrz.hh"
 
-inline std::ostream&
-operator<<(std::ostream& os, const SMC::HRZData& data)
-{
-    for (const auto& register_: data.registers)
-        if (&register_ == &data.registers[0x0000])
-            os << static_cast<std::int16_t>(register_);
-        else if (&register_ == &data.registers[0x000b])
-            os << ' ' << static_cast<std::int16_t>(register_);
-        else
-            os << ' ' << register_;
-    return os;
-}
-
 int
 main(int argc, char** argv)
 {
@@ -73,7 +60,7 @@ main(int argc, char** argv)
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
-                        logger->info("command = ({}, {})", command.id, command.data);
+                        logger->info("command ={}", command);
                         if (command.id == SMC::HRZCommandId::SET_TEMPERATURE)
                             smc.set_temperature(static_cast<std::int16_t>(command.data));
                         else if (command.id == SMC::HRZCommandId::SET_FLOW_RATE)

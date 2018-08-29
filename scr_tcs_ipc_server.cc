@@ -74,7 +74,7 @@ main(int argc, char** argv)
                         tcs.ref_data().process_value = process_temperature;
                         tcs.ref_data().control_value = pidc.control_value();
                         tcs.ref_data().timestamp = sample_time.tv_sec;
-                        logger->info("data = {} {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, process_temperature, pidc.control_value());
+                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, tcs.ref_data());
                         if (system_state == SCR::TCSStateId::CLOSED_LOOP)
                         {
                             control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
@@ -102,7 +102,7 @@ main(int argc, char** argv)
                     unsigned int priority;
                     while (tcs.dequeue_command(command, priority))
                     {
-                        logger->info("command = ({}, {}, {})", command.id, command.idata, command.data);
+                        logger->info("command = {}", command);
                         if (command.id == SCR::TCSCommandId::SETPOINT_VALUE)
                         {
                             tcs.ref_data().setpoint_value = command.data;
