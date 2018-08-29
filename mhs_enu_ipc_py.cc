@@ -16,7 +16,7 @@ PYBIND11_MODULE(mhs_enu_ipc, m)
         .def_readwrite("id", &MHS::ENUCommand::id)
         .def_readwrite("data", &MHS::ENUCommand::data)
         ;
-    pybind11::class_<MHS::PyENUData>(m, "PyENUData", pybind11::buffer_protocol())
+    pybind11::class_<MHS::PyENUData>(m, "PyENUData")
         .def(pybind11::init<>())
         .def_readwrite("timestamp", &MHS::PyENUData::timestamp)
         .def_readwrite("temps", &MHS::PyENUData::temps)
