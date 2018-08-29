@@ -61,6 +61,7 @@ public:
 #ifdef PYTHON_BINDING
     PyENUData* ref_data();
     const PyENUData* ref_data() const;
+    PyENUData copy_data() const;
 #else
     ENUData& ref_data();
     const ENUData& ref_data() const;

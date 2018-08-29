@@ -1,6 +1,10 @@
 #ifndef MHS_ENU_IPC_ICC_
 #define MHS_ENU_IPC_ICC_
 
+#ifdef PYTHON_BINDING
+#  include <algorithm>
+#  include <iterator>
+#endif
 #include <iostream>
 #include <string>
 #include <cstdint>
@@ -61,6 +65,15 @@ inline const PyENUData*
 ENUIPC::ref_data() const
 {
     return reinterpret_cast<PyENUData*>(p_);
+}
+
+inline PyENUData
+ENUIPC::copy_data() const
+{
+    PyENUData data;
+    data.timestamp = p_->timestamp;
+    std::copy(std::begin(p_->temps), std::end(p_->temps), std::begin(data.temps));
+    return data;
 }
 
 #else
