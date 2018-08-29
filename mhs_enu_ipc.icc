@@ -32,6 +32,22 @@ operator<<(std::ostream& os, ENUCommandId id)
     return os;
 }
 
+inline std::ostream&
+operator<<(std::ostream& os, const ENUCommand& command)
+{
+    os << command.id << ' ' << command.data;
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const ENUData& data)
+{
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
+    for (const auto& temp: data.temps)
+        os << ' ' << temp;
+    return os;
+}
+
 inline
 ENUIPC::ENUIPC(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),

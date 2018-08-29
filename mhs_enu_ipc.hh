@@ -31,11 +31,15 @@ struct ENUCommand
     std::int32_t data;
 };
 
+std::ostream& operator<<(std::ostream& os, const ENUCommand& command);
+
 struct ENUData
 {
     struct ::timespec timestamp;
     double temps[8];
 };
+
+std::ostream& operator<<(std::ostream& os, const ENUData& data);
 
 #ifdef PYTHON_BINDING
 
