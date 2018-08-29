@@ -62,6 +62,8 @@ public:
     bool enqueue_command(const HRZCommand& command, unsigned int priority = 0);
     bool dequeue_command(HRZCommand& command, unsigned int& priority);
 #ifdef PYTHON_BINDING
+    PyHRZData* ref_data();
+    const PyHRZData* ref_data() const;
     PyHRZData copy_data() const;
 #else
     HRZData& ref_data();

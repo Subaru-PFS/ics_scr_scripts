@@ -62,6 +62,8 @@ public:
     bool enqueue_command(const PDUCommand& command, unsigned int priority = 0);
     bool dequeue_command(PDUCommand& command, unsigned int& priority);
 #ifdef PYTHON_BINDING
+    PyPDUData* ref_data();
+    const PyPDUData* ref_data() const;
     PyPDUData copy_data() const;
 #else
     PDUData& ref_data();

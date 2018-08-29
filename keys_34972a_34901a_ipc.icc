@@ -55,6 +55,18 @@ DAQIPC::dequeue_command(DAQCommand& command, unsigned int& priority)
 
 #ifdef PYTHON_BINDING
 
+inline PyDAQData*
+DAQIPC::ref_data()
+{
+    return reinterpret_cast<PyDAQData*>(p_);
+}
+
+inline const PyDAQData*
+DAQIPC::ref_data() const
+{
+    return reinterpret_cast<PyDAQData*>(p_);
+}
+
 inline PyDAQData
 DAQIPC::copy_data() const
 {

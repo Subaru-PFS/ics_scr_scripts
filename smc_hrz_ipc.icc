@@ -64,6 +64,18 @@ HRZIPC::dequeue_command(HRZCommand& command, unsigned int& priority)
 
 #ifdef PYTHON_BINDING
 
+inline PyHRZData*
+HRZIPC::ref_data()
+{
+    return reinterpret_cast<PyHRZData*>(p_);
+}
+
+inline const PyHRZData*
+HRZIPC::ref_data() const
+{
+    return reinterpret_cast<PyHRZData*>(p_);
+}
+
 inline PyHRZData
 HRZIPC::copy_data() const
 {

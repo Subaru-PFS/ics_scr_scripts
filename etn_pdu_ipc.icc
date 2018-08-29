@@ -61,6 +61,18 @@ PDUIPC::dequeue_command(PDUCommand& command, unsigned int& priority)
 
 #ifdef PYTHON_BINDING
 
+inline PyPDUData*
+PDUIPC::ref_data()
+{
+    return reinterpret_cast<PyPDUData*>(p_);
+}
+
+inline const PyPDUData*
+PDUIPC::ref_data() const
+{
+    return reinterpret_cast<PyPDUData*>(p_);
+}
+
 inline PyPDUData
 PDUIPC::copy_data() const
 {

@@ -105,6 +105,18 @@ TCSIPC::dequeue_command(TCSCommand& command, unsigned int& priority)
 
 #ifdef PYTHON_BINDING
 
+inline PyTCSData*
+TCSIPC::ref_data()
+{
+    return reinterpret_cast<PyTCSData*>(p_);
+}
+
+inline const PyTCSData*
+TCSIPC::ref_data() const
+{
+    return reinterpret_cast<PyTCSData*>(p_);
+}
+
 inline PyTCSData
 TCSIPC::copy_data() const
 {

@@ -62,6 +62,18 @@ ActuatedValveIPC::dequeue_command(ActuatedValveCommand& command, unsigned int& p
 
 #ifdef PYTHON_BINDING
 
+inline PyActuatedValveData*
+ActuatedValveIPC::ref_data()
+{
+    return reinterpret_cast<PyActuatedValveData*>(p_);
+}
+
+inline const PyActuatedValveData*
+ActuatedValveIPC::ref_data() const
+{
+    return reinterpret_cast<PyActuatedValveData*>(p_);
+}
+
 inline PyActuatedValveData
 ActuatedValveIPC::copy_data() const
 {

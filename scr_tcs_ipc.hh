@@ -107,6 +107,8 @@ public:
     bool enqueue_command(const TCSCommand& command, unsigned int priority = 0);
     bool dequeue_command(TCSCommand& command, unsigned int& priority);
 #ifdef PYTHON_BINDING
+    PyTCSData* ref_data();
+    const PyTCSData* ref_data() const;
     PyTCSData copy_data() const;
 #else
     TCSData& ref_data();

@@ -59,6 +59,8 @@ public:
     bool enqueue_command(const DAQCommand& command, unsigned int priority = 0);
     bool dequeue_command(DAQCommand& command, unsigned int& priority);
 #ifdef PYTHON_BINDING
+    PyDAQData* ref_data();
+    const PyDAQData* ref_data() const;
     PyDAQData copy_data() const;
 #else
     DAQData& ref_data();

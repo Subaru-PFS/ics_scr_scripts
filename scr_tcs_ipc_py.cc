@@ -53,6 +53,8 @@ PYBIND11_MODULE(scr_tcs_ipc, m)
         .def(pybind11::init<const std::string&>())
         .def("enqueue_command", &SCR::TCSIPC::enqueue_command)
         .def("dequeue_command", &SCR::TCSIPC::dequeue_command)
+        .def("ref_data", pybind11::overload_cast<>(&SCR::TCSIPC::ref_data), pybind11::return_value_policy::reference)
+        .def("cref_data", pybind11::overload_cast<>(&SCR::TCSIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)
         .def("copy_data", &SCR::TCSIPC::copy_data)
         ;
 }

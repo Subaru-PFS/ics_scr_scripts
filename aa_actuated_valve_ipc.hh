@@ -63,6 +63,8 @@ public:
     bool enqueue_command(const ActuatedValveCommand& command, unsigned int priority = 0);
     bool dequeue_command(ActuatedValveCommand& command, unsigned int& priority);
 #ifdef PYTHON_BINDING
+    PyActuatedValveData* ref_data();
+    const PyActuatedValveData* ref_data() const;
     PyActuatedValveData copy_data() const;
 #else
     ActuatedValveData& ref_data();
