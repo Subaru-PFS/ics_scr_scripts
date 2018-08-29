@@ -20,8 +20,8 @@ PYBIND11_MODULE(smc_hrz_ipc, m)
         ;
     pybind11::class_<SMC::PyHRZData>(m, "HRZData")
         .def(pybind11::init<>())
-        .def_readonly("timestamp", &SMC::PyHRZData::timestamp)
-        .def_readonly("registers", &SMC::PyHRZData::registers)
+        .def_readwrite("timestamp", &SMC::PyHRZData::timestamp)
+        .def_readwrite("registers", &SMC::PyHRZData::registers)
         ;
     pybind11::class_<SMC::HRZIPC>(m, "HRZIPC")
         .def(pybind11::init<const std::string&>())

@@ -20,8 +20,8 @@ PYBIND11_MODULE(etn_pdu_ipc, m)
         ;
     pybind11::class_<ETN::PyPDUData>(m, "PDUData")
         .def(pybind11::init<>())
-        .def_readonly("timestamp", &ETN::PyPDUData::timestamp)
-        .def_readonly("states", &ETN::PyPDUData::states)
+        .def_readwrite("timestamp", &ETN::PyPDUData::timestamp)
+        .def_readwrite("states", &ETN::PyPDUData::states)
         ;
     pybind11::class_<ETN::PDUIPC>(m, "PDUIPC")
         .def(pybind11::init<const std::string&>())

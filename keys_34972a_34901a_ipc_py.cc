@@ -17,8 +17,8 @@ PYBIND11_MODULE(keys_34972a_34901a_ipc, m)
         ;
     pybind11::class_<KEYS::PyDAQData>(m, "DAQData")
         .def(pybind11::init<>())
-        .def_readonly("timestamp", &KEYS::PyDAQData::timestamp)
-        .def_readonly("readings", &KEYS::PyDAQData::readings)
+        .def_readwrite("timestamp", &KEYS::PyDAQData::timestamp)
+        .def_readwrite("readings", &KEYS::PyDAQData::readings)
         ;
     pybind11::class_<KEYS::DAQIPC>(m, "DAQIPC")
         .def(pybind11::init<const std::string&>())
