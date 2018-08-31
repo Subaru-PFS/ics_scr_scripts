@@ -6,6 +6,10 @@ except ImportError:
 def _default(self, obj):
     """Monkey-patch JSONEncoder.default to make arbitrary class objects JSON serializable."""
 
+    # try:
+    #     return getattr(obj.__class__, '_to_json')(obj)
+    # except AttributeError:
+    #     pass
     try:
         return _to_json(obj)
     except TypeError:
