@@ -2,6 +2,7 @@
 #include "smc_hrz_ipc.hh"
 #include "etn_pdu_ipc.hh"
 #include "scr_tcs_ipc.hh"
+#include "scr_tms_ipc.hh"
 #include "mhs_enu_ipc.hh"
 
 int
@@ -24,6 +25,7 @@ main()
     SMC::HRZIPC sim_smc1("sim_smc1");
     SMC::HRZIPC sim_smc2("sim_smc2");
     SCR::TCSIPC tcs("tcs");
+    SCR::TMSIPC tms("tms");
     MHS::ENUIPC enu1("enu1");
     MHS::ENUIPC enu2("enu2");
     MHS::ENUIPC enu3("enu3");

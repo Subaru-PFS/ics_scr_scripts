@@ -1,6 +1,5 @@
 #include <exception>
 #include <iostream>
-#include <numeric>
 #include <string>
 #include <cmath>
 #include <cstddef>
@@ -12,8 +11,8 @@
 #include "signal_exception.hh"
 #include "logger.hh"
 
-#include "keys_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
+#include "scr_tms_ipc.hh"
 #include "scr_tcs_ipc.hh"
 
 #include "pid_controller.hh"
@@ -24,11 +23,11 @@ main(int argc, char** argv)
     const CommandLine cl(argc, argv);
     try
     {
-        const auto keys_device = cl.get("--keys-device", "keys3");
         const auto smc_device = cl.get("--smc-device", "smc1");
+        const auto tms_device = cl.get("--tms-device", "tms");
         auto logger = Logger::get_logger("scr_tcs", cl.get("--log-file", "scr_tcs.log"));
-        KEYS::DAQIPC keys(keys_device);
         SMC::HRZIPC smc(smc_device);
+        SCR::TMSIPC tms("tms");
         SCR::TCSIPC tcs("tcs");
         PIDController pidc;
         pidc.setpoint_value(cl.get("--target-temperature", 5.0));
@@ -68,8 +67,7 @@ main(int argc, char** argv)
                     {
                         struct ::timespec sample_time;
                         ::clock_gettime(CLOCK_REALTIME, &sample_time);
-                        const auto process_temperature
-                            = std::accumulate(keys.ref_data().readings, keys.ref_data().readings + 20, 0.0) / 20.0;
+                        const auto process_temperature = tms.ref_data().process_temperature;
                         pidc.process_value(process_temperature, sample_time);
                         tcs.ref_data().process_value = process_temperature;
                         tcs.ref_data().control_value = pidc.control_value();

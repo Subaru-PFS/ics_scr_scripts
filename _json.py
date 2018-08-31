@@ -70,6 +70,13 @@ def _enudata_to_json(obj):
 
     return dict(timestamp=obj.timestamp, temps=obj.temps)
 
+import scr_tms_ipc
+
+@_to_json.register(scr_tms_ipc.TMSData)
+def _tmsdata_to_json(obj):
+
+    return dict(timestamp=obj.timestamp, process_temperature=obj.process_temperature, temperature_weights=obj.temperature_weights)
+
 import scr_tcs_ipc
 
 @_to_json.register(scr_tcs_ipc.TCSData)
