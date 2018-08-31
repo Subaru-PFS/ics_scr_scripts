@@ -1,7 +1,6 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
-#include "pybind11/stl.h"
 #include "scr_tcs_ipc.hh"
 
 PYBIND11_MODULE(scr_tcs_ipc, m)
