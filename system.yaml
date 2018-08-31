@@ -5,421 +5,57 @@
 ###############################################################################
 
 keys1:
-#    address: 133.40.146.231
+#    address: 133.40.165.156
 #    port: 5025
     address: 127.0.0.1
     port: 55001
     command_file: keys1.conf
-    configuration:
-        -
-            channel: 1
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 2
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 3
-            unit: ℃
-        -
-            channel: 4
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 5
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 6
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 7
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 8
-            unit: ℃
-        -
-            channel: 9
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 10
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 41
-        -
-            channel: 42
-        -
-            channel: 43
-        -
-            channel: 44
 
 keys2:
+#    address: 133.40.165.157
+#    port: 5025
     address: 127.0.0.1
     port: 55002
     command_file: keys2.conf
-    configuration:
-        -
-            channel: 1
-            gain: 0.25
-            offset: -0.25
-            unit: MPa
-        -
-            channel: 2
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 3
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 4
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 5
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 6
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 7
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 8
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 9
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 10
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 11
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 12
-            gain: 0.25
-            offset: -0.25
-            unit: MPa
-        -
-            channel: 13
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 14
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 15
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 16
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 17
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 18
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 19
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 20
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 21
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 22
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 23
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 24
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 25
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 26
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 27
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 28
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 29
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 30
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 31
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 32
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 33
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 34
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 35
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 36
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 37
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 38
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 39
-            gain: 10
-            offset: -10
-            unit: LPM
-        -
-            channel: 40
-            gain: 25
-            offset: -25
-            unit: ℃
-        -
-            channel: 41
-        -
-            channel: 42
-        -
-            channel: 43
-        -
-            channel: 44
-        -
-            channel: 45
-        -
-            channel: 46
-        -
-            channel: 47
-        -
-            channel: 48
 
 keys3:
+#    address: 133.40.165.158
+#    port: 5025
     address: 127.0.0.1
     port: 55003
     command_file: keys3.conf
-    configuration:
-        -
-            channel: 1
-        -
-            channel: 2
-        -
-            channel: 3
-        -
-            channel: 4
-        -
-            channel: 5
-        -
-            channel: 6
-        -
-            channel: 7
-        -
-            channel: 8
-        -
-            channel: 9
-        -
-            channel: 10
-        -
-            channel: 11
-        -
-            channel: 12
-        -
-            channel: 13
-        -
-            channel: 14
-        -
-            channel: 15
-        -
-            channel: 16
-        -
-            channel: 17
-        -
-            channel: 18
-        -
-            channel: 19
-        -
-            channel: 20
 
 smc1:
-#    address: 133.40.145.91
-#    port: 2116
+#    address: 133.40.165.159
+#    port: 2101
     address: 127.0.0.1
     port: 55004
     slave: 1
 
 smc2:
-#    address: 133.40.160.207
-#    port: 2116
+#    address: 133.40.165.159
+#    port: 2102
     address: 127.0.0.1
     port: 55005
     slave: 1
 
 etn1:
-#    address: 133.40.146.214
+#    address: 133.40.165.153
 #    port: 23
     address: 127.0.0.1
     port: 55006
-    configuration:
-        -
-            channel: 1
-        -
-            channel: 2
-        -
-            channel: 3
-        -
-            channel: 4
-        -
-            channel: 5
-        -
-            channel: 6
 
 etn2:
+#    address: 133.40.165.154
+#    port: 23
     address: 127.0.0.1
     port: 55007
-    configuration:
-        -
-            channel: 1
-        -
-            channel: 2
-        -
-            channel: 3
-        -
-            channel: 4
-        -
-            channel: 5
-        -
-            channel: 6
-        -
-            channel: 7
-        -
-            channel: 8
-        -
-            channel: 9
-        -
-            channel: 10
-        -
-            channel: 11
-        -
-            channel: 12
-        -
-            channel: 13
-        -
-            channel: 14
 
 etn3:
+#    address: 133.40.165.155
+#    port: 23
     address: 127.0.0.1
     port: 55008
-    configuration:
-        -
-            channel: 1
-        -
-            channel: 2
-        -
-            channel: 3
-        -
-            channel: 4
-        -
-            channel: 5
-        -
-            channel: 6
-        -
-            channel: 7
-        -
-            channel: 8
 
 ###############################################################################
 
@@ -427,63 +63,83 @@ scr:
     thermometer_1:
         device: keys3
         channel: 1
+        unit: ℃
     thermometer_2:
         device: keys3
         channel: 2
+        unit: ℃
     thermometer_3:
         device: keys3
         channel: 3
+        unit: ℃
     thermometer_4:
         device: keys3
         channel: 4
+        unit: ℃
     thermometer_5:
         device: keys3
         channel: 5
+        unit: ℃
     thermometer_6:
         device: keys3
         channel: 6
+        unit: ℃
     thermometer_7:
         device: keys3
         channel: 7
+        unit: ℃
     thermometer_8:
         device: keys3
         channel: 8
+        unit: ℃
     thermometer_9:
         device: keys3
         channel: 9
+        unit: ℃
     thermometer_10:
         device: keys3
         channel: 10
+        unit: ℃
     thermometer_11:
         device: keys3
         channel: 11
+        unit: ℃
     thermometer_12:
         device: keys3
         channel: 12
+        unit: ℃
     thermometer_13:
         device: keys3
         channel: 13
+        unit: ℃
     thermometer_14:
         device: keys3
         channel: 14
+        unit: ℃
     thermometer_15:
         device: keys3
         channel: 15
+        unit: ℃
     thermometer_16:
         device: keys3
         channel: 16
+        unit: ℃
     thermometer_17:
         device: keys3
         channel: 17
+        unit: ℃
     thermometer_18:
         device: keys3
         channel: 18
+        unit: ℃
     thermometer_19:
         device: keys3
         channel: 19
+        unit: ℃
     thermometer_20:
         device: keys3
         channel: 20
+        unit: ℃
     lytron:
         power:
             device: etn3
@@ -491,12 +147,19 @@ scr:
         intake_flow_rate:
             device: keys1
             channel: 1
+            gain: 10
+            offset: -10
+            unit: LPM
         intake_temperature:
             device: keys1
             channel: 2
+            gain: 25
+            offset: -25
+            unit: ℃
         discharge_temperature:
             device: keys1
             channel: 3
+            unit: ℃
     smc:
         device: smc1
         power:
@@ -505,9 +168,15 @@ scr:
         intake_flow_rate:
             device: keys1
             channel: 4
+            gain: 10
+            offset: -10
+            unit: LPM
         intake_temperature:
             device: keys1
             channel: 5
+            gain: 25
+            offset: -25
+            unit: ℃
         supply_valve_power:
             device: etn3
             channel: 3
@@ -518,36 +187,69 @@ scr:
         intake_pressure:
             device: keys2
             channel: 1
+            gain: 0.25
+            offset: -0.25
+            unit: MPa
         intake_flow_rate:
             device: keys2
             channel: 2
+            gain: 10
+            offset: -10
+            unit: LPM
         intake_temperature:
             device: keys2
             channel: 3
+            gain: 25
+            offset: -25
+            unit: ℃
         return_1_flow_rate:
             device: keys2
             channel: 4
+            gain: 10
+            offset: -10
+            unit: LPM
         return_1_temperature:
             device: keys2
             channel: 5
+            gain: 25
+            offset: -25
+            unit: ℃
         return_2_flow_rate:
             device: keys2
             channel: 6
+            gain: 10
+            offset: -10
+            unit: LPM
         return_2_temperature:
             device: keys2
             channel: 7
+            gain: 25
+            offset: -25
+            unit: ℃
         return_3_flow_rate:
             device: keys2
             channel: 8
+            gain: 10
+            offset: -10
+            unit: LPM
         return_3_temperature:
             device: keys2
             channel: 9
+            gain: 25
+            offset: -25
+            unit: ℃
         return_4_flow_rate:
             device: keys2
             channel: 10
+            gain: 10
+            offset: -10
+            unit: LPM
         return_4_temperature:
             device: keys2
             channel: 11
+            gain: 25
+            offset: -25
+            unit: ℃
 
 sps:
     lytron:
@@ -557,12 +259,19 @@ sps:
         intake_flow_rate:
             device: keys1
             channel: 6
+            gain: 10
+            offset: -10
+            unit: LPM
         intake_temperature:
             device: keys1
             channel: 7
+            gain: 25
+            offset: -25
+            unit: ℃
         discharge_temperature:
             device: keys1
             channel: 8
+            unit: ℃
     smc:
         device: smc2
         power:
@@ -571,9 +280,15 @@ sps:
         intake_flow_rate:
             device: keys1
             channel: 9
+            gain: 10
+            offset: -10
+            unit: LPM
         intake_temperature:
             device: keys1
             channel: 10
+            gain: 25
+            offset: -25
+            unit: ℃
         supply_valve_power:
             device: etn3
             channel: 7
@@ -584,54 +299,105 @@ sps:
         intake_pressure:
             device: keys2
             channel: 12
+            gain: 0.25
+            offset: -0.25
+            unit: MPa
         supply_1_flow_rate:
             device: keys2
             channel: 13
+            gain: 10
+            offset: -10
+            unit: LPM
         supply_1_temperature:
             device: keys2
             channel: 14
+            gain: 25
+            offset: -25
+            unit: ℃
         supply_2_flow_rate:
             device: keys2
             channel: 15
+            gain: 10
+            offset: -10
+            unit: LPM
         supply_2_temperature:
             device: keys2
             channel: 16
+            gain: 25
+            offset: -25
+            unit: ℃
         supply_3_flow_rate:
             device: keys2
             channel: 17
+            gain: 10
+            offset: -10
+            unit: LPM
         supply_3_temperature:
             device: keys2
             channel: 18
+            gain: 25
+            offset: -25
+            unit: ℃
         supply_4_flow_rate:
             device: keys2
             channel: 19
+            gain: 10
+            offset: -10
+            unit: LPM
         supply_4_temperature:
             device: keys2
             channel: 20
+            gain: 25
+            offset: -25
+            unit: ℃
         return_1_flow_rate:
             device: keys2
             channel: 21
+            gain: 10
+            offset: -10
+            unit: LPM
         return_1_temperature:
             device: keys2
             channel: 22
+            gain: 25
+            offset: -25
+            unit: ℃
         return_2_flow_rate:
             device: keys2
             channel: 23
+            gain: 10
+            offset: -10
+            unit: LPM
         return_2_temperature:
             device: keys2
             channel: 24
+            gain: 25
+            offset: -25
+            unit: ℃
         return_3_flow_rate:
             device: keys2
             channel: 25
+            gain: 10
+            offset: -10
+            unit: LPM
         return_3_temperature:
             device: keys2
             channel: 26
+            gain: 25
+            offset: -25
+            unit: ℃
         return_4_flow_rate:
             device: keys2
             channel: 27
+            gain: 10
+            offset: -10
+            unit: LPM
         return_4_temperature:
             device: keys2
             channel: 28
+            gain: 25
+            offset: -25
+            unit: ℃
         intake_valve_cw_limit:
             device: keys1
             channel: 41
@@ -710,38 +476,74 @@ electronics_rack:
         intake_flow_rate:
             device: keys2
             channel: 29
+            gain: 10
+            offset: -10
+            unit: LPM
         intake_temperature:
             device: keys2
             channel: 30
+            gain: 25
+            offset: -25
+            unit: ℃
         return_1_flow_rate:
             device: keys2
             channel: 31
+            gain: 10
+            offset: -10
+            unit: LPM
         return_1_temperature:
             device: keys2
             channel: 32
+            gain: 25
+            offset: -25
+            unit: ℃
         return_2_flow_rate:
             device: keys2
             channel: 33
+            gain: 10
+            offset: -10
+            unit: LPM
         return_2_temperature:
             device: keys2
             channel: 34
+            gain: 25
+            offset: -25
+            unit: ℃
         return_3_flow_rate:
             device: keys2
             channel: 35
+            gain: 10
+            offset: -10
+            unit: LPM
         return_3_temperature:
             device: keys2
             channel: 36
+            gain: 25
+            offset: -25
+            unit: ℃
         return_4_flow_rate:
             device: keys2
             channel: 37
+            gain: 10
+            offset: -10
+            unit: LPM
         return_4_temperature:
             device: keys2
             channel: 38
+            gain: 25
+            offset: -25
+            unit: ℃
         return_5_flow_rate:
             device: keys2
             channel: 39
+            gain: 10
+            offset: -10
+            unit: LPM
         return_5_temperature:
             device: keys2
             channel: 40
+            gain: 25
+            offset: -25
+            unit: ℃
 
 ###############################################################################
