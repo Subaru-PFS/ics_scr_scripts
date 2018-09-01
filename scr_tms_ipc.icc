@@ -89,6 +89,7 @@ TMSIPC::copy_data() const
 {
     PyTMSData data;
     data.timestamp = p_->timestamp;
+    data.process_temperature = p_->process_temperature;
     std::copy(std::begin(p_->temperature_weights), std::end(p_->temperature_weights), std::begin(data.temperature_weights));
     return data;
 }
