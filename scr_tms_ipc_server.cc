@@ -1,13 +1,48 @@
+#include <algorithm>
+#include <array>
 #include <exception>
 #include <iostream>
 #include <numeric>
+#include <stdexcept>
+#include <string>
+#include <vector>
 #include <ctime>
+#include "boost/algorithm/string.hpp"
 #include "command_line.hh"
 #include "signal_exception.hh"
 #include "logger.hh"
 
 #include "keys_34972a_34901a_ipc.hh"
 #include "scr_tms_ipc.hh"
+
+template<>
+inline std::array<double, 20>
+CommandLine::get(const std::string& key, const std::array<double, 20>& values0) const
+{
+    const auto tokens_ = get<std::string>(key, "");
+    if (tokens_.size() == 0)
+        return values0;
+    std::vector<std::string> tokens;
+    boost::split(tokens, tokens_, boost::is_any_of(","));
+    if (tokens.size() != values0.size())
+        return values0;
+    std::array<double, 20> values;
+    auto p = values.begin();
+    for (const auto& token: tokens)
+        try
+        {
+            *p++ = std::stod(token);
+        }
+        catch (const std::invalid_argument&)
+        {
+            return values0;
+        }
+        catch (const std::out_of_range&)
+        {
+            return values0;
+        }
+    return values;
+}
 
 int
 main(int argc, char** argv)
@@ -16,11 +51,11 @@ main(int argc, char** argv)
     try
     {
         const auto keys_device = cl.get("--keys-device", "keys3");
+        const auto temperature_weights = cl.get<std::array<double, 20> >("--temperature-weights", { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0 });
         auto logger = Logger::get_logger("scr_tms", cl.get("--log-file", "scr_tms.log"));
         KEYS::DAQIPC keys(keys_device);
         SCR::TMSIPC tms("tms");
-        for (auto& weight: tms.ref_data().temperature_weights)
-            weight = 1.0;
+        std::copy(temperature_weights.begin(), temperature_weights.end(), tms.ref_data().temperature_weights);
         for (;;)
         {
             try
