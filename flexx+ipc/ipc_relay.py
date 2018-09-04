@@ -153,7 +153,7 @@ class Relay(event.HasEvents):
     @event.emitter
     def keys1_status(self):
 
-        data = self.keys1_proxy.copy_data()
+        data = self.keys1_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
             data=data.readings,
@@ -162,7 +162,7 @@ class Relay(event.HasEvents):
     @event.emitter
     def keys2_status(self):
 
-        data = self.keys2_proxy.copy_data()
+        data = self.keys2_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
             data=data.readings,
@@ -171,7 +171,7 @@ class Relay(event.HasEvents):
     @event.emitter
     def keys3_status(self):
 
-        data = self.keys3_proxy.copy_data()
+        data = self.keys3_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
             data=data.readings,
@@ -180,7 +180,7 @@ class Relay(event.HasEvents):
     @event.emitter
     def smc1_status(self):
 
-        data = self.smc1_proxy.copy_data()
+        data = self.smc1_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
             data=data.registers,
@@ -189,7 +189,7 @@ class Relay(event.HasEvents):
     @event.emitter
     def smc2_status(self):
 
-        data = self.smc2_proxy.copy_data()
+        data = self.smc2_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
             data=data.registers,
@@ -198,7 +198,7 @@ class Relay(event.HasEvents):
     @event.emitter
     def etn1_status(self):
 
-        data = self.etn1_proxy.copy_data()
+        data = self.etn1_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
             data=data.states,
@@ -207,7 +207,7 @@ class Relay(event.HasEvents):
     @event.emitter
     def etn2_status(self):
 
-        data = self.etn2_proxy.copy_data()
+        data = self.etn2_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
             data=data.states,
@@ -216,7 +216,7 @@ class Relay(event.HasEvents):
     @event.emitter
     def etn3_status(self):
 
-        data = self.etn3_proxy.copy_data()
+        data = self.etn3_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
             data=data.states,
@@ -226,21 +226,21 @@ class Relay(event.HasEvents):
     def tcs_status(self):
 
         return dict(
-            timestamp=self.tcs_proxy.copy_data().timestamp,
-            process_value=self.tcs_proxy.copy_data().process_value,
-            setpoint_value=self.tcs_proxy.copy_data().setpoint_value,
-            offset_value=self.tcs_proxy.copy_data().offset_value,
-            control_value=self.tcs_proxy.copy_data().control_value,
-            proportional_gain=self.tcs_proxy.copy_data().proportional_gain,
-            integral_gain=self.tcs_proxy.copy_data().integral_gain,
-            derivative_gain=self.tcs_proxy.copy_data().derivative_gain,
-            integral_limit=self.tcs_proxy.copy_data().integral_limit,
-            back_calculation_gain=self.tcs_proxy.copy_data().back_calculation_gain,
-            control_limit=self.tcs_proxy.copy_data().control_limit,
-            control_hysteresis=self.tcs_proxy.copy_data().control_hysteresis,
-            sampling_interval=self.tcs_proxy.copy_data().sampling_interval,
-            system_state=self.tcs_proxy.copy_data().system_state,
-            process_value_weights=self.tcs_proxy.copy_data().process_value_weights,
+            timestamp=self.tcs_proxy.ref_data().timestamp,
+            process_value=self.tcs_proxy.ref_data().process_value,
+            setpoint_value=self.tcs_proxy.ref_data().setpoint_value,
+            offset_value=self.tcs_proxy.ref_data().offset_value,
+            control_value=self.tcs_proxy.ref_data().control_value,
+            proportional_gain=self.tcs_proxy.ref_data().proportional_gain,
+            integral_gain=self.tcs_proxy.ref_data().integral_gain,
+            derivative_gain=self.tcs_proxy.ref_data().derivative_gain,
+            integral_limit=self.tcs_proxy.ref_data().integral_limit,
+            back_calculation_gain=self.tcs_proxy.ref_data().back_calculation_gain,
+            control_limit=self.tcs_proxy.ref_data().control_limit,
+            control_hysteresis=self.tcs_proxy.ref_data().control_hysteresis,
+            sampling_interval=self.tcs_proxy.ref_data().sampling_interval,
+            system_state=self.tcs_proxy.ref_data().system_state,
+            process_value_weights=self.tcs_proxy.ref_data().process_value_weights,
         )
 
     @event.emitter

@@ -1,10 +1,6 @@
 #ifndef ETN_PDU_IPC_ICC_
 #define ETN_PDU_IPC_ICC_
 
-#ifdef PYTHON_BINDING
-#  include <algorithm>
-#  include <iterator>
-#endif
 #include <iostream>
 #include <string>
 #include <cstdint>
@@ -87,15 +83,6 @@ inline const PyPDUData*
 PDUIPC::ref_data() const
 {
     return reinterpret_cast<PyPDUData*>(p_);
-}
-
-inline PyPDUData
-PDUIPC::copy_data() const
-{
-    PyPDUData data;
-    data.timestamp = p_->timestamp;
-    std::copy(std::begin(p_->states), std::end(p_->states), std::begin(data.states));
-    return data;
 }
 
 #else

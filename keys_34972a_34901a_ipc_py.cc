@@ -26,6 +26,5 @@ PYBIND11_MODULE(keys_34972a_34901a_ipc, m)
         .def("dequeue_command", &KEYS::DAQIPC::dequeue_command)
         .def("ref_data", pybind11::overload_cast<>(&KEYS::DAQIPC::ref_data), pybind11::return_value_policy::reference)
         .def("cref_data", pybind11::overload_cast<>(&KEYS::DAQIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)
-        .def("copy_data", &KEYS::DAQIPC::copy_data)
         ;
 }

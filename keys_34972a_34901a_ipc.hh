@@ -65,7 +65,6 @@ public:
 #ifdef PYTHON_BINDING
     PyDAQData* ref_data();
     const PyDAQData* ref_data() const;
-    PyDAQData copy_data() const;
 #else
     DAQData& ref_data();
     const DAQData& ref_data() const;

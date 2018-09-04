@@ -16,7 +16,7 @@ class Relay(QtCore.QThread):
     
     def _emit_status(self):
 
-        data = self._ipc.copy_data()
+        data = self._ipc.ref_data()
         if self._last_timestamp != data.timestamp:
             print('Relay: timestamp = %d, readings = %s' % (data.timestamp, str(data.readings)))
             self._last_timestamp = data.timestamp

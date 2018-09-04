@@ -1,10 +1,6 @@
 #ifndef KEYS_34972A_34901A_IPC_ICC_
 #define KEYS_34972A_34901A_IPC_ICC_
 
-#ifdef PYTHON_BINDING
-#  include <algorithm>
-#  include <iterator>
-#endif
 #include <iostream>
 #include <string>
 #include <cstdint>
@@ -81,15 +77,6 @@ inline const PyDAQData*
 DAQIPC::ref_data() const
 {
     return reinterpret_cast<PyDAQData*>(p_);
-}
-
-inline PyDAQData
-DAQIPC::copy_data() const
-{
-    PyDAQData data;
-    data.timestamp = p_->timestamp;
-    std::copy(std::begin(p_->readings), std::end(p_->readings), std::begin(data.readings));
-    return data;
 }
 
 #else

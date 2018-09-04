@@ -68,7 +68,6 @@ public:
 #ifdef PYTHON_BINDING
     PyHRZData* ref_data();
     const PyHRZData* ref_data() const;
-    PyHRZData copy_data() const;
 #else
     HRZData& ref_data();
     const HRZData& ref_data() const;

@@ -29,6 +29,5 @@ PYBIND11_MODULE(smc_hrz_ipc, m)
         .def("dequeue_command", &SMC::HRZIPC::dequeue_command)
         .def("ref_data", pybind11::overload_cast<>(&SMC::HRZIPC::ref_data), pybind11::return_value_policy::reference)
         .def("cref_data", pybind11::overload_cast<>(&SMC::HRZIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)
-        .def("copy_data", &SMC::HRZIPC::copy_data)
         ;
 }

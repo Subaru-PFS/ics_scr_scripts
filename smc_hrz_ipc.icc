@@ -1,10 +1,6 @@
 #ifndef SMC_HRZ_IPC_ICC_
 #define SMC_HRZ_IPC_ICC_
 
-#ifdef PYTHON_BINDING
-#  include <algorithm>
-#  include <iterator>
-#endif
 #include <iostream>
 #include <string>
 #include <cstdint>
@@ -93,15 +89,6 @@ inline const PyHRZData*
 HRZIPC::ref_data() const
 {
     return reinterpret_cast<PyHRZData*>(p_);
-}
-
-inline PyHRZData
-HRZIPC::copy_data() const
-{
-    PyHRZData data;
-    data.timestamp = p_->timestamp;
-    std::copy(std::begin(p_->registers), std::end(p_->registers), std::begin(data.registers));
-    return data;
 }
 
 #else

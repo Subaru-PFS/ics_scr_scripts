@@ -1,11 +1,6 @@
 #ifndef SCR_TCS_IPC_ICC_
 #define SCR_TCS_IPC_ICC_
 
-#ifdef PYTHON_BINDING
-#  include <algorithm>
-#  include <array>
-#  include <iterator>
-#endif
 #include <iostream>
 #include <string>
 #include <cstdint>
@@ -148,29 +143,6 @@ inline const PyTCSData*
 TCSIPC::ref_data() const
 {
     return reinterpret_cast<PyTCSData*>(p_);
-}
-
-inline PyTCSData
-TCSIPC::copy_data() const
-{
-    PyTCSData data;
-    data.timestamp = p_->timestamp;
-    data.process_value = p_->process_value;
-    data.setpoint_value = p_->setpoint_value;
-    data.offset_value = p_->offset_value;
-    data.control_value = p_->control_value;
-    data.proportional_gain = p_->proportional_gain;
-    data.integral_gain = p_->integral_gain;
-    data.derivative_gain = p_->derivative_gain;
-    data.integral_limit = p_->integral_limit;
-    data.back_calculation_gain = p_->back_calculation_gain;
-    data.control_limit = p_->control_limit;
-    data.control_hysteresis = p_->control_hysteresis;
-    data.sampling_interval = p_->sampling_interval;
-    data.system_state = static_cast<std::int32_t>(p_->system_state);
-    data.pad_ = 0;
-    std::copy(std::begin(p_->process_value_weights), std::end(p_->process_value_weights), std::begin(data.process_value_weights));
-    return data;
 }
 
 #else

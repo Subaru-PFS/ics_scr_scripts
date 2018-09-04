@@ -1,11 +1,6 @@
 #ifndef AA_ACTUATED_VALVE_IPC_ICC_
 #define AA_ACTUATED_VALVE_IPC_ICC_
 
-#ifdef PYTHON_BINDING
-#  include <algorithm>
-#  include <array>
-#  include <iterator>
-#endif
 #include <iostream>
 #include <string>
 #include <cstdint>
@@ -88,15 +83,6 @@ inline const PyActuatedValveData*
 ActuatedValveIPC::ref_data() const
 {
     return reinterpret_cast<PyActuatedValveData*>(p_);
-}
-
-inline PyActuatedValveData
-ActuatedValveIPC::copy_data() const
-{
-    PyActuatedValveData data;
-    data.timestamp = p_->timestamp;
-    std::copy(std::begin(p_->states), std::end(p_->states), std::begin(data.states));
-    return data;
 }
 
 #else

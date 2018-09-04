@@ -27,6 +27,5 @@ PYBIND11_MODULE(mhs_enu_ipc, m)
         .def("dequeue_command", &MHS::ENUIPC::dequeue_command)
         .def("ref_data", pybind11::overload_cast<>(&MHS::ENUIPC::ref_data), pybind11::return_value_policy::reference)
         .def("cref_data", pybind11::overload_cast<>(&MHS::ENUIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)
-        .def("copy_data", &MHS::ENUIPC::copy_data)
         ;
 }

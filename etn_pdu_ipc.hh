@@ -68,7 +68,6 @@ public:
 #ifdef PYTHON_BINDING
     PyPDUData* ref_data();
     const PyPDUData* ref_data() const;
-    PyPDUData copy_data() const;
 #else
     PDUData& ref_data();
     const PDUData& ref_data() const;

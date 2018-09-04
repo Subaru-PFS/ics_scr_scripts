@@ -57,7 +57,7 @@ class Relay(Thread):
     def status(self, update_only=True):
 
         status = None
-        data = self._ipc.copy_data()
+        data = self._ipc.ref_data()
         if self._last_timestamp != data.timestamp or not update_only:
             self._last_timestamp = data.timestamp
             status = {'device': self._device, 'timestamp': data.timestamp, 'data': data.registers}

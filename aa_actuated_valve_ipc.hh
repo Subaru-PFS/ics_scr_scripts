@@ -69,7 +69,6 @@ public:
 #ifdef PYTHON_BINDING
     PyActuatedValveData* ref_data();
     const PyActuatedValveData* ref_data() const;
-    PyActuatedValveData copy_data() const;
 #else
     ActuatedValveData& ref_data();
     const ActuatedValveData& ref_data() const;
