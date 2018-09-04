@@ -60,11 +60,12 @@ main(int argc, char** argv)
     {
         const auto keys_device = cl.get("--keys-device", "keys3");
         const auto smc_device = cl.get("--smc-device", "smc1");
+        const auto tcs_device = cl.get("--tcs-device", "tcs");
         auto process_value_weights = cl.get<std::array<double, 20> >("--process-value-weights", { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0 });
-        auto logger = Logger::get_logger("scr_tcs", cl.get("--log-file", "scr_tcs.log"));
+        auto logger = Logger::get_logger(tcs_device, cl.get("--log-file", tcs_device + ".log"));
         KEYS::DAQIPC keys(keys_device);
         SMC::HRZIPC smc(smc_device);
-        SCR::TCSIPC tcs("tcs");
+        SCR::TCSIPC tcs(tcs_device);
         PIDController pidc;
         pidc.setpoint_value(cl.get("--target-temperature", 5.0));
         pidc.offset_value(cl.get("--offset-temperature", 0.0));
@@ -104,9 +105,10 @@ main(int argc, char** argv)
                     {
                         struct ::timespec timestamp;
                         ::clock_gettime(CLOCK_REALTIME, &timestamp);
-                        const auto process_value
-                            = std::inner_product(keys.ref_data().readings, keys.ref_data().readings + 20, tcs.ref_data().process_value_weights, 0.0)
-                            / std::accumulate(tcs.ref_data().process_value_weights, tcs.ref_data().process_value_weights + 20, 0.0);
+                        const auto divisor = std::accumulate(tcs.ref_data().process_value_weights, tcs.ref_data().process_value_weights + 20, 0.0);
+                        const auto process_value = divisor == 0.0
+                            ? std::accumulate(keys.ref_data().readings, keys.ref_data().readings + 20, 0.0) / 20.0
+                            : std::inner_product(keys.ref_data().readings, keys.ref_data().readings + 20, tcs.ref_data().process_value_weights, 0.0) / divisor;
                         pidc.process_value(process_value, timestamp);
                         tcs.ref_data().process_value = process_value;
                         tcs.ref_data().control_value = pidc.control_value();

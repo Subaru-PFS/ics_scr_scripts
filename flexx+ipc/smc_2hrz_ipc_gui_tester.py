@@ -19,6 +19,7 @@ from smc2_flow_control_widget import SMC2FlowControlWidget
 from smc2_flow_status_widget import SMC2FlowStatusWidget
 from process_plot_widget import ProcessPlotWidget
 from process_control_widget import ProcessControlWidget
+from process_control_weight_widget import ProcessControlWeightWidget
 from process_status_widget import ProcessStatusWidget
 
 
@@ -35,10 +36,9 @@ class TemperatureControlSystem(ui.Widget):
                 with ui.VBox():
                     self.process_plot = ProcessPlotWidget()
                     self.process_control = ProcessControlWidget()
+                    self.process_control_weight = ProcessControlWeightWidget()
                     self.process_status = ProcessStatusWidget()
                     ERFlowStatusWidget()
-                    SMC1Lytron1PowerControlWidget()
-                    SMC2Lytron2PowerControlWidget()
                     ui.Widget(flex=1)
                 with ui.VBox():
                     self.smc1_plot = SMC1PlotWidget()
@@ -49,6 +49,8 @@ class TemperatureControlSystem(ui.Widget):
                     SMC1FlowStatusWidget()
                     SMC1FlowControlWidget()
                     ui.Widget(flex=1)
+                    SMC1Lytron1PowerControlWidget()
+                    SMC2Lytron2PowerControlWidget()
                 with ui.VBox():
                     self.smc2_plot = SMC2PlotWidget()
                     self.smc2_control = SMC2ControlWidget()
