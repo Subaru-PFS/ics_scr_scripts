@@ -156,7 +156,7 @@ class Relay(event.HasEvents):
         data = self.keys1_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
-            data=data.readings,
+            data=[x for x in data.readings],
         )
 
     @event.emitter
@@ -165,7 +165,7 @@ class Relay(event.HasEvents):
         data = self.keys2_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
-            data=data.readings,
+            data=[x for x in data.readings],
         )
 
     @event.emitter
@@ -174,7 +174,7 @@ class Relay(event.HasEvents):
         data = self.keys3_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
-            data=data.readings,
+            data=[x for x in data.readings],
         )
 
     @event.emitter
@@ -183,7 +183,7 @@ class Relay(event.HasEvents):
         data = self.smc1_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
-            data=data.registers,
+            data=[x for x in data.registers],
         )
 
     @event.emitter
@@ -192,7 +192,7 @@ class Relay(event.HasEvents):
         data = self.smc2_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
-            data=data.registers,
+            data=[x for x in data.registers],
         )
 
     @event.emitter
@@ -201,7 +201,7 @@ class Relay(event.HasEvents):
         data = self.etn1_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
-            data=data.states,
+            data=[x for x in data.states],
         )
 
     @event.emitter
@@ -210,7 +210,7 @@ class Relay(event.HasEvents):
         data = self.etn2_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
-            data=data.states,
+            data=[x for x in data.states],
         )
 
     @event.emitter
@@ -219,28 +219,29 @@ class Relay(event.HasEvents):
         data = self.etn3_proxy.ref_data()
         return dict(
             timestamp=data.timestamp,
-            data=data.states,
+            data=[x for x in data.states],
         )
 
     @event.emitter
     def tcs_status(self):
 
+        data = self.tcs_proxy.ref_data()
         return dict(
-            timestamp=self.tcs_proxy.ref_data().timestamp,
-            process_value=self.tcs_proxy.ref_data().process_value,
-            setpoint_value=self.tcs_proxy.ref_data().setpoint_value,
-            offset_value=self.tcs_proxy.ref_data().offset_value,
-            control_value=self.tcs_proxy.ref_data().control_value,
-            proportional_gain=self.tcs_proxy.ref_data().proportional_gain,
-            integral_gain=self.tcs_proxy.ref_data().integral_gain,
-            derivative_gain=self.tcs_proxy.ref_data().derivative_gain,
-            integral_limit=self.tcs_proxy.ref_data().integral_limit,
-            back_calculation_gain=self.tcs_proxy.ref_data().back_calculation_gain,
-            control_limit=self.tcs_proxy.ref_data().control_limit,
-            control_hysteresis=self.tcs_proxy.ref_data().control_hysteresis,
-            sampling_interval=self.tcs_proxy.ref_data().sampling_interval,
-            system_state=self.tcs_proxy.ref_data().system_state,
-            process_value_weights=self.tcs_proxy.ref_data().process_value_weights,
+            timestamp=data.timestamp,
+            process_value=data.process_value,
+            setpoint_value=data.setpoint_value,
+            offset_value=data.offset_value,
+            control_value=data.control_value,
+            proportional_gain=data.proportional_gain,
+            integral_gain=data.integral_gain,
+            derivative_gain=data.derivative_gain,
+            integral_limit=data.integral_limit,
+            back_calculation_gain=data.back_calculation_gain,
+            control_limit=data.control_limit,
+            control_hysteresis=data.control_hysteresis,
+            sampling_interval=data.sampling_interval,
+            system_state=data.system_state,
+            process_value_weights=[x for x in data.process_value_weights],
         )
 
     @event.emitter

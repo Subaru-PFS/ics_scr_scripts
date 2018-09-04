@@ -49,5 +49,5 @@ class Relay(Thread):
         data = self._ipc.ref_data()
         if self._last_timestamp != data.timestamp or not update_only:
             self._last_timestamp = data.timestamp
-            status = {'device': self._device, 'timestamp': data.timestamp, 'data': data.readings}
+            status = {'device': self._device, 'timestamp': data.timestamp, 'data': [x for x in data.readings]}
         return status

@@ -1,11 +1,11 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
-#include "pybind11/stl.h"
 #include "keys_34972a_34901a_ipc.hh"
 
 PYBIND11_MODULE(keys_34972a_34901a_ipc, m)
 {
+    pybind11::module::import("std_array");
     pybind11::enum_<KEYS::DAQCommandId>(m, "DAQCommandId")
         .value("TRIGGER", KEYS::DAQCommandId::TRIGGER)
         .export_values()

@@ -18,14 +18,13 @@ def main():
     elif arguments.attribute.startswith('timestamp'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
-            timestamp = int(value)
-            ipc.ref_data().timestamp = timestamp
+            ipc.ref_data().timestamp = int(value)
         else:
             print('timestamp={}'.format(ipc.ref_data().timestamp))
     elif arguments.attribute.startswith('readings'):
         if '=' in arguments.attribute:
-            attribute, value = arguments.attribute.split('=')
-            readings = [float(x) for x in value.split(',')]
+            attribute, values = arguments.attribute.split('=')
+            readings = [float(x) for x in values.split(',')]
             for i in range(min(len(ipc.ref_data().readings), len(readings))):
                 ipc.ref_data().readings[i] = readings[i]
         else:

@@ -1,11 +1,11 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
-#include "pybind11/stl.h"
 #include "etn_pdu_ipc.hh"
 
 PYBIND11_MODULE(etn_pdu_ipc, m)
 {
+    pybind11::module::import("std_array");
     pybind11::enum_<ETN::PDUCommandId>(m, "PDUCommandId")
         .value("SET_STATE", ETN::PDUCommandId::SET_STATE)
         .value("TURN_ON", ETN::PDUCommandId::TURN_ON)

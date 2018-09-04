@@ -1,11 +1,11 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
-#include "pybind11/stl.h"
 #include "scr_tcs_ipc.hh"
 
 PYBIND11_MODULE(scr_tcs_ipc, m)
 {
+    pybind11::module::import("std_array");
     pybind11::enum_<SCR::TCSStateId>(m, "TCSStateId")
         .value("OPEN_LOOP", SCR::TCSStateId::OPEN_LOOP)
         .value("CLOSED_LOOP", SCR::TCSStateId::CLOSED_LOOP)

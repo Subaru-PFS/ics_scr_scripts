@@ -116,6 +116,6 @@ class Relay(Thread):
                 'control_hysteresis': data.control_hysteresis,
                 'sampling_interval': data.sampling_interval,
                 'system_state': data.system_state,
-                'process_value_weights': data.process_value_weights
+                'process_value_weights': [x for x in data.process_value_weights]
             }
         return status

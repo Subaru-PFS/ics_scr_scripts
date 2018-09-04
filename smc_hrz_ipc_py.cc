@@ -1,11 +1,11 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
-#include "pybind11/stl.h"
 #include "smc_hrz_ipc.hh"
 
 PYBIND11_MODULE(smc_hrz_ipc, m)
 {
+    pybind11::module::import("std_array");
     pybind11::enum_<SMC::HRZCommandId>(m, "HRZCommandId")
         .value("SET_TEMPERATURE", SMC::HRZCommandId::SET_TEMPERATURE)
         .value("SET_FLOW_RATE", SMC::HRZCommandId::SET_FLOW_RATE)
