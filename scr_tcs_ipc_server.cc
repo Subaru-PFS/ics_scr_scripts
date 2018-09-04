@@ -1,21 +1,56 @@
+#include <algorithm>
+#include <array>
 #include <exception>
 #include <iostream>
+#include <numeric>
+#include <stdexcept>
 #include <string>
+#include <vector>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <ctime>
+#include "boost/algorithm/string.hpp"
 #include "boost/circular_buffer.hpp"
 #include "command_line.hh"
 #include "signal_exception.hh"
 #include "logger.hh"
 
+#include "keys_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
-#include "scr_tms_ipc.hh"
 #include "scr_tcs_ipc.hh"
 
 #include "pid_controller.hh"
+
+template<>
+inline std::array<double, 20>
+CommandLine::get(const std::string& key, const std::array<double, 20>& values0) const
+{
+    const auto tokens_ = get<std::string>(key, "");
+    if (tokens_.size() == 0)
+        return values0;
+    std::vector<std::string> tokens;
+    boost::split(tokens, tokens_, boost::is_any_of(","));
+    if (tokens.size() != values0.size())
+        return values0;
+    std::array<double, 20> values;
+    auto p = values.begin();
+    for (const auto& token: tokens)
+        try
+        {
+            *p++ = std::stod(token);
+        }
+        catch (const std::invalid_argument&)
+        {
+            return values0;
+        }
+        catch (const std::out_of_range&)
+        {
+            return values0;
+        }
+    return values;
+}
 
 int
 main(int argc, char** argv)
@@ -23,11 +58,12 @@ main(int argc, char** argv)
     const CommandLine cl(argc, argv);
     try
     {
+        const auto keys_device = cl.get("--keys-device", "keys3");
         const auto smc_device = cl.get("--smc-device", "smc1");
-        const auto tms_device = cl.get("--tms-device", "tms");
+        auto process_value_weights = cl.get<std::array<double, 20> >("--process-value-weights", { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0 });
         auto logger = Logger::get_logger("scr_tcs", cl.get("--log-file", "scr_tcs.log"));
+        KEYS::DAQIPC keys(keys_device);
         SMC::HRZIPC smc(smc_device);
-        SCR::TMSIPC tms("tms");
         SCR::TCSIPC tcs("tcs");
         PIDController pidc;
         pidc.setpoint_value(cl.get("--target-temperature", 5.0));
@@ -53,6 +89,7 @@ main(int argc, char** argv)
         tcs.ref_data().control_hysteresis = control_hysteresis;
         tcs.ref_data().sampling_interval = sampling_interval;
         tcs.ref_data().system_state = system_state;
+        std::copy(process_value_weights.begin(), process_value_weights.end(), tcs.ref_data().process_value_weights);
         for (;;)
         {
             try
@@ -65,14 +102,16 @@ main(int argc, char** argv)
                     std::size_t nquanta = sampling_interval > 0 ? 10 * sampling_interval : 1;
                     if (quantum == 0)
                     {
-                        struct ::timespec sample_time;
-                        ::clock_gettime(CLOCK_REALTIME, &sample_time);
-                        const auto process_temperature = tms.ref_data().process_temperature;
-                        pidc.process_value(process_temperature, sample_time);
-                        tcs.ref_data().process_value = process_temperature;
+                        struct ::timespec timestamp;
+                        ::clock_gettime(CLOCK_REALTIME, &timestamp);
+                        const auto process_value
+                            = std::inner_product(keys.ref_data().readings, keys.ref_data().readings + 20, tcs.ref_data().process_value_weights, 0.0)
+                            / std::accumulate(tcs.ref_data().process_value_weights, tcs.ref_data().process_value_weights + 20, 0.0);
+                        pidc.process_value(process_value, timestamp);
+                        tcs.ref_data().process_value = process_value;
                         tcs.ref_data().control_value = pidc.control_value();
-                        tcs.ref_data().timestamp = sample_time.tv_sec;
-                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, tcs.ref_data());
+                        tcs.ref_data().timestamp = timestamp.tv_sec;
+                        logger->info("data = {} {} {}", timestamp.tv_sec, timestamp.tv_nsec, tcs.ref_data());
                         if (system_state == SCR::TCSStateId::CLOSED_LOOP)
                         {
                             control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
@@ -168,6 +207,11 @@ main(int argc, char** argv)
                             const unsigned int priority = 0;
                             smc.enqueue_command(command, priority);
 #endif
+                        }
+                        else if (command.id == SCR::TCSCommandId::PROCESS_VALUE_WEIGHT)
+                        {
+                            tcs.ref_data().process_value_weights[command.idata - 1] = command.data;
+                            process_value_weights[command.idata - 1] = command.data;
                         }
                     }
                     ::nanosleep(&delay, 0);

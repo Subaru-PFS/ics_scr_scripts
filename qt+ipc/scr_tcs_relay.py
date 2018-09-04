@@ -70,6 +70,10 @@ class Relay(QtCore.QThread):
                 print('Relay: sampling_interval(%d)' % command[1])
                 self._ipc.enqueue_command(
                     TCSCommand(TCSCommandId.SAMPLING_INTERVAL, command[1], 0.0), 0)
+            elif command[0] == 'process_value_weight':
+                print('Relay: process_value_weight(%d,%f)' % (command[1], command[2]))
+                self._ipc.enqueue_command(
+                    TCSCommand(TCSCommandId.PROCESS_VALUE_WEIGHT, command[1], command[2]), 0)
 
     def _emit_status(self):
 

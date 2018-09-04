@@ -4,7 +4,6 @@
 #include "smc_hrz_ipc.hh"
 #include "etn_pdu_ipc.hh"
 #include "scr_tcs_ipc.hh"
-#include "scr_tms_ipc.hh"
 #include "mhs_enu_ipc.hh"
 
 int
@@ -173,16 +172,6 @@ main(int argc, char** argv)
                   << "sampling_interval = " << ipc.ref_data().sampling_interval << std::endl
                   << "system_state = " << static_cast<int>(ipc.ref_data().system_state) << std::endl
                   << "pad_ = " << ipc.ref_data().pad_ << std::endl;
-    }
-    if (cl.find("--tms") != -1)
-    {
-        SCR::TMSIPC ipc("tms");
-        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
-                  << "process_temperature = " << ipc.ref_data().process_temperature << std::endl
-                  << "temperature_weights =";
-        for (const auto& weight: ipc.ref_data().temperature_weights)
-            std::cerr << ' ' << weight;
-        std::cerr << std::endl;
     }
     if (cl.find("--enu1") != -1)
     {

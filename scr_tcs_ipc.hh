@@ -40,7 +40,8 @@ enum struct TCSCommandId
     CONTROL_HYSTERESIS = 9,
     SAMPLING_INTERVAL = 10,
     RUN_START = 11,
-    RUN_STOP = 12
+    RUN_STOP = 12,
+    PROCESS_VALUE_WEIGHT = 13
 };
 
 std::ostream& operator<<(std::ostream& os, TCSCommandId id);
@@ -71,6 +72,7 @@ struct TCSData
     std::time_t sampling_interval;
     TCSStateId system_state;
     std::int32_t pad_;
+    double process_value_weights[20];
 };
 
 std::ostream& operator<<(std::ostream& os, const TCSData& data);
@@ -95,6 +97,7 @@ struct PyTCSData
     std::time_t sampling_interval;
     std::int32_t system_state;
     std::int32_t pad_;
+    std::array<double, 20> process_value_weights;
 };
 
 #endif

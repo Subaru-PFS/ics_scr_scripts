@@ -109,6 +109,10 @@ class Relay(event.HasEvents):
                 print('tcs: sampling_interval(%d)' % command[1])
                 command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.SAMPLING_INTERVAL, command[1], 0.0)
                 self.tcs_proxy.enqueue_command(command, 0)
+            elif command[0] == 'pid_set_process_value_weight':
+                print('tcs: process_value_weight(%d,%f)' % (command[1], command[2]))
+                command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.PROCESS_VALUE_WEIGHT, command[1], command[2])
+                self.tcs_proxy.enqueue_command(command, 0)
             elif command[0] == 'smc1_run':
                 print('smc1: run_start')
                 command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.RUN_START, 0)
@@ -236,6 +240,7 @@ class Relay(event.HasEvents):
             control_hysteresis=self.tcs_proxy.copy_data().control_hysteresis,
             sampling_interval=self.tcs_proxy.copy_data().sampling_interval,
             system_state=self.tcs_proxy.copy_data().system_state,
+            process_value_weights=self.tcs_proxy.copy_data().process_value_weights,
         )
 
     @event.emitter

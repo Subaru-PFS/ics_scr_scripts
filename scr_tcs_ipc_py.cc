@@ -1,6 +1,7 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
+#include "pybind11/stl.h"
 #include "scr_tcs_ipc.hh"
 
 PYBIND11_MODULE(scr_tcs_ipc, m)
@@ -23,6 +24,7 @@ PYBIND11_MODULE(scr_tcs_ipc, m)
         .value("SAMPLING_INTERVAL", SCR::TCSCommandId::SAMPLING_INTERVAL)
         .value("RUN_START", SCR::TCSCommandId::RUN_START)
         .value("RUN_STOP", SCR::TCSCommandId::RUN_STOP)
+        .value("PROCESS_VALUE_WEIGHT", SCR::TCSCommandId::PROCESS_VALUE_WEIGHT)
         .export_values()
         ;
     pybind11::class_<SCR::TCSCommand>(m, "TCSCommand")
@@ -47,6 +49,7 @@ PYBIND11_MODULE(scr_tcs_ipc, m)
         .def_readwrite("control_hysteresis", &SCR::PyTCSData::control_hysteresis)
         .def_readwrite("sampling_interval", &SCR::PyTCSData::sampling_interval)
         .def_readwrite("system_state", &SCR::PyTCSData::system_state)
+        .def_readwrite("process_value_weights", &SCR::PyTCSData::process_value_weights)
         ;
     pybind11::class_<SCR::TCSIPC>(m, "TCSIPC")
         .def(pybind11::init<const std::string&>())

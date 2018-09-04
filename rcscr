@@ -52,7 +52,6 @@ start_srv() {
     $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn3 --log-file=$LOGDIR/etn3.log 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
-    $PFSHOME/scr_tms_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/scr_tms.log 1>/dev/null 2>&1 &
     $PFSHOME/scr_tcs_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/scr_tcs.log 1>/dev/null 2>&1 &
 }
 
@@ -60,7 +59,6 @@ stop_srv() {
 
     echo 1>&2 "Stopping services"
     pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server.*"
-    pkill -KILL -f "$PFSHOME/scr_tms_ipc_server.*"
     pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server.*"
     pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server.*"
     pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server.*"

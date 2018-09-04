@@ -70,6 +70,10 @@ class Relay(Thread):
                 print('Relay: sampling_interval(%d)' % command[1])
                 self._ipc.enqueue_command(
                     TCSCommand(TCSCommandId.SAMPLING_INTERVAL, command[1], 0.0), 0)
+            elif command[0] == 'process_value_weight':
+                print('Relay: process_value_weight(%d,%f)' % (command[1], command[2]))
+                self._ipc.enqueue_command(
+                    TCSCommand(TCSCommandId.PROCESS_VALUE_WEIGHT, command[1], command[2]), 0)
             
     def run(self):
 
@@ -111,6 +115,7 @@ class Relay(Thread):
                 'control_limit': data.control_limit,
                 'control_hysteresis': data.control_hysteresis,
                 'sampling_interval': data.sampling_interval,
-                'system_state': data.system_state
+                'system_state': data.system_state,
+                'process_value_weights': data.process_value_weights
             }
         return status
