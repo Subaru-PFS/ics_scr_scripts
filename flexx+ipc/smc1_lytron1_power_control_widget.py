@@ -8,7 +8,7 @@ class SMC1Lytron1PowerControlWidget(ui.GroupWidget):
 
     def init(self):
 
-        self.title = 'Heat Exchanger Chiller Power Control'
+        self.title = 'SCR Chiller Power Control'
 
         with ui.VBox():
             with ui.HBox():
