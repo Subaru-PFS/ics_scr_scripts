@@ -25,9 +25,15 @@ from process_status_widget import ProcessStatusWidget
 
 class TemperatureControlSystem(ui.Widget):
 
+    CSS = """
+    .flx-Label {
+        font-size: 12px;
+    }
+    """
+
     def init(self):
 
-        self.style = 'width: 1700px; height: 1700px;'
+        self.style = 'width: 1700px; height: 1500px;'
 
         with ui.VBox():
             ui.Label(text='<h3>Prototype PFS Temperature Control System</h3>')
@@ -38,14 +44,14 @@ class TemperatureControlSystem(ui.Widget):
                     self.process_control = ProcessControlWidget()
                     self.process_control_weight = ProcessControlWeightWidget()
                     self.process_status = ProcessStatusWidget()
-                    ERFlowStatusWidget()
                     ui.Widget(flex=1)
+                    ERFlowStatusWidget()
                 with ui.VBox():
                     self.smc1_plot = SMC1PlotWidget()
                     self.smc1_control = SMC1ControlWidget()
                     with ui.HBox():
-                        self.smc1_status = SMC1StatusWidget()
-                        self.smc1_alarm = SMC1AlarmWidget()
+                        self.smc1_status = SMC1StatusWidget(flex=1)
+                        self.smc1_alarm = SMC1AlarmWidget(flex=1)
                     SMC1FlowStatusWidget()
                     SMC1FlowControlWidget()
                     ui.Widget(flex=1)
@@ -55,8 +61,8 @@ class TemperatureControlSystem(ui.Widget):
                     self.smc2_plot = SMC2PlotWidget()
                     self.smc2_control = SMC2ControlWidget()
                     with ui.HBox():
-                        self.smc2_status = SMC2StatusWidget()
-                        self.smc2_alarm = SMC2AlarmWidget()
+                        self.smc2_status = SMC2StatusWidget(flex=1)
+                        self.smc2_alarm = SMC2AlarmWidget(flex=1)
                     SMC2FlowStatusWidget()
                     SMC2FlowControlWidget()
 

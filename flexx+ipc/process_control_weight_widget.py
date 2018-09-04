@@ -14,91 +14,91 @@ class ProcessControlWeightWidget(ui.GroupWidget):
             with ui.HBox():
                 ui.Label(text='', flex=1)
                 with ui.VBox():
-                    ui.Label(text='TC 1', style='font-size: 12px;')
+                    ui.Label(text='TC 1')
                     self.thermometer_1_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_1_weight.connect('submit', self._thermometer_1_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 2', style='font-size: 12px;')
+                    ui.Label(text='TC 2')
                     self.thermometer_2_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_2_weight.connect('submit', self._thermometer_2_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 3', style='font-size: 12px;')
+                    ui.Label(text='TC 3')
                     self.thermometer_3_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_3_weight.connect('submit', self._thermometer_3_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 4', style='font-size: 12px;')
+                    ui.Label(text='TC 4')
                     self.thermometer_4_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_4_weight.connect('submit', self._thermometer_4_weight_submitted)
             with ui.HBox():
                 ui.Label(text='', flex=1)
                 with ui.VBox():
-                    ui.Label(text='TC 5', style='font-size: 12px;')
+                    ui.Label(text='TC 5')
                     self.thermometer_5_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_5_weight.connect('submit', self._thermometer_5_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 6', style='font-size: 12px;')
+                    ui.Label(text='TC 6')
                     self.thermometer_6_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_6_weight.connect('submit', self._thermometer_6_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 7', style='font-size: 12px;')
+                    ui.Label(text='TC 7')
                     self.thermometer_7_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_7_weight.connect('submit', self._thermometer_7_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 8', style='font-size: 12px;')
+                    ui.Label(text='TC 8')
                     self.thermometer_8_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_8_weight.connect('submit', self._thermometer_8_weight_submitted)
             with ui.HBox():
                 ui.Label(text='', flex=1)
                 with ui.VBox():
-                    ui.Label(text='TC 9', style='font-size: 12px;')
+                    ui.Label(text='TC 9')
                     self.thermometer_9_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_9_weight.connect('submit', self._thermometer_9_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 10', style='font-size: 12px;')
+                    ui.Label(text='TC 10')
                     self.thermometer_10_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_10_weight.connect('submit', self._thermometer_10_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 11', style='font-size: 12px;')
+                    ui.Label(text='TC 11')
                     self.thermometer_11_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_11_weight.connect('submit', self._thermometer_11_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 12', style='font-size: 12px;')
+                    ui.Label(text='TC 12')
                     self.thermometer_12_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_12_weight.connect('submit', self._thermometer_12_weight_submitted)
             with ui.HBox():
                 ui.Label(text='', flex=1)
                 with ui.VBox():
-                    ui.Label(text='TC 13', style='font-size: 12px;')
+                    ui.Label(text='TC 13')
                     self.thermometer_13_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_13_weight.connect('submit', self._thermometer_13_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 14', style='font-size: 12px;')
+                    ui.Label(text='TC 14')
                     self.thermometer_14_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_14_weight.connect('submit', self._thermometer_14_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 15', style='font-size: 12px;')
+                    ui.Label(text='TC 15')
                     self.thermometer_15_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_15_weight.connect('submit', self._thermometer_15_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 16', style='font-size: 12px;')
+                    ui.Label(text='TC 16')
                     self.thermometer_16_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_16_weight.connect('submit', self._thermometer_16_weight_submitted)
             with ui.HBox():
                 ui.Label(text='', flex=1)
                 with ui.VBox():
-                    ui.Label(text='TC 17', style='font-size: 12px;')
+                    ui.Label(text='TC 17')
                     self.thermometer_17_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_17_weight.connect('submit', self._thermometer_17_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 18', style='font-size: 12px;')
+                    ui.Label(text='TC 18')
                     self.thermometer_18_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_18_weight.connect('submit', self._thermometer_18_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 19', style='font-size: 12px;')
+                    ui.Label(text='TC 19')
                     self.thermometer_19_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_19_weight.connect('submit', self._thermometer_19_weight_submitted)
                 with ui.VBox():
-                    ui.Label(text='TC 20', style='font-size: 12px;')
+                    ui.Label(text='TC 20')
                     self.thermometer_20_weight = ui.LineEdit(text='', style='width: 95px;')
                     self.thermometer_20_weight.connect('submit', self._thermometer_20_weight_submitted)
 
