@@ -53,11 +53,13 @@ start_srv() {
     $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
     $PFSHOME/scr_tcs_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/tcs.log 1>/dev/null 2>&1 &
+    $PFSHOME/scr_tcs1_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/tcs1.log 1>/dev/null 2>&1 &
 }
 
 stop_srv() {
 
     echo 1>&2 "Stopping services"
+    pkill -KILL -f "$PFSHOME/scr_tcs1_ipc_server.*"
     pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server.*"
     pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server.*"
     pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server.*"

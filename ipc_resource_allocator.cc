@@ -1,6 +1,7 @@
 #include "keys_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
 #include "etn_pdu_ipc.hh"
+#include "scr_tcs1_ipc.hh"
 #include "scr_tcs_ipc.hh"
 #include "mhs_enu_ipc.hh"
 
@@ -23,7 +24,8 @@ main()
     SMC::HRZIPC smc2("smc2");
     SMC::HRZIPC sim_smc1("sim_smc1");
     SMC::HRZIPC sim_smc2("sim_smc2");
-    SCR::TCSIPC tcs("tcs");
+    SCR::TCS1IPC tcs1("tcs1");
+    SCR::TCSIPC tcs2("tcs");
     MHS::ENUIPC enu1("enu1");
     MHS::ENUIPC enu2("enu2");
     MHS::ENUIPC enu3("enu3");

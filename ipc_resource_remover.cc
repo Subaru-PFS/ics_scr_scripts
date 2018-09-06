@@ -21,6 +21,7 @@ main()
     boost::interprocess::message_queue::remove("smc2");
     boost::interprocess::message_queue::remove("sim_smc1");
     boost::interprocess::message_queue::remove("sim_smc2");
+    boost::interprocess::message_queue::remove("tcs1");
     boost::interprocess::message_queue::remove("tcs");
     boost::interprocess::message_queue::remove("enu1");
     boost::interprocess::message_queue::remove("enu2");

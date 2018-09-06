@@ -3,6 +3,7 @@
 #include "keys_34972a_34901a_ipc.hh"
 #include "smc_hrz_ipc.hh"
 #include "etn_pdu_ipc.hh"
+#include "scr_tcs1_ipc.hh"
 #include "scr_tcs_ipc.hh"
 #include "mhs_enu_ipc.hh"
 
@@ -154,7 +155,30 @@ main(int argc, char** argv)
             std::cerr << ' ' << register_;
         std::cerr << std::endl;
     }
-    if (cl.find("--tcs") != -1)
+    if (cl.find("--tcs1") != -1)
+    {
+        SCR::TCS1IPC ipc("tcs1");
+        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+                  << "process_value = " << ipc.ref_data().process_value << std::endl
+                  << "setpoint_value = " << ipc.ref_data().setpoint_value << std::endl
+                  << "offset_value = " << ipc.ref_data().offset_value << std::endl
+                  << "control_value = " << ipc.ref_data().control_value << std::endl
+                  << "proportional_gain = " << ipc.ref_data().proportional_gain << std::endl
+                  << "integral_gain = " << ipc.ref_data().integral_gain << std::endl
+                  << "derivative_gain = " << ipc.ref_data().derivative_gain << std::endl
+                  << "integral_limit = " << ipc.ref_data().integral_limit << std::endl
+                  << "back_calculation_gain = " << ipc.ref_data().back_calculation_gain << std::endl
+                  << "control_limit = " << ipc.ref_data().control_limit << std::endl
+                  << "control_hysteresis = " << ipc.ref_data().control_hysteresis << std::endl
+                  << "sampling_interval = " << ipc.ref_data().sampling_interval << std::endl
+                  << "system_state = " << static_cast<int>(ipc.ref_data().system_state) << std::endl
+                  << "pad_ = " << ipc.ref_data().pad_ << std::endl
+                  << "process_value_weights =";
+        for (const auto& weight: ipc.ref_data().process_value_weights)
+            std::cerr << ' ' << weight;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--tcs2") != -1 || cl.find("--tcs") != -1)
     {
         SCR::TCSIPC ipc("tcs");
         std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
@@ -171,7 +195,11 @@ main(int argc, char** argv)
                   << "control_hysteresis = " << ipc.ref_data().control_hysteresis << std::endl
                   << "sampling_interval = " << ipc.ref_data().sampling_interval << std::endl
                   << "system_state = " << static_cast<int>(ipc.ref_data().system_state) << std::endl
-                  << "pad_ = " << ipc.ref_data().pad_ << std::endl;
+                  << "pad_ = " << ipc.ref_data().pad_ << std::endl
+                  << "process_value_weights =";
+        for (const auto& weight: ipc.ref_data().process_value_weights)
+            std::cerr << ' ' << weight;
+        std::cerr << std::endl;
     }
     if (cl.find("--enu1") != -1)
     {

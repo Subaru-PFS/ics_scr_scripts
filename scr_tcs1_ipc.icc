@@ -1,0 +1,166 @@
+#ifndef SCR_TCS1_IPC_ICC_
+#define SCR_TCS1_IPC_ICC_
+
+#include <iostream>
+#include <string>
+#include <cstdint>
+#include "boost/interprocess/ipc/message_queue.hpp"
+#include "boost/interprocess/managed_shared_memory.hpp"
+#include "scr_tcs1_ipc.hh"
+
+namespace SCR
+{
+#if 0
+}
+#endif
+
+inline std::ostream&
+operator<<(std::ostream& os, TCS1StateId id)
+{
+    switch (id)
+    {
+    case TCS1StateId::OPEN_LOOP:
+        os << "open_loop";
+        break;
+    case TCS1StateId::CLOSED_LOOP:
+        os << "closed_loop";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, TCS1CommandId id)
+{
+    switch (id)
+    {
+    case TCS1CommandId::SETPOINT_VALUE:
+        os << "setpoint_value";
+        break;
+    case TCS1CommandId::OFFSET_VALUE:
+        os << "offset_value";
+        break;
+    case TCS1CommandId::PROPORTIONAL_GAIN:
+        os << "proportional_gain";
+        break;
+    case TCS1CommandId::INTEGRAL_GAIN:
+        os << "integral_gain";
+        break;
+    case TCS1CommandId::DERIVATIVE_GAIN:
+        os << "derivative_gain";
+        break;
+    case TCS1CommandId::INTEGRAL_LIMIT:
+        os << "integral_limit";
+        break;
+    case TCS1CommandId::BACK_CALCULATION_GAIN:
+        os << "back_calculation_gain";
+        break;
+    case TCS1CommandId::CONTROL_LIMIT:
+        os << "control_limit";
+        break;
+    case TCS1CommandId::CONTROL_HYSTERESIS:
+        os << "control_hysteresis";
+        break;
+    case TCS1CommandId::SAMPLING_INTERVAL:
+        os << "sampling_interval";
+        break;
+    case TCS1CommandId::RUN_START:
+        os << "run_start";
+        break;
+    case TCS1CommandId::RUN_STOP:
+        os << "run_stop";
+        break;
+    case TCS1CommandId::PROCESS_VALUE_WEIGHT:
+        os << "process_value_weight";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS1Command& command)
+{
+    os << command.id << ' ' << command.idata << ' ' << command.data;
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS1Data& data)
+{
+    os << data.timestamp
+       << ' ' << data.process_value
+       << ' ' << data.setpoint_value
+       << ' ' << data.offset_value
+       << ' ' << data.control_value
+       << ' ' << data.proportional_gain
+       << ' ' << data.integral_gain
+       << ' ' << data.derivative_gain
+       << ' ' << data.integral_limit
+       << ' ' << data.back_calculation_gain
+       << ' ' << data.control_limit
+       << ' ' << data.control_hysteresis
+       << ' ' << data.sampling_interval
+       << ' ' << data.system_state;
+    for (const auto& weight: data.process_value_weights)
+        os << ' ' << weight;
+    return os;
+}
+
+inline
+TCS1IPC::TCS1IPC(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (TCS1Command)),
+      p_(m_.find_or_construct<TCS1Data>(name.c_str())())
+{
+}
+
+inline bool
+TCS1IPC::enqueue_command(const TCS1Command& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+TCS1IPC::dequeue_command(TCS1Command& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline PyTCS1Data*
+TCS1IPC::ref_data()
+{
+    return reinterpret_cast<PyTCS1Data*>(p_);
+}
+
+inline const PyTCS1Data*
+TCS1IPC::ref_data() const
+{
+    return reinterpret_cast<PyTCS1Data*>(p_);
+}
+
+#else
+
+inline TCS1Data&
+TCS1IPC::ref_data()
+{
+    return *p_;
+}
+
+inline const TCS1Data&
+TCS1IPC::ref_data() const
+{
+    return *p_;
+}
+
+#endif
+
+}       // namespace SCR
+
+#endif  // !SCR_TCS1_IPC_ICC_
