@@ -62,205 +62,148 @@
     <form id="disconnect" method="POST" action="#">
       <input type="submit" value="Disconnect">
     </form>
-    <div style="display: grid; grid-template-columns: auto auto auto; gap: 5px;">
+    <div style="display: grid; grid-template-columns: auto auto auto auto; gap: 5px;">
       <div>
         <div>
           <table>
-            <tr>
-              <th colspan="5">SMC1</th>
-            </tr>
-            <tr>
-              <th class="right">PV (&#8451;)</th>
-              <td class="right value" id="smc1-pv"></td>
-              <th class="right">SV (&#8451;)</th>
-              <td class="right value" id="smc1-sv"></td>
-              <td class="center">
-                <form id="smc1-set" method="POST" action="#">
-                  <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)">
-                  <input type="submit" style="visibility: hidden;">
-                </form>
-              </td>
-            </tr>
+            <caption>SMC1</caption>
+            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="smc1-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="smc1-sv"></td></tr>
+          </table>
+        </div>
+        <div class="right">
+          <form id="smc1-set" method="POST" action="#">
+            <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)">
+            <input type="submit" value="Set">
+          </form>
+        </div>
+        <div>
+          <table>
+            <caption>SMC2</caption>
+            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="smc2-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="smc2-sv"></td></tr>
+          </table>
+        </div>
+        <div class="right">
+          <form id="smc2-set" method="POST" action="#">
+            <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)">
+            <input type="submit" value="Set">
+          </form>
+        </div>
+        <div>
+          <table>
+            <caption>TCS</caption>
+            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="tcs-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="tcs-sv"></td></tr>
+            <tr><th class="right">CV (&#8451;)</th><td class="right value" id="tcs-cv"></td></tr>
+          </table>
+        </div>
+        <div class="right">
+          <form id="tcs-set" method="POST" action="#">
+            <input type="text" name="tcs-setpoint" id="tcs-setpoint" placeholder="New SV (&#8451;)">
+            <input type="submit" value="Set">
+          </form>
+        </div>
+        <div>
+          <table>
+            <caption>TCS1</caption>
+            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="tcs1-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="tcs1-sv"></td></tr>
+            <tr><th class="right">CV (&#8451;)</th><td class="right value" id="tcs1-cv"></td></tr>
+          </table>
+        </div>
+        <div class="right">
+          <form id="tcs1-set" method="POST" action="#">
+            <input type="text" name="tcs1-setpoint" id="tcs1-setpoint" placeholder="New SV (&#8451;)">
+            <input type="submit" value="Set">
+          </form>
+        </div>
+      </div>
+      <div>
+        <table>
+          <caption>SCR</caption>
+          <tr><th></th><th>Temp. (&#8451;)</th></tr>
+          <tr><th class="right">TC1</th><td class="right value" id="keys3-tc1"></td></tr>
+          <tr><th class="right">TC2</th><td class="right value" id="keys3-tc2"></td></tr>
+          <tr><th class="right">TC3</th><td class="right value" id="keys3-tc3"></td></tr>
+          <tr><th class="right">TC4</th><td class="right value" id="keys3-tc4"></td></tr>
+          <tr><th class="right">TC5</th><td class="right value" id="keys3-tc5"></td></tr>
+          <tr><th class="right">TC6</th><td class="right value" id="keys3-tc6"></td></tr>
+          <tr><th class="right">TC7</th><td class="right value" id="keys3-tc7"></td></tr>
+          <tr><th class="right">TC8</th><td class="right value" id="keys3-tc8"></td></tr>
+          <tr><th class="right">TC9</th><td class="right value" id="keys3-tc9"></td></tr>
+          <tr><th class="right">TC10</th><td class="right value" id="keys3-tc10"></td></tr>
+          <tr><th class="right">TC11</th><td class="right value" id="keys3-tc11"></td></tr>
+          <tr><th class="right">TC12</th><td class="right value" id="keys3-tc12"></td></tr>
+          <tr><th class="right">TC13</th><td class="right value" id="keys3-tc13"></td></tr>
+          <tr><th class="right">TC14</th><td class="right value" id="keys3-tc14"></td></tr>
+          <tr><th class="right">TC15</th><td class="right value" id="keys3-tc15"></td></tr>
+          <tr><th class="right">TC16</th><td class="right value" id="keys3-tc16"></td></tr>
+          <tr><th class="right">TC17</th><td class="right value" id="keys3-tc17"></td></tr>
+          <tr><th class="right">TC18</th><td class="right value" id="keys3-tc18"></td></tr>
+          <tr><th class="right">TC19</th><td class="right value" id="keys3-tc19"></td></tr>
+          <tr><th class="right">TC20</th><td class="right value" id="keys3-tc20"></td></tr>
+        </table>
+      </div>
+      <div>
+        <div>
+          <table>
+            <caption>ENU1</caption>
+            <tr><th></th><th>Temp. (&#8451;)</th></tr>
+            <tr><th class="right">TC1</th><td class="right value" id="enu1-tc1"></td></tr>
+            <tr><th class="right">TC2</th><td class="right value" id="enu1-tc2"></td></tr>
+            <tr><th class="right">TC3</th><td class="right value" id="enu1-tc3"></td></tr>
+            <tr><th class="right">TC4</th><td class="right value" id="enu1-tc4"></td></tr>
+            <tr><th class="right">TC5</th><td class="right value" id="enu1-tc5"></td></tr>
+            <tr><th class="right">TC6</th><td class="right value" id="enu1-tc6"></td></tr>
+            <tr><th class="right">TC7</th><td class="right value" id="enu1-tc7"></td></tr>
+            <tr><th class="right">TC8</th><td class="right value" id="enu1-tc8"></td></tr>
           </table>
         </div>
         <div>
           <table>
-            <tr>
-              <th colspan="5">SMC2</th>
-            </tr>
-            <tr>
-              <th class="right">PV (&#8451;)</th>
-              <td class="right value" id="smc2-pv"></td>
-              <th class="right">SV (&#8451;)</th>
-              <td class="right value" id="smc2-sv"></td>
-              <td class="center">
-                <form id="smc2-set" method="POST" action="#">
-                  <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)">
-                  <input type="submit" style="visibility: hidden;">
-                </form>
-              </td>
-            </tr>
+            <caption>ENU2</caption>
+            <tr><th></th><th>Temp. (&#8451;)</th></tr>
+            <tr><th class="right">TC1</th><td class="right value" id="enu2-tc1"></td></tr>
+            <tr><th class="right">TC2</th><td class="right value" id="enu2-tc2"></td></tr>
+            <tr><th class="right">TC3</th><td class="right value" id="enu2-tc3"></td></tr>
+            <tr><th class="right">TC4</th><td class="right value" id="enu2-tc4"></td></tr>
+            <tr><th class="right">TC5</th><td class="right value" id="enu2-tc5"></td></tr>
+            <tr><th class="right">TC6</th><td class="right value" id="enu2-tc6"></td></tr>
+            <tr><th class="right">TC7</th><td class="right value" id="enu2-tc7"></td></tr>
+            <tr><th class="right">TC8</th><td class="right value" id="enu2-tc8"></td></tr>
           </table>
         </div>
       </div>
       <div>
-        <table>
-          <tr>
-            <th colspan="5">TCS</th>
-          </tr>
-          <tr>
-            <th class="right">PV (&#8451;)</th>
-            <td class="right value" id="tcs-pv"></td>
-            <th class="right">SV (&#8451;)</th>
-            <td class="right value" id="tcs-sv"></td>
-            <td class="center">
-              <form id="tcs-set" method="POST" action="#">
-                <input type="text" name="tcs-setpoint" id="tcs-setpoint" placeholder="New SV (&#8451;)">
-                <input type="submit" style="visibility: hidden;">
-              </form>
-            </td>
-          </tr>
-        </table>
-      </div>
-      <div>
-        <table>
-          <tr>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-          </tr>
-          <tr>
-            <th class="right">TC1</th><td class="right value" id="keys3-tc1"></td>
-            <th class="right">TC2</th><td class="right value" id="keys3-tc2"></td>
-            <th class="right">TC3</th><td class="right value" id="keys3-tc3"></td>
-            <th class="right">TC4</th><td class="right value" id="keys3-tc4"></td>
-          </tr>
-          <tr>
-            <th class="right">TC5</th><td class="right value" id="keys3-tc5"></td>
-            <th class="right">TC6</th><td class="right value" id="keys3-tc6"></td>
-            <th class="right">TC7</th><td class="right value" id="keys3-tc7"></td>
-            <th class="right">TC8</th><td class="right value" id="keys3-tc8"></td>
-          </tr>
-          <tr>
-            <th class="right">TC9</th><td class="right value" id="keys3-tc9"></td>
-            <th class="right">TC10</th><td class="right value" id="keys3-tc10"></td>
-            <th class="right">TC11</th><td class="right value" id="keys3-tc11"></td>
-            <th class="right">TC12</th><td class="right value" id="keys3-tc12"></td>
-          </tr>
-          <tr>
-            <th class="right">TC13</th><td class="right value" id="keys3-tc13"></td>
-            <th class="right">TC14</th><td class="right value" id="keys3-tc14"></td>
-            <th class="right">TC15</th><td class="right value" id="keys3-tc15"></td>
-            <th class="right">TC16</th><td class="right value" id="keys3-tc16"></td>
-          </tr>
-          <tr>
-            <th class="right">TC17</th><td class="right value" id="keys3-tc17"></td>
-            <th class="right">TC18</th><td class="right value" id="keys3-tc18"></td>
-            <th class="right">TC19</th><td class="right value" id="keys3-tc19"></td>
-            <th class="right">TC20</th><td class="right value" id="keys3-tc20"></td>
-          </tr>
-        </table>
-      </div>
-      <div>
-        <table>
-          <tr>
-            <th colspan="8">ENU1</th>
-          </tr>
-          <tr>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-          </tr>
-          <tr>
-            <th class="right">TC1</th><td class="right value" id="enu1-tc1"></td>
-            <th class="right">TC2</th><td class="right value" id="enu1-tc2"></td>
-            <th class="right">TC3</th><td class="right value" id="enu1-tc3"></td>
-            <th class="right">TC4</th><td class="right value" id="enu1-tc4"></td>
-          </tr>
-          <tr>
-            <th class="right">TC5</th><td class="right value" id="enu1-tc5"></td>
-            <th class="right">TC6</th><td class="right value" id="enu1-tc6"></td>
-            <th class="right">TC7</th><td class="right value" id="enu1-tc7"></td>
-            <th class="right">TC8</th><td class="right value" id="enu1-tc8"></td>
-          </tr>
-        </table>
-      </div>
-      <div>
-        <table>
-          <tr>
-            <th colspan="8">ENU2</th>
-          </tr>
-          <tr>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-          </tr>
-          <tr>
-            <th class="right">TC1</th><td class="right value" id="enu2-tc1"></td>
-            <th class="right">TC2</th><td class="right value" id="enu2-tc2"></td>
-            <th class="right">TC3</th><td class="right value" id="enu2-tc3"></td>
-            <th class="right">TC4</th><td class="right value" id="enu2-tc4"></td>
-          </tr>
-          <tr>
-            <th class="right">TC5</th><td class="right value" id="enu2-tc5"></td>
-            <th class="right">TC6</th><td class="right value" id="enu2-tc6"></td>
-            <th class="right">TC7</th><td class="right value" id="enu2-tc7"></td>
-            <th class="right">TC8</th><td class="right value" id="enu2-tc8"></td>
-          </tr>
-        </table>
-      </div>
-      <div>
-        <table>
-          <tr>
-            <th colspan="8">ENU3</th>
-          </tr>
-          <tr>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-          </tr>
-          <tr>
-            <th class="right">TC1</th><td class="right value" id="enu3-tc1"></td>
-            <th class="right">TC2</th><td class="right value" id="enu3-tc2"></td>
-            <th class="right">TC3</th><td class="right value" id="enu3-tc3"></td>
-            <th class="right">TC4</th><td class="right value" id="enu3-tc4"></td>
-          </tr>
-          <tr>
-            <th class="right">TC5</th><td class="right value" id="enu3-tc5"></td>
-            <th class="right">TC6</th><td class="right value" id="enu3-tc6"></td>
-            <th class="right">TC7</th><td class="right value" id="enu3-tc7"></td>
-            <th class="right">TC8</th><td class="right value" id="enu3-tc8"></td>
-          </tr>
-        </table>
-      </div>
-      <div>
-        <table>
-          <tr>
-            <th colspan="8">ENU4</th>
-          </tr>
-          <tr>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-            <th></th><th>Temp. (&#8451;)</th>
-          </tr>
-          <tr>
-            <th class="right">TC1</th><td class="right value" id="enu4-tc1"></td>
-            <th class="right">TC2</th><td class="right value" id="enu4-tc2"></td>
-            <th class="right">TC3</th><td class="right value" id="enu4-tc3"></td>
-            <th class="right">TC4</th><td class="right value" id="enu4-tc4"></td>
-          </tr>
-          <tr>
-            <th class="right">TC5</th><td class="right value" id="enu4-tc5"></td>
-            <th class="right">TC6</th><td class="right value" id="enu4-tc6"></td>
-            <th class="right">TC7</th><td class="right value" id="enu4-tc7"></td>
-            <th class="right">TC8</th><td class="right value" id="enu4-tc8"></td>
-          </tr>
-        </table>
+        <div>
+          <table>
+            <caption>ENU3</caption>
+            <tr><th></th><th>Temp. (&#8451;)</th></tr>
+            <tr><th class="right">TC1</th><td class="right value" id="enu3-tc1"></td></tr>
+            <tr><th class="right">TC2</th><td class="right value" id="enu3-tc2"></td></tr>
+            <tr><th class="right">TC3</th><td class="right value" id="enu3-tc3"></td></tr>
+            <tr><th class="right">TC4</th><td class="right value" id="enu3-tc4"></td></tr>
+            <tr><th class="right">TC5</th><td class="right value" id="enu3-tc5"></td></tr>
+            <tr><th class="right">TC6</th><td class="right value" id="enu3-tc6"></td></tr>
+            <tr><th class="right">TC7</th><td class="right value" id="enu3-tc7"></td></tr>
+            <tr><th class="right">TC8</th><td class="right value" id="enu3-tc8"></td></tr>
+          </table>
+        </div>
+        <div>
+          <table>
+            <caption>ENU4</caption>
+            <tr><th></th><th>Temp. (&#8451;)</th></tr>
+            <tr><th class="right">TC1</th><td class="right value" id="enu4-tc1"></td></tr>
+            <tr><th class="right">TC2</th><td class="right value" id="enu4-tc2"></td></tr>
+            <tr><th class="right">TC3</th><td class="right value" id="enu4-tc3"></td></tr>
+            <tr><th class="right">TC4</th><td class="right value" id="enu4-tc4"></td></tr>
+            <tr><th class="right">TC5</th><td class="right value" id="enu4-tc5"></td></tr>
+            <tr><th class="right">TC6</th><td class="right value" id="enu4-tc6"></td></tr>
+            <tr><th class="right">TC7</th><td class="right value" id="enu4-tc7"></td></tr>
+            <tr><th class="right">TC8</th><td class="right value" id="enu4-tc8"></td></tr>
+          </table>
+        </div>
       </div>
     </div>
     <h2>Receive:</h2>
@@ -304,7 +247,7 @@
       // section of the page.
       socket.on('my_response', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
       });
 
       // Interval function that tests message latency by sending a "ping"
@@ -371,14 +314,14 @@
       //
       socket.on('smc1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
           d3.select('#smc1-sv').text((data['data'][11] / 10.0).toFixed(1));
           d3.select('#smc1-pv').text((data['data'][0] / 10.0).toFixed(1));
       });
       socket.on('smc2', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
           d3.select('#smc2-sv').text((data['data'][11] / 10.0).toFixed(1));
           d3.select('#smc2-pv').text((data['data'][0] / 10.0).toFixed(1));
@@ -395,17 +338,17 @@
       });
       socket.on('keys1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
       });
       socket.on('keys2', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
       });
       socket.on('keys3', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
           d3.select('#keys3-tc1').text((data['data'][0]).toFixed(2));
           d3.select('#keys3-tc2').text((data['data'][1]).toFixed(2));
@@ -430,25 +373,26 @@
       });
       socket.on('etn1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
       });
       socket.on('etn2', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
       });
       socket.on('etn3', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
       });
       socket.on('tcs', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
           d3.select('#tcs-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs-pv').text((data['process_value']).toFixed(2));
+          d3.select('#tcs-cv').text((data['control_value']).toFixed(2));
       });
       d3.select('form#tcs-set').on("submit", function() {
           d3.event.preventDefault();
@@ -457,7 +401,7 @@
       });
       socket.on('enu1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
           d3.select('#enu1-tc1').text((data['data'][0]).toFixed(2));
           d3.select('#enu1-tc2').text((data['data'][1]).toFixed(2));
@@ -470,7 +414,7 @@
       });
       socket.on('enu2', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
           d3.select('#enu2-tc1').text((data['data'][0]).toFixed(2));
           d3.select('#enu2-tc2').text((data['data'][1]).toFixed(2));
@@ -483,7 +427,7 @@
       });
       socket.on('enu3', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
           d3.select('#enu3-tc1').text((data['data'][0]).toFixed(2));
           d3.select('#enu3-tc2').text((data['data'][1]).toFixed(2));
@@ -496,7 +440,7 @@
       });
       socket.on('enu4', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
           d3.select('#enu4-tc1').text((data['data'][0]).toFixed(2));
           d3.select('#enu4-tc2').text((data['data'][1]).toFixed(2));
@@ -509,9 +453,24 @@
       });
       socket.on('tcs1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + element.html());
+          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 100));
           var data = JSON.parse(msg.data);
+          d3.select('#tcs1-sv').text((data['setpoint_value']).toFixed(2));
+          d3.select('#tcs1-pv').text((data['process_value']).toFixed(2));
+          d3.select('#tcs1-cv').text((data['control_value']).toFixed(2));
       });
+      function truncate_at(string, pattern, n) {
+          var index = 0;
+          while (n--) {
+              index = string.indexOf(pattern, index);
+              if (index < 0) {
+                  index = string.length;
+                  break;
+              }
+              index += pattern.length;
+          }
+          return string.substring(0, index);
+      };
     </script>
   </body>
 </html>
