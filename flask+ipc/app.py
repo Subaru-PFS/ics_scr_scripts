@@ -46,11 +46,27 @@ tcs = scr_tcs_relay.Relay('tcs')
 tcs.start()
 
 
+import mhs_enu_relay
+enu1 = mhs_enu_relay.Relay('enu1')
+enu1.start()
+enu2 = mhs_enu_relay.Relay('enu2')
+enu2.start()
+enu3 = mhs_enu_relay.Relay('enu3')
+enu3.start()
+enu4 = mhs_enu_relay.Relay('enu4')
+enu4.start()
+
+
+import scr_tcs1_relay
+tcs1 = scr_tcs1_relay.Relay('tcs1')
+tcs1.start()
+
+
 def background_thread():
     """Example of how to send server generated events to clients."""
     count = 0
     while True:
-        socketio.sleep(1)
+        socketio.sleep(0.1)
         status = smc1.status()
         if status is not None:
             count += 1
@@ -87,6 +103,26 @@ def background_thread():
         if status is not None:
             count += 1
             socketio.emit('tcs', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = enu1.status()
+        if status is not None:
+            count += 1
+            socketio.emit('enu1', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = enu2.status()
+        if status is not None:
+            count += 1
+            socketio.emit('enu2', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = enu3.status()
+        if status is not None:
+            count += 1
+            socketio.emit('enu3', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = enu4.status()
+        if status is not None:
+            count += 1
+            socketio.emit('enu4', {'data': json.dumps(status), 'count': count}, namespace='/test')
+        status = tcs1.status()
+        if status is not None:
+            count += 1
+            socketio.emit('tcs1', {'data': json.dumps(status), 'count': count}, namespace='/test')
 
 
 @socketio.on('smc1-set', namespace='/test')
