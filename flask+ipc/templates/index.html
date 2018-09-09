@@ -62,34 +62,81 @@
     <form id="disconnect" method="POST" action="#">
       <input type="submit" value="Disconnect">
     </form>
-    <div style="display: grid; grid-template-columns: auto auto auto auto; gap: 5px;">
+    <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 5px;">
       <div>
         <div>
           <table>
-            <caption>SMC1</caption>
+            <caption>SCR SMC</caption>
             <tr><th class="right">PV (&#8451;)</th><td class="right value" id="smc1-pv"></td></tr>
             <tr><th class="right">SV (&#8451;)</th><td class="right value" id="smc1-sv"></td></tr>
           </table>
         </div>
         <div class="right">
           <form id="smc1-set" method="POST" action="#">
+            <input type="submit" style="visibility: hidden;">
             <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)">
-            <input type="submit" value="Set">
           </form>
         </div>
         <div>
           <table>
-            <caption>SMC2</caption>
+            <caption>SCR Coolant</caption>
+            <tr><th></th><th>Flow Rate (&#8467;/m)</th><th>Temp. (&#8451;)</th></tr>
+            <tr><th class="right">Lytron Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Lytron Sup.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">SMC Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 1</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 2</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 3</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 4</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+          </table>
+        </div>
+        <div>
+          <table>
+            <tr><th></th><th>Press. (MPa)</th></tr>
+            <tr><th class="right">Manf. Inp.</th><td class="right value" id=""></td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div>
+          <table>
+            <caption>Spectrograph SMC</caption>
             <tr><th class="right">PV (&#8451;)</th><td class="right value" id="smc2-pv"></td></tr>
             <tr><th class="right">SV (&#8451;)</th><td class="right value" id="smc2-sv"></td></tr>
           </table>
         </div>
         <div class="right">
           <form id="smc2-set" method="POST" action="#">
+            <input type="submit" style="visibility: hidden;">
             <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)">
-            <input type="submit" value="Set">
           </form>
         </div>
+        <div>
+          <table>
+            <caption>Spectrograph Coolant</caption>
+            <tr><th></th><th>Flow Rate (&#8467;/m)</th><th>Temp. (&#8451;)</th></tr>
+            <tr><th class="right">Lytron Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Lytron Sup.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">SMC Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Sup. 1</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Sup. 2</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Sup. 3</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Sup. 4</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 1</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 2</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 3</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 4</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+          </table>
+        </div>
+        <div>
+          <table>
+            <tr><th></th><th>Press. (MPa)</th></tr>
+            <tr><th class="right">Manf. Inp.</th><td class="right value" id=""></td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
         <div>
           <table>
             <caption>TCS</caption>
@@ -100,30 +147,14 @@
         </div>
         <div class="right">
           <form id="tcs-set" method="POST" action="#">
+            <input type="submit" style="visibility: hidden;">
             <input type="text" name="tcs-setpoint" id="tcs-setpoint" placeholder="New SV (&#8451;)">
-            <input type="submit" value="Set">
           </form>
         </div>
-        <div>
-          <table>
-            <caption>TCS1</caption>
-            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="tcs1-pv"></td></tr>
-            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="tcs1-sv"></td></tr>
-            <tr><th class="right">CV (&#8451;)</th><td class="right value" id="tcs1-cv"></td></tr>
-          </table>
-        </div>
-        <div class="right">
-          <form id="tcs1-set" method="POST" action="#">
-            <input type="text" name="tcs1-setpoint" id="tcs1-setpoint" placeholder="New SV (&#8451;)">
-            <input type="submit" value="Set">
-          </form>
-        </div>
-      </div>
-      <div>
         <div>
           <table>
             <caption>SCR</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Weight</th></tr>
+            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="right">TC1</th><td class="right value" id="keys3-tc1"></td><td class="right value" id="tcs-w1"></td></tr>
             <tr><th class="right">TC2</th><td class="right value" id="keys3-tc2"></td><td class="right value" id="tcs-w2"></td></tr>
             <tr><th class="right">TC3</th><td class="right value" id="keys3-tc3"></td><td class="right value" id="tcs-w3"></td></tr>
@@ -145,7 +176,7 @@
         <div>
           <table>
             <caption>SCR (Outside)</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Weight</th></tr>
+            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="right">TC17</th><td class="right value" id="keys3-tc17"></td><td class="right value" id="tcs-w17"></td></tr>
             <tr><th class="right">TC18</th><td class="right value" id="keys3-tc18"></td><td class="right value" id="tcs-w18"></td></tr>
             <tr><th class="right">TC19</th><td class="right value" id="keys3-tc19"></td><td class="right value" id="tcs-w19"></td></tr>
@@ -156,8 +187,22 @@
       <div>
         <div>
           <table>
+            <caption>TCS1</caption>
+            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="tcs1-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="tcs1-sv"></td></tr>
+            <tr><th class="right">CV (&#8451;)</th><td class="right value" id="tcs1-cv"></td></tr>
+          </table>
+        </div>
+        <div class="right">
+          <form id="tcs1-set" method="POST" action="#">
+            <input type="submit" style="visibility: hidden;">
+            <input type="text" name="tcs1-setpoint" id="tcs1-setpoint" placeholder="New SV (&#8451;)">
+          </form>
+        </div>
+        <div>
+          <table>
             <caption>ENU1</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Weight</th></tr>
+            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="right">TC1</th><td class="right value" id="enu1-tc1"></td><td class="right value" id="tcs1-w1"></td></tr>
             <tr><th class="right">TC2</th><td class="right value" id="enu1-tc2"></td><td class="right value" id="tcs1-w2"></td></tr>
             <tr><th class="right">TC3</th><td class="right value" id="enu1-tc3"></td><td class="right value" id="tcs1-w3"></td></tr>
@@ -168,10 +213,12 @@
             <tr><th class="right">TC8</th><td class="right value" id="enu1-tc8"></td><td class="right value" id="tcs1-w8"></td></tr>
           </table>
         </div>
+      </div>
+      <div>
         <div>
           <table>
             <caption>ENU2</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Weight</th></tr>
+            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="right">TC1</th><td class="right value" id="enu2-tc1"></td><td class="right value" id="tcs1-w9"></td></tr>
             <tr><th class="right">TC2</th><td class="right value" id="enu2-tc2"></td><td class="right value" id="tcs1-w10"></td></tr>
             <tr><th class="right">TC3</th><td class="right value" id="enu2-tc3"></td><td class="right value" id="tcs1-w11"></td></tr>
@@ -182,12 +229,10 @@
             <tr><th class="right">TC8</th><td class="right value" id="enu2-tc8"></td><td class="right value" id="tcs1-w16"></td></tr>
           </table>
         </div>
-      </div>
-      <div>
         <div>
           <table>
             <caption>ENU3</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Weight</th></tr>
+            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="right">TC1</th><td class="right value" id="enu3-tc1"></td><td class="right value" id="tcs1-w17"></td></tr>
             <tr><th class="right">TC2</th><td class="right value" id="enu3-tc2"></td><td class="right value" id="tcs1-w18"></td></tr>
             <tr><th class="right">TC3</th><td class="right value" id="enu3-tc3"></td><td class="right value" id="tcs1-w19"></td></tr>
@@ -201,7 +246,7 @@
         <div>
           <table>
             <caption>ENU4</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Weight</th></tr>
+            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="right">TC1</th><td class="right value" id="enu4-tc1"></td><td class="right value" id="tcs1-w25"></td></tr>
             <tr><th class="right">TC2</th><td class="right value" id="enu4-tc2"></td><td class="right value" id="tcs1-w26"></td></tr>
             <tr><th class="right">TC3</th><td class="right value" id="enu4-tc3"></td><td class="right value" id="tcs1-w27"></td></tr>
@@ -401,26 +446,26 @@
           d3.select('#tcs-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs-cv').text((data['control_value']).toFixed(2));
-          d3.select('#tcs-w1').text((data['process_value_weights'][0]).toFixed(4));
-          d3.select('#tcs-w2').text((data['process_value_weights'][1]).toFixed(4));
-          d3.select('#tcs-w3').text((data['process_value_weights'][2]).toFixed(4));
-          d3.select('#tcs-w4').text((data['process_value_weights'][3]).toFixed(4));
-          d3.select('#tcs-w5').text((data['process_value_weights'][4]).toFixed(4));
-          d3.select('#tcs-w6').text((data['process_value_weights'][5]).toFixed(4));
-          d3.select('#tcs-w7').text((data['process_value_weights'][6]).toFixed(4));
-          d3.select('#tcs-w8').text((data['process_value_weights'][7]).toFixed(4));
-          d3.select('#tcs-w9').text((data['process_value_weights'][8]).toFixed(4));
-          d3.select('#tcs-w10').text((data['process_value_weights'][9]).toFixed(4));
-          d3.select('#tcs-w11').text((data['process_value_weights'][10]).toFixed(4));
-          d3.select('#tcs-w12').text((data['process_value_weights'][11]).toFixed(4));
-          d3.select('#tcs-w13').text((data['process_value_weights'][12]).toFixed(4));
-          d3.select('#tcs-w14').text((data['process_value_weights'][13]).toFixed(4));
-          d3.select('#tcs-w15').text((data['process_value_weights'][14]).toFixed(4));
-          d3.select('#tcs-w16').text((data['process_value_weights'][15]).toFixed(4));
-          d3.select('#tcs-w17').text((data['process_value_weights'][16]).toFixed(4));
-          d3.select('#tcs-w18').text((data['process_value_weights'][17]).toFixed(4));
-          d3.select('#tcs-w19').text((data['process_value_weights'][18]).toFixed(4));
-          d3.select('#tcs-w20').text((data['process_value_weights'][19]).toFixed(4));
+          d3.select('#tcs-w1').text((data['process_value_weights'][0]).toFixed(3));
+          d3.select('#tcs-w2').text((data['process_value_weights'][1]).toFixed(3));
+          d3.select('#tcs-w3').text((data['process_value_weights'][2]).toFixed(3));
+          d3.select('#tcs-w4').text((data['process_value_weights'][3]).toFixed(3));
+          d3.select('#tcs-w5').text((data['process_value_weights'][4]).toFixed(3));
+          d3.select('#tcs-w6').text((data['process_value_weights'][5]).toFixed(3));
+          d3.select('#tcs-w7').text((data['process_value_weights'][6]).toFixed(3));
+          d3.select('#tcs-w8').text((data['process_value_weights'][7]).toFixed(3));
+          d3.select('#tcs-w9').text((data['process_value_weights'][8]).toFixed(3));
+          d3.select('#tcs-w10').text((data['process_value_weights'][9]).toFixed(3));
+          d3.select('#tcs-w11').text((data['process_value_weights'][10]).toFixed(3));
+          d3.select('#tcs-w12').text((data['process_value_weights'][11]).toFixed(3));
+          d3.select('#tcs-w13').text((data['process_value_weights'][12]).toFixed(3));
+          d3.select('#tcs-w14').text((data['process_value_weights'][13]).toFixed(3));
+          d3.select('#tcs-w15').text((data['process_value_weights'][14]).toFixed(3));
+          d3.select('#tcs-w16').text((data['process_value_weights'][15]).toFixed(3));
+          d3.select('#tcs-w17').text((data['process_value_weights'][16]).toFixed(3));
+          d3.select('#tcs-w18').text((data['process_value_weights'][17]).toFixed(3));
+          d3.select('#tcs-w19').text((data['process_value_weights'][18]).toFixed(3));
+          d3.select('#tcs-w20').text((data['process_value_weights'][19]).toFixed(3));
       });
       d3.select('form#tcs-set').on("submit", function() {
           d3.event.preventDefault();
@@ -486,38 +531,38 @@
           d3.select('#tcs1-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs1-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs1-cv').text((data['control_value']).toFixed(2));
-          d3.select('#tcs1-w1').text((data['process_value_weights'][0]).toFixed(4));
-          d3.select('#tcs1-w2').text((data['process_value_weights'][1]).toFixed(4));
-          d3.select('#tcs1-w3').text((data['process_value_weights'][2]).toFixed(4));
-          d3.select('#tcs1-w4').text((data['process_value_weights'][3]).toFixed(4));
-          d3.select('#tcs1-w5').text((data['process_value_weights'][4]).toFixed(4));
-          d3.select('#tcs1-w6').text((data['process_value_weights'][5]).toFixed(4));
-          d3.select('#tcs1-w7').text((data['process_value_weights'][6]).toFixed(4));
-          d3.select('#tcs1-w8').text((data['process_value_weights'][7]).toFixed(4));
-          d3.select('#tcs1-w9').text((data['process_value_weights'][8]).toFixed(4));
-          d3.select('#tcs1-w10').text((data['process_value_weights'][9]).toFixed(4));
-          d3.select('#tcs1-w11').text((data['process_value_weights'][10]).toFixed(4));
-          d3.select('#tcs1-w12').text((data['process_value_weights'][11]).toFixed(4));
-          d3.select('#tcs1-w13').text((data['process_value_weights'][12]).toFixed(4));
-          d3.select('#tcs1-w14').text((data['process_value_weights'][13]).toFixed(4));
-          d3.select('#tcs1-w15').text((data['process_value_weights'][14]).toFixed(4));
-          d3.select('#tcs1-w16').text((data['process_value_weights'][15]).toFixed(4));
-          d3.select('#tcs1-w17').text((data['process_value_weights'][16]).toFixed(4));
-          d3.select('#tcs1-w18').text((data['process_value_weights'][17]).toFixed(4));
-          d3.select('#tcs1-w19').text((data['process_value_weights'][18]).toFixed(4));
-          d3.select('#tcs1-w20').text((data['process_value_weights'][19]).toFixed(4));
-          d3.select('#tcs1-w21').text((data['process_value_weights'][20]).toFixed(4));
-          d3.select('#tcs1-w22').text((data['process_value_weights'][21]).toFixed(4));
-          d3.select('#tcs1-w23').text((data['process_value_weights'][22]).toFixed(4));
-          d3.select('#tcs1-w24').text((data['process_value_weights'][23]).toFixed(4));
-          d3.select('#tcs1-w25').text((data['process_value_weights'][24]).toFixed(4));
-          d3.select('#tcs1-w26').text((data['process_value_weights'][25]).toFixed(4));
-          d3.select('#tcs1-w27').text((data['process_value_weights'][26]).toFixed(4));
-          d3.select('#tcs1-w28').text((data['process_value_weights'][27]).toFixed(4));
-          d3.select('#tcs1-w29').text((data['process_value_weights'][28]).toFixed(4));
-          d3.select('#tcs1-w30').text((data['process_value_weights'][29]).toFixed(4));
-          d3.select('#tcs1-w31').text((data['process_value_weights'][30]).toFixed(4));
-          d3.select('#tcs1-w32').text((data['process_value_weights'][31]).toFixed(4));
+          d3.select('#tcs1-w1').text((data['process_value_weights'][0]).toFixed(3));
+          d3.select('#tcs1-w2').text((data['process_value_weights'][1]).toFixed(3));
+          d3.select('#tcs1-w3').text((data['process_value_weights'][2]).toFixed(3));
+          d3.select('#tcs1-w4').text((data['process_value_weights'][3]).toFixed(3));
+          d3.select('#tcs1-w5').text((data['process_value_weights'][4]).toFixed(3));
+          d3.select('#tcs1-w6').text((data['process_value_weights'][5]).toFixed(3));
+          d3.select('#tcs1-w7').text((data['process_value_weights'][6]).toFixed(3));
+          d3.select('#tcs1-w8').text((data['process_value_weights'][7]).toFixed(3));
+          d3.select('#tcs1-w9').text((data['process_value_weights'][8]).toFixed(3));
+          d3.select('#tcs1-w10').text((data['process_value_weights'][9]).toFixed(3));
+          d3.select('#tcs1-w11').text((data['process_value_weights'][10]).toFixed(3));
+          d3.select('#tcs1-w12').text((data['process_value_weights'][11]).toFixed(3));
+          d3.select('#tcs1-w13').text((data['process_value_weights'][12]).toFixed(3));
+          d3.select('#tcs1-w14').text((data['process_value_weights'][13]).toFixed(3));
+          d3.select('#tcs1-w15').text((data['process_value_weights'][14]).toFixed(3));
+          d3.select('#tcs1-w16').text((data['process_value_weights'][15]).toFixed(3));
+          d3.select('#tcs1-w17').text((data['process_value_weights'][16]).toFixed(3));
+          d3.select('#tcs1-w18').text((data['process_value_weights'][17]).toFixed(3));
+          d3.select('#tcs1-w19').text((data['process_value_weights'][18]).toFixed(3));
+          d3.select('#tcs1-w20').text((data['process_value_weights'][19]).toFixed(3));
+          d3.select('#tcs1-w21').text((data['process_value_weights'][20]).toFixed(3));
+          d3.select('#tcs1-w22').text((data['process_value_weights'][21]).toFixed(3));
+          d3.select('#tcs1-w23').text((data['process_value_weights'][22]).toFixed(3));
+          d3.select('#tcs1-w24').text((data['process_value_weights'][23]).toFixed(3));
+          d3.select('#tcs1-w25').text((data['process_value_weights'][24]).toFixed(3));
+          d3.select('#tcs1-w26').text((data['process_value_weights'][25]).toFixed(3));
+          d3.select('#tcs1-w27').text((data['process_value_weights'][26]).toFixed(3));
+          d3.select('#tcs1-w28').text((data['process_value_weights'][27]).toFixed(3));
+          d3.select('#tcs1-w29').text((data['process_value_weights'][28]).toFixed(3));
+          d3.select('#tcs1-w30').text((data['process_value_weights'][29]).toFixed(3));
+          d3.select('#tcs1-w31').text((data['process_value_weights'][30]).toFixed(3));
+          d3.select('#tcs1-w32').text((data['process_value_weights'][31]).toFixed(3));
       });
       function truncate_at(string, pattern, n) {
           var index = 0;
