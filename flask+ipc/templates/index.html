@@ -403,26 +403,9 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#keys3-tc1').text((data['data'][0]).toFixed(2));
-          d3.select('#keys3-tc2').text((data['data'][1]).toFixed(2));
-          d3.select('#keys3-tc3').text((data['data'][2]).toFixed(2));
-          d3.select('#keys3-tc4').text((data['data'][3]).toFixed(2));
-          d3.select('#keys3-tc5').text((data['data'][4]).toFixed(2));
-          d3.select('#keys3-tc6').text((data['data'][5]).toFixed(2));
-          d3.select('#keys3-tc7').text((data['data'][6]).toFixed(2));
-          d3.select('#keys3-tc8').text((data['data'][7]).toFixed(2));
-          d3.select('#keys3-tc9').text((data['data'][8]).toFixed(2));
-          d3.select('#keys3-tc10').text((data['data'][9]).toFixed(2));
-          d3.select('#keys3-tc11').text((data['data'][10]).toFixed(2));
-          d3.select('#keys3-tc12').text((data['data'][11]).toFixed(2));
-          d3.select('#keys3-tc13').text((data['data'][12]).toFixed(2));
-          d3.select('#keys3-tc14').text((data['data'][13]).toFixed(2));
-          d3.select('#keys3-tc15').text((data['data'][14]).toFixed(2));
-          d3.select('#keys3-tc16').text((data['data'][15]).toFixed(2));
-          d3.select('#keys3-tc17').text((data['data'][16]).toFixed(2));
-          d3.select('#keys3-tc18').text((data['data'][17]).toFixed(2));
-          d3.select('#keys3-tc19').text((data['data'][18]).toFixed(2));
-          d3.select('#keys3-tc20').text((data['data'][19]).toFixed(2));
+          for (var n = 1; n <= 20; ++n) {
+              d3.select('#keys3-tc' + n).text((data['data'][n - 1]).toFixed(2));
+          }
       });
       socket.on('etn1', function(msg) {
           var element = d3.select('#log');
@@ -446,26 +429,9 @@
           d3.select('#tcs-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs-cv').text((data['control_value']).toFixed(2));
-          d3.select('#tcs-w1').text((data['process_value_weights'][0]).toFixed(3));
-          d3.select('#tcs-w2').text((data['process_value_weights'][1]).toFixed(3));
-          d3.select('#tcs-w3').text((data['process_value_weights'][2]).toFixed(3));
-          d3.select('#tcs-w4').text((data['process_value_weights'][3]).toFixed(3));
-          d3.select('#tcs-w5').text((data['process_value_weights'][4]).toFixed(3));
-          d3.select('#tcs-w6').text((data['process_value_weights'][5]).toFixed(3));
-          d3.select('#tcs-w7').text((data['process_value_weights'][6]).toFixed(3));
-          d3.select('#tcs-w8').text((data['process_value_weights'][7]).toFixed(3));
-          d3.select('#tcs-w9').text((data['process_value_weights'][8]).toFixed(3));
-          d3.select('#tcs-w10').text((data['process_value_weights'][9]).toFixed(3));
-          d3.select('#tcs-w11').text((data['process_value_weights'][10]).toFixed(3));
-          d3.select('#tcs-w12').text((data['process_value_weights'][11]).toFixed(3));
-          d3.select('#tcs-w13').text((data['process_value_weights'][12]).toFixed(3));
-          d3.select('#tcs-w14').text((data['process_value_weights'][13]).toFixed(3));
-          d3.select('#tcs-w15').text((data['process_value_weights'][14]).toFixed(3));
-          d3.select('#tcs-w16').text((data['process_value_weights'][15]).toFixed(3));
-          d3.select('#tcs-w17').text((data['process_value_weights'][16]).toFixed(3));
-          d3.select('#tcs-w18').text((data['process_value_weights'][17]).toFixed(3));
-          d3.select('#tcs-w19').text((data['process_value_weights'][18]).toFixed(3));
-          d3.select('#tcs-w20').text((data['process_value_weights'][19]).toFixed(3));
+          for (var n = 1; n <= 20; ++n) {
+              d3.select('#tcs-w' + n).text((data['process_value_weights'][n - 1]).toFixed(2));
+          }
       });
       d3.select('form#tcs-set').on("submit", function() {
           d3.event.preventDefault();
@@ -476,53 +442,33 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#enu1-tc1').text((data['data'][0]).toFixed(2));
-          d3.select('#enu1-tc2').text((data['data'][1]).toFixed(2));
-          d3.select('#enu1-tc3').text((data['data'][2]).toFixed(2));
-          d3.select('#enu1-tc4').text((data['data'][3]).toFixed(2));
-          d3.select('#enu1-tc5').text((data['data'][4]).toFixed(2));
-          d3.select('#enu1-tc6').text((data['data'][5]).toFixed(2));
-          d3.select('#enu1-tc7').text((data['data'][6]).toFixed(2));
-          d3.select('#enu1-tc8').text((data['data'][7]).toFixed(2));
+          for (var n = 1; n <= 8; ++n) {
+              d3.select('#enu1-tc' + n).text((data['data'][n - 1]).toFixed(2));
+          }
       });
       socket.on('enu2', function(msg) {
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#enu2-tc1').text((data['data'][0]).toFixed(2));
-          d3.select('#enu2-tc2').text((data['data'][1]).toFixed(2));
-          d3.select('#enu2-tc3').text((data['data'][2]).toFixed(2));
-          d3.select('#enu2-tc4').text((data['data'][3]).toFixed(2));
-          d3.select('#enu2-tc5').text((data['data'][4]).toFixed(2));
-          d3.select('#enu2-tc6').text((data['data'][5]).toFixed(2));
-          d3.select('#enu2-tc7').text((data['data'][6]).toFixed(2));
-          d3.select('#enu2-tc8').text((data['data'][7]).toFixed(2));
+          for (var n = 1; n <= 8; ++n) {
+              d3.select('#enu2-tc' + n).text((data['data'][n - 1]).toFixed(2));
+          }
       });
       socket.on('enu3', function(msg) {
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#enu3-tc1').text((data['data'][0]).toFixed(2));
-          d3.select('#enu3-tc2').text((data['data'][1]).toFixed(2));
-          d3.select('#enu3-tc3').text((data['data'][2]).toFixed(2));
-          d3.select('#enu3-tc4').text((data['data'][3]).toFixed(2));
-          d3.select('#enu3-tc5').text((data['data'][4]).toFixed(2));
-          d3.select('#enu3-tc6').text((data['data'][5]).toFixed(2));
-          d3.select('#enu3-tc7').text((data['data'][6]).toFixed(2));
-          d3.select('#enu3-tc8').text((data['data'][7]).toFixed(2));
+          for (var n = 1; n <= 8; ++n) {
+              d3.select('#enu3-tc' + n).text((data['data'][n - 1]).toFixed(2));
+          }
       });
       socket.on('enu4', function(msg) {
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#enu4-tc1').text((data['data'][0]).toFixed(2));
-          d3.select('#enu4-tc2').text((data['data'][1]).toFixed(2));
-          d3.select('#enu4-tc3').text((data['data'][2]).toFixed(2));
-          d3.select('#enu4-tc4').text((data['data'][3]).toFixed(2));
-          d3.select('#enu4-tc5').text((data['data'][4]).toFixed(2));
-          d3.select('#enu4-tc6').text((data['data'][5]).toFixed(2));
-          d3.select('#enu4-tc7').text((data['data'][6]).toFixed(2));
-          d3.select('#enu4-tc8').text((data['data'][7]).toFixed(2));
+          for (var n = 1; n <= 8; ++n) {
+              d3.select('#enu4-tc' + n).text((data['data'][n - 1]).toFixed(2));
+          }
       });
       socket.on('tcs1', function(msg) {
           var element = d3.select('#log');
@@ -531,50 +477,21 @@
           d3.select('#tcs1-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs1-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs1-cv').text((data['control_value']).toFixed(2));
-          d3.select('#tcs1-w1').text((data['process_value_weights'][0]).toFixed(3));
-          d3.select('#tcs1-w2').text((data['process_value_weights'][1]).toFixed(3));
-          d3.select('#tcs1-w3').text((data['process_value_weights'][2]).toFixed(3));
-          d3.select('#tcs1-w4').text((data['process_value_weights'][3]).toFixed(3));
-          d3.select('#tcs1-w5').text((data['process_value_weights'][4]).toFixed(3));
-          d3.select('#tcs1-w6').text((data['process_value_weights'][5]).toFixed(3));
-          d3.select('#tcs1-w7').text((data['process_value_weights'][6]).toFixed(3));
-          d3.select('#tcs1-w8').text((data['process_value_weights'][7]).toFixed(3));
-          d3.select('#tcs1-w9').text((data['process_value_weights'][8]).toFixed(3));
-          d3.select('#tcs1-w10').text((data['process_value_weights'][9]).toFixed(3));
-          d3.select('#tcs1-w11').text((data['process_value_weights'][10]).toFixed(3));
-          d3.select('#tcs1-w12').text((data['process_value_weights'][11]).toFixed(3));
-          d3.select('#tcs1-w13').text((data['process_value_weights'][12]).toFixed(3));
-          d3.select('#tcs1-w14').text((data['process_value_weights'][13]).toFixed(3));
-          d3.select('#tcs1-w15').text((data['process_value_weights'][14]).toFixed(3));
-          d3.select('#tcs1-w16').text((data['process_value_weights'][15]).toFixed(3));
-          d3.select('#tcs1-w17').text((data['process_value_weights'][16]).toFixed(3));
-          d3.select('#tcs1-w18').text((data['process_value_weights'][17]).toFixed(3));
-          d3.select('#tcs1-w19').text((data['process_value_weights'][18]).toFixed(3));
-          d3.select('#tcs1-w20').text((data['process_value_weights'][19]).toFixed(3));
-          d3.select('#tcs1-w21').text((data['process_value_weights'][20]).toFixed(3));
-          d3.select('#tcs1-w22').text((data['process_value_weights'][21]).toFixed(3));
-          d3.select('#tcs1-w23').text((data['process_value_weights'][22]).toFixed(3));
-          d3.select('#tcs1-w24').text((data['process_value_weights'][23]).toFixed(3));
-          d3.select('#tcs1-w25').text((data['process_value_weights'][24]).toFixed(3));
-          d3.select('#tcs1-w26').text((data['process_value_weights'][25]).toFixed(3));
-          d3.select('#tcs1-w27').text((data['process_value_weights'][26]).toFixed(3));
-          d3.select('#tcs1-w28').text((data['process_value_weights'][27]).toFixed(3));
-          d3.select('#tcs1-w29').text((data['process_value_weights'][28]).toFixed(3));
-          d3.select('#tcs1-w30').text((data['process_value_weights'][29]).toFixed(3));
-          d3.select('#tcs1-w31').text((data['process_value_weights'][30]).toFixed(3));
-          d3.select('#tcs1-w32').text((data['process_value_weights'][31]).toFixed(3));
+          for (var n = 1; n <= 32; ++n) {
+              d3.select('#tcs1-w' + n).text((data['process_value_weights'][n - 1]).toFixed(2));
+          }
       });
       function truncate_at(string, pattern, n) {
-          var index = 0;
+          var i = 0;
           while (n--) {
-              index = string.indexOf(pattern, index);
-              if (index < 0) {
-                  index = string.length;
+              i = string.indexOf(pattern, i);
+              if (i < 0) {
+                  i = string.length;
                   break;
               }
-              index += pattern.length;
+              i += pattern.length;
           }
-          return string.substring(0, index);
+          return string.substring(0, i);
       };
     </script>
   </body>
