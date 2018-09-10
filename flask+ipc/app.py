@@ -16,152 +16,197 @@ thread = None
 thread_lock = Lock()
 
 
-import smc_hrz_relay
-smc1 = smc_hrz_relay.Relay('smc1')
-smc1.start()
-smc2 = smc_hrz_relay.Relay('smc2')
-smc2.start()
+import sys
+sys.path.append('..')
+from keys_34972a_34901a_ipc import DAQIPC
+from etn_pdu_ipc import PDUIPC, PDUCommand, PDUCommandId
+from smc_hrz_ipc import HRZIPC, HRZCommand, HRZCommandId
+from scr_tcs_ipc import TCSIPC, TCSCommand, TCSCommandId
+from mhs_enu_ipc import ENUIPC
+from scr_tcs1_ipc import TCS1IPC, TCS1Command, TCS1CommandId
 
 
-import keys_34972a_34901a_relay
-keys1 = keys_34972a_34901a_relay.Relay('keys1')
-keys1.start()
-keys2 = keys_34972a_34901a_relay.Relay('keys2')
-keys2.start()
-keys3 = keys_34972a_34901a_relay.Relay('keys3')
-keys3.start()
-
-
-import etn_pdu_relay
-etn1 = etn_pdu_relay.Relay('etn1')
-etn1.start()
-etn2 = etn_pdu_relay.Relay('etn2')
-etn2.start()
-etn3 = etn_pdu_relay.Relay('etn3')
-etn3.start()
-
-
-import scr_tcs_relay
-tcs = scr_tcs_relay.Relay('tcs')
-tcs.start()
-
-
-import mhs_enu_relay
-enu1 = mhs_enu_relay.Relay('enu1')
-enu1.start()
-enu2 = mhs_enu_relay.Relay('enu2')
-enu2.start()
-enu3 = mhs_enu_relay.Relay('enu3')
-enu3.start()
-enu4 = mhs_enu_relay.Relay('enu4')
-enu4.start()
-
-
-import scr_tcs1_relay
-tcs1 = scr_tcs1_relay.Relay('tcs1')
-tcs1.start()
+keys1 = DAQIPC('keys1')
+keys2 = DAQIPC('keys2')
+keys3 = DAQIPC('keys3')
+etn1 = PDUIPC('etn1')
+etn2 = PDUIPC('etn2')
+etn3 = PDUIPC('etn3')
+smc1 = HRZIPC('smc1')
+smc2 = HRZIPC('smc2')
+tcs = TCSIPC('tcs')
+enu1 = ENUIPC('enu1')
+enu2 = ENUIPC('enu2')
+enu3 = ENUIPC('enu3')
+enu4 = ENUIPC('enu4')
+tcs1 = TCS1IPC('tcs1')
 
 
 def background_thread():
     """Example of how to send server generated events to clients."""
+
+    keys1_last_timestamp = 0
+    keys2_last_timestamp = 0
+    keys3_last_timestamp = 0
+    etn1_last_timestamp = 0
+    etn2_last_timestamp = 0
+    etn3_last_timestamp = 0
+    smc1_last_timestamp = 0
+    smc2_last_timestamp = 0
+    tcs_last_timestamp = 0
+    enu1_last_timestamp = 0
+    enu2_last_timestamp = 0
+    enu3_last_timestamp = 0
+    enu4_last_timestamp = 0
+    tcs1_last_timestamp = 0
+
     count = 0
     while True:
         socketio.sleep(0.1)
-        status = smc1.status()
-        if status is not None:
-            count += 1
-            socketio.emit('smc1', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = smc2.status()
-        if status is not None:
-            count += 1
-            socketio.emit('smc2', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = keys1.status()
-        if status is not None:
-            count += 1
-            socketio.emit('keys1', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = keys2.status()
-        if status is not None:
-            count += 1
-            socketio.emit('keys2', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = keys3.status()
-        if status is not None:
-            count += 1
-            socketio.emit('keys3', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = etn1.status()
-        if status is not None:
-            count += 1
-            socketio.emit('etn1', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = etn2.status()
-        if status is not None:
-            count += 1
-            socketio.emit('etn2', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = etn3.status()
-        if status is not None:
-            count += 1
-            socketio.emit('etn3', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = tcs.status()
-        if status is not None:
-            count += 1
-            socketio.emit('tcs', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = enu1.status()
-        if status is not None:
-            count += 1
-            socketio.emit('enu1', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = enu2.status()
-        if status is not None:
-            count += 1
-            socketio.emit('enu2', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = enu3.status()
-        if status is not None:
-            count += 1
-            socketio.emit('enu3', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = enu4.status()
-        if status is not None:
-            count += 1
-            socketio.emit('enu4', {'data': json.dumps(status), 'count': count}, namespace='/test')
-        status = tcs1.status()
-        if status is not None:
-            count += 1
-            socketio.emit('tcs1', {'data': json.dumps(status), 'count': count}, namespace='/test')
+
+        data = keys1.ref_data()
+        if keys1_last_timestamp != data.timestamp:
+            keys1_last_timestamp = data.timestamp
+            socketio.emit('keys1', {'data': json.dumps({
+                'device': 'keys1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]
+            }), 'count': count}, namespace='/test')
+        data = keys2.ref_data()
+        if keys2_last_timestamp != data.timestamp:
+            keys2_last_timestamp = data.timestamp
+            socketio.emit('keys2', {'data': json.dumps({
+                'device': 'keys2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]
+            }), 'count': count}, namespace='/test')
+        data = keys3.ref_data()
+        if keys3_last_timestamp != data.timestamp:
+            keys3_last_timestamp = data.timestamp
+            socketio.emit('keys3', {'data': json.dumps({
+                'device': 'keys3', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]
+            }), 'count': count}, namespace='/test')
+
+        data = etn1.ref_data()
+        if etn1_last_timestamp != data.timestamp:
+            etn1_last_timestamp = data.timestamp
+            socketio.emit('etn1', {'data': json.dumps({
+                'device': 'etn1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]
+            }), 'count': count}, namespace='/test')
+        data = etn2.ref_data()
+        if etn2_last_timestamp != data.timestamp:
+            etn2_last_timestamp = data.timestamp
+            socketio.emit('etn2', {'data': json.dumps({
+                'device': 'etn2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]
+            }), 'count': count}, namespace='/test')
+        data = etn3.ref_data()
+        if etn3_last_timestamp != data.timestamp:
+            etn3_last_timestamp = data.timestamp
+            socketio.emit('etn3', {'data': json.dumps({
+                'device': 'etn3', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]
+            }), 'count': count}, namespace='/test')
+
+        data = smc1.ref_data()
+        if smc1_last_timestamp != data.timestamp:
+            smc1_last_timestamp = data.timestamp
+            socketio.emit('smc1', {'data': json.dumps({
+                'device': 'smc1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers]
+            }), 'count': count}, namespace='/test')
+        data = smc2.ref_data()
+        if smc2_last_timestamp != data.timestamp:
+            smc2_last_timestamp = data.timestamp
+            socketio.emit('smc2', {'data': json.dumps({
+                'device': 'smc2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers]
+            }), 'count': count}, namespace='/test')
+        
+        data = tcs.ref_data()
+        if tcs_last_timestamp != data.timestamp:
+            tcs_last_timestamp = data.timestamp
+            socketio.emit('tcs', {'data': json.dumps({
+                'device': 'tcs',
+                'timestamp': [data.timestamp, 0],
+                'process_value': data.process_value,
+                'setpoint_value': data.setpoint_value,
+                'offset_value': data.offset_value,
+                'control_value': data.control_value,
+                'proportional_gain': data.proportional_gain,
+                'integral_gain': data.integral_gain,
+                'derivative_gain': data.derivative_gain,
+                'integral_limit': data.integral_limit,
+                'back_calculation_gain': data.back_calculation_gain,
+                'control_limit': data.control_limit,
+                'control_hysteresis': data.control_hysteresis,
+                'sampling_interval': data.sampling_interval,
+                'system_state': data.system_state,
+                'process_value_weights': [x for x in data.process_value_weights]
+            }), 'count': count}, namespace='/test')
+
+        data = enu1.ref_data()
+        if enu1_last_timestamp != data.timestamp.tv_sec:
+            enu1_last_timestamp = data.timestamp.tv_sec
+            socketio.emit('enu1', {'data': json.dumps({
+                'device': 'enu1', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]
+            }), 'count': count}, namespace='/test')
+        data = enu2.ref_data()
+        if enu2_last_timestamp != data.timestamp.tv_sec:
+            enu2_last_timestamp = data.timestamp.tv_sec
+            socketio.emit('enu2', {'data': json.dumps({
+                'device': 'enu2', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]
+            }), 'count': count}, namespace='/test')
+        data = enu3.ref_data()
+        if enu3_last_timestamp != data.timestamp.tv_sec:
+            enu3_last_timestamp = data.timestamp.tv_sec
+            socketio.emit('enu3', {'data': json.dumps({
+                'device': 'enu3', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]
+            }), 'count': count}, namespace='/test')
+        data = enu4.ref_data()
+        if enu4_last_timestamp != data.timestamp.tv_sec:
+            enu4_last_timestamp = data.timestamp.tv_sec
+            socketio.emit('enu4', {'data': json.dumps({
+                'device': 'enu4', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]
+            }), 'count': count}, namespace='/test')
+
+        data = tcs1.ref_data()
+        if tcs1_last_timestamp != data.timestamp:
+            tcs1_last_timestamp = data.timestamp
+            socketio.emit('tcs1', {'data': json.dumps({
+                'device': 'tcs1',
+                'timestamp': [data.timestamp, 0],
+                'process_value': data.process_value,
+                'setpoint_value': data.setpoint_value,
+                'offset_value': data.offset_value,
+                'control_value': data.control_value,
+                'proportional_gain': data.proportional_gain,
+                'integral_gain': data.integral_gain,
+                'derivative_gain': data.derivative_gain,
+                'integral_limit': data.integral_limit,
+                'back_calculation_gain': data.back_calculation_gain,
+                'control_limit': data.control_limit,
+                'control_hysteresis': data.control_hysteresis,
+                'sampling_interval': data.sampling_interval,
+                'system_state': data.system_state,
+                'process_value_weights': [x for x in data.process_value_weights]
+            }), 'count': count}, namespace='/test')
 
 
 @socketio.on('smc1-set', namespace='/test')
 def smc1_set(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit(
-        'my_response', {
-            'data': 'SMC1 Setpoint = ' + message['temperature'],
-            'count': session['receive_count']
-        }
-    )
+    emit('my_response', {'data': 'SMC1 Setpoint = ' + message['temperature'], 'count': session['receive_count']})
     temperature = float(message['temperature'])
-    smc1.execute(('set_temperature', temperature))
+    smc1.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * temperature)), 0)
 
 
 @socketio.on('smc2-set', namespace='/test')
 def smc2_set(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit(
-        'my_response', {
-            'data': 'SMC2 Setpoint = ' + message['temperature'],
-            'count': session['receive_count']
-        }
-    )
+    emit('my_response', {'data': 'SMC2 Setpoint = ' + message['temperature'], 'count': session['receive_count']})
     temperature = float(message['temperature'])
-    smc2.execute(('set_temperature', temperature))
+    smc2.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * temperature)), 0)
 
 
 @socketio.on('tcs-set', namespace='/test')
 def tcs_set(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit(
-        'my_response', {
-            'data': 'TCS Setpoint = ' + message['temperature'],
-            'count': session['receive_count']
-        }
-    )
+    emit('my_response', {'data': 'TCS Setpoint = ' + message['temperature'], 'count': session['receive_count']})
     temperature = float(message['temperature'])
-    tcs.execute(('setpoint_value', temperature))
+    tcs.enqueue_command(TCSCommand(TCSCommandId.SETPOINT_VALUE, 0, temperature), 0)
 
 
 @app.route('/')
@@ -178,61 +223,34 @@ def test_message(message):
 @socketio.on('my_broadcast_event', namespace='/test')
 def test_broadcast_message(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit(
-        'my_response', {
-            'data': message['data'],
-            'count': session['receive_count']
-        }, broadcast=True
-    )
+    emit('my_response', {'data': message['data'], 'count': session['receive_count']}, broadcast=True)
 
 
 @socketio.on('join', namespace='/test')
 def join(message):
     join_room(message['room'])
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit(
-        'my_response', {
-            'data': 'In rooms: ' + ', '.join(rooms()),
-            'count': session['receive_count']
-        }
-    )
+    emit('my_response', {'data': 'In rooms: ' + ', '.join(rooms()), 'count': session['receive_count']})
 
 
 @socketio.on('leave', namespace='/test')
 def leave(message):
     leave_room(message['room'])
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit(
-        'my_response', {
-            'data': 'In rooms: ' + ', '.join(rooms()),
-            'count': session['receive_count']
-        }
-    )
+    emit('my_response', {'data': 'In rooms: ' + ', '.join(rooms()), 'count': session['receive_count']})
 
 
 @socketio.on('close_room', namespace='/test')
 def close(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit(
-        'my_response', {
-            'data': 'Room ' + message['room'] + ' is closing.',
-            'count': session['receive_count']
-        },
-        room=message['room']
-    )
+    emit('my_response', {'data': 'Room ' + message['room'] + ' is closing.', 'count': session['receive_count']}, room=message['room'])
     close_room(message['room'])
 
 
 @socketio.on('my_room_event', namespace='/test')
 def send_room_message(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit(
-        'my_response', {
-            'data': message['data'],
-            'count': session['receive_count']
-        },
-        room=message['room']
-    )
+    emit('my_response', {'data': message['data'], 'count': session['receive_count']}, room=message['room'])
 
 
 @socketio.on('disconnect_request', namespace='/test')
