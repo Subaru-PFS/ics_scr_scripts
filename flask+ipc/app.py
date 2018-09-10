@@ -16,8 +16,6 @@ thread = None
 thread_lock = Lock()
 
 
-import sys
-sys.path.append('..')
 from keys_34972a_34901a_ipc import DAQIPC
 from etn_pdu_ipc import PDUIPC, PDUCommand, PDUCommandId
 from smc_hrz_ipc import HRZIPC, HRZCommand, HRZCommandId
