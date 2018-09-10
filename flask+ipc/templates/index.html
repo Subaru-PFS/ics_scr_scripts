@@ -17,15 +17,15 @@
       th, td {
         padding: 4px;
       }
+      th {
+        font-size: 0.83em;
+      }
+      td {
+        text-align: right;
+        color: #0000ef;
+      }
       .right {
         text-align: right;
-      }
-      .center {
-        text-align: center;
-      }
-      .value {
-        font-size: 1.17em;
-        color: blue;
       }
     </style>
   </head>
@@ -67,8 +67,8 @@
         <div>
           <table>
             <caption>SCR SMC</caption>
-            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="smc1-pv"></td></tr>
-            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="smc1-sv"></td></tr>
+            <tr><th class="right">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td id="smc1-sv"></td></tr>
           </table>
         </div>
         <div class="right">
@@ -80,21 +80,21 @@
         <div>
           <table>
             <caption>SCR Coolant</caption>
-            <tr><th></th><th>Flow Rate (&#8467;/m)</th><th>Temp. (&#8451;)</th></tr>
-            <tr><th class="right">Lytron Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Lytron Sup.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">SMC Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Rtn. 1</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Rtn. 2</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Rtn. 3</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Rtn. 4</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th></th><th>Flow Rate<br>(&#8467;/m)</th><th>Temp.<br>(&#8451;)</th></tr>
+            <tr><th class="right">Lytron Inp.</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Lytron Sup.</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">SMC Inp.</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Inp.</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 1</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 2</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 3</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 4</th><td id=""></td><td id=""></td></tr>
           </table>
         </div>
         <div>
           <table>
-            <tr><th></th><th>Press. (MPa)</th></tr>
-            <tr><th class="right">Manf. Inp.</th><td class="right value" id=""></td></tr>
+            <tr><th></th><th>Press.<br>(MPa)</th></tr>
+            <tr><th class="right">Manf. Inp.</th><td id=""></td></tr>
           </table>
         </div>
       </div>
@@ -102,8 +102,8 @@
         <div>
           <table>
             <caption>Spectrograph SMC</caption>
-            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="smc2-pv"></td></tr>
-            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="smc2-sv"></td></tr>
+            <tr><th class="right">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td id="smc2-sv"></td></tr>
           </table>
         </div>
         <div class="right">
@@ -115,24 +115,24 @@
         <div>
           <table>
             <caption>Spectrograph Coolant</caption>
-            <tr><th></th><th>Flow Rate (&#8467;/m)</th><th>Temp. (&#8451;)</th></tr>
-            <tr><th class="right">Lytron Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Lytron Sup.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">SMC Inp.</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Sup. 1</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Sup. 2</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Sup. 3</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Sup. 4</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Rtn. 1</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Rtn. 2</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Rtn. 3</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
-            <tr><th class="right">Manf. Rtn. 4</th><td class="right value" id=""></td><td class="right value" id=""></td></tr>
+            <tr><th></th><th>Flow Rate<br>(&#8467;/m)</th><th>Temp.<br>(&#8451;)</th></tr>
+            <tr><th class="right">Lytron Inp.</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Lytron Sup.</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">SMC Inp.</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Sup. 1</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Sup. 2</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Sup. 3</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Sup. 4</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 1</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 2</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 3</th><td id=""></td><td id=""></td></tr>
+            <tr><th class="right">Manf. Rtn. 4</th><td id=""></td><td id=""></td></tr>
           </table>
         </div>
         <div>
           <table>
-            <tr><th></th><th>Press. (MPa)</th></tr>
-            <tr><th class="right">Manf. Inp.</th><td class="right value" id=""></td></tr>
+            <tr><th></th><th>Press.<br>(MPa)</th></tr>
+            <tr><th class="right">Manf. Inp.</th><td id=""></td></tr>
           </table>
         </div>
       </div>
@@ -140,9 +140,9 @@
         <div>
           <table>
             <caption>TCS</caption>
-            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="tcs-pv"></td></tr>
-            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="tcs-sv"></td></tr>
-            <tr><th class="right">CV (&#8451;)</th><td class="right value" id="tcs-cv"></td></tr>
+            <tr><th class="right">PV (&#8451;)</th><td id="tcs-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td id="tcs-sv"></td></tr>
+            <tr><th class="right">CV (&#8451;)</th><td id="tcs-cv"></td></tr>
           </table>
         </div>
         <div class="right">
@@ -154,43 +154,43 @@
         <div>
           <table>
             <caption>SCR</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="right">TC1</th><td class="right value" id="keys3-tc1"></td><td class="right value" id="tcs-w1"></td></tr>
-            <tr><th class="right">TC2</th><td class="right value" id="keys3-tc2"></td><td class="right value" id="tcs-w2"></td></tr>
-            <tr><th class="right">TC3</th><td class="right value" id="keys3-tc3"></td><td class="right value" id="tcs-w3"></td></tr>
-            <tr><th class="right">TC4</th><td class="right value" id="keys3-tc4"></td><td class="right value" id="tcs-w4"></td></tr>
-            <tr><th class="right">TC5</th><td class="right value" id="keys3-tc5"></td><td class="right value" id="tcs-w5"></td></tr>
-            <tr><th class="right">TC6</th><td class="right value" id="keys3-tc6"></td><td class="right value" id="tcs-w6"></td></tr>
-            <tr><th class="right">TC7</th><td class="right value" id="keys3-tc7"></td><td class="right value" id="tcs-w7"></td></tr>
-            <tr><th class="right">TC8</th><td class="right value" id="keys3-tc8"></td><td class="right value" id="tcs-w8"></td></tr>
-            <tr><th class="right">TC9</th><td class="right value" id="keys3-tc9"></td><td class="right value" id="tcs-w9"></td></tr>
-            <tr><th class="right">TC10</th><td class="right value" id="keys3-tc10"></td><td class="right value" id="tcs-w10"></td></tr>
-            <tr><th class="right">TC11</th><td class="right value" id="keys3-tc11"></td><td class="right value" id="tcs-w11"></td></tr>
-            <tr><th class="right">TC12</th><td class="right value" id="keys3-tc12"></td><td class="right value" id="tcs-w12"></td></tr>
-            <tr><th class="right">TC13</th><td class="right value" id="keys3-tc13"></td><td class="right value" id="tcs-w13"></td></tr>
-            <tr><th class="right">TC14</th><td class="right value" id="keys3-tc14"></td><td class="right value" id="tcs-w14"></td></tr>
-            <tr><th class="right">TC15</th><td class="right value" id="keys3-tc15"></td><td class="right value" id="tcs-w15"></td></tr>
-            <tr><th class="right">TC16</th><td class="right value" id="keys3-tc16"></td><td class="right value" id="tcs-w16"></td></tr>
+            <tr><th></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+            <tr><th class="right">TC 1</th><td id="keys3-tc1"></td><td id="tcs-w1"></td></tr>
+            <tr><th class="right">TC 2</th><td id="keys3-tc2"></td><td id="tcs-w2"></td></tr>
+            <tr><th class="right">TC 3</th><td id="keys3-tc3"></td><td id="tcs-w3"></td></tr>
+            <tr><th class="right">TC 4</th><td id="keys3-tc4"></td><td id="tcs-w4"></td></tr>
+            <tr><th class="right">TC 5</th><td id="keys3-tc5"></td><td id="tcs-w5"></td></tr>
+            <tr><th class="right">TC 6</th><td id="keys3-tc6"></td><td id="tcs-w6"></td></tr>
+            <tr><th class="right">TC 7</th><td id="keys3-tc7"></td><td id="tcs-w7"></td></tr>
+            <tr><th class="right">TC 8</th><td id="keys3-tc8"></td><td id="tcs-w8"></td></tr>
+            <tr><th class="right">TC 9</th><td id="keys3-tc9"></td><td id="tcs-w9"></td></tr>
+            <tr><th class="right">TC 10</th><td id="keys3-tc10"></td><td id="tcs-w10"></td></tr>
+            <tr><th class="right">TC 11</th><td id="keys3-tc11"></td><td id="tcs-w11"></td></tr>
+            <tr><th class="right">TC 12</th><td id="keys3-tc12"></td><td id="tcs-w12"></td></tr>
+            <tr><th class="right">TC 13</th><td id="keys3-tc13"></td><td id="tcs-w13"></td></tr>
+            <tr><th class="right">TC 14</th><td id="keys3-tc14"></td><td id="tcs-w14"></td></tr>
+            <tr><th class="right">TC 15</th><td id="keys3-tc15"></td><td id="tcs-w15"></td></tr>
+            <tr><th class="right">TC 16</th><td id="keys3-tc16"></td><td id="tcs-w16"></td></tr>
           </table>
         </div>
         <div>
           <table>
             <caption>SCR (Outside)</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="right">TC17</th><td class="right value" id="keys3-tc17"></td><td class="right value" id="tcs-w17"></td></tr>
-            <tr><th class="right">TC18</th><td class="right value" id="keys3-tc18"></td><td class="right value" id="tcs-w18"></td></tr>
-            <tr><th class="right">TC19</th><td class="right value" id="keys3-tc19"></td><td class="right value" id="tcs-w19"></td></tr>
-            <tr><th class="right">TC20</th><td class="right value" id="keys3-tc20"></td><td class="right value" id="tcs-w20"></td></tr>
+            <tr><th></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+            <tr><th class="right">TC 17</th><td id="keys3-tc17"></td><td id="tcs-w17"></td></tr>
+            <tr><th class="right">TC 18</th><td id="keys3-tc18"></td><td id="tcs-w18"></td></tr>
+            <tr><th class="right">TC 19</th><td id="keys3-tc19"></td><td id="tcs-w19"></td></tr>
+            <tr><th class="right">TC 20</th><td id="keys3-tc20"></td><td id="tcs-w20"></td></tr>
           </table>
         </div>
       </div>
       <div>
         <div>
           <table>
-            <caption>TCS1</caption>
-            <tr><th class="right">PV (&#8451;)</th><td class="right value" id="tcs1-pv"></td></tr>
-            <tr><th class="right">SV (&#8451;)</th><td class="right value" id="tcs1-sv"></td></tr>
-            <tr><th class="right">CV (&#8451;)</th><td class="right value" id="tcs1-cv"></td></tr>
+            <caption>TCS 1</caption>
+            <tr><th class="right">PV (&#8451;)</th><td id="tcs1-pv"></td></tr>
+            <tr><th class="right">SV (&#8451;)</th><td id="tcs1-sv"></td></tr>
+            <tr><th class="right">CV (&#8451;)</th><td id="tcs1-cv"></td></tr>
           </table>
         </div>
         <div class="right">
@@ -201,60 +201,60 @@
         </div>
         <div>
           <table>
-            <caption>ENU1</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="right">TC1</th><td class="right value" id="enu1-tc1"></td><td class="right value" id="tcs1-w1"></td></tr>
-            <tr><th class="right">TC2</th><td class="right value" id="enu1-tc2"></td><td class="right value" id="tcs1-w2"></td></tr>
-            <tr><th class="right">TC3</th><td class="right value" id="enu1-tc3"></td><td class="right value" id="tcs1-w3"></td></tr>
-            <tr><th class="right">TC4</th><td class="right value" id="enu1-tc4"></td><td class="right value" id="tcs1-w4"></td></tr>
-            <tr><th class="right">TC5</th><td class="right value" id="enu1-tc5"></td><td class="right value" id="tcs1-w5"></td></tr>
-            <tr><th class="right">TC6</th><td class="right value" id="enu1-tc6"></td><td class="right value" id="tcs1-w6"></td></tr>
-            <tr><th class="right">TC7</th><td class="right value" id="enu1-tc7"></td><td class="right value" id="tcs1-w7"></td></tr>
-            <tr><th class="right">TC8</th><td class="right value" id="enu1-tc8"></td><td class="right value" id="tcs1-w8"></td></tr>
+            <caption>ENU 1</caption>
+            <tr><th></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+            <tr><th class="right">TC 1</th><td id="enu1-tc1"></td><td id="tcs1-w1"></td></tr>
+            <tr><th class="right">TC 2</th><td id="enu1-tc2"></td><td id="tcs1-w2"></td></tr>
+            <tr><th class="right">TC 3</th><td id="enu1-tc3"></td><td id="tcs1-w3"></td></tr>
+            <tr><th class="right">TC 4</th><td id="enu1-tc4"></td><td id="tcs1-w4"></td></tr>
+            <tr><th class="right">TC 5</th><td id="enu1-tc5"></td><td id="tcs1-w5"></td></tr>
+            <tr><th class="right">TC 6</th><td id="enu1-tc6"></td><td id="tcs1-w6"></td></tr>
+            <tr><th class="right">TC 7</th><td id="enu1-tc7"></td><td id="tcs1-w7"></td></tr>
+            <tr><th class="right">TC 8</th><td id="enu1-tc8"></td><td id="tcs1-w8"></td></tr>
           </table>
         </div>
       </div>
       <div>
         <div>
           <table>
-            <caption>ENU2</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="right">TC1</th><td class="right value" id="enu2-tc1"></td><td class="right value" id="tcs1-w9"></td></tr>
-            <tr><th class="right">TC2</th><td class="right value" id="enu2-tc2"></td><td class="right value" id="tcs1-w10"></td></tr>
-            <tr><th class="right">TC3</th><td class="right value" id="enu2-tc3"></td><td class="right value" id="tcs1-w11"></td></tr>
-            <tr><th class="right">TC4</th><td class="right value" id="enu2-tc4"></td><td class="right value" id="tcs1-w12"></td></tr>
-            <tr><th class="right">TC5</th><td class="right value" id="enu2-tc5"></td><td class="right value" id="tcs1-w13"></td></tr>
-            <tr><th class="right">TC6</th><td class="right value" id="enu2-tc6"></td><td class="right value" id="tcs1-w14"></td></tr>
-            <tr><th class="right">TC7</th><td class="right value" id="enu2-tc7"></td><td class="right value" id="tcs1-w15"></td></tr>
-            <tr><th class="right">TC8</th><td class="right value" id="enu2-tc8"></td><td class="right value" id="tcs1-w16"></td></tr>
+            <caption>ENU 2</caption>
+            <tr><th></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+            <tr><th class="right">TC 1</th><td id="enu2-tc1"></td><td id="tcs1-w9"></td></tr>
+            <tr><th class="right">TC 2</th><td id="enu2-tc2"></td><td id="tcs1-w10"></td></tr>
+            <tr><th class="right">TC 3</th><td id="enu2-tc3"></td><td id="tcs1-w11"></td></tr>
+            <tr><th class="right">TC 4</th><td id="enu2-tc4"></td><td id="tcs1-w12"></td></tr>
+            <tr><th class="right">TC 5</th><td id="enu2-tc5"></td><td id="tcs1-w13"></td></tr>
+            <tr><th class="right">TC 6</th><td id="enu2-tc6"></td><td id="tcs1-w14"></td></tr>
+            <tr><th class="right">TC 7</th><td id="enu2-tc7"></td><td id="tcs1-w15"></td></tr>
+            <tr><th class="right">TC 8</th><td id="enu2-tc8"></td><td id="tcs1-w16"></td></tr>
           </table>
         </div>
         <div>
           <table>
-            <caption>ENU3</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="right">TC1</th><td class="right value" id="enu3-tc1"></td><td class="right value" id="tcs1-w17"></td></tr>
-            <tr><th class="right">TC2</th><td class="right value" id="enu3-tc2"></td><td class="right value" id="tcs1-w18"></td></tr>
-            <tr><th class="right">TC3</th><td class="right value" id="enu3-tc3"></td><td class="right value" id="tcs1-w19"></td></tr>
-            <tr><th class="right">TC4</th><td class="right value" id="enu3-tc4"></td><td class="right value" id="tcs1-w20"></td></tr>
-            <tr><th class="right">TC5</th><td class="right value" id="enu3-tc5"></td><td class="right value" id="tcs1-w21"></td></tr>
-            <tr><th class="right">TC6</th><td class="right value" id="enu3-tc6"></td><td class="right value" id="tcs1-w22"></td></tr>
-            <tr><th class="right">TC7</th><td class="right value" id="enu3-tc7"></td><td class="right value" id="tcs1-w23"></td></tr>
-            <tr><th class="right">TC8</th><td class="right value" id="enu3-tc8"></td><td class="right value" id="tcs1-w24"></td></tr>
+            <caption>ENU 3</caption>
+            <tr><th></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+            <tr><th class="right">TC 1</th><td id="enu3-tc1"></td><td id="tcs1-w17"></td></tr>
+            <tr><th class="right">TC 2</th><td id="enu3-tc2"></td><td id="tcs1-w18"></td></tr>
+            <tr><th class="right">TC 3</th><td id="enu3-tc3"></td><td id="tcs1-w19"></td></tr>
+            <tr><th class="right">TC 4</th><td id="enu3-tc4"></td><td id="tcs1-w20"></td></tr>
+            <tr><th class="right">TC 5</th><td id="enu3-tc5"></td><td id="tcs1-w21"></td></tr>
+            <tr><th class="right">TC 6</th><td id="enu3-tc6"></td><td id="tcs1-w22"></td></tr>
+            <tr><th class="right">TC 7</th><td id="enu3-tc7"></td><td id="tcs1-w23"></td></tr>
+            <tr><th class="right">TC 8</th><td id="enu3-tc8"></td><td id="tcs1-w24"></td></tr>
           </table>
         </div>
         <div>
           <table>
-            <caption>ENU4</caption>
-            <tr><th></th><th>Temp. (&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="right">TC1</th><td class="right value" id="enu4-tc1"></td><td class="right value" id="tcs1-w25"></td></tr>
-            <tr><th class="right">TC2</th><td class="right value" id="enu4-tc2"></td><td class="right value" id="tcs1-w26"></td></tr>
-            <tr><th class="right">TC3</th><td class="right value" id="enu4-tc3"></td><td class="right value" id="tcs1-w27"></td></tr>
-            <tr><th class="right">TC4</th><td class="right value" id="enu4-tc4"></td><td class="right value" id="tcs1-w28"></td></tr>
-            <tr><th class="right">TC5</th><td class="right value" id="enu4-tc5"></td><td class="right value" id="tcs1-w29"></td></tr>
-            <tr><th class="right">TC6</th><td class="right value" id="enu4-tc6"></td><td class="right value" id="tcs1-w30"></td></tr>
-            <tr><th class="right">TC7</th><td class="right value" id="enu4-tc7"></td><td class="right value" id="tcs1-w31"></td></tr>
-            <tr><th class="right">TC8</th><td class="right value" id="enu4-tc8"></td><td class="right value" id="tcs1-w32"></td></tr>
+            <caption>ENU 4</caption>
+            <tr><th></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+            <tr><th class="right">TC 1</th><td id="enu4-tc1"></td><td id="tcs1-w25"></td></tr>
+            <tr><th class="right">TC 2</th><td id="enu4-tc2"></td><td id="tcs1-w26"></td></tr>
+            <tr><th class="right">TC 3</th><td id="enu4-tc3"></td><td id="tcs1-w27"></td></tr>
+            <tr><th class="right">TC 4</th><td id="enu4-tc4"></td><td id="tcs1-w28"></td></tr>
+            <tr><th class="right">TC 5</th><td id="enu4-tc5"></td><td id="tcs1-w29"></td></tr>
+            <tr><th class="right">TC 6</th><td id="enu4-tc6"></td><td id="tcs1-w30"></td></tr>
+            <tr><th class="right">TC 7</th><td id="enu4-tc7"></td><td id="tcs1-w31"></td></tr>
+            <tr><th class="right">TC 8</th><td id="enu4-tc8"></td><td id="tcs1-w32"></td></tr>
           </table>
         </div>
       </div>
