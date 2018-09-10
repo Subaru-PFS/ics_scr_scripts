@@ -197,6 +197,33 @@ def background_thread():
             }), 'count': count}, namespace='/test')
 
 
+@socketio.on('etn1-set', namespace='/test')
+def etn1_set(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'etn1-set: outlet={}, state={}'.format(message['outlet'], message['state']), 'count': session['receive_count']})
+    outlet = int(message['outlet'])
+    state = int(message['state'])
+    etn1.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, outlet, state), 0)
+
+
+@socketio.on('etn2-set', namespace='/test')
+def etn2_set(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'etn2-set: outlet={}, state={}'.format(message['outlet'], message['state']), 'count': session['receive_count']})
+    outlet = int(message['outlet'])
+    state = int(message['state'])
+    etn2.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, outlet, state), 0)
+
+
+@socketio.on('etn3-set', namespace='/test')
+def etn3_set(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'etn3-set: outlet={}, state={}'.format(message['outlet'], message['state']), 'count': session['receive_count']})
+    outlet = int(message['outlet'])
+    state = int(message['state'])
+    etn3.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, outlet, state), 0)
+
+
 @socketio.on('smc1-set', namespace='/test')
 def smc1_set(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
