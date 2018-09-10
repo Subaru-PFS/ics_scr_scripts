@@ -22,10 +22,58 @@
       }
       td {
         text-align: right;
-        color: #0000ef;
+        color: #1f1fef;
       }
       .right {
         text-align: right;
+      }
+      .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+      }
+      .switch input {
+        display: none;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #cfcfcf;
+        -webkit-transition: .4s;
+        transition: .4s;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: #1f1f1f;
+        -webkit-transition: .4s;
+        transition: .4s;
+      }
+      input:checked + .slider {
+        background-color: #9f9fef;
+      }
+      input:focus + .slider {
+        box-shadow: 0 0 1px #9f9fef;
+      }
+      input:checked + .slider:before {
+        -webkit-transform: translateX(26px);
+        -ms-transform: translateX(26px);
+        transform: translateX(26px);
+      }
+      .slider.round {
+        border-radius: 34px;
+      }
+      .slider.round:before {
+        border-radius: 50%;
       }
     </style>
   </head>
@@ -77,6 +125,12 @@
             <input type="submit" style="visibility: hidden;">
             <input type="text" name="tcs1-setpoint" id="tcs1-setpoint" placeholder="New SV (&#8451;)">
           </form>
+        </div>
+        <div>
+          <label class="switch">
+            <input type="checkbox" id="tcs1-run">
+            <span class="slider round"></span>
+          </label>
         </div>
         <div>
           <table>
@@ -151,6 +205,12 @@
           </form>
         </div>
         <div>
+          <label class="switch">
+            <input type="checkbox" id="tcs-run">
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div>
           <table>
             <caption>SCR</caption>
             <tr><th></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
@@ -198,6 +258,12 @@
           </form>
         </div>
         <div>
+          <label class="switch">
+            <input type="checkbox" id="smc1-run">
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div>
           <table>
             <caption>SCR Coolant</caption>
             <tr><th></th><th>Flow Rate<br>(&#8467;/m)</th><th>Temp.<br>(&#8451;)</th></tr>
@@ -231,6 +297,12 @@
             <input type="submit" style="visibility: hidden;">
             <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)">
           </form>
+        </div>
+        <div>
+          <label class="switch">
+            <input type="checkbox" id="smc2-run">
+            <span class="slider round"></span>
+          </label>
         </div>
         <div>
           <table>
@@ -381,6 +453,7 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
+          d3.select('#smc1-run').property('checked', data['data'][4] & 1 ? '1' : '');
           d3.select('#smc1-sv').text((data['data'][11] / 10.0).toFixed(1));
           d3.select('#smc1-pv').text((data['data'][0] / 10.0).toFixed(1));
       });
@@ -388,6 +461,7 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
+          d3.select('#smc2-run').property('checked', data['data'][4] & 1 ? '1' : '');
           d3.select('#smc2-sv').text((data['data'][11] / 10.0).toFixed(1));
           d3.select('#smc2-pv').text((data['data'][0] / 10.0).toFixed(1));
       });
@@ -396,9 +470,19 @@
           socket.emit('smc1-set', {temperature: d3.select('#smc1-setpoint').property('value')});
           return false;
       });
+      d3.select('#smc1-run').on("change", function() {
+          d3.event.preventDefault();
+          socket.emit('smc1-run', {state: d3.select('#smc1-run').property('checked')});
+          return false;
+      });
       d3.select('form#smc2-set').on("submit", function() {
           d3.event.preventDefault();
           socket.emit('smc2-set', {temperature: d3.select('#smc2-setpoint').property('value')});
+          return false;
+      });
+      d3.select('#smc2-run').on("change", function() {
+          d3.event.preventDefault();
+          socket.emit('smc2-run', {state: d3.select('#smc2-run').property('checked')});
           return false;
       });
       socket.on('keys1', function(msg) {
@@ -447,6 +531,7 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
+          d3.select('#tcs-run').property('checked', data['system_state'] == 2 ? '1' : '');
           d3.select('#tcs-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs-cv').text((data['control_value']).toFixed(2));
@@ -457,6 +542,11 @@
       d3.select('form#tcs-set').on("submit", function() {
           d3.event.preventDefault();
           socket.emit('tcs-set', {temperature: d3.select('#tcs-setpoint').property('value')});
+          return false;
+      });
+      d3.select('#tcs-run').on("change", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-run', {state: d3.select('#tcs-run').property('checked')});
           return false;
       });
       socket.on('enu1', function(msg) {
@@ -495,12 +585,23 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
+          d3.select('#tcs1-run').property('checked', data['system_state'] == 2 ? '1' : '');
           d3.select('#tcs1-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs1-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs1-cv').text((data['control_value']).toFixed(2));
           for (var n = 1; n <= 32; ++n) {
               d3.select('#tcs1-w' + n).text((data['process_value_weights'][n - 1]).toFixed(2));
           }
+      });
+      d3.select('form#tcs1-set').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set', {temperature: d3.select('#tcs1-setpoint').property('value')});
+          return false;
+      });
+      d3.select('#tcs1-run').on("change", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-run', {state: d3.select('#tcs1-run').property('checked')});
+          return false;
       });
       function truncate_at(string, pattern, n) {
           var i = 0;
