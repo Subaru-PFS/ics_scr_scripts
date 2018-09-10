@@ -63,7 +63,7 @@ main(int argc, char** argv)
         const auto enu4_device = cl.get("--enu4-device", "enu4");
         const auto tcs1_device = cl.get("--tcs1-device", "tcs1");
         const auto tcs2_device = cl.get("--tcs2-device", "tcs");
-        auto process_value_weights = cl.get<std::array<double, 32> >("--process-value-weights", { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0 });
+        auto process_value_weights = cl.get<std::array<double, 32> >("--process-value-weights", { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 });
         auto logger = Logger::get_logger(tcs1_device, cl.get("--log-file", tcs1_device + ".log"));
         MHS::ENUIPC enu1(enu1_device);
         MHS::ENUIPC enu2(enu2_device);
