@@ -62,7 +62,7 @@
         -webkit-transition: .4s;
         transition: .4s;
       }
-      .slider:before {
+      .slider::before {
         position: absolute;
         content: "";
         height: 26px;
@@ -79,15 +79,21 @@
       input:focus + .slider {
         box-shadow: 0 0 1px #9f9fef;
       }
-      input:checked + .slider:before {
+      input:checked + .slider::before {
         -webkit-transform: translateX(26px);
         -ms-transform: translateX(26px);
         transform: translateX(26px);
       }
+      input:indeterminate + .slider::before {
+        background-color: #9f9f9f;
+        -webkit-transform: translateX(13px);
+        -ms-transform: translateX(13px);
+        transform: translateX(13px);
+      }
       .slider.round {
         border-radius: 34px;
       }
-      .slider.round:before {
+      .slider.round::before {
         border-radius: 50%;
       }
     </style>
@@ -370,12 +376,12 @@
             <caption>Spectrograph Coolant Flow Control</caption>
             <tr><th class="row">Chiller Sup.</th><td>Closed</td><td><label class="switch"><input type="checkbox" id="sps-smc-supply-valve-power"><span class="slider round"></span></label></td><td>Open</td></tr>
             <tr><th class="row">Chiller Rtn.</th><td>Closed</td><td><label class="switch"><input type="checkbox" id="sps-smc-return-valve-power"><span class="slider round"></span></label></td><td>Open</td></tr>
-            <tr><th class="row">Manf. Inp.</th><td>Backup</td><td><label class="switch"><input type="checkbox" id=""><span class="slider round"></span></label></td><td>Norm.</td></tr>
-            <tr><th class="row">Manf. Out.</th><td>Backup</td><td><label class="switch"><input type="checkbox" id=""><span class="slider round"></span></label></td><td>Norm.</td></tr>
-            <tr><th class="row">Manf. Sup. 1</th><td>Closed</td><td><label class="switch"><input type="checkbox" id=""><span class="slider round"></span></label></td><td>Open</td></tr>
-            <tr><th class="row">Manf. Sup. 2</th><td>Closed</td><td><label class="switch"><input type="checkbox" id=""><span class="slider round"></span></label></td><td>Open</td></tr>
-            <tr><th class="row">Manf. Sup. 3</th><td>Closed</td><td><label class="switch"><input type="checkbox" id=""><span class="slider round"></span></label></td><td>Open</td></tr>
-            <tr><th class="row">Manf. Sup. 4</th><td>Closed</td><td><label class="switch"><input type="checkbox" id=""><span class="slider round"></span></label></td><td>Open</td></tr>
+            <tr><th class="row">Manf. Inp.</th><td>Backup</td><td><label class="switch"><input type="checkbox" id="sps-manf-intake-valve-power"><span class="slider round"></span></label></td><td>Norm.</td></tr>
+            <tr><th class="row">Manf. Out.</th><td>Backup</td><td><label class="switch"><input type="checkbox" id="sps-manf-output-valve-power"><span class="slider round"></span></label></td><td>Norm.</td></tr>
+            <tr><th class="row">Manf. Sup. 1</th><td>Closed</td><td><label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-power"><span class="slider round"></span></label></td><td>Open</td></tr>
+            <tr><th class="row">Manf. Sup. 2</th><td>Closed</td><td><label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-power"><span class="slider round"></span></label></td><td>Open</td></tr>
+            <tr><th class="row">Manf. Sup. 3</th><td>Closed</td><td><label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-power"><span class="slider round"></span></label></td><td>Open</td></tr>
+            <tr><th class="row">Manf. Sup. 4</th><td>Closed</td><td><label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-power"><span class="slider round"></span></label></td><td>Open</td></tr>
           </table>
         </div>
       </div>
@@ -520,7 +526,7 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#smc1-run').property('checked', data['data'][4] & 1 ? '1' : '');
+          d3.select('#smc1-run').property('checked', !!(data['data'][4] & 1));
           d3.select('#smc1-sv').text((data['data'][11] / 10.0).toFixed(1));
           d3.select('#smc1-pv').text((data['data'][0] / 10.0).toFixed(1));
       });
@@ -528,7 +534,7 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#smc2-run').property('checked', data['data'][4] & 1 ? '1' : '');
+          d3.select('#smc2-run').property('checked', !!(data['data'][4] & 1));
           d3.select('#smc2-sv').text((data['data'][11] / 10.0).toFixed(1));
           d3.select('#smc2-pv').text((data['data'][0] / 10.0).toFixed(1));
       });
@@ -559,17 +565,20 @@
           for (var n = 1; n <= 10; ++n) {
               d3.select('#keys1-v' + n).text((data['data'][n - 1]).toFixed(2));
           }
-          for (var n = 41; n <= 44; ++n) {
-              d3.select('#keys1-v' + n).text((data['data'][n - 1]).toFixed(2));
-          }
+          set_valve_state(data['data'][40], data['data'][41], '#sps-manf-intake-valve-power');
+          set_valve_state(data['data'][42], data['data'][43], '#sps-manf-output-valve-power');
       });
       socket.on('keys2', function(msg) {
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          for (var n = 1; n <= 48; ++n) {
+          for (var n = 1; n <= 40; ++n) {
               d3.select('#keys2-v' + n).text((data['data'][n - 1]).toFixed(2));
           }
+          set_valve_state(data['data'][40], data['data'][41], '#sps-manf-supply-1-valve-power');
+          set_valve_state(data['data'][42], data['data'][43], '#sps-manf-supply-2-valve-power');
+          set_valve_state(data['data'][44], data['data'][45], '#sps-manf-supply-3-valve-power');
+          set_valve_state(data['data'][46], data['data'][47], '#sps-manf-supply-4-valve-power');
       });
       socket.on('keys3', function(msg) {
           var element = d3.select('#log');
@@ -584,23 +593,71 @@
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
       });
+      d3.select('#sps-manf-intake-valve-power').on("change", function() {
+          d3.event.preventDefault();
+          d3.select('#sps-manf-intake-valve-power').property('indeterminate', true)
+          var state = d3.select('#sps-manf-intake-valve-power').property('checked');
+          socket.emit('etn1-set', {outlet: 1, state: state});
+          socket.emit('etn1-set', {outlet: 2, state: true});
+          return false;
+      });
+      d3.select('#sps-manf-output-valve-power').on("change", function() {
+          d3.event.preventDefault();
+          d3.select('#sps-manf-output-valve-power').property('indeterminate', true)
+          var state = d3.select('#sps-manf-output-valve-power').property('checked');
+          socket.emit('etn1-set', {outlet: 3, state: state});
+          socket.emit('etn1-set', {outlet: 4, state: true});
+          return false;
+      });
       socket.on('etn2', function(msg) {
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
       });
+      d3.select('#sps-manf-supply-1-valve-power').on("change", function() {
+          d3.event.preventDefault();
+          d3.select('#sps-manf-supply-1-valve-power').property('indeterminate', true)
+          var state = d3.select('#sps-manf-supply-1-valve-power').property('checked');
+          socket.emit('etn2-set', {outlet: 1, state: state});
+          socket.emit('etn2-set', {outlet: 2, state: true});
+          return false;
+      });
+      d3.select('#sps-manf-supply-2-valve-power').on("change", function() {
+          d3.event.preventDefault();
+          d3.select('#sps-manf-supply-2-valve-power').property('indeterminate', true)
+          var state = d3.select('#sps-manf-supply-2-valve-power').property('checked');
+          socket.emit('etn2-set', {outlet: 3, state: state});
+          socket.emit('etn2-set', {outlet: 4, state: true});
+          return false;
+      });
+      d3.select('#sps-manf-supply-3-valve-power').on("change", function() {
+          d3.event.preventDefault();
+          d3.select('#sps-manf-supply-3-valve-power').property('indeterminate', true)
+          var state = d3.select('#sps-manf-supply-3-valve-power').property('checked');
+          socket.emit('etn2-set', {outlet: 5, state: state});
+          socket.emit('etn2-set', {outlet: 6, state: true});
+          return false;
+      });
+      d3.select('#sps-manf-supply-4-valve-power').on("change", function() {
+          d3.event.preventDefault();
+          d3.select('#sps-manf-supply-4-valve-power').property('indeterminate', true)
+          var state = d3.select('#sps-manf-supply-4-valve-power').property('checked');
+          socket.emit('etn2-set', {outlet: 7, state: state});
+          socket.emit('etn2-set', {outlet: 8, state: true});
+          return false;
+      });
       socket.on('etn3', function(msg) {
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#scr-lytron-power').property('checked', data['data'][0] ? '1' : '');
-          d3.select('#scr-smc-power').property('checked', data['data'][1] ? '1' : '');
-          d3.select('#scr-smc-supply-valve-power').property('checked', data['data'][2] ? '1' : '');
-          d3.select('#scr-smc-return-valve-power').property('checked', data['data'][3] ? '1' : '');
-          d3.select('#sps-lytron-power').property('checked', data['data'][4] ? '1' : '');
-          d3.select('#sps-smc-power').property('checked', data['data'][5] ? '1' : '');
-          d3.select('#sps-smc-supply-valve-power').property('checked', data['data'][6] ? '1' : '');
-          d3.select('#sps-smc-return-valve-power').property('checked', data['data'][7] ? '1' : '');
+          d3.select('#scr-lytron-power').property('checked', !!(data['data'][0]));
+          d3.select('#scr-smc-power').property('checked', !!(data['data'][1]));
+          d3.select('#scr-smc-supply-valve-power').property('checked', !!(data['data'][2]));
+          d3.select('#scr-smc-return-valve-power').property('checked', !!(data['data'][3]));
+          d3.select('#sps-lytron-power').property('checked', !!(data['data'][4]));
+          d3.select('#sps-smc-power').property('checked', !!(data['data'][5]));
+          d3.select('#sps-smc-supply-valve-power').property('checked', !!(data['data'][6]));
+          d3.select('#sps-smc-return-valve-power').property('checked', !!(data['data'][7]));
       });
       d3.select('#scr-lytron-power').on("change", function() {
           d3.event.preventDefault();
@@ -646,7 +703,7 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#tcs-run').property('checked', data['system_state'] == 2 ? '1' : '');
+          d3.select('#tcs-run').property('checked', (data['system_state'] == 2));
           d3.select('#tcs-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs-cv').text((data['control_value']).toFixed(2));
@@ -700,7 +757,7 @@
           var element = d3.select('#log');
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
-          d3.select('#tcs1-run').property('checked', data['system_state'] == 2 ? '1' : '');
+          d3.select('#tcs1-run').property('checked', (data['system_state'] == 2));
           d3.select('#tcs1-sv').text((data['setpoint_value']).toFixed(2));
           d3.select('#tcs1-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs1-cv').text((data['control_value']).toFixed(2));
@@ -729,6 +786,24 @@
               i += pattern.length;
           }
           return string.substring(0, i);
+      };
+      function get_valve_state(v_cw, v_ccw) {
+          // 0: indeterminate, 1: closed, 2: open, 3: error
+          var v_thold = 60.0;
+          return (v_cw > v_thold ? 1 : 0) + (v_ccw > v_thold ? 2 : 0);
+      };
+      function set_valve_state(v_cw, v_ccw, selector) {
+          var state = get_valve_state(v_cw, v_ccw);
+          if (state == 1) {
+              d3.select(selector).property('indeterminate', false);
+              d3.select(selector).property('checked', false);
+          } else if (state == 2) {
+              d3.select(selector).property('indeterminate', false);
+              d3.select(selector).property('checked', true);
+          } else {
+              d3.select(selector).property('indeterminate', true);
+          }
+          return false;
       };
     </script>
   </body>
