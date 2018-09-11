@@ -272,6 +272,15 @@ def tcs_run(message):
     tcs.enqueue_command(TCSCommand(TCSCommandId.RUN_START if state else TCSCommandId.RUN_STOP, 0, 0.0), 0)
 
 
+@socketio.on('tcs-set-weight', namespace='/test')
+def tcs_set_weight(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-weight: sensor={}, weight={}'.format(message['sensor'], message['weight']), 'count': session['receive_count']})
+    sensor = int(message['sensor'])
+    weight = float(message['weight'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.PROCESS_VALUE_WEIGHT, sensor, weight), 0)
+
+
 @socketio.on('tcs1-run', namespace='/test')
 def tcs1_run(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
@@ -286,6 +295,15 @@ def tcs1_set(message):
     emit('my_response', {'data': 'tcs1-set: temperature=' + message['temperature'], 'count': session['receive_count']})
     temperature = float(message['temperature'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.SETPOINT_VALUE, 0, temperature), 0)
+
+
+@socketio.on('tcs1-set-weight', namespace='/test')
+def tcs1_set_weight(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-weight: sensor={}, weight={}'.format(message['sensor'], message['weight']), 'count': session['receive_count']})
+    sensor = int(message['sensor'])
+    weight = float(message['weight'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.PROCESS_VALUE_WEIGHT, sensor, weight), 0)
 
 
 @app.route('/')
