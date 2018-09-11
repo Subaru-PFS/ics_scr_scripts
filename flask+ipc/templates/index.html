@@ -8,8 +8,8 @@
     <style>
       div#log {
         background-color: #f7f7f7;
-      border: 1px solid #1f1f1f;
-      padding: 4px;
+        border: 1px solid #1f1f1f;
+        padding: 4px;
       }
       table {
         width: 100%;
@@ -52,6 +52,20 @@
       .bold {
         font-weight: bold;
       }
+      input.value {
+        font-size: 1em;
+        text-align: right;
+        color: #1f1fef;
+        border: 0;
+        padding: 0;
+      }
+      input.hidden {
+        visibility: hidden;
+        border: 0;
+        padding: 0;
+        width: 0;
+        height: 0;
+      }
       .switch {
         position: relative;
         display: inline-block;
@@ -69,8 +83,8 @@
         right: 0;
         bottom: 0;
         background-color: #cfcfcf;
-        -webkit-transition: .4s;
-        transition: .4s;
+        -webkit-transition: 0.4s;
+        transition: 0.4s;
       }
       .slider::before {
         position: absolute;
@@ -80,8 +94,8 @@
         left: 2px;
         bottom: 2px;
         background-color: #1f1f1f;
-        -webkit-transition: .4s;
-        transition: .4s;
+        -webkit-transition: 0.4s;
+        transition: 0.4s;
       }
       input:checked + .slider {
         background-color: #9f9fcf;
@@ -116,7 +130,14 @@
             <caption>TCS 1</caption>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs1-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs1-cv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th><td id="tcs1-sv"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th>
+              <td>
+                <form id="tcs1-set" method="POST" action="#">
+                  <input type="submit" class="hidden">
+                  <input type="text" class="value" name="tcs1-sv" id="tcs1-sv">
+                </form>
+              </td>
+            </tr>
             <tr><th class="row">SV Offset (&#8451;)</th><td id="tcs1-sv-offset"></td></tr>
             <tr><th class="row">Proportional Gain</th><td id="tcs1-proportional-gain"></td></tr>
             <tr><th class="row">Integral Gain (1/s)</th><td id="tcs1-integral-gain"></td></tr>
@@ -127,13 +148,6 @@
             <tr><th class="row">Control Hysteresis (&#8451;)</th><td id="tcs1-control-hysteresis"></td></tr>
             <tr><th class="row">Sampling Interval (s)</th><td id="tcs1-sampling-interval"></td></tr>
           </table>
-        </div>
-        <br>
-        <div class="right">
-          <form id="tcs1-set" method="POST" action="#">
-            <input type="submit" style="visibility: hidden;">
-            <input type="text" name="tcs1-setpoint" id="tcs1-setpoint" placeholder="New SV (&#8451;)">
-          </form>
         </div>
         <br>
         <div>
@@ -208,7 +222,14 @@
             <caption>TCS</caption>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs-cv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th><td id="tcs-sv"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th>
+              <td>
+                <form id="tcs-set" method="POST" action="#">
+                  <input type="submit" class="hidden">
+                  <input type="text" class="value" name="tcs-sv" id="tcs-sv">
+                </form>
+              </td>
+            </tr>
             <tr><th class="row">SV Offset (&#8451;)</th><td id="tcs-sv-offset"></td></tr>
             <tr><th class="row">Proportional Gain</th><td id="tcs-proportional-gain"></td></tr>
             <tr><th class="row">Integral Gain (1/s)</th><td id="tcs-integral-gain"></td></tr>
@@ -219,13 +240,6 @@
             <tr><th class="row">Control Hysteresis (&#8451;)</th><td id="tcs-control-hysteresis"></td></tr>
             <tr><th class="row">Sampling Interval (s)</th><td id="tcs-sampling-interval"></td></tr>
           </table>
-        </div>
-        <br>
-        <div class="right">
-          <form id="tcs-set" method="POST" action="#">
-            <input type="submit" style="visibility: hidden;">
-            <input type="text" name="tcs-setpoint" id="tcs-setpoint" placeholder="New SV (&#8451;)">
-          </form>
         </div>
         <br>
         <div>
@@ -273,15 +287,15 @@
           <table>
             <caption>SCR Chiller (SMC)</caption>
             <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th><td id="smc1-sv"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th>
+              <td>
+                <form id="smc1-set" method="POST" action="#">
+                  <input type="submit" class="hidden">
+                  <input type="text" class="value" name="smc1-sv" id="smc1-sv">
+                </form>
+              </td>
+            </tr>
           </table>
-        </div>
-        <br>
-        <div class="right">
-          <form id="smc1-set" method="POST" action="#">
-            <input type="submit" style="visibility: hidden;">
-            <input type="text" name="smc1-setpoint" id="smc1-setpoint" placeholder="New SV (&#8451;)">
-          </form>
         </div>
         <br>
         <div>
@@ -320,15 +334,15 @@
           <table>
             <caption>Spectrograph Chiller (SMC)</caption>
             <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th><td id="smc2-sv"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th>
+              <td>
+                <form id="smc2-set" method="POST" action="#">
+                  <input type="submit" class="hidden">
+                  <input type="text" class="value" name="smc2-sv" id="smc2-sv">
+                </form>
+              </td>
+            </tr>
           </table>
-        </div>
-        <br>
-        <div class="right">
-          <form id="smc2-set" method="POST" action="#">
-            <input type="submit" style="visibility: hidden;">
-            <input type="text" name="smc2-setpoint" id="smc2-setpoint" placeholder="New SV (&#8451;)">
-          </form>
         </div>
         <br>
         <div>
@@ -542,7 +556,9 @@
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
           d3.select('#smc1-run').property('checked', !!(data['data'][4] & 1));
-          d3.select('#smc1-sv').text((data['data'][11] / 10.0).toFixed(1));
+          if (d3.select('#smc1-sv').node() != document.activeElement) {
+              d3.select('#smc1-sv').property('value', (data['data'][11] / 10.0).toFixed(1));
+          }
           d3.select('#smc1-pv').text((data['data'][0] / 10.0).toFixed(1));
       });
       socket.on('smc2', function(msg) {
@@ -550,12 +566,14 @@
           element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           var data = JSON.parse(msg.data);
           d3.select('#smc2-run').property('checked', !!(data['data'][4] & 1));
-          d3.select('#smc2-sv').text((data['data'][11] / 10.0).toFixed(1));
+          if (d3.select('#smc2-sv').node() != document.activeElement) {
+              d3.select('#smc2-sv').property('value', (data['data'][11] / 10.0).toFixed(1));
+          }
           d3.select('#smc2-pv').text((data['data'][0] / 10.0).toFixed(1));
       });
       d3.select('form#smc1-set').on("submit", function() {
           d3.event.preventDefault();
-          socket.emit('smc1-set', {temperature: d3.select('#smc1-setpoint').property('value')});
+          socket.emit('smc1-set', {temperature: d3.select('#smc1-sv').property('value')});
           return false;
       });
       d3.select('#smc1-run').on("change", function() {
@@ -565,7 +583,7 @@
       });
       d3.select('form#smc2-set').on("submit", function() {
           d3.event.preventDefault();
-          socket.emit('smc2-set', {temperature: d3.select('#smc2-setpoint').property('value')});
+          socket.emit('smc2-set', {temperature: d3.select('#smc2-sv').property('value')});
           return false;
       });
       d3.select('#smc2-run').on("change", function() {
@@ -721,7 +739,9 @@
           d3.select('#tcs-run').property('checked', (data['system_state'] == 2));
           d3.select('#tcs-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs-cv').text((data['control_value']).toFixed(2));
-          d3.select('#tcs-sv').text((data['setpoint_value']).toFixed(2));
+          if (d3.select('#tcs-sv').node() != document.activeElement) {
+              d3.select('#tcs-sv').property('value', (data['setpoint_value']).toFixed(2));
+          }
           d3.select('#tcs-sv-offset').text((data['offset_value']).toFixed(2));
           d3.select('#tcs-proportional-gain').text((data['proportional_gain']));
           d3.select('#tcs-integral-gain').text((data['integral_gain']));
@@ -737,7 +757,7 @@
       });
       d3.select('form#tcs-set').on("submit", function() {
           d3.event.preventDefault();
-          socket.emit('tcs-set', {temperature: d3.select('#tcs-setpoint').property('value')});
+          socket.emit('tcs-set', {temperature: d3.select('#tcs-sv').property('value')});
           return false;
       });
       d3.select('#tcs-run').on("change", function() {
@@ -784,7 +804,9 @@
           d3.select('#tcs1-run').property('checked', (data['system_state'] == 2));
           d3.select('#tcs1-pv').text((data['process_value']).toFixed(2));
           d3.select('#tcs1-cv').text((data['control_value']).toFixed(2));
-          d3.select('#tcs1-sv').text((data['setpoint_value']).toFixed(2));
+          if (d3.select('#tcs1-sv').node() != document.activeElement) {
+              d3.select('#tcs1-sv').property('value', (data['setpoint_value']).toFixed(2));
+          }
           d3.select('#tcs1-sv-offset').text((data['offset_value']).toFixed(2));
           d3.select('#tcs1-proportional-gain').text((data['proportional_gain']));
           d3.select('#tcs1-integral-gain').text((data['integral_gain']));
@@ -800,7 +822,7 @@
       });
       d3.select('form#tcs1-set').on("submit", function() {
           d3.event.preventDefault();
-          socket.emit('tcs1-set', {temperature: d3.select('#tcs1-setpoint').property('value')});
+          socket.emit('tcs1-set', {temperature: d3.select('#tcs1-sv').property('value')});
           return false;
       });
       d3.select('#tcs1-run').on("change", function() {
