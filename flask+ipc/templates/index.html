@@ -275,7 +275,7 @@
             <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
-                <form id="smc1-set" method="POST" action="#">
+                <form id="smc1-set-sv" method="POST" action="#">
                   <input type="submit" class="hidden">
                   <input type="text" class="value" size="8" name="smc1-sv" id="smc1-sv">
                 </form>
@@ -322,7 +322,7 @@
             <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
-                <form id="smc2-set" method="POST" action="#">
+                <form id="smc2-set-sv" method="POST" action="#">
                   <input type="submit" class="hidden">
                   <input type="text" class="value" size="8" name="smc2-sv" id="smc2-sv">
                 </form>
@@ -557,24 +557,24 @@
           }
           d3.select('#smc2-pv').text((data['data'][0] / 10.0).toFixed(1));
       });
-      d3.select('form#smc1-set').on("submit", function() {
-          d3.event.preventDefault();
-          socket.emit('smc1-set', {temperature: d3.select('#smc1-sv').property('value')});
-          return false;
-      });
       d3.select('#smc1-run').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('smc1-run', {state: d3.select('#smc1-run').property('checked')});
+          socket.emit('smc1-run', {value: d3.select('#smc1-run').property('checked')});
           return false;
       });
-      d3.select('form#smc2-set').on("submit", function() {
+      d3.select('form#smc1-set-sv').on("submit", function() {
           d3.event.preventDefault();
-          socket.emit('smc2-set', {temperature: d3.select('#smc2-sv').property('value')});
+          socket.emit('smc1-set-sv', {value: d3.select('#smc1-sv').property('value')});
           return false;
       });
       d3.select('#smc2-run').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('smc2-run', {state: d3.select('#smc2-run').property('checked')});
+          socket.emit('smc2-run', {value: d3.select('#smc2-run').property('checked')});
+          return false;
+      });
+      d3.select('form#smc2-set-sv').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('smc2-set-sv', {value: d3.select('#smc2-sv').property('value')});
           return false;
       });
       socket.on('keys1', function(msg) {
@@ -616,16 +616,16 @@
           d3.event.preventDefault();
           d3.select('#sps-manf-intake-valve-power').property('indeterminate', true)
           var state = d3.select('#sps-manf-intake-valve-power').property('checked');
-          socket.emit('etn1-set', {outlet: 1, state: state});
-          socket.emit('etn1-set', {outlet: 2, state: true});
+          socket.emit('etn1-set', {index: 1, value: state});
+          socket.emit('etn1-set', {index: 2, value: true});
           return false;
       });
       d3.select('#sps-manf-output-valve-power').on("change", function() {
           d3.event.preventDefault();
           d3.select('#sps-manf-output-valve-power').property('indeterminate', true)
           var state = d3.select('#sps-manf-output-valve-power').property('checked');
-          socket.emit('etn1-set', {outlet: 3, state: state});
-          socket.emit('etn1-set', {outlet: 4, state: true});
+          socket.emit('etn1-set', {index: 3, value: state});
+          socket.emit('etn1-set', {index: 4, value: true});
           return false;
       });
       socket.on('etn2', function(msg) {
@@ -637,32 +637,32 @@
           d3.event.preventDefault();
           d3.select('#sps-manf-supply-1-valve-power').property('indeterminate', true)
           var state = d3.select('#sps-manf-supply-1-valve-power').property('checked');
-          socket.emit('etn2-set', {outlet: 1, state: state});
-          socket.emit('etn2-set', {outlet: 2, state: true});
+          socket.emit('etn2-set', {index: 1, value: state});
+          socket.emit('etn2-set', {index: 2, value: true});
           return false;
       });
       d3.select('#sps-manf-supply-2-valve-power').on("change", function() {
           d3.event.preventDefault();
           d3.select('#sps-manf-supply-2-valve-power').property('indeterminate', true)
           var state = d3.select('#sps-manf-supply-2-valve-power').property('checked');
-          socket.emit('etn2-set', {outlet: 3, state: state});
-          socket.emit('etn2-set', {outlet: 4, state: true});
+          socket.emit('etn2-set', {index: 3, value: state});
+          socket.emit('etn2-set', {index: 4, value: true});
           return false;
       });
       d3.select('#sps-manf-supply-3-valve-power').on("change", function() {
           d3.event.preventDefault();
           d3.select('#sps-manf-supply-3-valve-power').property('indeterminate', true)
           var state = d3.select('#sps-manf-supply-3-valve-power').property('checked');
-          socket.emit('etn2-set', {outlet: 5, state: state});
-          socket.emit('etn2-set', {outlet: 6, state: true});
+          socket.emit('etn2-set', {index: 5, value: state});
+          socket.emit('etn2-set', {index: 6, value: true});
           return false;
       });
       d3.select('#sps-manf-supply-4-valve-power').on("change", function() {
           d3.event.preventDefault();
           d3.select('#sps-manf-supply-4-valve-power').property('indeterminate', true)
           var state = d3.select('#sps-manf-supply-4-valve-power').property('checked');
-          socket.emit('etn2-set', {outlet: 7, state: state});
-          socket.emit('etn2-set', {outlet: 8, state: true});
+          socket.emit('etn2-set', {index: 7, value: state});
+          socket.emit('etn2-set', {index: 8, value: true});
           return false;
       });
       socket.on('etn3', function(msg) {
@@ -680,42 +680,42 @@
       });
       d3.select('#scr-lytron-power').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('etn3-set', {outlet: 1, state: d3.select('#scr-lytron-power').property('checked')});
+          socket.emit('etn3-set', {index: 1, value: d3.select('#scr-lytron-power').property('checked')});
           return false;
       });
       d3.select('#scr-smc-power').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('etn3-set', {outlet: 2, state: d3.select('#scr-smc-power').property('checked')});
+          socket.emit('etn3-set', {index: 2, value: d3.select('#scr-smc-power').property('checked')});
           return false;
       });
       d3.select('#scr-smc-supply-valve-power').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('etn3-set', {outlet: 3, state: d3.select('#scr-smc-supply-valve-power').property('checked')});
+          socket.emit('etn3-set', {index: 3, value: d3.select('#scr-smc-supply-valve-power').property('checked')});
           return false;
       });
       d3.select('#scr-smc-return-valve-power').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('etn3-set', {outlet: 4, state: d3.select('#scr-smc-return-valve-power').property('checked')});
+          socket.emit('etn3-set', {index: 4, value: d3.select('#scr-smc-return-valve-power').property('checked')});
           return false;
       });
       d3.select('#sps-lytron-power').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('etn3-set', {outlet: 5, state: d3.select('#sps-lytron-power').property('checked')});
+          socket.emit('etn3-set', {index: 5, value: d3.select('#sps-lytron-power').property('checked')});
           return false;
       });
       d3.select('#sps-smc-power').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('etn3-set', {outlet: 6, state: d3.select('#sps-smc-power').property('checked')});
+          socket.emit('etn3-set', {index: 6, value: d3.select('#sps-smc-power').property('checked')});
           return false;
       });
       d3.select('#sps-smc-supply-valve-power').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('etn3-set', {outlet: 7, state: d3.select('#sps-smc-supply-valve-power').property('checked')});
+          socket.emit('etn3-set', {index: 7, value: d3.select('#sps-smc-supply-valve-power').property('checked')});
           return false;
       });
       d3.select('#sps-smc-return-valve-power').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('etn3-set', {outlet: 8, state: d3.select('#sps-smc-return-valve-power').property('checked')});
+          socket.emit('etn3-set', {index: 8, value: d3.select('#sps-smc-return-valve-power').property('checked')});
           return false;
       });
       socket.on('tcs', function(msg) {
@@ -763,7 +763,7 @@
       });
       d3.select('#tcs-run').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('tcs-run', {state: d3.select('#tcs-run').property('checked')});
+          socket.emit('tcs-run', {value: d3.select('#tcs-run').property('checked')});
           return false;
       });
       d3.select('form#tcs-set-sv').on("submit", function() {
@@ -900,7 +900,7 @@
       });
       d3.select('#tcs1-run').on("change", function() {
           d3.event.preventDefault();
-          socket.emit('tcs1-run', {state: d3.select('#tcs1-run').property('checked')});
+          socket.emit('tcs1-run', {value: d3.select('#tcs1-run').property('checked')});
           return false;
       });
       d3.select('form#tcs1-set-sv').on("submit", function() {
