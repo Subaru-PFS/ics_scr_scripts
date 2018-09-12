@@ -403,31 +403,6 @@
       </div>
     </div>
     <h2>Send:</h2>
-    <form id="emit" method="POST" action='#'>
-      <input type="text" name="emit_data" id="emit_data" placeholder="Message">
-      <input type="submit" value="Echo">
-    </form>
-    <form id="broadcast" method="POST" action='#'>
-      <input type="text" name="broadcast_data" id="broadcast_data" placeholder="Message">
-      <input type="submit" value="Broadcast">
-    </form>
-    <form id="join" method="POST" action='#'>
-      <input type="text" name="join_room" id="join_room" placeholder="Room Name">
-      <input type="submit" value="Join Room">
-    </form>
-    <form id="leave" method="POST" action='#'>
-      <input type="text" name="leave_room" id="leave_room" placeholder="Room Name">
-      <input type="submit" value="Leave Room">
-    </form>
-    <form id="send_room" method="POST" action='#'>
-      <input type="text" name="room_name" id="room_name" placeholder="Room Name">
-      <input type="text" name="room_data" id="room_data" placeholder="Message">
-      <input type="submit" value="Send to Room">
-    </form>
-    <form id="close" method="POST" action="#">
-      <input type="text" name="close_room" id="close_room" placeholder="Room Name">
-      <input type="submit" value="Close Room">
-    </form>
     <form id="disconnect" method="POST" action="#">
       <input type="submit" value="Disconnect">
     </form>
@@ -498,39 +473,6 @@
           d3.select('#ping-pong').text(Math.round(10 * sum / ping_pong_times.length) / 10);
       });
 
-      // Handlers for the different forms in the page.
-      // These accept data from the user and send it to the server in a
-      // variety of ways
-      d3.select('form#emit').on('submit', function() {
-          d3.event.preventDefault();
-          socket.emit('my_event', {data: d3.select('#emit_data').property('value')});
-          return false;
-      });
-      d3.select('form#broadcast').on('submit', function() {
-          d3.event.preventDefault();
-          socket.emit('my_broadcast_event', {data: d3.select('#broadcast_data').property('value')});
-          return false;
-      });
-      d3.select('form#join').on('submit', function() {
-          d3.event.preventDefault();
-          socket.emit('join', {room: d3.select('#join_room').property('value')});
-          return false;
-      });
-      d3.select('form#leave').on('submit', function() {
-          d3.event.preventDefault();
-          socket.emit('leave', {room: d3.select('#leave_room').property('value')});
-          return false;
-      });
-      d3.select('form#send_room').on('submit', function() {
-          d3.event.preventDefault();
-          socket.emit('my_room_event', {room: d3.select('#room_name').property('value'), data: d3.select('#room_data').property('value')});
-          return false;
-      });
-      d3.select('form#close').on('submit', function() {
-          d3.event.preventDefault();
-          socket.emit('close_room', {room: d3.select('#close_room').property('value')});
-          return false;
-      });
       d3.select('form#disconnect').on('submit', function() {
           d3.event.preventDefault();
           socket.emit('disconnect_request');
