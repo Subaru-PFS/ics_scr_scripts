@@ -295,6 +295,8 @@
                 </form>
               </td>
             </tr>
+            <tr><th class="row">Sup. Flow Rate (&#8467;/m)</th><td id="smc1-flow-rate"></td></tr>
+            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc1-pressure"></td></tr>
             <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
             <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
           </table>
@@ -344,6 +346,8 @@
                 </form>
               </td>
             </tr>
+            <tr><th class="row">Sup. Flow Rate (&#8467;/m)</th><td id="smc2-flow-rate"></td></tr>
+            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc2-pressure"></td></tr>
             <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
             <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
           </table>
@@ -495,6 +499,8 @@
               d3.select("#smc1-sv").property("value", (msg.data[11] / 10.0).toFixed(1));
           }
           d3.select("#smc1-pv").text((msg.data[0] / 10.0).toFixed(1));
+          d3.select("#smc1-flow-rate").text((msg.data[1] / 10.0).toFixed(1));
+          d3.select("#smc1-pressure").text((msg.data[2] / 10.0).toFixed(1));
           d3.select("#smc1-status").html(render_status_flags(msg.data[4]));
           d3.select("#smc1-alarm").html(render_alarm_1_flags(msg.data[5]) + render_alarm_1_flags(msg.data[6]));
       });
@@ -504,6 +510,8 @@
               d3.select("#smc2-sv").property("value", (msg.data[11] / 10.0).toFixed(1));
           }
           d3.select("#smc2-pv").text((msg.data[0] / 10.0).toFixed(1));
+          d3.select("#smc2-flow-rate").text((msg.data[1] / 10.0).toFixed(1));
+          d3.select("#smc2-pressure").text((msg.data[2] / 10.0).toFixed(1));
           d3.select("#smc2-status").html(render_status_flags(msg.data[4]));
           d3.select("#smc2-alarm").html(render_alarm_1_flags(msg.data[5]) + render_alarm_1_flags(msg.data[6]));
       });
