@@ -539,23 +539,21 @@
       //
       socket.on('smc1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
-          d3.select('#smc1-run').property('checked', !!(data['data'][4] & 1));
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
+          d3.select('#smc1-run').property('checked', !!(msg.data[4] & 1));
           if (d3.select('#smc1-sv').node() != document.activeElement) {
-              d3.select('#smc1-sv').property('value', (data['data'][11] / 10.0).toFixed(1));
+              d3.select('#smc1-sv').property('value', (msg.data[11] / 10.0).toFixed(1));
           }
-          d3.select('#smc1-pv').text((data['data'][0] / 10.0).toFixed(1));
+          d3.select('#smc1-pv').text((msg.data[0] / 10.0).toFixed(1));
       });
       socket.on('smc2', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
-          d3.select('#smc2-run').property('checked', !!(data['data'][4] & 1));
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
+          d3.select('#smc2-run').property('checked', !!(msg.data[4] & 1));
           if (d3.select('#smc2-sv').node() != document.activeElement) {
-              d3.select('#smc2-sv').property('value', (data['data'][11] / 10.0).toFixed(1));
+              d3.select('#smc2-sv').property('value', (msg.data[11] / 10.0).toFixed(1));
           }
-          d3.select('#smc2-pv').text((data['data'][0] / 10.0).toFixed(1));
+          d3.select('#smc2-pv').text((msg.data[0] / 10.0).toFixed(1));
       });
       d3.select('#smc1-run').on("change", function() {
           d3.event.preventDefault();
@@ -579,38 +577,34 @@
       });
       socket.on('keys1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           for (let n = 1; n <= 10; ++n) {
-              d3.select('#keys1-v' + n).text((data['data'][n - 1]).toFixed(2));
+              d3.select('#keys1-v' + n).text((msg.data[n - 1]).toFixed(2));
           }
-          set_valve_state(data['data'][40], data['data'][41], '#sps-manf-intake-valve-power');
-          set_valve_state(data['data'][42], data['data'][43], '#sps-manf-output-valve-power');
+          set_valve_state(msg.data[40], msg.data[41], '#sps-manf-intake-valve-power');
+          set_valve_state(msg.data[42], msg.data[43], '#sps-manf-output-valve-power');
       });
       socket.on('keys2', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           for (let n = 1; n <= 40; ++n) {
-              d3.select('#keys2-v' + n).text((data['data'][n - 1]).toFixed(2));
+              d3.select('#keys2-v' + n).text((msg.data[n - 1]).toFixed(2));
           }
-          set_valve_state(data['data'][40], data['data'][41], '#sps-manf-supply-1-valve-power');
-          set_valve_state(data['data'][42], data['data'][43], '#sps-manf-supply-2-valve-power');
-          set_valve_state(data['data'][44], data['data'][45], '#sps-manf-supply-3-valve-power');
-          set_valve_state(data['data'][46], data['data'][47], '#sps-manf-supply-4-valve-power');
+          set_valve_state(msg.data[40], msg.data[41], '#sps-manf-supply-1-valve-power');
+          set_valve_state(msg.data[42], msg.data[43], '#sps-manf-supply-2-valve-power');
+          set_valve_state(msg.data[44], msg.data[45], '#sps-manf-supply-3-valve-power');
+          set_valve_state(msg.data[46], msg.data[47], '#sps-manf-supply-4-valve-power');
       });
       socket.on('keys3', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           for (let n = 1; n <= 20; ++n) {
-              d3.select('#keys3-v' + n).text((data['data'][n - 1]).toFixed(2));
+              d3.select('#keys3-v' + n).text((msg.data[n - 1]).toFixed(2));
           }
       });
       socket.on('etn1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
       });
       d3.select('#sps-manf-intake-valve-power').on("change", function() {
           d3.event.preventDefault();
@@ -630,8 +624,7 @@
       });
       socket.on('etn2', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
       });
       d3.select('#sps-manf-supply-1-valve-power').on("change", function() {
           d3.event.preventDefault();
@@ -667,16 +660,15 @@
       });
       socket.on('etn3', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
-          d3.select('#scr-lytron-power').property('checked', !!(data['data'][0]));
-          d3.select('#scr-smc-power').property('checked', !!(data['data'][1]));
-          d3.select('#scr-smc-supply-valve-power').property('checked', !!(data['data'][2]));
-          d3.select('#scr-smc-return-valve-power').property('checked', !!(data['data'][3]));
-          d3.select('#sps-lytron-power').property('checked', !!(data['data'][4]));
-          d3.select('#sps-smc-power').property('checked', !!(data['data'][5]));
-          d3.select('#sps-smc-supply-valve-power').property('checked', !!(data['data'][6]));
-          d3.select('#sps-smc-return-valve-power').property('checked', !!(data['data'][7]));
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
+          d3.select('#scr-lytron-power').property('checked', !!(msg.data[0]));
+          d3.select('#scr-smc-power').property('checked', !!(msg.data[1]));
+          d3.select('#scr-smc-supply-valve-power').property('checked', !!(msg.data[2]));
+          d3.select('#scr-smc-return-valve-power').property('checked', !!(msg.data[3]));
+          d3.select('#sps-lytron-power').property('checked', !!(msg.data[4]));
+          d3.select('#sps-smc-power').property('checked', !!(msg.data[5]));
+          d3.select('#sps-smc-supply-valve-power').property('checked', !!(msg.data[6]));
+          d3.select('#sps-smc-return-valve-power').property('checked', !!(msg.data[7]));
       });
       d3.select('#scr-lytron-power').on("change", function() {
           d3.event.preventDefault();
@@ -720,44 +712,43 @@
       });
       socket.on('tcs', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
-          d3.select('#tcs-run').property('checked', (data['system_state'] == 2));
-          d3.select('#tcs-pv').text((data['process_value']).toFixed(2));
-          d3.select('#tcs-cv').text((data['control_value']).toFixed(2));
+          element.html('Received #' + msg.count + ': message=' + JSON.stringify(msg) + '<br>' + truncate_at(element.html(), "<br>", 49));
+          d3.select('#tcs-run').property('checked', (msg.system_state == 2));
+          d3.select('#tcs-pv').text((msg.process_value).toFixed(2));
+          d3.select('#tcs-cv').text((msg.control_value).toFixed(2));
           if (d3.select('#tcs-sv').node() != document.activeElement) {
-              d3.select('#tcs-sv').property('value', (data['setpoint_value']).toFixed(2));
+              d3.select('#tcs-sv').property('value', (msg.setpoint_value).toFixed(2));
           }
           if (d3.select('#tcs-sv-offset').node() != document.activeElement) {
-              d3.select('#tcs-sv-offset').property('value', (data['offset_value']).toFixed(2));
+              d3.select('#tcs-sv-offset').property('value', (msg.offset_value).toFixed(2));
           }
           if (d3.select('#tcs-proportional-gain').node() != document.activeElement) {
-              d3.select('#tcs-proportional-gain').property('value', (data['proportional_gain']));
+              d3.select('#tcs-proportional-gain').property('value', (msg.proportional_gain));
           }
           if (d3.select('#tcs-integral-gain').node() != document.activeElement) {
-              d3.select('#tcs-integral-gain').property('value', (data['integral_gain']));
+              d3.select('#tcs-integral-gain').property('value', (msg.integral_gain));
           }
           if (d3.select('#tcs-derivative-gain').node() != document.activeElement) {
-              d3.select('#tcs-derivative-gain').property('value', (data['derivative_gain']));
+              d3.select('#tcs-derivative-gain').property('value', (msg.derivative_gain));
           }
           if (d3.select('#tcs-back-calculation-gain').node() != document.activeElement) {
-              d3.select('#tcs-back-calculation-gain').property('value', (data['back_calculation_gain']));
+              d3.select('#tcs-back-calculation-gain').property('value', (msg.back_calculation_gain));
           }
           if (d3.select('#tcs-integral-limit').node() != document.activeElement) {
-              d3.select('#tcs-integral-limit').property('value', (data['integral_limit']).toFixed(2));
+              d3.select('#tcs-integral-limit').property('value', (msg.integral_limit).toFixed(2));
           }
           if (d3.select('#tcs-control-limit').node() != document.activeElement) {
-              d3.select('#tcs-control-limit').property('value', (data['control_limit']).toFixed(2));
+              d3.select('#tcs-control-limit').property('value', (msg.control_limit).toFixed(2));
           }
           if (d3.select('#tcs-control-hysteresis').node() != document.activeElement) {
-              d3.select('#tcs-control-hysteresis').property('value', (data['control_hysteresis']).toFixed(2));
+              d3.select('#tcs-control-hysteresis').property('value', (msg.control_hysteresis).toFixed(2));
           }
           if (d3.select('#tcs-sampling-interval').node() != document.activeElement) {
-              d3.select('#tcs-sampling-interval').property('value', (data['sampling_interval']));
+              d3.select('#tcs-sampling-interval').property('value', (msg.sampling_interval));
           }
           for (let n = 1; n <= 20; ++n) {
               if (d3.select('#tcs-w' + n).node() != document.activeElement) {
-                  d3.select('#tcs-w' + n).property('value', (data['process_value_weights'][n - 1]));
+                  d3.select('#tcs-w' + n).property('value', (msg.process_value_weights[n - 1]));
               }
           }
       });
@@ -825,76 +816,71 @@
       }
       socket.on('enu1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           for (let n = 1; n <= 8; ++n) {
-              d3.select('#enu1-tc' + n).text((data['data'][n - 1]).toFixed(2));
+              d3.select('#enu1-tc' + n).text((msg.data[n - 1]).toFixed(2));
           }
       });
       socket.on('enu2', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           for (let n = 1; n <= 8; ++n) {
-              d3.select('#enu2-tc' + n).text((data['data'][n - 1]).toFixed(2));
+              d3.select('#enu2-tc' + n).text((msg.data[n - 1]).toFixed(2));
           }
       });
       socket.on('enu3', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           for (let n = 1; n <= 8; ++n) {
-              d3.select('#enu3-tc' + n).text((data['data'][n - 1]).toFixed(2));
+              d3.select('#enu3-tc' + n).text((msg.data[n - 1]).toFixed(2));
           }
       });
       socket.on('enu4', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
+          element.html('Received #' + msg.count + ': device=' + msg.device + ', data=' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
           for (let n = 1; n <= 8; ++n) {
-              d3.select('#enu4-tc' + n).text((data['data'][n - 1]).toFixed(2));
+              d3.select('#enu4-tc' + n).text((msg.data[n - 1]).toFixed(2));
           }
       });
       socket.on('tcs1', function(msg) {
           var element = d3.select('#log');
-          element.html('Received #' + msg.count + ': ' + msg.data + '<br>' + truncate_at(element.html(), "<br>", 49));
-          var data = JSON.parse(msg.data);
-          d3.select('#tcs1-run').property('checked', (data['system_state'] == 2));
-          d3.select('#tcs1-pv').text((data['process_value']).toFixed(2));
-          d3.select('#tcs1-cv').text((data['control_value']).toFixed(2));
+          element.html('Received #' + msg.count + ': message=' + JSON.stringify(msg) + '<br>' + truncate_at(element.html(), "<br>", 49));
+          d3.select('#tcs1-run').property('checked', (msg.system_state == 2));
+          d3.select('#tcs1-pv').text((msg.process_value).toFixed(2));
+          d3.select('#tcs1-cv').text((msg.control_value).toFixed(2));
           if (d3.select('#tcs1-sv').node() != document.activeElement) {
-              d3.select('#tcs1-sv').property('value', (data['setpoint_value']).toFixed(2));
+              d3.select('#tcs1-sv').property('value', (msg.setpoint_value).toFixed(2));
           }
           if (d3.select('#tcs1-sv-offset').node() != document.activeElement) {
-              d3.select('#tcs1-sv-offset').property('value', (data['offset_value']).toFixed(2));
+              d3.select('#tcs1-sv-offset').property('value', (msg.offset_value).toFixed(2));
           }
           if (d3.select('#tcs1-proportional-gain').node() != document.activeElement) {
-              d3.select('#tcs1-proportional-gain').property('value', (data['proportional_gain']));
+              d3.select('#tcs1-proportional-gain').property('value', (msg.proportional_gain));
           }
           if (d3.select('#tcs1-integral-gain').node() != document.activeElement) {
-              d3.select('#tcs1-integral-gain').property('value', (data['integral_gain']));
+              d3.select('#tcs1-integral-gain').property('value', (msg.integral_gain));
           }
           if (d3.select('#tcs1-derivative-gain').node() != document.activeElement) {
-              d3.select('#tcs1-derivative-gain').property('value', (data['derivative_gain']));
+              d3.select('#tcs1-derivative-gain').property('value', (msg.derivative_gain));
           }
           if (d3.select('#tcs1-back-calculation-gain').node() != document.activeElement) {
-              d3.select('#tcs1-back-calculation-gain').property('value', (data['back_calculation_gain']));
+              d3.select('#tcs1-back-calculation-gain').property('value', (msg.back_calculation_gain));
           }
           if (d3.select('#tcs1-integral-limit').node() != document.activeElement) {
-              d3.select('#tcs1-integral-limit').property('value', (data['integral_limit']).toFixed(2));
+              d3.select('#tcs1-integral-limit').property('value', (msg.integral_limit).toFixed(2));
           }
           if (d3.select('#tcs1-control-limit').node() != document.activeElement) {
-              d3.select('#tcs1-control-limit').property('value', (data['control_limit']).toFixed(2));
+              d3.select('#tcs1-control-limit').property('value', (msg.control_limit).toFixed(2));
           }
           if (d3.select('#tcs1-control-hysteresis').node() != document.activeElement) {
-              d3.select('#tcs1-control-hysteresis').property('value', (data['control_hysteresis']).toFixed(2));
+              d3.select('#tcs1-control-hysteresis').property('value', (msg.control_hysteresis).toFixed(2));
           }
           if (d3.select('#tcs1-sampling-interval').node() != document.activeElement) {
-              d3.select('#tcs1-sampling-interval').property('value', (data['sampling_interval']));
+              d3.select('#tcs1-sampling-interval').property('value', (msg.sampling_interval));
           }
           for (let n = 1; n <= 32; ++n) {
               if (d3.select('#tcs1-w' + n).node() != document.activeElement) {
-                  d3.select('#tcs1-w' + n).property('value', (data['process_value_weights'][n - 1]));
+                  d3.select('#tcs1-w' + n).property('value', (msg.process_value_weights[n - 1]));
               }
           }
       });
