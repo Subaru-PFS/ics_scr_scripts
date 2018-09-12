@@ -130,23 +130,16 @@
             <caption>TCS 1</caption>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs1-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs1-cv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th>
-              <td>
-                <form id="tcs1-set" method="POST" action="#">
-                  <input type="submit" class="hidden">
-                  <input type="text" class="value" size="8" name="tcs1-sv" id="tcs1-sv">
-                </form>
-              </td>
-            </tr>
-            <tr><th class="row">SV Offset (&#8451;)</th><td id="tcs1-sv-offset"></td></tr>
-            <tr><th class="row">Proportional Gain</th><td id="tcs1-proportional-gain"></td></tr>
-            <tr><th class="row">Integral Gain (1/s)</th><td id="tcs1-integral-gain"></td></tr>
-            <tr><th class="row">Derivative Gain (s)</th><td id="tcs1-derivative-gain"></td></tr>
-            <tr><th class="row">Back Calculation Gain</th><td id="tcs1-back-calculation-gain"></td></tr>
-            <tr><th class="row">Integral Limit (&#8451;)</th><td id="tcs1-integral-limit"></td></tr>
-            <tr><th class="row">Control Limit (&#8451;)</th><td id="tcs1-control-limit"></td></tr>
-            <tr><th class="row">Control Hysteresis (&#8451;)</th><td id="tcs1-control-hysteresis"></td></tr>
-            <tr><th class="row">Sampling Interval (s)</th><td id="tcs1-sampling-interval"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th><td><form id="tcs1-set-sv" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv" id="tcs1-sv"></form></td></tr>
+            <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs1-set-sv-offset" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv-offset" id="tcs1-sv-offset"></form></td></tr>
+            <tr><th class="row">Proportional Gain</th><td><form id="tcs1-set-proportional-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-proportional-gain" id="tcs1-proportional-gain"></form></td></tr>
+            <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs1-set-integral-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-gain" id="tcs1-integral-gain"></form></td></tr>
+            <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs1-set-derivative-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-derivative-gain" id="tcs1-derivative-gain"></form></td></tr>
+            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs1-set-back-calculation-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-back-calculation-gain" id="tcs1-back-calculation-gain"></form></td></tr>
+            <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs1-set-integral-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-limit" id="tcs1-integral-limit"></form></td></tr>
+            <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs1-set-control-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-limit" id="tcs1-control-limit"></form></td></tr>
+            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs1-set-control-hysteresis" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-hysteresis" id="tcs1-control-hysteresis"></form></td></tr>
+            <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs1-set-sampling-interval" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sampling-interval" id="tcs1-sampling-interval"></form></td></tr>
           </table>
         </div>
         <br>
@@ -222,23 +215,16 @@
             <caption>TCS</caption>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs-cv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th>
-              <td>
-                <form id="tcs-set" method="POST" action="#">
-                  <input type="submit" class="hidden">
-                  <input type="text" class="value" size="8" name="tcs-sv" id="tcs-sv">
-                </form>
-              </td>
-            </tr>
-            <tr><th class="row">SV Offset (&#8451;)</th><td id="tcs-sv-offset"></td></tr>
-            <tr><th class="row">Proportional Gain</th><td id="tcs-proportional-gain"></td></tr>
-            <tr><th class="row">Integral Gain (1/s)</th><td id="tcs-integral-gain"></td></tr>
-            <tr><th class="row">Derivative Gain (s)</th><td id="tcs-derivative-gain"></td></tr>
-            <tr><th class="row">Back Calculation Gain</th><td id="tcs-back-calculation-gain"></td></tr>
-            <tr><th class="row">Integral Limit (&#8451;)</th><td id="tcs-integral-limit"></td></tr>
-            <tr><th class="row">Control Limit (&#8451;)</th><td id="tcs-control-limit"></td></tr>
-            <tr><th class="row">Control Hysteresis (&#8451;)</th><td id="tcs-control-hysteresis"></td></tr>
-            <tr><th class="row">Sampling Interval (s)</th><td id="tcs-sampling-interval"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th><td><form id="tcs-set-sv" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv" id="tcs-sv"></form></td></tr>
+            <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs-set-sv-offset" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv-offset" id="tcs-sv-offset"></form></td></tr>
+            <tr><th class="row">Proportional Gain</th><td><form id="tcs-set-proportional-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-proportional-gain" id="tcs-proportional-gain"></form></td></tr>
+            <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs-set-integral-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-gain" id="tcs-integral-gain"></form></td></tr>
+            <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs-set-derivative-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-derivative-gain" id="tcs-derivative-gain"></form></td></tr>
+            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs-set-back-calculation-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-back-calculation-gain" id="tcs-back-calculation-gain"></form></td></tr>
+            <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs-set-integral-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-limit" id="tcs-integral-limit"></form></td></tr>
+            <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs-set-control-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-limit" id="tcs-control-limit"></form></td></tr>
+            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs-set-control-hysteresis" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-hysteresis" id="tcs-control-hysteresis"></form></td></tr>
+            <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs-set-sampling-interval" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sampling-interval" id="tcs-sampling-interval"></form></td></tr>
           </table>
         </div>
         <br>
@@ -742,35 +728,98 @@
           if (d3.select('#tcs-sv').node() != document.activeElement) {
               d3.select('#tcs-sv').property('value', (data['setpoint_value']).toFixed(2));
           }
-          d3.select('#tcs-sv-offset').text((data['offset_value']).toFixed(2));
-          d3.select('#tcs-proportional-gain').text((data['proportional_gain']));
-          d3.select('#tcs-integral-gain').text((data['integral_gain']));
-          d3.select('#tcs-derivative-gain').text((data['derivative_gain']));
-          d3.select('#tcs-back-calculation-gain').text((data['back_calculation_gain']));
-          d3.select('#tcs-integral-limit').text((data['integral_limit']).toFixed(2));
-          d3.select('#tcs-control-limit').text((data['control_limit']).toFixed(2));
-          d3.select('#tcs-control-hysteresis').text((data['control_hysteresis']).toFixed(2));
-          d3.select('#tcs-sampling-interval').text((data['sampling_interval']));
+          if (d3.select('#tcs-sv-offset').node() != document.activeElement) {
+              d3.select('#tcs-sv-offset').property('value', (data['offset_value']).toFixed(2));
+          }
+          if (d3.select('#tcs-proportional-gain').node() != document.activeElement) {
+              d3.select('#tcs-proportional-gain').property('value', (data['proportional_gain']));
+          }
+          if (d3.select('#tcs-integral-gain').node() != document.activeElement) {
+              d3.select('#tcs-integral-gain').property('value', (data['integral_gain']));
+          }
+          if (d3.select('#tcs-derivative-gain').node() != document.activeElement) {
+              d3.select('#tcs-derivative-gain').property('value', (data['derivative_gain']));
+          }
+          if (d3.select('#tcs-back-calculation-gain').node() != document.activeElement) {
+              d3.select('#tcs-back-calculation-gain').property('value', (data['back_calculation_gain']));
+          }
+          if (d3.select('#tcs-integral-limit').node() != document.activeElement) {
+              d3.select('#tcs-integral-limit').property('value', (data['integral_limit']).toFixed(2));
+          }
+          if (d3.select('#tcs-control-limit').node() != document.activeElement) {
+              d3.select('#tcs-control-limit').property('value', (data['control_limit']).toFixed(2));
+          }
+          if (d3.select('#tcs-control-hysteresis').node() != document.activeElement) {
+              d3.select('#tcs-control-hysteresis').property('value', (data['control_hysteresis']).toFixed(2));
+          }
+          if (d3.select('#tcs-sampling-interval').node() != document.activeElement) {
+              d3.select('#tcs-sampling-interval').property('value', (data['sampling_interval']));
+          }
           for (let n = 1; n <= 20; ++n) {
               if (d3.select('#tcs-w' + n).node() != document.activeElement) {
                   d3.select('#tcs-w' + n).property('value', (data['process_value_weights'][n - 1]));
               }
           }
       });
-      d3.select('form#tcs-set').on("submit", function() {
-          d3.event.preventDefault();
-          socket.emit('tcs-set', {temperature: d3.select('#tcs-sv').property('value')});
-          return false;
-      });
       d3.select('#tcs-run').on("change", function() {
           d3.event.preventDefault();
           socket.emit('tcs-run', {state: d3.select('#tcs-run').property('checked')});
           return false;
       });
+      d3.select('form#tcs-set-sv').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-sv', {value: d3.select('#tcs-sv').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-sv-offset').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-sv-offset', {value: d3.select('#tcs-sv-offset').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-proportional-gain').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-proportional-gain', {value: d3.select('#tcs-proportional-gain').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-integral-gain').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-integral-gain', {value: d3.select('#tcs-integral-gain').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-derivative-gain').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-derivative-gain', {value: d3.select('#tcs-derivative-gain').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-back-calculation-gain').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-back-calculation-gain', {value: d3.select('#tcs-back-calculation-gain').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-integral-limit').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-integral-limit', {value: d3.select('#tcs-integral-limit').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-control-limit').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-control-limit', {value: d3.select('#tcs-control-limit').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-control-hysteresis').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-control-hysteresis', {value: d3.select('#tcs-control-hysteresis').property('value')});
+          return false;
+      });
+      d3.select('form#tcs-set-sampling-interval').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs-set-sampling-interval', {value: d3.select('#tcs-sampling-interval').property('value')});
+          return false;
+      });
       for (let n = 1; n <= 20; ++n) {
           d3.select('form#tcs-set-w' + n).on("submit", function() {
               d3.event.preventDefault();
-              socket.emit('tcs-set-weight', {sensor: n, weight: d3.select('#tcs-w' + n).property('value')});
+              socket.emit('tcs-set-weight', {index: n, value: d3.select('#tcs-w' + n).property('value')});
               return false;
           });
       }
@@ -816,35 +865,98 @@
           if (d3.select('#tcs1-sv').node() != document.activeElement) {
               d3.select('#tcs1-sv').property('value', (data['setpoint_value']).toFixed(2));
           }
-          d3.select('#tcs1-sv-offset').text((data['offset_value']).toFixed(2));
-          d3.select('#tcs1-proportional-gain').text((data['proportional_gain']));
-          d3.select('#tcs1-integral-gain').text((data['integral_gain']));
-          d3.select('#tcs1-derivative-gain').text((data['derivative_gain']));
-          d3.select('#tcs1-back-calculation-gain').text((data['back_calculation_gain']));
-          d3.select('#tcs1-integral-limit').text((data['integral_limit']).toFixed(2));
-          d3.select('#tcs1-control-limit').text((data['control_limit']).toFixed(2));
-          d3.select('#tcs1-control-hysteresis').text((data['control_hysteresis']).toFixed(2));
-          d3.select('#tcs1-sampling-interval').text((data['sampling_interval']));
+          if (d3.select('#tcs1-sv-offset').node() != document.activeElement) {
+              d3.select('#tcs1-sv-offset').property('value', (data['offset_value']).toFixed(2));
+          }
+          if (d3.select('#tcs1-proportional-gain').node() != document.activeElement) {
+              d3.select('#tcs1-proportional-gain').property('value', (data['proportional_gain']));
+          }
+          if (d3.select('#tcs1-integral-gain').node() != document.activeElement) {
+              d3.select('#tcs1-integral-gain').property('value', (data['integral_gain']));
+          }
+          if (d3.select('#tcs1-derivative-gain').node() != document.activeElement) {
+              d3.select('#tcs1-derivative-gain').property('value', (data['derivative_gain']));
+          }
+          if (d3.select('#tcs1-back-calculation-gain').node() != document.activeElement) {
+              d3.select('#tcs1-back-calculation-gain').property('value', (data['back_calculation_gain']));
+          }
+          if (d3.select('#tcs1-integral-limit').node() != document.activeElement) {
+              d3.select('#tcs1-integral-limit').property('value', (data['integral_limit']).toFixed(2));
+          }
+          if (d3.select('#tcs1-control-limit').node() != document.activeElement) {
+              d3.select('#tcs1-control-limit').property('value', (data['control_limit']).toFixed(2));
+          }
+          if (d3.select('#tcs1-control-hysteresis').node() != document.activeElement) {
+              d3.select('#tcs1-control-hysteresis').property('value', (data['control_hysteresis']).toFixed(2));
+          }
+          if (d3.select('#tcs1-sampling-interval').node() != document.activeElement) {
+              d3.select('#tcs1-sampling-interval').property('value', (data['sampling_interval']));
+          }
           for (let n = 1; n <= 32; ++n) {
               if (d3.select('#tcs1-w' + n).node() != document.activeElement) {
                   d3.select('#tcs1-w' + n).property('value', (data['process_value_weights'][n - 1]));
               }
           }
       });
-      d3.select('form#tcs1-set').on("submit", function() {
-          d3.event.preventDefault();
-          socket.emit('tcs1-set', {temperature: d3.select('#tcs1-sv').property('value')});
-          return false;
-      });
       d3.select('#tcs1-run').on("change", function() {
           d3.event.preventDefault();
           socket.emit('tcs1-run', {state: d3.select('#tcs1-run').property('checked')});
           return false;
       });
+      d3.select('form#tcs1-set-sv').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-sv', {value: d3.select('#tcs1-sv').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-sv-offset').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-sv-offset', {value: d3.select('#tcs1-sv-offset').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-proportional-gain').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-proportional-gain', {value: d3.select('#tcs1-proportional-gain').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-integral-gain').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-integral-gain', {value: d3.select('#tcs1-integral-gain').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-derivative-gain').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-derivative-gain', {value: d3.select('#tcs1-derivative-gain').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-back-calculation-gain').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-back-calculation-gain', {value: d3.select('#tcs1-back-calculation-gain').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-integral-limit').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-integral-limit', {value: d3.select('#tcs1-integral-limit').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-control-limit').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-control-limit', {value: d3.select('#tcs1-control-limit').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-control-hysteresis').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-control-hysteresis', {value: d3.select('#tcs1-control-hysteresis').property('value')});
+          return false;
+      });
+      d3.select('form#tcs1-set-sampling-interval').on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit('tcs1-set-sampling-interval', {value: d3.select('#tcs1-sampling-interval').property('value')});
+          return false;
+      });
       for (let n = 1; n <= 32; ++n) {
           d3.select('form#tcs1-set-w' + n).on("submit", function() {
               d3.event.preventDefault();
-              socket.emit('tcs1-set-weight', {sensor: n, weight: d3.select('#tcs1-w' + n).property('value')});
+              socket.emit('tcs1-set-weight', {index: n, value: d3.select('#tcs1-w' + n).property('value')});
               return false;
           });
       }

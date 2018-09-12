@@ -256,14 +256,6 @@ def smc2_run(message):
     smc2.enqueue_command(HRZCommand(HRZCommandId.RUN_START if state else HRZCommandId.RUN_STOP, 0), 0)
 
 
-@socketio.on('tcs-set', namespace='/test')
-def tcs_set(message):
-    session['receive_count'] = session.get('receive_count', 0) + 1
-    emit('my_response', {'data': 'tcs-set: temperature=' + message['temperature'], 'count': session['receive_count']})
-    temperature = float(message['temperature'])
-    tcs.enqueue_command(TCSCommand(TCSCommandId.SETPOINT_VALUE, 0, temperature), 0)
-
-
 @socketio.on('tcs-run', namespace='/test')
 def tcs_run(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
@@ -272,13 +264,93 @@ def tcs_run(message):
     tcs.enqueue_command(TCSCommand(TCSCommandId.RUN_START if state else TCSCommandId.RUN_STOP, 0, 0.0), 0)
 
 
+@socketio.on('tcs-set-sv', namespace='/test')
+def tcs_set_sv(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-sv: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.SETPOINT_VALUE, 0, value), 0)
+
+
+@socketio.on('tcs-set-sv-offset', namespace='/test')
+def tcs_set_sv_offset(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-sv-offset: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.OFFSET_VALUE, 0, value), 0)
+
+
+@socketio.on('tcs-set-proportional-gain', namespace='/test')
+def tcs_set_proportional_gain(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-proportional-gain: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.PROPORTIONAL_GAIN, 0, value), 0)
+
+
+@socketio.on('tcs-set-integral-gain', namespace='/test')
+def tcs_set_integral_gain(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-integral-gain: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.INTEGRAL_GAIN, 0, value), 0)
+
+
+@socketio.on('tcs-set-derivative-gain', namespace='/test')
+def tcs_set_derivative_gain(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-derivative-gain: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.DERIVATIVE_GAIN, 0, value), 0)
+
+
+@socketio.on('tcs-set-back-calculation-gain', namespace='/test')
+def tcs_set_back_calculation_gain(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-back-calculation-gain: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.BACK_CALCULATION_GAIN, 0, value), 0)
+
+
+@socketio.on('tcs-set-integral-limit', namespace='/test')
+def tcs_set_integral_limit(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-integral-limit: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.INTEGRAL_LIMIT, 0, value), 0)
+
+
+@socketio.on('tcs-set-control-limit', namespace='/test')
+def tcs_set_control_limit(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-control-limit: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.CONTROL_LIMIT, 0, value), 0)
+
+
+@socketio.on('tcs-set-control-hysteresis', namespace='/test')
+def tcs_set_control_hysteresis(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-control-hysteresis: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.CONTROL_HYSTERESIS, 0, value), 0)
+
+
+@socketio.on('tcs-set-sampling-interval', namespace='/test')
+def tcs_set_sampling_interval(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs-set-sampling-interval: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = int(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.SAMPLING_INTERVAL, value, 0.0), 0)
+
+
 @socketio.on('tcs-set-weight', namespace='/test')
 def tcs_set_weight(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit('my_response', {'data': 'tcs-set-weight: sensor={}, weight={}'.format(message['sensor'], message['weight']), 'count': session['receive_count']})
-    sensor = int(message['sensor'])
-    weight = float(message['weight'])
-    tcs.enqueue_command(TCSCommand(TCSCommandId.PROCESS_VALUE_WEIGHT, sensor, weight), 0)
+    emit('my_response', {'data': 'tcs-set-weight: index={}, value={}'.format(message['index'], message['value']), 'count': session['receive_count']})
+    index = int(message['index'])
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.PROCESS_VALUE_WEIGHT, index, value), 0)
 
 
 @socketio.on('tcs1-run', namespace='/test')
@@ -289,21 +361,93 @@ def tcs1_run(message):
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.RUN_START if state else TCS1CommandId.RUN_STOP, 0, 0.0), 0)
 
 
-@socketio.on('tcs1-set', namespace='/test')
-def tcs1_set(message):
+@socketio.on('tcs1-set-sv', namespace='/test')
+def tcs1_set_sv(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit('my_response', {'data': 'tcs1-set: temperature=' + message['temperature'], 'count': session['receive_count']})
-    temperature = float(message['temperature'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.SETPOINT_VALUE, 0, temperature), 0)
+    emit('my_response', {'data': 'tcs1-set-sv: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.SETPOINT_VALUE, 0, value), 0)
+
+
+@socketio.on('tcs1-set-sv-offset', namespace='/test')
+def tcs1_set_sv_offset(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-sv-offset: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.OFFSET_VALUE, 0, value), 0)
+
+
+@socketio.on('tcs1-set-proportional-gain', namespace='/test')
+def tcs1_set_proportional_gain(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-proportional-gain: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.PROPORTIONAL_GAIN, 0, value), 0)
+
+
+@socketio.on('tcs1-set-integral-gain', namespace='/test')
+def tcs1_set_integral_gain(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-integral-gain: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.INTEGRAL_GAIN, 0, value), 0)
+
+
+@socketio.on('tcs1-set-derivative-gain', namespace='/test')
+def tcs1_set_derivative_gain(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-derivative-gain: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.DERIVATIVE_GAIN, 0, value), 0)
+
+
+@socketio.on('tcs1-set-back-calculation-gain', namespace='/test')
+def tcs1_set_back_calculation_gain(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-back-calculation-gain: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.BACK_CALCULATION_GAIN, 0, value), 0)
+
+
+@socketio.on('tcs1-set-integral-limit', namespace='/test')
+def tcs1_set_integral_limit(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-integral-limit: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.INTEGRAL_LIMIT, 0, value), 0)
+
+
+@socketio.on('tcs1-set-control-limit', namespace='/test')
+def tcs1_set_control_limit(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-control-limit: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_LIMIT, 0, value), 0)
+
+
+@socketio.on('tcs1-set-control-hysteresis', namespace='/test')
+def tcs1_set_control_hysteresis(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-control-hysteresis: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_HYSTERESIS, 0, value), 0)
+
+
+@socketio.on('tcs1-set-sampling-interval', namespace='/test')
+def tcs1_set_sampling_interval(message):
+    session['receive_count'] = session.get('receive_count', 0) + 1
+    emit('my_response', {'data': 'tcs1-set-sampling-interval: value={}'.format(message['value']), 'count': session['receive_count']})
+    value = int(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.SAMPLING_INTERVAL, value, 0.0), 0)
 
 
 @socketio.on('tcs1-set-weight', namespace='/test')
 def tcs1_set_weight(message):
     session['receive_count'] = session.get('receive_count', 0) + 1
-    emit('my_response', {'data': 'tcs1-set-weight: sensor={}, weight={}'.format(message['sensor'], message['weight']), 'count': session['receive_count']})
-    sensor = int(message['sensor'])
-    weight = float(message['weight'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.PROCESS_VALUE_WEIGHT, sensor, weight), 0)
+    emit('my_response', {'data': 'tcs1-set-weight: index={}, value={}'.format(message['index'], message['value']), 'count': session['receive_count']})
+    index = int(message['index'])
+    value = float(message['value'])
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.PROCESS_VALUE_WEIGHT, index, value), 0)
 
 
 @app.route('/')
