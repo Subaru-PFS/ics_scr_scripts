@@ -281,6 +281,8 @@
                 </form>
               </td>
             </tr>
+            <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
+            <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
           </table>
         </div>
         <br>
@@ -328,6 +330,8 @@
                 </form>
               </td>
             </tr>
+            <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
+            <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
           </table>
         </div>
         <br>
@@ -409,6 +413,7 @@
     <h2>Receive:</h2>
     <div id="log"></div>
     <script>
+      //
       var w = 500, h = 50;
       var dataset = [5, 10, 15, 20, 25];
       var svg = d3.select("body").append("svg").attr("width", w).attr("height", h);
@@ -486,6 +491,8 @@
               d3.select('#smc1-sv').property('value', (msg.data[11] / 10.0).toFixed(1));
           }
           d3.select('#smc1-pv').text((msg.data[0] / 10.0).toFixed(1));
+          d3.select('#smc1-status').html(render_status_flags(msg.data[4], '&nbsp;'));
+          d3.select('#smc1-alarm').html(render_alarm_1_flags(msg.data[5]) + render_alarm_1_flags(msg.data[6]));
       });
       socket.on('smc2', function(msg) {
           var element = d3.select('#log');
@@ -495,7 +502,105 @@
               d3.select('#smc2-sv').property('value', (msg.data[11] / 10.0).toFixed(1));
           }
           d3.select('#smc2-pv').text((msg.data[0] / 10.0).toFixed(1));
+          d3.select('#smc2-status').html(render_status_flags(msg.data[4], '&nbsp;'));
+          d3.select('#smc2-alarm').html(render_alarm_1_flags(msg.data[5]) + render_alarm_1_flags(msg.data[6]));
       });
+      function render_status_flags(flags, delimiter = '<br>') {
+          var style = [
+              'color: #009f00;', /* normal */
+              'color: #b7b700;', /* warning */
+              'color: #bf0000;'  /* fault */
+          ];
+          var text = [
+              ['Run', 0],
+              ['Fault', 2],
+              ['Warning', 1],
+              ['', -1],
+              ['', -1],
+              ['Remote', 0],
+              ['', -1],
+              ['', -1],
+              ['Time Out', 1],
+              ['Temp Ready', 0],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1]
+          ];
+          var html = '';
+          for (var i = 0; i < 16; ++i) {
+              if (text[i][0] != '' && flags & (1 << i)) {
+                  html += '<span style="' + style[text[i][1]] + '">[' + text[i][0] + ']</span>' + delimiter;
+              }
+          }
+          return html;
+      };
+      function render_alarm_1_flags(flags, delimiter = '<br>') {
+          var style = [
+              'color: #009f00;', /* normal */
+              'color: #b7b700;', /* warning */
+              'color: #bf0000;'  /* fault */
+          ];
+          var text = [
+              ['Water Leak Detect Fault', 2],
+              ['Incorrect Phase Error Fault', 2],
+              ['Refrigerant High Pressure Fault', 2],
+              ['Compressor Overheat Fault', 2],
+              ['Reservoir Low Level Fault', 2],
+              ['Reservoir Low Level Warning', 1],
+              ['Reservoir High Level Warning', 1],
+              ['Temperature Fuse Cutout Fault', 2],
+              ['Reservoir High Temperature Fault', 2],
+              ['', -1],
+              ['Reservoir High Temp Warning', 1],
+              ['Return Low Flow Fault', 2],
+              ['Return Low Flow Warning', 1],
+              ['Heater Breaker Trip Fault', 2],
+              ['Pump Breaker Trip Fault', 2],
+              ['Compressor Breaker Trip Fault', 2]
+          ];
+          var html = '';
+          for (var i = 0; i < 16; ++i) {
+              if (text[i][0] != '' && flags & (1 << i)) {
+                  html += '<span style="' + style[text[i][1]] + '">[' + text[i][0] + ']</span>' + delimiter;
+              }
+          }
+          return html;
+      };
+      function render_alarm_2_flags(flags, delimiter = '<br>') {
+          var style = [
+              'color: #009f00;', /* normal */
+              'color: #b7b700;', /* warning */
+              'color: #bf0000;'  /* fault */
+          ];
+          var text = [
+              ['Interlock Fuse Cutout Fault', 2],
+              ['DC Power Fuse Cutout Warning', 1],
+              ['Fan Motor Stop Warning', 1],
+              ['Internal Pump Time Out Warning', 1],
+              ['Controller Error Fault', 2],
+              ['Memory Data Error Fault', 2],
+              ['Communication Error Warning', 1],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1],
+              ['', -1]
+          ];
+          var html = '';
+          for (var i = 0; i < 16; ++i) {
+              if (text[i][0] != '' && flags & (1 << i)) {
+                  html += '<span style="' + style[text[i][1]] + '">[' + text[i][0] + ']</span>' + delimiter;
+              }
+          }
+          return html;
+      };
       d3.select('#smc1-run').on("change", function() {
           d3.event.preventDefault();
           socket.emit('smc1-run', {value: d3.select('#smc1-run').property('checked')});
