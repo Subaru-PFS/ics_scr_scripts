@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
   <head>
-    <title>SCR &amp; Spectrograph Temperature Control System</title>
+    <title>SCR &amp; SM Temperature Control System</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     <script src="//d3js.org/d3.v5.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/socket.io/2.1.1/socket.io.slim.js"></script>
@@ -51,6 +51,25 @@
       }
       .bold {
         font-weight: bold;
+      }
+      .flag {
+      white-space: nowrap;
+        margin: 2px;
+        padding: 2px;
+        border: 0;
+        border-radius: 4px;
+      }
+      .flag.green {
+        color: #ffffff;
+        background-color: #009f00;
+      }
+      .flag.yellow {
+        color: #ffffff;
+        background-color: #b7b700;
+      }
+      .flag.red {
+        color: #ffffff;
+        background-color: #bf0000;
       }
       input.value {
         font-size: 1em;
@@ -120,7 +139,7 @@
     </style>
   </head>
   <body>
-    <h1>SCR &amp; Spectrograph Temperature Control System</h1>
+    <h1>SCR &amp; SM Temperature Control System</h1>
     <p>Async mode: <b>{{ async_mode }}</b></p>
     <p>Average latency: <b><span id="ping-pong"></span>ms</b></p>
     <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
@@ -320,7 +339,7 @@
       <div>
         <div>
           <table>
-            <caption>Spectrograph Chiller (SMC)</caption>
+            <caption>SM Chiller (SMC)</caption>
             <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
@@ -343,7 +362,7 @@
         <br>
         <div>
           <table>
-            <caption>Spectrograph Coolant Flow Status</caption>
+            <caption>SM Coolant Flow Status</caption>
             <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/m)</th><th>Temp.<br>(&#8451;)</th></tr>
             <tr><th class="row">Lytron Inp.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
             <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v8"></td></tr>
@@ -363,7 +382,7 @@
         <br>
         <div>
           <table class="panel">
-            <caption>Spectrograph Coolant Flow Control</caption>
+            <caption>SM Coolant Flow Control</caption>
             <tr><th class="row">Chiller Sup.</th><td>closed</td><td><label class="switch"><input type="checkbox" id="sps-smc-supply-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
             <tr><th class="row">Chiller Rtn.</th><td>closed</td><td><label class="switch"><input type="checkbox" id="sps-smc-return-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
             <tr><th class="row">Manf. Inp.</th><td>backup</td><td><label class="switch"><input type="checkbox" id="sps-manf-intake-valve-power"><span class="slider round"></span></label></td><td class="left">norm.</td></tr>
@@ -399,7 +418,7 @@
         <br>
         <div>
           <table class="panel">
-            <caption>Spectrograph Chiller Power Control</caption>
+            <caption>SM Chiller Power Control</caption>
             <tr><th class="row">Lytron</th><td>off</td><td><label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label></td><td class="left">on</td></tr>
             <tr><th class="row">SMC</th><td>off</td><td><label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label></td><td class="left">on</td></tr>
           </table>
@@ -491,7 +510,7 @@
               d3.select('#smc1-sv').property('value', (msg.data[11] / 10.0).toFixed(1));
           }
           d3.select('#smc1-pv').text((msg.data[0] / 10.0).toFixed(1));
-          d3.select('#smc1-status').html(render_status_flags(msg.data[4], '&nbsp;'));
+          d3.select('#smc1-status').html(render_status_flags(msg.data[4]));
           d3.select('#smc1-alarm').html(render_alarm_1_flags(msg.data[5]) + render_alarm_1_flags(msg.data[6]));
       });
       socket.on('smc2', function(msg) {
@@ -502,14 +521,14 @@
               d3.select('#smc2-sv').property('value', (msg.data[11] / 10.0).toFixed(1));
           }
           d3.select('#smc2-pv').text((msg.data[0] / 10.0).toFixed(1));
-          d3.select('#smc2-status').html(render_status_flags(msg.data[4], '&nbsp;'));
+          d3.select('#smc2-status').html(render_status_flags(msg.data[4]));
           d3.select('#smc2-alarm').html(render_alarm_1_flags(msg.data[5]) + render_alarm_1_flags(msg.data[6]));
       });
-      function render_status_flags(flags, delimiter = '<br>') {
+      function render_status_flags(flags) {
           var style = [
-              'color: #009f00;', /* normal */
-              'color: #b7b700;', /* warning */
-              'color: #bf0000;'  /* fault */
+              'flag green', /* normal */
+              'flag yellow', /* warning */
+              'flag red' /* fault */
           ];
           var text = [
               ['Run', 0],
@@ -532,16 +551,16 @@
           var html = '';
           for (var i = 0; i < 16; ++i) {
               if (text[i][0] != '' && flags & (1 << i)) {
-                  html += '<span style="' + style[text[i][1]] + '">[' + text[i][0] + ']</span>' + delimiter;
+                  html += '<span class="' + style[text[i][1]] + '">' + text[i][0] + '</span>';
               }
           }
           return html;
       };
-      function render_alarm_1_flags(flags, delimiter = '<br>') {
+      function render_alarm_1_flags(flags) {
           var style = [
-              'color: #009f00;', /* normal */
-              'color: #b7b700;', /* warning */
-              'color: #bf0000;'  /* fault */
+              'flag green', /* normal */
+              'flag yellow', /* warning */
+              'flag red' /* fault */
           ];
           var text = [
               ['Water Leak Detect Fault', 2],
@@ -564,16 +583,16 @@
           var html = '';
           for (var i = 0; i < 16; ++i) {
               if (text[i][0] != '' && flags & (1 << i)) {
-                  html += '<span style="' + style[text[i][1]] + '">[' + text[i][0] + ']</span>' + delimiter;
+                  html += '<div class="' + style[text[i][1]] + '">' + text[i][0] + '</div>';
               }
           }
           return html;
       };
-      function render_alarm_2_flags(flags, delimiter = '<br>') {
+      function render_alarm_2_flags(flags) {
           var style = [
-              'color: #009f00;', /* normal */
-              'color: #b7b700;', /* warning */
-              'color: #bf0000;'  /* fault */
+              'flag green', /* normal */
+              'flag yellow', /* warning */
+              'flag red' /* fault */
           ];
           var text = [
               ['Interlock Fuse Cutout Fault', 2],
@@ -596,7 +615,7 @@
           var html = '';
           for (var i = 0; i < 16; ++i) {
               if (text[i][0] != '' && flags & (1 << i)) {
-                  html += '<span style="' + style[text[i][1]] + '">[' + text[i][0] + ']</span>' + delimiter;
+                  html += '<div class="' + style[text[i][1]] + '">' + text[i][0] + '</div>';
               }
           }
           return html;
