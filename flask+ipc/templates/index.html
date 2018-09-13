@@ -31,13 +31,6 @@
       td.disabled {
         background-color: #dfdfdf;
       }
-      table.panel th, table.panel td {
-        border-style: none;
-      }
-      table.panel th.row {
-        width: 100%;
-        text-align: right;
-      }
       .left {
         text-align: left;
       }
@@ -72,6 +65,7 @@
         color: #1f1fef;
         border: 0;
         padding: 0;
+        width: 100%;
       }
       input.hidden {
         visibility: hidden;
@@ -145,6 +139,7 @@
         <div>
           <table>
             <caption>TCS 1</caption>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs1-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs1-cv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th><td><form id="tcs1-set-sv" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv" id="tcs1-sv"></form></td></tr>
@@ -157,12 +152,6 @@
             <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs1-set-control-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-limit" id="tcs1-control-limit"></form></td></tr>
             <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs1-set-control-hysteresis" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-hysteresis" id="tcs1-control-hysteresis"></form></td></tr>
             <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs1-set-sampling-interval" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sampling-interval" id="tcs1-sampling-interval"></form></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table class="panel">
-            <tr><th class="row"></th><td>stop</td><td><label class="switch"><input type="checkbox" id="tcs1-run"><span class="slider round"></span></label></td><td class="left">run</td></tr>
           </table>
         </div>
         <br>
@@ -230,6 +219,7 @@
         <div>
           <table>
             <caption>TCS</caption>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs-cv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th><td><form id="tcs-set-sv" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv" id="tcs-sv"></form></td></tr>
@@ -242,12 +232,6 @@
             <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs-set-control-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-limit" id="tcs-control-limit"></form></td></tr>
             <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs-set-control-hysteresis" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-hysteresis" id="tcs-control-hysteresis"></form></td></tr>
             <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs-set-sampling-interval" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sampling-interval" id="tcs-sampling-interval"></form></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table class="panel">
-            <tr><th class="row"></th><td>stop</td><td><label class="switch"><input type="checkbox" id="tcs-run"><span class="slider round"></span></label></td><td class="left">run</td></tr>
           </table>
         </div>
         <br>
@@ -289,12 +273,12 @@
         <div>
           <table>
             <caption>SCR Chiller (SMC)</caption>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
                 <form id="smc1-set-sv" method="POST" action="#">
-                  <input type="submit" class="hidden">
-                  <input type="text" class="value" size="8" name="smc1-sv" id="smc1-sv">
+                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc1-sv" id="smc1-sv">
                 </form>
               </td>
             </tr>
@@ -302,12 +286,6 @@
             <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc1-pressure"></td></tr>
             <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
             <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table class="panel">
-            <tr><th class="row"></th><td>stop</td><td><label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label></td><td class="left">run</td></tr>
           </table>
         </div>
         <br>
@@ -329,10 +307,10 @@
         </div>
         <br>
         <div>
-          <table class="panel">
+          <table>
             <caption>SCR Coolant Flow Control</caption>
-            <tr><th class="row">Chiller Sup.</th><td>closed</td><td><label class="switch"><input type="checkbox" id="scr-smc-supply-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
-            <tr><th class="row">Chiller Rtn.</th><td>closed</td><td><label class="switch"><input type="checkbox" id="scr-smc-return-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
+            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-supply-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-return-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
           </table>
         </div>
       </div>
@@ -340,12 +318,12 @@
         <div>
           <table>
             <caption>SM Chiller (SMC)</caption>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
                 <form id="smc2-set-sv" method="POST" action="#">
-                  <input type="submit" class="hidden">
-                  <input type="text" class="value" size="8" name="smc2-sv" id="smc2-sv">
+                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc2-sv" id="smc2-sv">
                 </form>
               </td>
             </tr>
@@ -353,12 +331,6 @@
             <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc2-pressure"></td></tr>
             <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
             <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table class="panel">
-            <tr><th class="row"></th><td>stop</td><td><label class="switch"><input type="checkbox" id="smc2-run"><span class="slider round"></span></label></td><td class="left">run</td></tr>
           </table>
         </div>
         <br>
@@ -383,16 +355,16 @@
         </div>
         <br>
         <div>
-          <table class="panel">
+          <table>
             <caption>SM Coolant Flow Control</caption>
-            <tr><th class="row">Chiller Sup.</th><td>closed</td><td><label class="switch"><input type="checkbox" id="sps-smc-supply-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
-            <tr><th class="row">Chiller Rtn.</th><td>closed</td><td><label class="switch"><input type="checkbox" id="sps-smc-return-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
-            <tr><th class="row">Manf. Inp.</th><td>backup</td><td><label class="switch"><input type="checkbox" id="sps-manf-intake-valve-power"><span class="slider round"></span></label></td><td class="left">norm.</td></tr>
-            <tr><th class="row">Manf. Out.</th><td>backup</td><td><label class="switch"><input type="checkbox" id="sps-manf-output-valve-power"><span class="slider round"></span></label></td><td class="left">norm.</td></tr>
-            <tr><th class="row">Manf. Sup. 1</th><td>closed</td><td><label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
-            <tr><th class="row">Manf. Sup. 2</th><td>closed</td><td><label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
-            <tr><th class="row">Manf. Sup. 3</th><td>closed</td><td><label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
-            <tr><th class="row">Manf. Sup. 4</th><td>closed</td><td><label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-power"><span class="slider round"></span></label></td><td class="left">open</td></tr>
+            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Inp.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-power"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
+            <tr><th class="row">Manf. Out.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-power"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
+            <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 3</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 4</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
           </table>
         </div>
       </div>
@@ -411,18 +383,18 @@
         </div>
         <br>
         <div>
-          <table class="panel">
+          <table>
             <caption>SCR Chiller Power Control</caption>
-            <tr><th class="row">Lytron</th><td>off</td><td><label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label></td><td class="left">on</td></tr>
-            <tr><th class="row">SMC</th><td>off</td><td><label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label></td><td class="left">on</td></tr>
+            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
         <br>
         <div>
-          <table class="panel">
+          <table>
             <caption>SM Chiller Power Control</caption>
-            <tr><th class="row">Lytron</th><td>off</td><td><label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label></td><td class="left">on</td></tr>
-            <tr><th class="row">SMC</th><td>off</td><td><label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label></td><td class="left">on</td></tr>
+            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
       </div>
