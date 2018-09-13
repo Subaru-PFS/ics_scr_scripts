@@ -15,146 +15,83 @@ thread = None
 thread_lock = Lock()
 
 
-from keys_34972a_34901a_ipc import DAQIPC
-from etn_pdu_ipc import PDUIPC, PDUCommand, PDUCommandId
-from smc_hrz_ipc import HRZIPC, HRZCommand, HRZCommandId
-from scr_tcs_ipc import TCSIPC, TCSCommand, TCSCommandId
-from mhs_enu_ipc import ENUIPC
-from scr_tcs1_ipc import TCS1IPC, TCS1Command, TCS1CommandId
+from keys_34972a_34901a_ipcx import DAQIPCx
+from etn_pdu_ipcx import PDUIPCx, PDUCommand, PDUCommandId
+from smc_hrz_ipcx import HRZIPCx, HRZCommand, HRZCommandId
+from scr_tcs_ipcx import TCSIPCx, TCSCommand, TCSCommandId
+from mhs_enu_ipcx import ENUIPCx
+from scr_tcs1_ipcx import TCS1IPCx, TCS1Command, TCS1CommandId
 
 
-keys1 = DAQIPC('keys1')
-keys2 = DAQIPC('keys2')
-keys3 = DAQIPC('keys3')
-etn1 = PDUIPC('etn1')
-etn2 = PDUIPC('etn2')
-etn3 = PDUIPC('etn3')
-smc1 = HRZIPC('smc1')
-smc2 = HRZIPC('smc2')
-tcs = TCSIPC('tcs')
-enu1 = ENUIPC('enu1')
-enu2 = ENUIPC('enu2')
-enu3 = ENUIPC('enu3')
-enu4 = ENUIPC('enu4')
-tcs1 = TCS1IPC('tcs1')
+keys1 = DAQIPCx('keys1')
+keys2 = DAQIPCx('keys2')
+keys3 = DAQIPCx('keys3')
+etn1 = PDUIPCx('etn1')
+etn2 = PDUIPCx('etn2')
+etn3 = PDUIPCx('etn3')
+smc1 = HRZIPCx('smc1')
+smc2 = HRZIPCx('smc2')
+tcs = TCSIPCx('tcs')
+enu1 = ENUIPCx('enu1')
+enu2 = ENUIPCx('enu2')
+enu3 = ENUIPCx('enu3')
+enu4 = ENUIPCx('enu4')
+tcs1 = TCS1IPCx('tcs1')
 
 
 def background_thread():
     """Example of how to send server generated events to clients."""
 
-    keys1_last_timestamp = 0
-    keys2_last_timestamp = 0
-    keys3_last_timestamp = 0
-    etn1_last_timestamp = 0
-    etn2_last_timestamp = 0
-    etn3_last_timestamp = 0
-    smc1_last_timestamp = 0
-    smc2_last_timestamp = 0
-    tcs_last_timestamp = 0
-    enu1_last_timestamp = 0
-    enu2_last_timestamp = 0
-    enu3_last_timestamp = 0
-    enu4_last_timestamp = 0
-    tcs1_last_timestamp = 0
-
     while True:
         socketio.sleep(0.1)
 
-        data = keys1.ref_data()
-        if keys1_last_timestamp != data.timestamp:
-            keys1_last_timestamp = data.timestamp
-            socketio.emit('keys1', {'device': 'keys1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]}, namespace='/test')
-        data = keys2.ref_data()
-        if keys2_last_timestamp != data.timestamp:
-            keys2_last_timestamp = data.timestamp
-            socketio.emit('keys2', {'device': 'keys2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]}, namespace='/test')
-        data = keys3.ref_data()
-        if keys3_last_timestamp != data.timestamp:
-            keys3_last_timestamp = data.timestamp
-            socketio.emit('keys3', {'device': 'keys3', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]}, namespace='/test')
+        data = keys1.copy_data()
+        if data is not None:
+            socketio.emit('keys1', data, namespace='/test')
+        data = keys2.copy_data()
+        if data is not None:
+            socketio.emit('keys2', data, namespace='/test')
+        data = keys3.copy_data()
+        if data is not None:
+            socketio.emit('keys3', data, namespace='/test')
 
-        data = etn1.ref_data()
-        if etn1_last_timestamp != data.timestamp:
-            etn1_last_timestamp = data.timestamp
-            socketio.emit('etn1', {'device': 'etn1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]}, namespace='/test')
-        data = etn2.ref_data()
-        if etn2_last_timestamp != data.timestamp:
-            etn2_last_timestamp = data.timestamp
-            socketio.emit('etn2', {'device': 'etn2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]}, namespace='/test')
-        data = etn3.ref_data()
-        if etn3_last_timestamp != data.timestamp:
-            etn3_last_timestamp = data.timestamp
-            socketio.emit('etn3', {'device': 'etn3', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]}, namespace='/test')
+        data = etn1.copy_data()
+        if data is not None:
+            socketio.emit('etn1', data, namespace='/test')
+        data = etn2.copy_data()
+        if data is not None:
+            socketio.emit('etn2', data, namespace='/test')
+        data = etn3.copy_data()
+        if data is not None:
+            socketio.emit('etn3', data, namespace='/test')
 
-        data = smc1.ref_data()
-        if smc1_last_timestamp != data.timestamp:
-            smc1_last_timestamp = data.timestamp
-            socketio.emit('smc1', {'device': 'smc1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers]}, namespace='/test')
-        data = smc2.ref_data()
-        if smc2_last_timestamp != data.timestamp:
-            smc2_last_timestamp = data.timestamp
-            socketio.emit('smc2', {'device': 'smc2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers]}, namespace='/test')
+        data = smc1.copy_data()
+        if data is not None:
+            socketio.emit('smc1', data, namespace='/test')
+        data = smc2.copy_data()
+        if data is not None:
+            socketio.emit('smc2', data, namespace='/test')
         
-        data = tcs.ref_data()
-        if tcs_last_timestamp != data.timestamp:
-            tcs_last_timestamp = data.timestamp
-            socketio.emit('tcs', {
-                'device': 'tcs',
-                'timestamp': [data.timestamp, 0],
-                'process_value': data.process_value,
-                'setpoint_value': data.setpoint_value,
-                'offset_value': data.offset_value,
-                'control_value': data.control_value,
-                'proportional_gain': data.proportional_gain,
-                'integral_gain': data.integral_gain,
-                'derivative_gain': data.derivative_gain,
-                'integral_limit': data.integral_limit,
-                'back_calculation_gain': data.back_calculation_gain,
-                'control_limit': data.control_limit,
-                'control_hysteresis': data.control_hysteresis,
-                'sampling_interval': data.sampling_interval,
-                'system_state': data.system_state,
-                'process_value_weights': [x for x in data.process_value_weights]
-            }, namespace='/test')
+        data = tcs.copy_data()
+        if data is not None:
+            socketio.emit('tcs', data, namespace='/test')
 
-        data = enu1.ref_data()
-        if enu1_last_timestamp != data.timestamp.tv_sec:
-            enu1_last_timestamp = data.timestamp.tv_sec
-            socketio.emit('enu1', {'device': 'enu1', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]}, namespace='/test')
-        data = enu2.ref_data()
-        if enu2_last_timestamp != data.timestamp.tv_sec:
-            enu2_last_timestamp = data.timestamp.tv_sec
-            socketio.emit('enu2', {'device': 'enu2', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]}, namespace='/test')
-        data = enu3.ref_data()
-        if enu3_last_timestamp != data.timestamp.tv_sec:
-            enu3_last_timestamp = data.timestamp.tv_sec
-            socketio.emit('enu3', {'device': 'enu3', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]}, namespace='/test')
-        data = enu4.ref_data()
-        if enu4_last_timestamp != data.timestamp.tv_sec:
-            enu4_last_timestamp = data.timestamp.tv_sec
-            socketio.emit('enu4', {'device': 'enu4', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]}, namespace='/test')
+        data = enu1.copy_data()
+        if data is not None:
+            socketio.emit('enu1', data, namespace='/test')
+        data = enu2.copy_data()
+        if data is not None:
+            socketio.emit('enu2', data, namespace='/test')
+        data = enu3.copy_data()
+        if data is not None:
+            socketio.emit('enu3', data, namespace='/test')
+        data = enu4.copy_data()
+        if data is not None:
+            socketio.emit('enu4', data, namespace='/test')
 
-        data = tcs1.ref_data()
-        if tcs1_last_timestamp != data.timestamp:
-            tcs1_last_timestamp = data.timestamp
-            socketio.emit('tcs1', {
-                'device': 'tcs1',
-                'timestamp': [data.timestamp, 0],
-                'process_value': data.process_value,
-                'setpoint_value': data.setpoint_value,
-                'offset_value': data.offset_value,
-                'control_value': data.control_value,
-                'proportional_gain': data.proportional_gain,
-                'integral_gain': data.integral_gain,
-                'derivative_gain': data.derivative_gain,
-                'integral_limit': data.integral_limit,
-                'back_calculation_gain': data.back_calculation_gain,
-                'control_limit': data.control_limit,
-                'control_hysteresis': data.control_hysteresis,
-                'sampling_interval': data.sampling_interval,
-                'system_state': data.system_state,
-                'process_value_weights': [x for x in data.process_value_weights]
-            }, namespace='/test')
+        data = tcs1.copy_data()
+        if data is not None:
+            socketio.emit('tcs1', data, namespace='/test')
 
 
 @socketio.on('etn1-set', namespace='/test')
