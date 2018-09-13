@@ -57,56 +57,46 @@ def background_thread():
     enu4_last_timestamp = 0
     tcs1_last_timestamp = 0
 
-    count = 0
     while True:
         socketio.sleep(0.1)
 
         data = keys1.ref_data()
         if keys1_last_timestamp != data.timestamp:
-            count += 1
             keys1_last_timestamp = data.timestamp
-            socketio.emit('keys1', {'device': 'keys1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings], 'count': count}, namespace='/test')
+            socketio.emit('keys1', {'device': 'keys1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]}, namespace='/test')
         data = keys2.ref_data()
         if keys2_last_timestamp != data.timestamp:
-            count += 1
             keys2_last_timestamp = data.timestamp
-            socketio.emit('keys2', {'device': 'keys2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings], 'count': count}, namespace='/test')
+            socketio.emit('keys2', {'device': 'keys2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]}, namespace='/test')
         data = keys3.ref_data()
         if keys3_last_timestamp != data.timestamp:
-            count += 1
             keys3_last_timestamp = data.timestamp
-            socketio.emit('keys3', {'device': 'keys3', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings], 'count': count}, namespace='/test')
+            socketio.emit('keys3', {'device': 'keys3', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]}, namespace='/test')
 
         data = etn1.ref_data()
         if etn1_last_timestamp != data.timestamp:
-            count += 1
             etn1_last_timestamp = data.timestamp
-            socketio.emit('etn1', {'device': 'etn1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states], 'count': count}, namespace='/test')
+            socketio.emit('etn1', {'device': 'etn1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]}, namespace='/test')
         data = etn2.ref_data()
         if etn2_last_timestamp != data.timestamp:
-            count += 1
             etn2_last_timestamp = data.timestamp
-            socketio.emit('etn2', {'device': 'etn2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states], 'count': count}, namespace='/test')
+            socketio.emit('etn2', {'device': 'etn2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]}, namespace='/test')
         data = etn3.ref_data()
         if etn3_last_timestamp != data.timestamp:
-            count += 1
             etn3_last_timestamp = data.timestamp
-            socketio.emit('etn3', {'device': 'etn3', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states], 'count': count}, namespace='/test')
+            socketio.emit('etn3', {'device': 'etn3', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]}, namespace='/test')
 
         data = smc1.ref_data()
         if smc1_last_timestamp != data.timestamp:
-            count += 1
             smc1_last_timestamp = data.timestamp
-            socketio.emit('smc1', {'device': 'smc1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers], 'count': count}, namespace='/test')
+            socketio.emit('smc1', {'device': 'smc1', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers]}, namespace='/test')
         data = smc2.ref_data()
         if smc2_last_timestamp != data.timestamp:
-            count += 1
             smc2_last_timestamp = data.timestamp
-            socketio.emit('smc2', {'device': 'smc2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers], 'count': count}, namespace='/test')
+            socketio.emit('smc2', {'device': 'smc2', 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers]}, namespace='/test')
         
         data = tcs.ref_data()
         if tcs_last_timestamp != data.timestamp:
-            count += 1
             tcs_last_timestamp = data.timestamp
             socketio.emit('tcs', {
                 'device': 'tcs',
@@ -124,34 +114,28 @@ def background_thread():
                 'control_hysteresis': data.control_hysteresis,
                 'sampling_interval': data.sampling_interval,
                 'system_state': data.system_state,
-                'process_value_weights': [x for x in data.process_value_weights],
-                'count': count
+                'process_value_weights': [x for x in data.process_value_weights]
             }, namespace='/test')
 
         data = enu1.ref_data()
         if enu1_last_timestamp != data.timestamp.tv_sec:
-            count += 1
             enu1_last_timestamp = data.timestamp.tv_sec
-            socketio.emit('enu1', {'device': 'enu1', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps], 'count': count}, namespace='/test')
+            socketio.emit('enu1', {'device': 'enu1', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]}, namespace='/test')
         data = enu2.ref_data()
         if enu2_last_timestamp != data.timestamp.tv_sec:
-            count += 1
             enu2_last_timestamp = data.timestamp.tv_sec
-            socketio.emit('enu2', {'device': 'enu2', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps], 'count': count}, namespace='/test')
+            socketio.emit('enu2', {'device': 'enu2', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]}, namespace='/test')
         data = enu3.ref_data()
         if enu3_last_timestamp != data.timestamp.tv_sec:
-            count += 1
             enu3_last_timestamp = data.timestamp.tv_sec
-            socketio.emit('enu3', {'device': 'enu3', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps], 'count': count}, namespace='/test')
+            socketio.emit('enu3', {'device': 'enu3', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]}, namespace='/test')
         data = enu4.ref_data()
         if enu4_last_timestamp != data.timestamp.tv_sec:
-            count += 1
             enu4_last_timestamp = data.timestamp.tv_sec
-            socketio.emit('enu4', {'device': 'enu4', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps], 'count': count}, namespace='/test')
+            socketio.emit('enu4', {'device': 'enu4', 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]}, namespace='/test')
 
         data = tcs1.ref_data()
         if tcs1_last_timestamp != data.timestamp:
-            count += 1
             tcs1_last_timestamp = data.timestamp
             socketio.emit('tcs1', {
                 'device': 'tcs1',
@@ -169,8 +153,7 @@ def background_thread():
                 'control_hysteresis': data.control_hysteresis,
                 'sampling_interval': data.sampling_interval,
                 'system_state': data.system_state,
-                'process_value_weights': [x for x in data.process_value_weights],
-                'count': count
+                'process_value_weights': [x for x in data.process_value_weights]
             }, namespace='/test')
 
 
