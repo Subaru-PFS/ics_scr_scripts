@@ -26,28 +26,28 @@ class SMC1Lytron1PowerControlWidget(ui.GroupWidget):
                 self.smc_power_off_button = ui.Button(text='Off', style='width: 72px; height: 24px;')
                 self.smc_power_off_button.connect('mouse_down', self._smc_power_off_button_clicked)
         
-    @relay.connect('etn3_status')  # note that we connect to relay
-    def _push_etn3_status(self, *events):
+    @relay.connect('etn2_status')  # note that we connect to relay
+    def _push_etn2_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('etn3_status:' + self.id)
-        self.emit('etn3_status', events[-1])
+            return relay.disconnect('etn2_status:' + self.id)
+        self.emit('etn2_status', events[-1])
 
     def _lytron_power_on_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_set_state', config.scr.lytron.power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.scr.lytron.power.channel, 1))
 
     def _lytron_power_off_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_set_state', config.scr.lytron.power.channel, 0))
+        relay.commands.put(('etn2_set_state', config.scr.lytron.power.channel, 0))
 
     def _smc_power_on_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_set_state', config.scr.smc.power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.scr.smc.power.channel, 1))
 
     def _smc_power_off_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_set_state', config.scr.smc.power.channel, 0))
+        relay.commands.put(('etn2_set_state', config.scr.smc.power.channel, 0))
 
     class JS:
 
@@ -56,8 +56,8 @@ class SMC1Lytron1PowerControlWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!etn3_status')
-        def _update_etn3_status(self, *events):
+        @event.connect('!etn2_status')
+        def _update_etn2_status(self, *events):
 
             event = events[-1]
 

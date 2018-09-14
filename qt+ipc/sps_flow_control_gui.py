@@ -48,25 +48,25 @@ class Widget(QtWidgets.QWidget):
         self.ui.pushButton_7_1.clicked.connect(self.button_7_1_clicked)
         self.ui.pushButton_7_3.clicked.connect(self.button_7_3_clicked)
 
-        self.etn3_relay.status.connect(self.update_status_3)
+        self.etn2_relay.status.connect(self.update_status_0)
         self.keys1_relay.status.connect(self.update_status_1)
         self.keys2_relay.status.connect(self.update_status_2)
 
     def button_0_1_clicked(self):
 
-        self.etn3_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 1))
+        self.etn2_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 1))
 
     def button_0_3_clicked(self):
 
-        self.etn3_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 0))
+        self.etn2_relay.emit(('set_state', config.sps.smc.supply_valve_power.channel, 0))
 
     def button_1_1_clicked(self):
 
-        self.etn3_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 1))
+        self.etn2_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 1))
 
     def button_1_3_clicked(self):
 
-        self.etn3_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 0))
+        self.etn2_relay.emit(('set_state', config.sps.smc.return_valve_power.channel, 0))
 
     def button_2_1_clicked(self):
 
@@ -90,45 +90,45 @@ class Widget(QtWidgets.QWidget):
 
     def button_4_1_clicked(self):
 
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_1_valve_direction.channel, 1))
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_1_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_1_valve_direction.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_1_valve_power.channel, 1))
 
     def button_4_3_clicked(self):
 
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_1_valve_direction.channel, 0))
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_1_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_1_valve_direction.channel, 0))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_1_valve_power.channel, 1))
 
     def button_5_1_clicked(self):
 
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_2_valve_direction.channel, 1))
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_2_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_2_valve_direction.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_2_valve_power.channel, 1))
 
     def button_5_3_clicked(self):
 
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_2_valve_direction.channel, 0))
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_2_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_2_valve_direction.channel, 0))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_2_valve_power.channel, 1))
 
     def button_6_1_clicked(self):
 
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_3_valve_direction.channel, 1))
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_3_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_3_valve_direction.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_3_valve_power.channel, 1))
 
     def button_6_3_clicked(self):
 
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_3_valve_direction.channel, 0))
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_3_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_3_valve_direction.channel, 0))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_3_valve_power.channel, 1))
 
     def button_7_1_clicked(self):
 
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_direction.channel, 1))
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_4_valve_direction.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
 
     def button_7_3_clicked(self):
 
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_direction.channel, 0))
-        self.etn2_relay.emit(('set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_4_valve_direction.channel, 0))
+        self.etn3_relay.emit(('set_state', config.sps.manifold.supply_4_valve_power.channel, 1))
 
-    def update_status_3(self, status):
+    def update_status_0(self, status):
 
         data = status['etn']
         self.ui.label_0_2.setText(self._valve_state_text[data.states[config.sps.smc.supply_valve_power.channel - 1] + 1])

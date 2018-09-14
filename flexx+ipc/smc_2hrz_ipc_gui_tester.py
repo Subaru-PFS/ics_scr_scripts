@@ -126,8 +126,8 @@ if __name__ == '__main__':
 
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument('--server-address', metavar='<server_address>', default='localhost')
-    parser.add_argument('--server-port', metavar='<server_port>', type=int, default=44444)
+    parser.add_argument('--server-address', metavar='<server_address>', default='0.0.0.0')
+    parser.add_argument('--server-port', metavar='<server_port>', type=int, default=31000)
     args, _ = parser.parse_known_args()
     app.create_server(host=args.server_address, port=args.server_port, new_loop=True)
     app.serve(TemperatureControlSystem)

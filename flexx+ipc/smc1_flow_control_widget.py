@@ -26,28 +26,28 @@ class SMC1FlowControlWidget(ui.GroupWidget):
                 self.chiller_return_valve_close_button = ui.Button(text='Close', style='width: 72px; height: 24px;')
                 self.chiller_return_valve_close_button.connect('mouse_down', self._chiller_return_valve_close_button_clicked)
         
-    @relay.connect('etn3_status')  # note that we connect to relay
-    def _push_etn3_status(self, *events):
+    @relay.connect('etn2_status')  # note that we connect to relay
+    def _push_etn2_status(self, *events):
 
         if not self.session.status:
-            return relay.disconnect('etn3_status:' + self.id)
-        self.emit('etn3_status', events[-1])
+            return relay.disconnect('etn2_status:' + self.id)
+        self.emit('etn2_status', events[-1])
 
     def _chiller_supply_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_set_state', config.scr.smc.supply_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.scr.smc.supply_valve_power.channel, 1))
 
     def _chiller_supply_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_set_state', config.scr.smc.supply_valve_power.channel, 0))
+        relay.commands.put(('etn2_set_state', config.scr.smc.supply_valve_power.channel, 0))
 
     def _chiller_return_valve_open_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_set_state', config.scr.smc.return_valve_power.channel, 1))
+        relay.commands.put(('etn2_set_state', config.scr.smc.return_valve_power.channel, 1))
 
     def _chiller_return_valve_close_button_clicked(self, *events):
 
-        relay.commands.put(('etn3_set_state', config.scr.smc.return_valve_power.channel, 0))
+        relay.commands.put(('etn2_set_state', config.scr.smc.return_valve_power.channel, 0))
 
     class JS:
 
@@ -56,8 +56,8 @@ class SMC1FlowControlWidget(ui.GroupWidget):
             super().init()
             self._nevents = 0
             
-        @event.connect('!etn3_status')
-        def _update_etn3_status(self, *events):
+        @event.connect('!etn2_status')
+        def _update_etn2_status(self, *events):
 
             event = events[-1]
 

@@ -18,16 +18,16 @@ start_sim() {
     $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys2 1>/dev/null 2>&1 &
     $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys3 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn1 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn2 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu8_simulator --config-file=$CONFIG --device=etn2 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn3 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc1 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc2 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
     $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=5,6 --channels=45,46 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn2,keys2 --outlets=7,8 --channels=47,48 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=5,6 --channels=45,46 1>/dev/null 2>&1 &
+    $PFSHOME/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=7,8 --channels=47,48 1>/dev/null 2>&1 &
     $PFSHOME/scr_simulator 1>/dev/null 2>&1 &
 }
 
@@ -37,6 +37,7 @@ stop_sim() {
     pkill -KILL -f "$PFSHOME/scr_simulator.*"
     pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator.*"
     pkill -KILL -f "$PFSHOME/smc_hrz_simulator.*"
+    pkill -KILL -f "$PFSHOME/etn_pdu8_simulator.*"
     pkill -KILL -f "$PFSHOME/etn_pdu_simulator.*"
     pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator.*"
 }
@@ -48,7 +49,7 @@ start_srv() {
     $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys2 --command-file=$PFSHOME/keys2.conf --log-file=$LOGDIR/keys2.log 1>/dev/null 2>&1 &
     $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys3 --command-file=$PFSHOME/keys3.conf --log-file=$LOGDIR/keys3.log 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn1 --log-file=$LOGDIR/etn1.log 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
+    $PFSHOME/etn_pdu8_ipc_server --config-file=$CONFIG --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
     $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn3 --log-file=$LOGDIR/etn3.log 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
     $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
@@ -62,6 +63,7 @@ stop_srv() {
     pkill -KILL -f "$PFSHOME/scr_tcs1_ipc_server.*"
     pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server.*"
     pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server.*"
+    pkill -KILL -f "$PFSHOME/etn_pdu8_ipc_server.*"
     pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server.*"
     pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server.*"
 }
@@ -69,7 +71,7 @@ stop_srv() {
 start_gui() {
 
     echo 1>&2 "Starting GUIs"
-    PYTHONPATH=$PYTHONPATH:$HOME/src/flexx:$PFSHOME/flexx+ipc:$PFSHOME/qt+ipc python $PFSHOME/flexx+ipc/smc_2hrz_ipc_gui_tester.py --server-address=0.0.0.0 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$HOME/src/flexx:$PFSHOME/flexx+ipc:$PFSHOME/qt+ipc python $PFSHOME/flexx+ipc/smc_2hrz_ipc_gui_tester.py 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/flask+ipc:$PFSHOME/qt+ipc python $PFSHOME/flask+ipc/app.py 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/scr_sps_tcs_gui.py 1>/dev/null 2>&1 &
     # PYTHONPATH=$PYTHONPATH:$PFSHOME/qt+ipc python $PFSHOME/qt+ipc/smc_hrz_gui.py --smc-device=smc1 1>/dev/null 2>&1 &

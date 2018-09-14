@@ -355,4 +355,4 @@ if __name__ == '__main__':
 
     import signal
     signal.signal(signal.SIGINT, signal.SIG_DFL)
-    socketio.run(app, host='0.0.0.0', port=25000, debug=True)
+    socketio.run(app, host='0.0.0.0', port=30000, debug=True)
