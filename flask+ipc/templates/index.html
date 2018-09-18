@@ -34,12 +34,6 @@
       .left {
         text-align: left;
       }
-      .right {
-        text-align: right;
-      }
-      .bold {
-        font-weight: bold;
-      }
       .flag {
       white-space: nowrap;
         margin: 2px;
@@ -422,17 +416,17 @@
       smc1_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
       smc1_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
       smc1_svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
-          .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temperature (℃)");
+          .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temp. (℃)");
       var smc2_svg = d3.select("svg#smc2-chart").attr("width", chart.width).attr("height", chart.height);
       smc2_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
       smc2_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
       smc2_svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
-          .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temperature (℃)");
+          .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temp. (℃)");
       var tcs_svg = d3.select("svg#tcs-chart").attr("width", chart.width).attr("height", chart.height);
       tcs_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
       tcs_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
       tcs_svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
-          .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temperature (℃)");
+          .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temp. (℃)");
       //
       var data_size = 360;
       var smc1_data = [];
@@ -451,8 +445,8 @@
           svg.select("g.data").append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[0]).attr("d", line1);
           svg.select("g.data").append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[1]).attr("d", line2);
           svg.select("g.data").selectAll("text").remove();
-          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y1) + ")").attr("dx", "0.5em").attr("class", "legend").style("fill", d3.schemeCategory10[0]).text(legend[0]);
-          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y2) + ")").attr("dx", "0.5em").attr("class", "legend").style("fill", d3.schemeCategory10[1]).text(legend[1]);
+          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y1) + ")").attr("dx", "0.5em").attr("class", "legend").text(legend[0]);
+          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y2) + ")").attr("dx", "0.5em").attr("dy", "0.5em").attr("class", "legend").text(legend[1]);
       };
       //
       // Use a "/test" namespace.
