@@ -298,26 +298,26 @@
       function create_chart(selector) {
           var svg = d3.select(selector).attr("width", viewport.width).attr("height", viewport.height);
           svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
-              .append("rect").attr("width", width).attr("height", height).attr("fill", "#f7f7f7");
+              .append("rect").attr("width", width).attr("height", height).style("fill", "#f7f7f7");
           svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height) + ")");
           svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
-              .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temp. (℃)");
+              .append("text").attr("class", "label").attr("transform", "rotate(-90)").attr("dy", "1.5em").style("fill", "#000000");
           return svg;
       };
-      function update_chart(svg, data, legend) {
+      function update_chart(svg, data, legends) {
           var x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
           var y_min = d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, y_max = d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1;
           var y_scale = d3.scaleLinear().domain([y_min, y_max]).range([height - 1, 0]);
-          var line1 = d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[0]); });
-          var line2 = d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[1]); });
+          var line = data[0].y.map(function(_, i) { return d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[i]); }); });
           svg.select("g.x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
           svg.select("g.y-axis").call(d3.axisLeft(y_scale).ticks(4));
-          svg.select("g.data").selectAll("path").remove();
-          svg.select("g.data").append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[0]).attr("d", line1);
-          svg.select("g.data").append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[1]).attr("d", line2);
-          svg.select("g.data").selectAll("text").remove();
-          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y[0]) + ")").attr("dx", "0.5em").attr("class", "legend").text(legend[0]);
-          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y[1]) + ")").attr("dx", "0.5em").attr("dy", "0.5em").attr("class", "legend").text(legend[1]);
+          svg.select("g.y-axis").select("text.label").text("Temp. (℃)");
+          svg.select("g.data").selectAll("g").remove();
+          for (let i = 0; i < data[0].y.length; ++i) {
+              let g = svg.select("g.data").append("g");
+              g.append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[i]).attr("d", line[i]);
+              g.append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y[i]) + ")").attr("dx", "0.5em").attr("class", "legend").style("fill", d3.schemeCategory10[i]).text(legends[i]);
+          }
       };
       //
       // An application can open a connection on multiple namespaces, and
@@ -363,7 +363,7 @@
           ping_pong_times.push(latency);
           ping_pong_times = ping_pong_times.slice(-30); // keep last 30 samples
           var sum = 0;
-          for (let i = 0; i < ping_pong_times.length; i++)
+          for (let i = 0; i < ping_pong_times.length; ++i)
               sum += ping_pong_times[i];
           d3.select("#ping-pong").text(Math.round(10 * sum / ping_pong_times.length) / 10);
       });
