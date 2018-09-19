@@ -47,54 +47,54 @@ def background_thread():
 
         data = keys1.copy_data()
         if data is not None:
-            socketio.emit('keys1', data, namespace='/test')
+            socketio.emit('keys1', data)
         data = keys2.copy_data()
         if data is not None:
-            socketio.emit('keys2', data, namespace='/test')
+            socketio.emit('keys2', data)
         data = keys3.copy_data()
         if data is not None:
-            socketio.emit('keys3', data, namespace='/test')
+            socketio.emit('keys3', data)
 
         data = etn1.copy_data()
         if data is not None:
-            socketio.emit('etn1', data, namespace='/test')
+            socketio.emit('etn1', data)
         data = etn2.copy_data()
         if data is not None:
-            socketio.emit('etn2', data, namespace='/test')
+            socketio.emit('etn2', data)
         data = etn3.copy_data()
         if data is not None:
-            socketio.emit('etn3', data, namespace='/test')
+            socketio.emit('etn3', data)
 
         data = smc1.copy_data()
         if data is not None:
-            socketio.emit('smc1', data, namespace='/test')
+            socketio.emit('smc1', data)
         data = smc2.copy_data()
         if data is not None:
-            socketio.emit('smc2', data, namespace='/test')
+            socketio.emit('smc2', data)
         
         data = tcs.copy_data()
         if data is not None:
-            socketio.emit('tcs', data, namespace='/test')
+            socketio.emit('tcs', data)
 
         data = enu1.copy_data()
         if data is not None:
-            socketio.emit('enu1', data, namespace='/test')
+            socketio.emit('enu1', data)
         data = enu2.copy_data()
         if data is not None:
-            socketio.emit('enu2', data, namespace='/test')
+            socketio.emit('enu2', data)
         data = enu3.copy_data()
         if data is not None:
-            socketio.emit('enu3', data, namespace='/test')
+            socketio.emit('enu3', data)
         data = enu4.copy_data()
         if data is not None:
-            socketio.emit('enu4', data, namespace='/test')
+            socketio.emit('enu4', data)
 
         data = tcs1.copy_data()
         if data is not None:
-            socketio.emit('tcs1', data, namespace='/test')
+            socketio.emit('tcs1', data)
 
 
-@socketio.on('etn1-set', namespace='/test')
+@socketio.on('etn1-set')
 def etn1_set(message):
 
     index = int(message['index'])
@@ -102,7 +102,7 @@ def etn1_set(message):
     etn1.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, index, value), 0)
 
 
-@socketio.on('etn2-set', namespace='/test')
+@socketio.on('etn2-set')
 def etn2_set(message):
 
     index = int(message['index'])
@@ -110,7 +110,7 @@ def etn2_set(message):
     etn2.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, index, value), 0)
 
 
-@socketio.on('etn3-set', namespace='/test')
+@socketio.on('etn3-set')
 def etn3_set(message):
 
     index = int(message['index'])
@@ -118,112 +118,112 @@ def etn3_set(message):
     etn3.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, index, value), 0)
 
 
-@socketio.on('smc1-run', namespace='/test')
+@socketio.on('smc1-run')
 def smc1_run(message):
 
     value = bool(message['value'])
     smc1.enqueue_command(HRZCommand(HRZCommandId.RUN_START if value else HRZCommandId.RUN_STOP, 0), 0)
 
 
-@socketio.on('smc1-set-sv', namespace='/test')
+@socketio.on('smc1-set-sv')
 def smc1_set_sv(message):
 
     value = float(message['value'])
     smc1.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * value)), 0)
 
 
-@socketio.on('smc2-run', namespace='/test')
+@socketio.on('smc2-run')
 def smc2_run(message):
 
     value = bool(message['value'])
     smc2.enqueue_command(HRZCommand(HRZCommandId.RUN_START if value else HRZCommandId.RUN_STOP, 0), 0)
 
 
-@socketio.on('smc2-set-sv', namespace='/test')
+@socketio.on('smc2-set-sv')
 def smc2_set_sv(message):
 
     value = float(message['value'])
     smc2.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * value)), 0)
 
 
-@socketio.on('tcs-run', namespace='/test')
+@socketio.on('tcs-run')
 def tcs_run(message):
 
     value = bool(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.RUN_START if value else TCSCommandId.RUN_STOP, 0, 0.0), 0)
 
 
-@socketio.on('tcs-set-sv', namespace='/test')
+@socketio.on('tcs-set-sv')
 def tcs_set_sv(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.SETPOINT_VALUE, 0, value), 0)
 
 
-@socketio.on('tcs-set-sv-offset', namespace='/test')
+@socketio.on('tcs-set-sv-offset')
 def tcs_set_sv_offset(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.OFFSET_VALUE, 0, value), 0)
 
 
-@socketio.on('tcs-set-proportional-gain', namespace='/test')
+@socketio.on('tcs-set-proportional-gain')
 def tcs_set_proportional_gain(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.PROPORTIONAL_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs-set-integral-gain', namespace='/test')
+@socketio.on('tcs-set-integral-gain')
 def tcs_set_integral_gain(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.INTEGRAL_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs-set-derivative-gain', namespace='/test')
+@socketio.on('tcs-set-derivative-gain')
 def tcs_set_derivative_gain(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.DERIVATIVE_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs-set-back-calculation-gain', namespace='/test')
+@socketio.on('tcs-set-back-calculation-gain')
 def tcs_set_back_calculation_gain(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.BACK_CALCULATION_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs-set-integral-limit', namespace='/test')
+@socketio.on('tcs-set-integral-limit')
 def tcs_set_integral_limit(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.INTEGRAL_LIMIT, 0, value), 0)
 
 
-@socketio.on('tcs-set-control-limit', namespace='/test')
+@socketio.on('tcs-set-control-limit')
 def tcs_set_control_limit(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.CONTROL_LIMIT, 0, value), 0)
 
 
-@socketio.on('tcs-set-control-hysteresis', namespace='/test')
+@socketio.on('tcs-set-control-hysteresis')
 def tcs_set_control_hysteresis(message):
 
     value = float(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.CONTROL_HYSTERESIS, 0, value), 0)
 
 
-@socketio.on('tcs-set-sampling-interval', namespace='/test')
+@socketio.on('tcs-set-sampling-interval')
 def tcs_set_sampling_interval(message):
 
     value = int(message['value'])
     tcs.enqueue_command(TCSCommand(TCSCommandId.SAMPLING_INTERVAL, value, 0.0), 0)
 
 
-@socketio.on('tcs-set-weight', namespace='/test')
+@socketio.on('tcs-set-weight')
 def tcs_set_weight(message):
 
     index = int(message['index'])
@@ -231,84 +231,84 @@ def tcs_set_weight(message):
     tcs.enqueue_command(TCSCommand(TCSCommandId.PROCESS_VALUE_WEIGHT, index, value), 0)
 
 
-@socketio.on('tcs1-run', namespace='/test')
+@socketio.on('tcs1-run')
 def tcs1_run(message):
 
     value = bool(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.RUN_START if value else TCS1CommandId.RUN_STOP, 0, 0.0), 0)
 
 
-@socketio.on('tcs1-set-sv', namespace='/test')
+@socketio.on('tcs1-set-sv')
 def tcs1_set_sv(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.SETPOINT_VALUE, 0, value), 0)
 
 
-@socketio.on('tcs1-set-sv-offset', namespace='/test')
+@socketio.on('tcs1-set-sv-offset')
 def tcs1_set_sv_offset(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.OFFSET_VALUE, 0, value), 0)
 
 
-@socketio.on('tcs1-set-proportional-gain', namespace='/test')
+@socketio.on('tcs1-set-proportional-gain')
 def tcs1_set_proportional_gain(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.PROPORTIONAL_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs1-set-integral-gain', namespace='/test')
+@socketio.on('tcs1-set-integral-gain')
 def tcs1_set_integral_gain(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.INTEGRAL_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs1-set-derivative-gain', namespace='/test')
+@socketio.on('tcs1-set-derivative-gain')
 def tcs1_set_derivative_gain(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.DERIVATIVE_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs1-set-back-calculation-gain', namespace='/test')
+@socketio.on('tcs1-set-back-calculation-gain')
 def tcs1_set_back_calculation_gain(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.BACK_CALCULATION_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs1-set-integral-limit', namespace='/test')
+@socketio.on('tcs1-set-integral-limit')
 def tcs1_set_integral_limit(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.INTEGRAL_LIMIT, 0, value), 0)
 
 
-@socketio.on('tcs1-set-control-limit', namespace='/test')
+@socketio.on('tcs1-set-control-limit')
 def tcs1_set_control_limit(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_LIMIT, 0, value), 0)
 
 
-@socketio.on('tcs1-set-control-hysteresis', namespace='/test')
+@socketio.on('tcs1-set-control-hysteresis')
 def tcs1_set_control_hysteresis(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_HYSTERESIS, 0, value), 0)
 
 
-@socketio.on('tcs1-set-sampling-interval', namespace='/test')
+@socketio.on('tcs1-set-sampling-interval')
 def tcs1_set_sampling_interval(message):
 
     value = int(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.SAMPLING_INTERVAL, value, 0.0), 0)
 
 
-@socketio.on('tcs1-set-weight', namespace='/test')
+@socketio.on('tcs1-set-weight')
 def tcs1_set_weight(message):
 
     index = int(message['index'])
@@ -321,7 +321,7 @@ def index():
     return render_template('index.html', async_mode=socketio.async_mode)
 
 
-@socketio.on('disconnect_request', namespace='/test')
+@socketio.on('disconnect_request')
 def disconnect_request():
 
     session['receive_count'] = session.get('receive_count', 0) + 1
@@ -329,13 +329,13 @@ def disconnect_request():
     disconnect()
 
 
-@socketio.on('my_ping', namespace='/test')
+@socketio.on('my_ping')
 def ping_pong():
 
     emit('my_pong')
 
 
-@socketio.on('connect', namespace='/test')
+@socketio.on('connect')
 def test_connect():
 
     global thread
@@ -345,7 +345,7 @@ def test_connect():
     emit('my_response', {'data': 'Connected', 'count': 0})
 
 
-@socketio.on('disconnect', namespace='/test')
+@socketio.on('disconnect')
 def test_disconnect():
 
     print('Client disconnected', request.sid)
