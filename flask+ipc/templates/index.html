@@ -306,18 +306,18 @@
       };
       function update_chart(svg, data, legend) {
           var x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
-          var y_min = d3.min(data, function(d) { return Math.min(d.y1, d.y2); }) - 0.1, y_max = d3.max(data, function(d) { return Math.max(d.y1, d.y2); }) + 0.1;
+          var y_min = d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, y_max = d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1;
           var y_scale = d3.scaleLinear().domain([y_min, y_max]).range([height - 1, 0]);
-          var line1 = d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y1); });
-          var line2 = d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y2); });
+          var line1 = d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[0]); });
+          var line2 = d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[1]); });
           svg.select("g.x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
           svg.select("g.y-axis").call(d3.axisLeft(y_scale).ticks(4));
           svg.select("g.data").selectAll("path").remove();
           svg.select("g.data").append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[0]).attr("d", line1);
           svg.select("g.data").append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[1]).attr("d", line2);
           svg.select("g.data").selectAll("text").remove();
-          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y1) + ")").attr("dx", "0.5em").attr("class", "legend").text(legend[0]);
-          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y2) + ")").attr("dx", "0.5em").attr("dy", "0.5em").attr("class", "legend").text(legend[1]);
+          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y[0]) + ")").attr("dx", "0.5em").attr("class", "legend").text(legend[0]);
+          svg.select("g.data").append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y[1]) + ")").attr("dx", "0.5em").attr("dy", "0.5em").attr("class", "legend").text(legend[1]);
       };
       //
       // An application can open a connection on multiple namespaces, and
@@ -384,7 +384,7 @@
           d3.select("#smc1-status").html(render_status_flags(msg.data[4]));
           d3.select("#smc1-alarm").html(render_alarm_1_flags(msg.data[5]) + render_alarm_2_flags(msg.data[6]));
 
-          smc1_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y1: 1e-1 * msg.data[11], y2: 1e-1 * msg.data[0]});
+          smc1_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y: [1e-1 * msg.data[11], 1e-1 * msg.data[0]]});
           smc1_data = smc1_data.slice(- data_size);
           update_chart(smc1_svg, smc1_data, ["SV", "PV"]);
       });
@@ -399,7 +399,7 @@
           d3.select("#smc2-status").html(render_status_flags(msg.data[4]));
           d3.select("#smc2-alarm").html(render_alarm_1_flags(msg.data[5]) + render_alarm_2_flags(msg.data[6]));
 
-          smc2_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y1: 1e-1 * msg.data[11], y2: 1e-1 * msg.data[0]});
+          smc2_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y: [1e-1 * msg.data[11], 1e-1 * msg.data[0]]});
           smc2_data = smc2_data.slice(- data_size);
           update_chart(smc2_svg, smc2_data, ["SV", "PV"]);
       });
@@ -664,7 +664,7 @@
               }
           }
 
-          tcs_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y1: msg.control_value, y2: msg.process_value});
+          tcs_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y: [msg.control_value, msg.process_value]});
           tcs_data = tcs_data.slice(- data_size);
           update_chart(tcs_svg, tcs_data, ["CV", "PV"]);
       });
