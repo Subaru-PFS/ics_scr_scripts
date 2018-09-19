@@ -1,0 +1,76 @@
+keys1:
+- id: 1091
+  type: float
+  index: 1
+- id: 1094
+  type: float
+  index: 2
+keys2:
+- id: 1091
+  type: float
+  index: 1
+- id: 1094
+  type: float
+  index: 2
+keys3:
+- id: 1091
+  type: float
+  index: 1
+- id: 1094
+  type: float
+  index: 2
+etn1:
+- id: 1090
+  type: integer
+  index: 1
+- id: 1093
+  type: integer
+  index: 2
+etn2:
+- id: 1090
+  type: integer
+  index: 1
+- id: 1093
+  type: integer
+  index: 2
+etn3:
+- id: 1090
+  type: integer
+  index: 1
+- id: 1093
+  type: integer
+  index: 2
+smc1:
+- id: 1090
+  type: integer
+  offset: 0
+- id: 1093
+  type: integer
+  offset: 11
+smc2:
+- id: 1090
+  type: integer
+  offset: 0
+- id: 1093
+  type: integer
+  offset: 11
+tcs:
+- id: 1090
+  type: integer
+  attribute: system_state
+- id: 1091
+  type: float
+  attribute: process_value
+- id: 1094
+  type: float
+  attribute: control_value
+tcs1:
+- id: 1090
+  type: integer
+  attribute: system_state
+- id: 1091
+  type: float
+  attribute: process_value
+- id: 1094
+  type: float
+  attribute: control_value
