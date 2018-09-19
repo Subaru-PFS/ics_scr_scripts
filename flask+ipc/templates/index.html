@@ -5,141 +5,15 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     <script src="//d3js.org/d3.v5.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/socket.io/2.1.1/socket.io.slim.js"></script>
-    <style>
-      table {
-        width: 100%;
-      }
-      table, th, td {
-        border: 1px solid #1f1f1f;
-        border-collapse: collapse;
-        background-color: #f7f7f7;
-      }
-      th, td {
-        padding: 4px;
-      }
-      th {
-        font-size: 0.83em;
-        background-color: #dfdfdf;
-      }
-      td {
-        text-align: right;
-        color: #1f1fef;
-      }
-      th.row {
-        text-align: right;
-      }
-      td.disabled {
-        background-color: #dfdfdf;
-      }
-      .left {
-        text-align: left;
-      }
-      .flag {
-      white-space: nowrap;
-        margin: 2px;
-        padding: 2px;
-        border: 0;
-        border-radius: 4px;
-      }
-      .flag.green {
-        color: #ffffff;
-        background-color: #009f00;
-      }
-      .flag.yellow {
-        color: #ffffff;
-        background-color: #b7b700;
-      }
-      .flag.red {
-        color: #ffffff;
-        background-color: #bf0000;
-      }
-      input.value {
-        font-size: 1em;
-        text-align: right;
-        color: #1f1fef;
-        border: 0;
-        padding: 0;
-        width: 100%;
-      }
-      input.hidden {
-        visibility: hidden;
-        border: 0;
-        padding: 0;
-        width: 0;
-        height: 0;
-      }
-      .switch {
-        position: relative;
-        display: inline-block;
-        width: 44px;
-        height: 24px;
-      }
-      .switch input {
-        display: none;
-      }
-      .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #cfcfcf;
-        -webkit-transition: 0.4s;
-        transition: 0.4s;
-      }
-      .slider::before {
-        position: absolute;
-        content: "";
-        height: 20px;
-        width: 20px;
-        left: 2px;
-        bottom: 2px;
-        background-color: #1f1f1f;
-        -webkit-transition: 0.4s;
-        transition: 0.4s;
-      }
-      input:checked + .slider {
-        background-color: #9f9fcf;
-      }
-      input:checked + .slider::before {
-        -webkit-transform: translateX(20px);
-        -ms-transform: translateX(20px);
-        transform: translateX(20px);
-      }
-      input:indeterminate + .slider::before {
-        background-color: #9f9f9f;
-        -webkit-transform: translateX(10px);
-        -ms-transform: translateX(10px);
-        transform: translateX(10px);
-      }
-      .slider.round {
-        border-radius: 12px;
-      }
-      .slider.round::before {
-        border-radius: 10px;
-      }
-
-      .line {
-        fill: none;
-        stroke: #000000;
-        stroke-width: 2px;
-      }
-      .legend {
-        font-family: Arial, Helvetica, san-serif;
-        font-size: 0.83em;
-        fill: #000000;
-      }
-    </style>
   </head>
   <body>
-    <h1>SCR &amp; SM Temperature Control System</h1>
-    <p>Async mode: <b>{{ async_mode }}</b></p>
-    <p>Average latency: <b><span id="ping-pong"></span>ms</b></p>
+    <h2>SCR &amp; SM Temperature Control System</h2>
+    <p>Async mode: <span class="bold">{{ async_mode }}</span></p>
+    <p>Average latency: <span class="bold"><span id="ping-pong"></span> ms</span></p>
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
-      <div><h3>SCR</h3><svg id="tcs-chart"></svg></div>
-      <div><h3>SCR Chiller</h3><svg id="smc1-chart"></svg></div>
-      <div><h3>SM Chiller</h3><svg id="smc2-chart"></svg></div>
+      <div><p>SCR</p><svg id="tcs-chart"></svg></div>
+      <div><p>SCR Chiller</p><svg id="smc1-chart"></svg></div>
+      <div><p>SM Chiller</p><svg id="smc2-chart"></svg></div>
     </div>
     <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
       <div>
@@ -149,16 +23,16 @@
             <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs1-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs1-cv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th><td><form id="tcs1-set-sv" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv" id="tcs1-sv"></form></td></tr>
-            <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs1-set-sv-offset" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv-offset" id="tcs1-sv-offset"></form></td></tr>
-            <tr><th class="row">Proportional Gain</th><td><form id="tcs1-set-proportional-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-proportional-gain" id="tcs1-proportional-gain"></form></td></tr>
-            <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs1-set-integral-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-gain" id="tcs1-integral-gain"></form></td></tr>
-            <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs1-set-derivative-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-derivative-gain" id="tcs1-derivative-gain"></form></td></tr>
-            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs1-set-back-calculation-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-back-calculation-gain" id="tcs1-back-calculation-gain"></form></td></tr>
-            <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs1-set-integral-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-limit" id="tcs1-integral-limit"></form></td></tr>
-            <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs1-set-control-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-limit" id="tcs1-control-limit"></form></td></tr>
-            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs1-set-control-hysteresis" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-hysteresis" id="tcs1-control-hysteresis"></form></td></tr>
-            <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs1-set-sampling-interval" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sampling-interval" id="tcs1-sampling-interval"></form></td></tr>
+            <tr><th class="row">SV (&#8451;)</th><td><form id="tcs1-set-sv" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv" id="tcs1-sv"></form></td></tr>
+            <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs1-set-sv-offset" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv-offset" id="tcs1-sv-offset"></form></td></tr>
+            <tr><th class="row">Proportional Gain</th><td><form id="tcs1-set-proportional-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-proportional-gain" id="tcs1-proportional-gain"></form></td></tr>
+            <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs1-set-integral-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-gain" id="tcs1-integral-gain"></form></td></tr>
+            <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs1-set-derivative-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-derivative-gain" id="tcs1-derivative-gain"></form></td></tr>
+            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs1-set-back-calculation-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-back-calculation-gain" id="tcs1-back-calculation-gain"></form></td></tr>
+            <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs1-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-limit" id="tcs1-integral-limit"></form></td></tr>
+            <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs1-set-control-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-limit" id="tcs1-control-limit"></form></td></tr>
+            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs1-set-control-hysteresis" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-hysteresis" id="tcs1-control-hysteresis"></form></td></tr>
+            <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs1-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sampling-interval" id="tcs1-sampling-interval"></form></td></tr>
           </table>
         </div>
         <br>
@@ -166,14 +40,14 @@
           <table>
             <caption>ENU 1</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="row">TC 1</th><td id="enu1-tc1"></td><td><form id="tcs1-set-weight-v1" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v1" id="tcs1-weight-v1"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="enu1-tc2"></td><td><form id="tcs1-set-weight-v2" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v2" id="tcs1-weight-v2"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="enu1-tc3"></td><td><form id="tcs1-set-weight-v3" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v3" id="tcs1-weight-v3"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="enu1-tc4"></td><td><form id="tcs1-set-weight-v4" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v4" id="tcs1-weight-v4"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="enu1-tc5"></td><td><form id="tcs1-set-weight-v5" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v5" id="tcs1-weight-v5"></form></td></tr>
-            <tr><th class="row">TC 6</th><td id="enu1-tc6"></td><td><form id="tcs1-set-weight-v6" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v6" id="tcs1-weight-v6"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="enu1-tc7"></td><td><form id="tcs1-set-weight-v7" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v7" id="tcs1-weight-v7"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="enu1-tc8"></td><td><form id="tcs1-set-weight-v8" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v8" id="tcs1-weight-v8"></form></td></tr>
+            <tr><th class="row">TC 1</th><td id="enu1-tc1"></td><td><form id="tcs1-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v1" id="tcs1-weight-v1"></form></td></tr>
+            <tr><th class="row">TC 2</th><td id="enu1-tc2"></td><td><form id="tcs1-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v2" id="tcs1-weight-v2"></form></td></tr>
+            <tr><th class="row">TC 3</th><td id="enu1-tc3"></td><td><form id="tcs1-set-weight-v3" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v3" id="tcs1-weight-v3"></form></td></tr>
+            <tr><th class="row">TC 4</th><td id="enu1-tc4"></td><td><form id="tcs1-set-weight-v4" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v4" id="tcs1-weight-v4"></form></td></tr>
+            <tr><th class="row">TC 5</th><td id="enu1-tc5"></td><td><form id="tcs1-set-weight-v5" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v5" id="tcs1-weight-v5"></form></td></tr>
+            <tr><th class="row">TC 6</th><td id="enu1-tc6"></td><td><form id="tcs1-set-weight-v6" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v6" id="tcs1-weight-v6"></form></td></tr>
+            <tr><th class="row">TC 7</th><td id="enu1-tc7"></td><td><form id="tcs1-set-weight-v7" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v7" id="tcs1-weight-v7"></form></td></tr>
+            <tr><th class="row">TC 8</th><td id="enu1-tc8"></td><td><form id="tcs1-set-weight-v8" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v8" id="tcs1-weight-v8"></form></td></tr>
           </table>
         </div>
         <br>
@@ -181,14 +55,14 @@
           <table>
             <caption>ENU 2</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="row">TC 1</th><td id="enu2-tc1"></td><td><form id="tcs1-set-weight-v9" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v9" id="tcs1-weight-v9"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="enu2-tc2"></td><td><form id="tcs1-set-weight-v10" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v10" id="tcs1-weight-v10"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="enu2-tc3"></td><td><form id="tcs1-set-weight-v11" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v11" id="tcs1-weight-v11"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="enu2-tc4"></td><td><form id="tcs1-set-weight-v12" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v12" id="tcs1-weight-v12"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="enu2-tc5"></td><td><form id="tcs1-set-weight-v13" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v13" id="tcs1-weight-v13"></form></td></tr>
-            <tr><th class="row">TC 6</th><td id="enu2-tc6"></td><td><form id="tcs1-set-weight-v14" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v14" id="tcs1-weight-v14"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="enu2-tc7"></td><td><form id="tcs1-set-weight-v15" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v15" id="tcs1-weight-v15"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="enu2-tc8"></td><td><form id="tcs1-set-weight-v16" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v16" id="tcs1-weight-v16"></form></td></tr>
+            <tr><th class="row">TC 1</th><td id="enu2-tc1"></td><td><form id="tcs1-set-weight-v9" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v9" id="tcs1-weight-v9"></form></td></tr>
+            <tr><th class="row">TC 2</th><td id="enu2-tc2"></td><td><form id="tcs1-set-weight-v10" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v10" id="tcs1-weight-v10"></form></td></tr>
+            <tr><th class="row">TC 3</th><td id="enu2-tc3"></td><td><form id="tcs1-set-weight-v11" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v11" id="tcs1-weight-v11"></form></td></tr>
+            <tr><th class="row">TC 4</th><td id="enu2-tc4"></td><td><form id="tcs1-set-weight-v12" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v12" id="tcs1-weight-v12"></form></td></tr>
+            <tr><th class="row">TC 5</th><td id="enu2-tc5"></td><td><form id="tcs1-set-weight-v13" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v13" id="tcs1-weight-v13"></form></td></tr>
+            <tr><th class="row">TC 6</th><td id="enu2-tc6"></td><td><form id="tcs1-set-weight-v14" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v14" id="tcs1-weight-v14"></form></td></tr>
+            <tr><th class="row">TC 7</th><td id="enu2-tc7"></td><td><form id="tcs1-set-weight-v15" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v15" id="tcs1-weight-v15"></form></td></tr>
+            <tr><th class="row">TC 8</th><td id="enu2-tc8"></td><td><form id="tcs1-set-weight-v16" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v16" id="tcs1-weight-v16"></form></td></tr>
           </table>
         </div>
         <br>
@@ -196,14 +70,14 @@
           <table>
             <caption>ENU 3</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="row">TC 1</th><td id="enu3-tc1"></td><td><form id="tcs1-set-weight-v17" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v17" id="tcs1-weight-v17"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="enu3-tc2"></td><td><form id="tcs1-set-weight-v18" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v18" id="tcs1-weight-v18"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="enu3-tc3"></td><td><form id="tcs1-set-weight-v19" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v19" id="tcs1-weight-v19"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="enu3-tc4"></td><td><form id="tcs1-set-weight-v20" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v20" id="tcs1-weight-v20"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="enu3-tc5"></td><td><form id="tcs1-set-weight-v21" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v21" id="tcs1-weight-v21"></form></td></tr>
-            <tr><th class="row">TC 6</th><td id="enu3-tc6"></td><td><form id="tcs1-set-weight-v22" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v22" id="tcs1-weight-v22"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="enu3-tc7"></td><td><form id="tcs1-set-weight-v23" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v23" id="tcs1-weight-v23"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="enu3-tc8"></td><td><form id="tcs1-set-weight-v24" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v24" id="tcs1-weight-v24"></form></td></tr>
+            <tr><th class="row">TC 1</th><td id="enu3-tc1"></td><td><form id="tcs1-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v17" id="tcs1-weight-v17"></form></td></tr>
+            <tr><th class="row">TC 2</th><td id="enu3-tc2"></td><td><form id="tcs1-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v18" id="tcs1-weight-v18"></form></td></tr>
+            <tr><th class="row">TC 3</th><td id="enu3-tc3"></td><td><form id="tcs1-set-weight-v19" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v19" id="tcs1-weight-v19"></form></td></tr>
+            <tr><th class="row">TC 4</th><td id="enu3-tc4"></td><td><form id="tcs1-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v20" id="tcs1-weight-v20"></form></td></tr>
+            <tr><th class="row">TC 5</th><td id="enu3-tc5"></td><td><form id="tcs1-set-weight-v21" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v21" id="tcs1-weight-v21"></form></td></tr>
+            <tr><th class="row">TC 6</th><td id="enu3-tc6"></td><td><form id="tcs1-set-weight-v22" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v22" id="tcs1-weight-v22"></form></td></tr>
+            <tr><th class="row">TC 7</th><td id="enu3-tc7"></td><td><form id="tcs1-set-weight-v23" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v23" id="tcs1-weight-v23"></form></td></tr>
+            <tr><th class="row">TC 8</th><td id="enu3-tc8"></td><td><form id="tcs1-set-weight-v24" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v24" id="tcs1-weight-v24"></form></td></tr>
           </table>
         </div>
         <br>
@@ -211,14 +85,14 @@
           <table>
             <caption>ENU 4</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="row">TC 1</th><td id="enu4-tc1"></td><td><form id="tcs1-set-weight-v25" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v25" id="tcs1-weight-v25"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="enu4-tc2"></td><td><form id="tcs1-set-weight-v26" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v26" id="tcs1-weight-v26"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="enu4-tc3"></td><td><form id="tcs1-set-weight-v27" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v27" id="tcs1-weight-v27"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="enu4-tc4"></td><td><form id="tcs1-set-weight-v28" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v28" id="tcs1-weight-v28"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="enu4-tc5"></td><td><form id="tcs1-set-weight-v29" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v29" id="tcs1-weight-v29"></form></td></tr>
-            <tr><th class="row">TC 6</th><td id="enu4-tc6"></td><td><form id="tcs1-set-weight-v30" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v30" id="tcs1-weight-v30"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="enu4-tc7"></td><td><form id="tcs1-set-weight-v31" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v31" id="tcs1-weight-v31"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="enu4-tc8"></td><td><form id="tcs1-set-weight-v32" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v32" id="tcs1-weight-v32"></form></td></tr>
+            <tr><th class="row">TC 1</th><td id="enu4-tc1"></td><td><form id="tcs1-set-weight-v25" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v25" id="tcs1-weight-v25"></form></td></tr>
+            <tr><th class="row">TC 2</th><td id="enu4-tc2"></td><td><form id="tcs1-set-weight-v26" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v26" id="tcs1-weight-v26"></form></td></tr>
+            <tr><th class="row">TC 3</th><td id="enu4-tc3"></td><td><form id="tcs1-set-weight-v27" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v27" id="tcs1-weight-v27"></form></td></tr>
+            <tr><th class="row">TC 4</th><td id="enu4-tc4"></td><td><form id="tcs1-set-weight-v28" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v28" id="tcs1-weight-v28"></form></td></tr>
+            <tr><th class="row">TC 5</th><td id="enu4-tc5"></td><td><form id="tcs1-set-weight-v29" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v29" id="tcs1-weight-v29"></form></td></tr>
+            <tr><th class="row">TC 6</th><td id="enu4-tc6"></td><td><form id="tcs1-set-weight-v30" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v30" id="tcs1-weight-v30"></form></td></tr>
+            <tr><th class="row">TC 7</th><td id="enu4-tc7"></td><td><form id="tcs1-set-weight-v31" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v31" id="tcs1-weight-v31"></form></td></tr>
+            <tr><th class="row">TC 8</th><td id="enu4-tc8"></td><td><form id="tcs1-set-weight-v32" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v32" id="tcs1-weight-v32"></form></td></tr>
           </table>
         </div>
       </div>
@@ -229,16 +103,16 @@
             <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs-cv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th><td><form id="tcs-set-sv" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv" id="tcs-sv"></form></td></tr>
-            <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs-set-sv-offset" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv-offset" id="tcs-sv-offset"></form></td></tr>
-            <tr><th class="row">Proportional Gain</th><td><form id="tcs-set-proportional-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-proportional-gain" id="tcs-proportional-gain"></form></td></tr>
-            <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs-set-integral-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-gain" id="tcs-integral-gain"></form></td></tr>
-            <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs-set-derivative-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-derivative-gain" id="tcs-derivative-gain"></form></td></tr>
-            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs-set-back-calculation-gain" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-back-calculation-gain" id="tcs-back-calculation-gain"></form></td></tr>
-            <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs-set-integral-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-limit" id="tcs-integral-limit"></form></td></tr>
-            <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs-set-control-limit" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-limit" id="tcs-control-limit"></form></td></tr>
-            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs-set-control-hysteresis" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-hysteresis" id="tcs-control-hysteresis"></form></td></tr>
-            <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs-set-sampling-interval" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sampling-interval" id="tcs-sampling-interval"></form></td></tr>
+            <tr><th class="row">SV (&#8451;)</th><td><form id="tcs-set-sv" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv" id="tcs-sv"></form></td></tr>
+            <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs-set-sv-offset" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv-offset" id="tcs-sv-offset"></form></td></tr>
+            <tr><th class="row">Proportional Gain</th><td><form id="tcs-set-proportional-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-proportional-gain" id="tcs-proportional-gain"></form></td></tr>
+            <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs-set-integral-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-gain" id="tcs-integral-gain"></form></td></tr>
+            <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs-set-derivative-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-derivative-gain" id="tcs-derivative-gain"></form></td></tr>
+            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs-set-back-calculation-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-back-calculation-gain" id="tcs-back-calculation-gain"></form></td></tr>
+            <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-limit" id="tcs-integral-limit"></form></td></tr>
+            <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs-set-control-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-limit" id="tcs-control-limit"></form></td></tr>
+            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs-set-control-hysteresis" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-hysteresis" id="tcs-control-hysteresis"></form></td></tr>
+            <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sampling-interval" id="tcs-sampling-interval"></form></td></tr>
           </table>
         </div>
         <br>
@@ -246,22 +120,22 @@
           <table>
             <caption>SCR</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="row">TC 1</th><td id="keys3-v1"></td><td><form id="tcs-set-weight-v1" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v1" id="tcs-weight-v1"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="keys3-v2"></td><td><form id="tcs-set-weight-v2" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v2" id="tcs-weight-v2"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="keys3-v3"></td><td><form id="tcs-set-weight-v3" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v3" id="tcs-weight-v3"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="keys3-v4"></td><td><form id="tcs-set-weight-v4" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v4" id="tcs-weight-v4"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="keys3-v5"></td><td><form id="tcs-set-weight-v5" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v5" id="tcs-weight-v5"></form></td></tr>
-            <tr><th class="row">TC 6</th><td id="keys3-v6"></td><td><form id="tcs-set-weight-v6" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v6" id="tcs-weight-v6"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="keys3-v7"></td><td><form id="tcs-set-weight-v7" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v7" id="tcs-weight-v7"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="keys3-v8"></td><td><form id="tcs-set-weight-v8" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v8" id="tcs-weight-v8"></form></td></tr>
-            <tr><th class="row">TC 9</th><td id="keys3-v9"></td><td><form id="tcs-set-weight-v9" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v9" id="tcs-weight-v9"></form></td></tr>
-            <tr><th class="row">TC 10</th><td id="keys3-v10"></td><td><form id="tcs-set-weight-v10" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v10" id="tcs-weight-v10"></form></td></tr>
-            <tr><th class="row">TC 11</th><td id="keys3-v11"></td><td><form id="tcs-set-weight-v11" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v11" id="tcs-weight-v11"></form></td></tr>
-            <tr><th class="row">TC 12</th><td id="keys3-v12"></td><td><form id="tcs-set-weight-v12" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v12" id="tcs-weight-v12"></form></td></tr>
-            <tr><th class="row">TC 13</th><td id="keys3-v13"></td><td><form id="tcs-set-weight-v13" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v13" id="tcs-weight-v13"></form></td></tr>
-            <tr><th class="row">TC 14</th><td id="keys3-v14"></td><td><form id="tcs-set-weight-v14" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v14" id="tcs-weight-v14"></form></td></tr>
-            <tr><th class="row">TC 15</th><td id="keys3-v15"></td><td><form id="tcs-set-weight-v15" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v15" id="tcs-weight-v15"></form></td></tr>
-            <tr><th class="row">TC 16</th><td id="keys3-v16"></td><td><form id="tcs-set-weight-v16" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v16" id="tcs-weight-v16"></form></td></tr>
+            <tr><th class="row">TC 1</th><td id="keys3-v1"></td><td><form id="tcs-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v1" id="tcs-weight-v1"></form></td></tr>
+            <tr><th class="row">TC 2</th><td id="keys3-v2"></td><td><form id="tcs-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v2" id="tcs-weight-v2"></form></td></tr>
+            <tr><th class="row">TC 3</th><td id="keys3-v3"></td><td><form id="tcs-set-weight-v3" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v3" id="tcs-weight-v3"></form></td></tr>
+            <tr><th class="row">TC 4</th><td id="keys3-v4"></td><td><form id="tcs-set-weight-v4" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v4" id="tcs-weight-v4"></form></td></tr>
+            <tr><th class="row">TC 5</th><td id="keys3-v5"></td><td><form id="tcs-set-weight-v5" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v5" id="tcs-weight-v5"></form></td></tr>
+            <tr><th class="row">TC 6</th><td id="keys3-v6"></td><td><form id="tcs-set-weight-v6" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v6" id="tcs-weight-v6"></form></td></tr>
+            <tr><th class="row">TC 7</th><td id="keys3-v7"></td><td><form id="tcs-set-weight-v7" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v7" id="tcs-weight-v7"></form></td></tr>
+            <tr><th class="row">TC 8</th><td id="keys3-v8"></td><td><form id="tcs-set-weight-v8" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v8" id="tcs-weight-v8"></form></td></tr>
+            <tr><th class="row">TC 9</th><td id="keys3-v9"></td><td><form id="tcs-set-weight-v9" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v9" id="tcs-weight-v9"></form></td></tr>
+            <tr><th class="row">TC 10</th><td id="keys3-v10"></td><td><form id="tcs-set-weight-v10" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v10" id="tcs-weight-v10"></form></td></tr>
+            <tr><th class="row">TC 11</th><td id="keys3-v11"></td><td><form id="tcs-set-weight-v11" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v11" id="tcs-weight-v11"></form></td></tr>
+            <tr><th class="row">TC 12</th><td id="keys3-v12"></td><td><form id="tcs-set-weight-v12" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v12" id="tcs-weight-v12"></form></td></tr>
+            <tr><th class="row">TC 13</th><td id="keys3-v13"></td><td><form id="tcs-set-weight-v13" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v13" id="tcs-weight-v13"></form></td></tr>
+            <tr><th class="row">TC 14</th><td id="keys3-v14"></td><td><form id="tcs-set-weight-v14" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v14" id="tcs-weight-v14"></form></td></tr>
+            <tr><th class="row">TC 15</th><td id="keys3-v15"></td><td><form id="tcs-set-weight-v15" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v15" id="tcs-weight-v15"></form></td></tr>
+            <tr><th class="row">TC 16</th><td id="keys3-v16"></td><td><form id="tcs-set-weight-v16" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v16" id="tcs-weight-v16"></form></td></tr>
           </table>
         </div>
         <br>
@@ -269,10 +143,10 @@
           <table>
             <caption>SCR (Outside)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="row">TC 17</th><td id="keys3-v17"></td><td><form id="tcs-set-weight-v17" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v17" id="tcs-weight-v17"></form></td></tr>
-            <tr><th class="row">TC 18</th><td id="keys3-v18"></td><td><form id="tcs-set-weight-v18" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v18" id="tcs-weight-v18"></form></td></tr>
-            <tr><th class="row">TC 19</th><td id="keys3-v19"></td><td><form id="tcs-set-weight-v19" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v19" id="tcs-weight-v19"></form></td></tr>
-            <tr><th class="row">TC 20</th><td id="keys3-v20"></td><td><form id="tcs-set-weight-v20" method="POST" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v20" id="tcs-weight-v20"></form></td></tr>
+            <tr><th class="row">TC 17</th><td id="keys3-v17"></td><td><form id="tcs-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v17" id="tcs-weight-v17"></form></td></tr>
+            <tr><th class="row">TC 18</th><td id="keys3-v18"></td><td><form id="tcs-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v18" id="tcs-weight-v18"></form></td></tr>
+            <tr><th class="row">TC 19</th><td id="keys3-v19"></td><td><form id="tcs-set-weight-v19" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v19" id="tcs-weight-v19"></form></td></tr>
+            <tr><th class="row">TC 20</th><td id="keys3-v20"></td><td><form id="tcs-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v20" id="tcs-weight-v20"></form></td></tr>
           </table>
         </div>
       </div>
@@ -284,7 +158,7 @@
             <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
-                <form id="smc1-set-sv" method="POST" action="#">
+                <form id="smc1-set-sv" method="post" action="#">
                   <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc1-sv" id="smc1-sv">
                 </form>
               </td>
@@ -329,7 +203,7 @@
             <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
-                <form id="smc2-set-sv" method="POST" action="#">
+                <form id="smc2-set-sv" method="post" action="#">
                   <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc2-sv" id="smc2-sv">
                 </form>
               </td>
