@@ -413,18 +413,21 @@
       var width = chart.width - margin.left - margin.right;
       var height = chart.height - margin.top - margin.bottom;
       var smc1_svg = d3.select("svg#smc1-chart").attr("width", chart.width).attr("height", chart.height);
-      smc1_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
-      smc1_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
+      smc1_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+          .append("rect").attr("width", width).attr("height", height).attr("fill", "#f7f7f7");
+      smc1_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height) + ")");
       smc1_svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
           .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temp. (℃)");
       var smc2_svg = d3.select("svg#smc2-chart").attr("width", chart.width).attr("height", chart.height);
-      smc2_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
-      smc2_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
+      smc2_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+          .append("rect").attr("width", width).attr("height", height).attr("fill", "#f7f7f7");
+      smc2_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height) + ")");
       smc2_svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
           .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temp. (℃)");
       var tcs_svg = d3.select("svg#tcs-chart").attr("width", chart.width).attr("height", chart.height);
-      tcs_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
-      tcs_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
+      tcs_svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+          .append("rect").attr("width", width).attr("height", height).attr("fill", "#f7f7f7");
+      tcs_svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height) + ")");
       tcs_svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
           .append("text").attr("transform", "rotate(-90)").attr("dy", "1.5em").attr("fill", "#000000").text("Temp. (℃)");
       //
