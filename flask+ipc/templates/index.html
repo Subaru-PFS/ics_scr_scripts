@@ -11,9 +11,9 @@
     <p>Async mode: <span class="bold">{{ async_mode }}</span></p>
     <p>Average latency: <span class="bold"><span id="ping-pong"></span> ms</span></p>
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
-      <div><p>SCR</p><svg id="tcs-chart"></svg></div>
-      <div><p>SCR Chiller</p><svg id="smc1-chart"></svg></div>
-      <div><p>SM Chiller</p><svg id="smc2-chart"></svg></div>
+      <div><p>SCR<span class="legend"><span class="key-dot category10-0"></span>CV</span><span class="legend"><span class="key-dot category10-1"></span>PV</span></p><svg id="tcs-chart"></svg></div>
+      <div><p>SCR Chiller<span class="legend"><span class="key-dot category10-0"></span>SV</span><span class="legend"><span class="key-dot category10-1"></span>PV</span></p><svg id="smc1-chart"></svg></div>
+      <div><p>SM Chiller<span class="legend"><span class="key-dot category10-0"></span>SV</span><span class="legend"><span class="key-dot category10-1"></span>PV</span></p><svg id="smc2-chart"></svg></div>
     </div>
     <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
       <div>
@@ -283,7 +283,7 @@
     <script>
       //
       var viewport = {width: 480, height: 240};
-      var margin = {top: 10, right: 40, bottom: 20, left: 40};
+      var margin = {top: 10, right: 10, bottom: 20, left: 40};
       var width = viewport.width - margin.left - margin.right;
       var height = viewport.height - margin.top - margin.bottom;
       var smc1_svg = create_chart("svg#smc1-chart");
@@ -301,22 +301,19 @@
               .append("rect").attr("width", width).attr("height", height).style("fill", "#f7f7f7");
           svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height) + ")");
           svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
-              .append("text").attr("class", "label").attr("transform", "rotate(-90)").attr("dy", "1.5em").style("fill", "#000000");
+              .append("text").attr("class", "y-label").attr("transform", "rotate(-90)").attr("dy", "1.5em").text("Temp. (℃)");
           return svg;
       };
-      function update_chart(svg, data, legends) {
+      function update_chart(svg, data) {
           var x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
           var y_min = d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, y_max = d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1;
           var y_scale = d3.scaleLinear().domain([y_min, y_max]).range([height - 1, 0]);
           var line = data[0].y.map(function(_, i) { return d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[i]); }); });
-          svg.select("g.x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
-          svg.select("g.y-axis").call(d3.axisLeft(y_scale).ticks(4));
-          svg.select("g.y-axis").select("text.label").text("Temp. (℃)");
-          svg.select("g.data").selectAll("g").remove();
+          svg.select(".x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
+          svg.select(".y-axis").call(d3.axisLeft(y_scale).ticks(4));
+          svg.select(".data").selectAll("path").remove();
           for (let i = 0; i < data[0].y.length; ++i) {
-              let g = svg.select("g.data").append("g");
-              g.append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[i]).attr("d", line[i]);
-              g.append("text").attr("transform", "translate(" + width + "," + y_scale(data[data.length - 1].y[i]) + ")").attr("dx", "0.5em").attr("class", "legend").style("fill", d3.schemeCategory10[i]).text(legends[i]);
+              svg.select(".data").append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[i]).attr("d", line[i]);
           }
       };
       //
@@ -386,7 +383,7 @@
 
           smc1_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y: [1e-1 * msg.data[11], 1e-1 * msg.data[0]]});
           smc1_data = smc1_data.slice(- data_size);
-          update_chart(smc1_svg, smc1_data, ["SV", "PV"]);
+          update_chart(smc1_svg, smc1_data);
       });
       socket.on("smc2", function(msg) {
           d3.select("#smc2-run").property("checked", !!(msg.data[4] & 1));
@@ -401,7 +398,7 @@
 
           smc2_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y: [1e-1 * msg.data[11], 1e-1 * msg.data[0]]});
           smc2_data = smc2_data.slice(- data_size);
-          update_chart(smc2_svg, smc2_data, ["SV", "PV"]);
+          update_chart(smc2_svg, smc2_data);
       });
       function render_status_flags(flags) {
           var style = [
@@ -666,7 +663,7 @@
 
           tcs_data.push({x: new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1])), y: [msg.control_value, msg.process_value]});
           tcs_data = tcs_data.slice(- data_size);
-          update_chart(tcs_svg, tcs_data, ["CV", "PV"]);
+          update_chart(tcs_svg, tcs_data);
       });
       d3.select("#tcs-run").on("change", function() {
           d3.event.preventDefault();

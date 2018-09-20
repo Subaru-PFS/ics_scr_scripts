@@ -147,14 +147,36 @@ input:indeterminate + .slider::before {
     border-radius: 10px;
 }
 
+.y-label {
+    fill: #000000;
+    text-anchor: end;
+}
+
 .line {
     fill: none;
-    stroke: #000000;
     stroke-width: 2px;
 }
 
 .legend {
-    font-family: Arial, Helvetica, san-serif;
     font-size: 0.83em;
-    fill: #000000;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 1em;
+}
+
+.key-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 0.5em;
+    margin-left: 0.5em;
+}
+
+.category10-0 {
+    background-color: #1f77b4;
+}
+
+.category10-1 {
+    background-color: #ff7f0e;
 }
