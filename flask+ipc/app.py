@@ -39,6 +39,12 @@ enu4 = ENUIPCx('enu4')
 tcs1 = TCS1IPCx('tcs1')
 
 
+from process import Process
+
+
+proc = Process()
+
+
 def background_thread():
     """Example of how to send server generated events to clients."""
 
@@ -92,6 +98,25 @@ def background_thread():
         data = tcs1.copy_data()
         if data is not None:
             socketio.emit('tcs1', data)
+
+        data = proc.check()
+        if data is not None:
+            socketio.emit('proc', data)
+
+
+@socketio.on('proc-rc')
+def proc_rc(message):
+
+    key = message['key']
+    value = bool(message['value'])
+    proc.start(key) if value else proc.stop(key)
+
+
+@socketio.on('proc-stop')
+def proc_run(message):
+
+    key = message['key']
+    proc.stop(key)
 
 
 @socketio.on('etn1-set')

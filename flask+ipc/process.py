@@ -1,0 +1,48 @@
+import datetime
+import subprocess
+
+
+class Process(object):
+
+    _dict = dict(
+        keys1=('keys_34972a_34901a_ipc_server .* --device=keys1', ('/home/hyoshida/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--device=keys1', '--command-file=/home/hyoshida/src/pfs-sbr-id/keys1.conf', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/keys1.log')),
+        keys2=('keys_34972a_34901a_ipc_server .* --device=keys2', ('/home/hyoshida/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--device=keys2', '--command-file=/home/hyoshida/src/pfs-sbr-id/keys2.conf', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/keys2.log')),
+        keys3=('keys_34972a_34901a_ipc_server .* --device=keys3', ('/home/hyoshida/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--device=keys3', '--command-file=/home/hyoshida/src/pfs-sbr-id/keys3.conf', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/keys3.log')),
+        etn1=('etn_pdu_ipc_server .* --device=etn1', ('/home/hyoshida/src/pfs-sbr-id/etn_pdu_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--device=etn1', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/etn1.log')),
+        etn2=('etn_pdu8_ipc_server .* --device=etn2', ('/home/hyoshida/src/pfs-sbr-id/etn_pdu8_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--device=etn2', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/etn2.log')),
+        etn3=('etn_pdu_ipc_server .* --device=etn3', ('/home/hyoshida/src/pfs-sbr-id/etn_pdu_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--device=etn3', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/etn3.log')),
+        smc1=('smc_hrz_ipc_server .* --device=smc1', ('/home/hyoshida/src/pfs-sbr-id/smc_hrz_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--device=smc1', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/smc1.log')),
+        smc2=('smc_hrz_ipc_server .* --device=smc2', ('/home/hyoshida/src/pfs-sbr-id/smc_hrz_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--device=smc2', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/smc2.log')),
+        tcs=('scr_tcs_ipc_server', ('/home/hyoshida/src/pfs-sbr-id/scr_tcs_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/tcs.log')),
+        tcs1=('scr_tcs1_ipc_server', ('/home/hyoshida/src/pfs-sbr-id/scr_tcs1_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system.yaml', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/tcs1.log'))
+    )
+
+    def __init__(self, period=5):
+
+        self._period = period
+        self._timestamp = 0
+
+    def start(self, key):
+
+        subprocess.Popen(self.__class__._dict[key][1], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def stop(self, key):
+
+        subprocess.run(('pkill', '-f', self.__class__._dict[key][0]))
+
+    def pid(self, key):
+
+        return [int(x) for x in subprocess.run(('pgrep', '-f', self.__class__._dict[key][0]), stdout=subprocess.PIPE).stdout.split()]
+
+    def check(self, now=False):
+
+        timestamp = datetime.datetime.now().timestamp()
+        if timestamp >= self._timestamp + self._period or now:
+            self._timestamp = timestamp
+            return {'timestamp': [int(timestamp), int(round(1e9 * (timestamp % 1)))], **{x: len(self.pid(x)) > 0 for x in self.__class__._dict}}
+        return None
+
+
+if __name__ == '__main__':
+
+    print(Process().check())
