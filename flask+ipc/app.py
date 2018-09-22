@@ -112,13 +112,6 @@ def proc_rc(message):
     proc.start(key) if value else proc.stop(key)
 
 
-@socketio.on('proc-stop')
-def proc_run(message):
-
-    key = message['key']
-    proc.stop(key)
-
-
 @socketio.on('etn1-set')
 def etn1_set(message):
 
