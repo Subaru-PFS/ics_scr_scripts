@@ -3,8 +3,6 @@
   <head>
     <title>SCR &amp; SM Temperature Control System</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <script src="//d3js.org/d3.v5.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/socket.io/2.1.1/socket.io.slim.js"></script>
   </head>
   <body>
     <h2>SCR &amp; SM Temperature Control System</h2>
@@ -297,12 +295,14 @@
         </div>
       </div>
     </div>
+    <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
     <script>
       //
-      var viewport = {width: 480, height: 240};
+      var canvas = {width: 480, height: 240};
       var margin = {top: 10, right: 10, bottom: 20, left: 40};
-      var width = viewport.width - margin.left - margin.right;
-      var height = viewport.height - margin.top - margin.bottom;
+      var width = canvas.width - margin.left - margin.right;
+      var height = canvas.height - margin.top - margin.bottom;
       var smc1_svg = create_chart("svg#smc1-chart");
       var smc2_svg = create_chart("svg#smc2-chart");
       var tcs_svg = create_chart("svg#tcs-chart");
@@ -313,7 +313,7 @@
       var tcs_data = [];
       //
       function create_chart(selector) {
-          var svg = d3.select(selector).attr("width", viewport.width).attr("height", viewport.height);
+          var svg = d3.select(selector).attr("width", canvas.width).attr("height", canvas.height);
           svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
               .append("rect").attr("width", width).attr("height", height).style("fill", "#f7f7f7");
           svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height) + ")");
