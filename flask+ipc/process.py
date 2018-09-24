@@ -24,15 +24,25 @@ class Process(object):
 
     def start(self, key):
 
-        subprocess.Popen(self.__class__._dict[key][1], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            subprocess.Popen(self.__class__._dict[key][1], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except OSError:
+            pass
 
     def stop(self, key):
 
-        subprocess.run(('pkill', '-f', self.__class__._dict[key][0]))
+        try:
+            subprocess.run(('pkill', '-f', self.__class__._dict[key][0]))
+        except OSError:
+            pass
 
     def pid(self, key):
 
-        return [int(x) for x in subprocess.run(('pgrep', '-f', self.__class__._dict[key][0]), stdout=subprocess.PIPE).stdout.split()]
+        try:
+            return [int(x) for x in subprocess.run(('pgrep', '-f', self.__class__._dict[key][0]), stdout=subprocess.PIPE).stdout.split()]
+        except OSError:
+            pass
+        return []
 
     def check(self, now=False):
 
@@ -41,8 +51,3 @@ class Process(object):
             self._timestamp = timestamp
             return {'timestamp': [int(timestamp), int(round(1e9 * (timestamp % 1)))], **{x: len(self.pid(x)) > 0 for x in self.__class__._dict}}
         return None
-
-
-if __name__ == '__main__':
-
-    print(Process().check())
