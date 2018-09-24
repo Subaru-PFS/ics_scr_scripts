@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-from threading import Lock
 from flask import Flask, render_template, session, request
 from flask_socketio import SocketIO, emit, disconnect
 
@@ -11,8 +10,6 @@ async_mode = None
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'fHkDUGtm5ZrqtIrlDV2X/UslVkj6z0CEe9tbZBR67dxFA/6ChhSYf7rXy6uSExZRvwykvqxutK+Vwz8s'
 socketio = SocketIO(app, async_mode=async_mode)
-thread = None
-thread_lock = Lock()
 
 
 from keys_34972a_34901a_ipcx import DAQIPCx
@@ -43,62 +40,6 @@ from process import Process
 
 
 proc = Process()
-
-
-def background_thread():
-    """Example of how to send server generated events to clients."""
-
-    while True:
-
-        data = keys1.copy_data()
-        if data is not None:
-            socketio.emit('keys1', data)
-        data = keys2.copy_data()
-        if data is not None:
-            socketio.emit('keys2', data)
-        data = keys3.copy_data()
-        if data is not None:
-            socketio.emit('keys3', data)
-
-        data = etn1.copy_data()
-        if data is not None:
-            socketio.emit('etn1', data)
-        data = etn2.copy_data()
-        if data is not None:
-            socketio.emit('etn2', data)
-        data = etn3.copy_data()
-        if data is not None:
-            socketio.emit('etn3', data)
-
-        data = smc1.copy_data()
-        if data is not None:
-            socketio.emit('smc1', data)
-        data = smc2.copy_data()
-        if data is not None:
-            socketio.emit('smc2', data)
-        
-        data = tcs.copy_data()
-        if data is not None:
-            socketio.emit('tcs', data)
-
-        data = enu1.copy_data()
-        if data is not None:
-            socketio.emit('enu1', data)
-        data = enu2.copy_data()
-        if data is not None:
-            socketio.emit('enu2', data)
-        data = enu3.copy_data()
-        if data is not None:
-            socketio.emit('enu3', data)
-        data = enu4.copy_data()
-        if data is not None:
-            socketio.emit('enu4', data)
-
-        data = tcs1.copy_data()
-        if data is not None:
-            socketio.emit('tcs1', data)
-
-        socketio.sleep(0.1)
 
 
 @socketio.on('proc-rc')
@@ -351,18 +292,28 @@ def ping_pong():
 
 
 @socketio.on('connect')
-def test_connect():
+def _connect():
 
-    global thread
-    with thread_lock:
-        if thread is None:
-            thread = socketio.start_background_task(target=background_thread)
+    keys1.start_background_task()
+    keys2.start_background_task()
+    keys3.start_background_task()
+    etn1.start_background_task()
+    etn2.start_background_task()
+    etn3.start_background_task()
+    smc1.start_background_task()
+    smc2.start_background_task()
+    tcs.start_background_task()
+    enu1.start_background_task()
+    enu2.start_background_task()
+    enu3.start_background_task()
+    enu4.start_background_task()
+    tcs1.start_background_task()
     proc.start_background_task()
     emit('my_response', {'data': 'Connected', 'count': 0})
 
 
 @socketio.on('disconnect')
-def test_disconnect():
+def _disconnect():
 
     print('Client disconnected', request.sid)
 
