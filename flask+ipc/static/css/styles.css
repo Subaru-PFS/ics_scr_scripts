@@ -28,7 +28,7 @@ th {
 
 td {
     text-align: right;
-    color: #1f1fef;
+    color: #1f77b4;
 }
 
 th.row {
@@ -57,23 +57,23 @@ td.disabled {
 
 .flag.green {
     color: #ffffff;
-    background-color: #009f00;
+    background-color: #2ca02c;
 }
 
 .flag.yellow {
     color: #ffffff;
-    background-color: #b7b700;
+    background-color: #bcbd22;
 }
 
 .flag.red {
     color: #ffffff;
-    background-color: #bf0000;
+    background-color: #d62728;
 }
 
 input.value {
     font-size: 1em;
     text-align: right;
-    color: #1f1fef;
+    color: #1f77b4;
     border: 0;
     padding: 0;
     width: 100%;
@@ -123,7 +123,7 @@ input.hidden {
 }
 
 input:checked + .slider {
-    background-color: #9f9fcf;
+    background-color: #1f77b4;
 }
 
 input:checked + .slider::before {
