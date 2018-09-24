@@ -49,7 +49,6 @@ def background_thread():
     """Example of how to send server generated events to clients."""
 
     while True:
-        socketio.sleep(0.1)
 
         data = keys1.copy_data()
         if data is not None:
@@ -99,9 +98,7 @@ def background_thread():
         if data is not None:
             socketio.emit('tcs1', data)
 
-        data = proc.check()
-        if data is not None:
-            socketio.emit('proc', data)
+        socketio.sleep(0.1)
 
 
 @socketio.on('proc-rc')
@@ -360,6 +357,7 @@ def test_connect():
     with thread_lock:
         if thread is None:
             thread = socketio.start_background_task(target=background_thread)
+    proc.start_background_task()
     emit('my_response', {'data': 'Connected', 'count': 0})
 
 

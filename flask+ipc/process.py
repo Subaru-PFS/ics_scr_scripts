@@ -1,5 +1,7 @@
 import datetime
 import subprocess
+import threading
+from __main__ import socketio
 
 
 class Process(object):
@@ -20,7 +22,8 @@ class Process(object):
     def __init__(self, period=5):
 
         self._period = period
-        self._timestamp = 0
+        self._thread = None
+        self._lock = threading.Lock()
 
     def start(self, key):
 
@@ -44,10 +47,16 @@ class Process(object):
             pass
         return []
 
-    def check(self, now=False):
+    def _background_task(self):
 
-        timestamp = datetime.datetime.now().timestamp()
-        if timestamp >= self._timestamp + self._period or now:
-            self._timestamp = timestamp
-            return {'timestamp': [int(timestamp), int(round(1e9 * (timestamp % 1)))], **{x: len(self.pid(x)) > 0 for x in self.__class__._dict}}
-        return None
+        while True:
+            data = {x: len(self.pid(x)) > 0 for x in self.__class__._dict}
+            timestamp = datetime.datetime.now().timestamp()
+            socketio.emit('proc', {'timestamp': [int(timestamp), int(round(1e9 * (timestamp % 1)))], **data})
+            socketio.sleep(self._period)
+
+    def start_background_task(self):
+
+        with self._lock:
+            if self._thread is None:
+                self._thread = socketio.start_background_task(target=self._background_task)
