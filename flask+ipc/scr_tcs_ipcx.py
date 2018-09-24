@@ -1,6 +1,9 @@
 import threading
 from scr_tcs_ipc import TCSIPC, TCSCommand, TCSCommandId
-from __main__ import socketio
+try:
+    from __main__ import socketio
+except ImportError:
+    from app import socketio
 
 
 class TCSIPCx(TCSIPC):

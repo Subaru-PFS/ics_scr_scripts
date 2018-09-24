@@ -1,7 +1,10 @@
 import datetime
 import subprocess
 import threading
-from __main__ import socketio
+try:
+    from __main__ import socketio
+except ImportError:
+    from app import socketio
 
 
 class Process(object):

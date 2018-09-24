@@ -1,6 +1,9 @@
 import threading
 from mhs_enu_ipc import ENUIPC
-from __main__ import socketio
+try:
+    from __main__ import socketio
+except ImportError:
+    from app import socketio
 
 
 class ENUIPCx(ENUIPC):

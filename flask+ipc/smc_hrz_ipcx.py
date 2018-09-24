@@ -1,6 +1,9 @@
 import threading
 from smc_hrz_ipc import HRZIPC, HRZCommand, HRZCommandId
-from __main__ import socketio
+try:
+    from __main__ import socketio
+except ImportError:
+    from app import socketio
 
 
 class HRZIPCx(HRZIPC):

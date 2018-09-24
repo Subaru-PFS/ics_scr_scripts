@@ -1,6 +1,9 @@
 import threading
 from keys_34972a_34901a_ipc import DAQIPC
-from __main__ import socketio
+try:
+    from __main__ import socketio
+except ImportError:
+    from app import socketio
 
 
 class DAQIPCx(DAQIPC):
