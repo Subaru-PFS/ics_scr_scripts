@@ -5,7 +5,7 @@ from PyQt5 import QtWidgets
 
 from smc_hrz_plot_widget import Ui_Widget
 from smc_hrz_relay import Relay
-from scr_sps_tcs_config import config
+from system_config import config
 
 
 class Widget(QtWidgets.QWidget):

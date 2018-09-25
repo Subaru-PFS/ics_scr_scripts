@@ -6,7 +6,7 @@ from PyQt5 import QtCore, QtWidgets
 from scr_flow_temperature_plot_widget import Ui_Widget
 import smc_hrz_relay
 import keys_34972a_34901a_relay
-from scr_sps_tcs_config import config
+from system_config import config
 
 
 class Widget(QtWidgets.QWidget):

@@ -1,7 +1,7 @@
 from flexx import ui, event
 
 from ipc_relay import relay
-from scr_sps_tcs_config import config
+from system_config import config
 
 
 class ProcessStatusWidget(ui.GroupWidget):

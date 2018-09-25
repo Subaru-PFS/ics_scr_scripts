@@ -6,7 +6,7 @@ from PyQt5 import QtWidgets
 from scr_tcs_control_widget import Ui_Widget
 import scr_tcs_relay
 from scr_tcs_ipc import TCSStateId
-from scr_sps_tcs_config import config
+from system_config import config
 
 
 class Widget(QtWidgets.QWidget):

@@ -19,7 +19,7 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        const auto config = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
+        const auto config = YAML::LoadFile(cl.get("--config-file", "system_config.yml"));
         const auto smc_device = cl.get("--smc-device", "smc1");
         const auto smc_address = cl.get("--smc-address", config[smc_device]["address"].as<std::string>());
         const auto smc_port = cl.get("--smc-port", config[smc_device]["port"].as<std::string>());

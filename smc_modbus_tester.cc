@@ -17,7 +17,7 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        const auto config = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
+        const auto config = YAML::LoadFile(cl.get("--config-file", "system_config.yml"));
         const std::time_t period = std::max(
             static_cast<std::time_t>(1), cl.get<std::time_t>("--period", 5));
         const auto device = cl.get("--device", "smc1");

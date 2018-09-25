@@ -73,7 +73,7 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        const auto config = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
+        const auto config = YAML::LoadFile(cl.get("--config-file", "system_config.yml"));
         const auto keys1_device = cl.get<std::string>("--keys1-device", "keys1");
         const auto keys2_device = cl.get<std::string>("--keys2-device", "keys2");
         const auto keys3_device = cl.get<std::string>("--keys3-device", "keys3");

@@ -90,7 +90,7 @@ main(int argc, char** argv)
     try
     {
         // System configuration
-        const auto config = YAML::LoadFile(cl.get("--config-file", "system.yaml"));
+        const auto config = YAML::LoadFile(cl.get("--config-file", "system_config.yml"));
         const auto device = cl.get("--device", "keys1");
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
         // System configuration file is no longer needed

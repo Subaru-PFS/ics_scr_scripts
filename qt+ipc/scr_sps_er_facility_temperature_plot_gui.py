@@ -5,7 +5,7 @@ from PyQt5 import QtCore, QtWidgets
 
 from scr_sps_er_facility_temperature_plot_widget import Ui_Widget
 from keys_34972a_34901a_relay import Relay
-from scr_sps_tcs_config import config
+from system_config import config
 
 
 class Widget(QtWidgets.QWidget):

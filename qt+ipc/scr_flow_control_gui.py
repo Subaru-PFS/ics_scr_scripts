@@ -5,7 +5,7 @@ from PyQt5 import QtWidgets
 
 from scr_flow_control_widget import Ui_Widget
 from etn_pdu_relay import Relay
-from scr_sps_tcs_config import config
+from system_config import config
 
 
 class Widget(QtWidgets.QWidget):

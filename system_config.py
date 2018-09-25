@@ -5,7 +5,7 @@ import ruamel.yaml
 import munch
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--config-file', metavar='<config_file>', default='system.yaml')
+parser.add_argument('--config-file', metavar='<config_file>', default='system_config.yml')
 args, _ = parser.parse_known_args()
 config = munch.munchify(ruamel.yaml.YAML().load(open(args.config_file, 'r')))
 

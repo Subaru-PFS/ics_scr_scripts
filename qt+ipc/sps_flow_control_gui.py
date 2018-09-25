@@ -6,7 +6,7 @@ from PyQt5 import QtWidgets
 from sps_flow_control_widget import Ui_Widget
 import etn_pdu_relay
 import keys_34972a_34901a_relay
-from scr_sps_tcs_config import config
+from system_config import config
 
 
 class Widget(QtWidgets.QWidget):

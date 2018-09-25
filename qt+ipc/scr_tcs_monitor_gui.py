@@ -5,7 +5,7 @@ from PyQt5 import QtWidgets
 
 from scr_tcs_monitor_widget import Ui_Widget
 import keys_34972a_34901a_relay
-from scr_sps_tcs_config import config
+from system_config import config
 
 
 class Widget(QtWidgets.QWidget):
