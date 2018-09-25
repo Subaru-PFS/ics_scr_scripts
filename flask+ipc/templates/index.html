@@ -295,25 +295,25 @@
         </div>
       </div>
     </div>
-    <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
     <script>
       //
-      var canvas = {width: 480, height: 240};
-      var margin = {top: 10, right: 10, bottom: 20, left: 40};
-      var width = canvas.width - margin.left - margin.right;
-      var height = canvas.height - margin.top - margin.bottom;
-      var smc1_svg = create_chart("svg#smc1-chart");
-      var smc2_svg = create_chart("svg#smc2-chart");
-      var tcs_svg = create_chart("svg#tcs-chart");
+      const canvas = {width: 480, height: 240};
+      const margin = {top: 10, right: 10, bottom: 20, left: 40};
+      const width = canvas.width - margin.left - margin.right;
+      const height = canvas.height - margin.top - margin.bottom;
+      const smc1_svg = create_chart("svg#smc1-chart");
+      const smc2_svg = create_chart("svg#smc2-chart");
+      const tcs_svg = create_chart("svg#tcs-chart");
       //
-      var data_size = 360;
-      var smc1_data = [];
-      var smc2_data = [];
-      var tcs_data = [];
+      const data_size = 360;
+      let smc1_data = [];
+      let smc2_data = [];
+      let tcs_data = [];
       //
       function create_chart(selector) {
-          var svg = d3.select(selector).attr("width", canvas.width).attr("height", canvas.height);
+          const svg = d3.select(selector).attr("width", canvas.width).attr("height", canvas.height);
           svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
               .append("rect").attr("width", width).attr("height", height).style("fill", "#f7f7f7");
           svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height) + ")");
@@ -322,10 +322,10 @@
           return svg;
       };
       function update_chart(svg, data) {
-          var x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
-          var y_min = d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, y_max = d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1;
-          var y_scale = d3.scaleLinear().domain([y_min, y_max]).range([height - 1, 0]);
-          var line = data[0].y.map(function(_, i) { return d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[i]); }); });
+          const x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
+          const y_min = d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, y_max = d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1;
+          const y_scale = d3.scaleLinear().domain([y_min, y_max]).range([height - 1, 0]);
+          const line = data[0].y.map(function(_, i) { return d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[i]); }); });
           svg.select(".x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
           svg.select(".y-axis").call(d3.axisLeft(y_scale).ticks(4));
           svg.select(".y-label").text("Temp. (℃)");
@@ -339,12 +339,12 @@
       // Socket.IO will multiplex all those connections on a single
       // physical channel. If you don't care about multiple channels, you
       // can set the namespace to an empty string.
-      namespace = "";
+      const namespace = "";
 
       // Connect to the Socket.IO server.
       // The connection URL has the following format:
       //     http[s]://<domain>:<port>[/<namespace>]
-      var socket = io.connect(location.protocol + "//" + document.domain + ":" + location.port + namespace);
+      const socket = io.connect(location.protocol + "//" + document.domain + ":" + location.port + namespace);
 
       // Event handler for new connections.
       // The callback function is invoked when a connection with the
@@ -363,8 +363,8 @@
       // Interval function that tests message latency by sending a "ping"
       // message. The server then responds with a "pong" message and the
       // round trip time is measured.
-      var ping_pong_times = [];
-      var start_time;
+      let ping_pong_times = [];
+      let start_time;
       window.setInterval(function() {
           start_time = (new Date).getTime();
           socket.emit("my_ping");
@@ -374,10 +374,10 @@
       // time from the ping is stored, and the average of the last 30
       // samples is average and displayed.
       socket.on("my_pong", function() {
-          var latency = (new Date).getTime() - start_time;
+          const latency = (new Date).getTime() - start_time;
           ping_pong_times.push(latency);
           ping_pong_times = ping_pong_times.slice(-30); // keep last 30 samples
-          var sum = 0;
+          let sum = 0;
           for (let i = 0; i < ping_pong_times.length; ++i)
               sum += ping_pong_times[i];
           d3.select("#ping-pong").text(Math.round(10 * sum / ping_pong_times.length) / 10);
@@ -421,12 +421,12 @@
           update_chart(smc2_svg, smc2_data);
       });
       function render_status_flags(flags) {
-          var style = [
+          const style = [
               "flag green", /* normal */
               "flag yellow", /* warning */
               "flag red" /* fault */
           ];
-          var text = [
+          const text = [
               ["Run", 0],
               ["Fault", 2],
               ["Warning", 1],
@@ -444,8 +444,8 @@
               ["", -1],
               ["", -1]
           ];
-          var html = "";
-          for (var i = 0; i < 16; ++i) {
+          let html = "";
+          for (let i = 0; i < 16; ++i) {
               if (text[i][0] != "" && flags & (1 << i)) {
                   html += "<span class=\"" + style[text[i][1]] + "\">" + text[i][0] + "</span>";
               }
@@ -453,12 +453,12 @@
           return html;
       };
       function render_alarm_1_flags(flags) {
-          var style = [
+          const style = [
               "flag green", /* normal */
               "flag yellow", /* warning */
               "flag red" /* fault */
           ];
-          var text = [
+          const text = [
               ["Water Leak Detect Fault", 2],
               ["Incorrect Phase Error Fault", 2],
               ["Refrigerant High Pressure Fault", 2],
@@ -476,8 +476,8 @@
               ["Pump Breaker Trip Fault", 2],
               ["Compressor Breaker Trip Fault", 2]
           ];
-          var html = "";
-          for (var i = 0; i < 16; ++i) {
+          let html = "";
+          for (let i = 0; i < 16; ++i) {
               if (text[i][0] != "" && flags & (1 << i)) {
                   html += "<div class=\"" + style[text[i][1]] + "\">" + text[i][0] + "</div>";
               }
@@ -485,12 +485,12 @@
           return html;
       };
       function render_alarm_2_flags(flags) {
-          var style = [
+          const style = [
               "flag green", /* normal */
               "flag yellow", /* warning */
               "flag red" /* fault */
           ];
-          var text = [
+          const text = [
               ["Interlock Fuse Cutout Fault", 2],
               ["DC Power Fuse Cutout Warning", 1],
               ["Fan Motor Stop Warning", 1],
@@ -508,8 +508,8 @@
               ["", -1],
               ["", -1]
           ];
-          var html = "";
-          for (var i = 0; i < 16; ++i) {
+          let html = "";
+          for (let i = 0; i < 16; ++i) {
               if (text[i][0] != "" && flags & (1 << i)) {
                   html += "<div class=\"" + style[text[i][1]] + "\">" + text[i][0] + "</div>";
               }
@@ -562,14 +562,14 @@
       d3.select("#sps-manf-intake-valve-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-intake-valve-power").property("indeterminate", true)
-          var state = d3.select("#sps-manf-intake-valve-power").property("checked");
+          const state = d3.select("#sps-manf-intake-valve-power").property("checked");
           socket.emit("etn1-set", {index: 1, value: state});
           socket.emit("etn1-set", {index: 2, value: true});
       });
       d3.select("#sps-manf-output-valve-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-output-valve-power").property("indeterminate", true)
-          var state = d3.select("#sps-manf-output-valve-power").property("checked");
+          const state = d3.select("#sps-manf-output-valve-power").property("checked");
           socket.emit("etn1-set", {index: 3, value: state});
           socket.emit("etn1-set", {index: 4, value: true});
       });
@@ -622,28 +622,28 @@
       d3.select("#sps-manf-supply-1-valve-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-supply-1-valve-power").property("indeterminate", true)
-          var state = d3.select("#sps-manf-supply-1-valve-power").property("checked");
+          const state = d3.select("#sps-manf-supply-1-valve-power").property("checked");
           socket.emit("etn3-set", {index: 1, value: state});
           socket.emit("etn3-set", {index: 2, value: true});
       });
       d3.select("#sps-manf-supply-2-valve-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-supply-2-valve-power").property("indeterminate", true)
-          var state = d3.select("#sps-manf-supply-2-valve-power").property("checked");
+          const state = d3.select("#sps-manf-supply-2-valve-power").property("checked");
           socket.emit("etn3-set", {index: 3, value: state});
           socket.emit("etn3-set", {index: 4, value: true});
       });
       d3.select("#sps-manf-supply-3-valve-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-supply-3-valve-power").property("indeterminate", true)
-          var state = d3.select("#sps-manf-supply-3-valve-power").property("checked");
+          const state = d3.select("#sps-manf-supply-3-valve-power").property("checked");
           socket.emit("etn3-set", {index: 5, value: state});
           socket.emit("etn3-set", {index: 6, value: true});
       });
       d3.select("#sps-manf-supply-4-valve-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-supply-4-valve-power").property("indeterminate", true)
-          var state = d3.select("#sps-manf-supply-4-valve-power").property("checked");
+          const state = d3.select("#sps-manf-supply-4-valve-power").property("checked");
           socket.emit("etn3-set", {index: 7, value: state});
           socket.emit("etn3-set", {index: 8, value: true});
       });
@@ -856,10 +856,10 @@
       function set_valve_state(v_cw, v_ccw, selector) {
           function get_valve_state(v_cw, v_ccw) {
               // 0: indeterminate, 1: closed, 2: open, 3: error
-              var v_thold = 60.0;
+              const v_thold = 60.0;
               return (v_cw > v_thold ? 1 : 0) + (v_ccw > v_thold ? 2 : 0);
           };
-          var state = get_valve_state(v_cw, v_ccw);
+          const state = get_valve_state(v_cw, v_ccw);
           if (state == 1) {
               d3.select(selector).property("indeterminate", false);
               d3.select(selector).property("checked", false);
