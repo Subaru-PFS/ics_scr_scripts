@@ -323,15 +323,15 @@
       };
       function update_chart(svg, data) {
           const x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
-          const y_min = d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, y_max = d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1;
-          const y_scale = d3.scaleLinear().domain([y_min, y_max]).range([height - 1, 0]);
-          const line = data[0].y.map(function(_, i) { return d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[i]); }); });
+          const y_scale = d3.scaleLinear().domain([d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1]).range([height - 1, 0]);
           svg.select(".x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
           svg.select(".y-axis").call(d3.axisLeft(y_scale).ticks(4));
           svg.select(".y-label").text("Temp. (℃)");
-          svg.select(".data").selectAll("path").remove();
+          svg.select(".data").selectAll(".line").remove();
           for (let i = 0; i < data[0].y.length; ++i) {
-              svg.select(".data").append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[i]).attr("d", line[i]);
+              svg.select(".data")
+                  .append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[i])
+                  .attr("d", d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[i]); }));
           }
       };
       //
