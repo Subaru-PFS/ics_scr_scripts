@@ -364,28 +364,20 @@
       // message. The server then responds with a "pong" message and the
       // round trip time is measured.
       let ping_pong_times = [];
-      let start_time;
       window.setInterval(function() {
-          start_time = (new Date).getTime();
-          socket.emit("my_ping");
+          const ping_time = (new Date).getTime();
+          socket.emit("my_ping", {ping: ping_time});
       }, 1000);
 
       // Handler for the "pong" message. When the pong is received, the
       // time from the ping is stored, and the average of the last 30
       // samples is average and displayed.
-      socket.on("my_pong", function() {
-          const latency = (new Date).getTime() - start_time;
+      socket.on("my_pong", function(msg) {
+          const latency = (new Date).getTime() - msg.ping;
           ping_pong_times.push(latency);
           ping_pong_times = ping_pong_times.slice(-30); // keep last 30 samples
-          let sum = 0;
-          for (let i = 0; i < ping_pong_times.length; ++i)
-              sum += ping_pong_times[i];
-          d3.select("#ping-pong").text(Math.round(10 * sum / ping_pong_times.length) / 10);
-      });
-
-      d3.select("form#disconnect").on("submit", function() {
-          d3.event.preventDefault();
-          socket.emit("disconnect_request");
+          const average = ping_pong_times.reduce(function(a, d) { return a + d; }, 0) / ping_pong_times.length;
+          d3.select("#ping-pong").text(Math.round(10 * average) / 10);
       });
       //
       socket.on("smc1", function(msg) {

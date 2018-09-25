@@ -286,9 +286,10 @@ def disconnect_request():
 
 
 @socketio.on('my_ping')
-def ping_pong():
+def my_ping(message):
 
-    emit('my_pong')
+    ping_time = int(message['ping'])
+    emit('my_pong', {'ping': ping_time})
 
 
 @socketio.on('connect')
