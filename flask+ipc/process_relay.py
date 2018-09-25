@@ -7,7 +7,7 @@ except ImportError:
     from app import socketio
 
 
-class Process(object):
+class ProcessRelay(object):
 
     _dict = dict(
         keys1=('keys_34972a_34901a_ipc_server .* --device=keys1', ('/home/hyoshida/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hyoshida/src/pfs-sbr-id/system_config.yml', '--device=keys1', '--command-file=/home/hyoshida/src/pfs-sbr-id/keys1.conf', '--log-file=/home/hyoshida/src/pfs-sbr-id/log/keys1.log')),

@@ -1,12 +1,12 @@
 import threading
-from scr_tcs_ipc import TCSIPC, TCSCommand, TCSCommandId
+from scr_tcs1_ipc import TCS1IPC, TCS1Command, TCS1CommandId
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class TCSIPCx(TCSIPC):
+class TCS1Relay(TCS1IPC):
 
     def __init__(self, device=None):
 

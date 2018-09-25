@@ -1,12 +1,12 @@
 import threading
-from smc_hrz_ipc import HRZIPC, HRZCommand, HRZCommandId
+from etn_pdu_ipc import PDUIPC, PDUCommand, PDUCommandId
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class HRZIPCx(HRZIPC):
+class PDURelay(PDUIPC):
 
     def __init__(self, device=None):
 
@@ -22,7 +22,7 @@ class HRZIPCx(HRZIPC):
             data = self.ref_data()
             if self._timestamp != data.timestamp:
                 self._timestamp = data.timestamp
-                socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers]})
+                socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]})
             socketio.sleep(0.1)
 
     def start_background_task(self):

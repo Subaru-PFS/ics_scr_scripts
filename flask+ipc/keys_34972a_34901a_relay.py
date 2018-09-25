@@ -1,12 +1,12 @@
 import threading
-from etn_pdu_ipc import PDUIPC, PDUCommand, PDUCommandId
+from keys_34972a_34901a_ipc import DAQIPC
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class PDUIPCx(PDUIPC):
+class DAQRelay(DAQIPC):
 
     def __init__(self, device=None):
 
@@ -22,7 +22,7 @@ class PDUIPCx(PDUIPC):
             data = self.ref_data()
             if self._timestamp != data.timestamp:
                 self._timestamp = data.timestamp
-                socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp, 0], 'data': [x for x in data.states]})
+                socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]})
             socketio.sleep(0.1)
 
     def start_background_task(self):

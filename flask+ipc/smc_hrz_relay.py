@@ -1,18 +1,18 @@
 import threading
-from mhs_enu_ipc import ENUIPC
+from smc_hrz_ipc import HRZIPC, HRZCommand, HRZCommandId
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class ENUIPCx(ENUIPC):
+class HRZRelay(HRZIPC):
 
     def __init__(self, device=None):
 
         super().__init__(device)
         self._device = device
-        self._timestamp = (0, 0)
+        self._timestamp = 0
         self._thread = None
         self._lock = threading.Lock()
 
@@ -20,9 +20,9 @@ class ENUIPCx(ENUIPC):
 
         while True:
             data = self.ref_data()
-            if self._timestamp != data.timestamp.tv_sec:
-                self._timestamp = data.timestamp.tv_sec
-                socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]})
+            if self._timestamp != data.timestamp:
+                self._timestamp = data.timestamp
+                socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp, 0], 'data': [x for x in data.registers]})
             socketio.sleep(0.1)
 
     def start_background_task(self):

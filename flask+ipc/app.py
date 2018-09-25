@@ -12,34 +12,30 @@ app.config['SECRET_KEY'] = 'fHkDUGtm5ZrqtIrlDV2X/UslVkj6z0CEe9tbZBR67dxFA/6ChhSY
 socketio = SocketIO(app, async_mode=async_mode)
 
 
-from keys_34972a_34901a_ipcx import DAQIPCx
-from etn_pdu_ipcx import PDUIPCx, PDUCommand, PDUCommandId
-from smc_hrz_ipcx import HRZIPCx, HRZCommand, HRZCommandId
-from scr_tcs_ipcx import TCSIPCx, TCSCommand, TCSCommandId
-from mhs_enu_ipcx import ENUIPCx
-from scr_tcs1_ipcx import TCS1IPCx, TCS1Command, TCS1CommandId
+from process_relay import ProcessRelay
+from keys_34972a_34901a_relay import DAQRelay
+from etn_pdu_relay import PDURelay, PDUCommand, PDUCommandId
+from smc_hrz_relay import HRZRelay, HRZCommand, HRZCommandId
+from scr_tcs_relay import TCSRelay, TCSCommand, TCSCommandId
+from mhs_enu_relay import ENURelay
+from scr_tcs1_relay import TCS1Relay, TCS1Command, TCS1CommandId
 
 
-keys1 = DAQIPCx('keys1')
-keys2 = DAQIPCx('keys2')
-keys3 = DAQIPCx('keys3')
-etn1 = PDUIPCx('etn1')
-etn2 = PDUIPCx('etn2')
-etn3 = PDUIPCx('etn3')
-smc1 = HRZIPCx('smc1')
-smc2 = HRZIPCx('smc2')
-tcs = TCSIPCx('tcs')
-enu1 = ENUIPCx('enu1')
-enu2 = ENUIPCx('enu2')
-enu3 = ENUIPCx('enu3')
-enu4 = ENUIPCx('enu4')
-tcs1 = TCS1IPCx('tcs1')
-
-
-from process import Process
-
-
-proc = Process()
+proc = ProcessRelay()
+keys1 = DAQRelay('keys1')
+keys2 = DAQRelay('keys2')
+keys3 = DAQRelay('keys3')
+etn1 = PDURelay('etn1')
+etn2 = PDURelay('etn2')
+etn3 = PDURelay('etn3')
+smc1 = HRZRelay('smc1')
+smc2 = HRZRelay('smc2')
+tcs = TCSRelay('tcs')
+enu1 = ENURelay('enu1')
+enu2 = ENURelay('enu2')
+enu3 = ENURelay('enu3')
+enu4 = ENURelay('enu4')
+tcs1 = TCS1Relay('tcs1')
 
 
 @socketio.on('proc-rc')
@@ -295,6 +291,7 @@ def my_ping(message):
 @socketio.on('connect')
 def _connect():
 
+    proc.start_background_task()
     keys1.start_background_task()
     keys2.start_background_task()
     keys3.start_background_task()
@@ -309,7 +306,6 @@ def _connect():
     enu3.start_background_task()
     enu4.start_background_task()
     tcs1.start_background_task()
-    proc.start_background_task()
     emit('my_response', {'data': 'Connected', 'count': 0})
 
 
