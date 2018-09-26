@@ -5,8 +5,6 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
-    <h2>SCR &amp; SM Temperature Control System</h2>
-    <p>Async mode: <span class="bold">{{ async_mode }}</span></p>
     <p>Average latency: <span class="bold"><span id="ping-pong"></span> ms</span></p>
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
       <div><p>SCR</p><svg id="tcs-chart"></svg></div>
@@ -352,7 +350,6 @@
       // The callback function is invoked when a connection with the
       // server is established.
       socket.on("connect", function() {
-          socket.emit("my_event", {data: "I'm connected!"});
       });
 
       // Event handler for server sent data.

@@ -273,6 +273,11 @@ def index():
     return render_template('index.html', async_mode=socketio.async_mode)
 
 
+@app.route('/dashboard')
+def dashboard():
+    return render_template('dashboard', async_mode=socketio.async_mode)
+
+
 @socketio.on('disconnect_request')
 def disconnect_request():
 
