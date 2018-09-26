@@ -319,10 +319,9 @@
           svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
           svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
           const u = 10;
-          let x = 0;
           const g = svg.append("g").attr("transform", "translate(" + (margin.left + u) + "," + (margin.top + u) + ")")
               .selectAll(".legend").data(legends).enter().append("g").attr("class", "legend")
-              .attr("transform", function(d) { const _x = x; x += (d.length + 1) * u; return "translate(" + _x + ",0)"; });
+              .attr("transform", function(_, i) { return "translate(0," + i * (u + u / 2) + ")"; });
           g.append("rect").attr("width", u).attr("height", u).style("fill", function(_, i) { return d3.schemeCategory10[i]; });
           g.append("text").attr("x", u + u / 2).attr("y", u - 1).style("font-size", u).text(function(d) { return d; });
           return svg;
