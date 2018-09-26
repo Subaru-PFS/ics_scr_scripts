@@ -322,7 +322,7 @@
           const g = svg.append("g").attr("transform", "translate(" + (margin.left + u) + "," + (margin.top + u) + ")")
               .selectAll(".legend").data(legends).enter().append("g").attr("class", "legend")
               .attr("transform", function(_, i) { return "translate(0," + i * (u + u / 2) + ")"; });
-          g.append("rect").attr("width", u).attr("height", u).style("fill", function(_, i) { return d3.schemeCategory10[i]; });
+          g.append("rect").attr("width", u).attr("height", u).style("fill", function(_, i) { return d3.schemeCategory10[i % 10]; });
           g.append("text").attr("x", u + u / 2).attr("y", u - 1).style("font-size", u).text(function(d) { return d; });
           return svg;
       };
@@ -333,7 +333,7 @@
           svg.select(".y-axis").call(d3.axisLeft(y_scale).ticks(4));
           svg.select(".data").selectAll(".line").remove();
           svg.select(".data").selectAll(".line").data(data[0].y.map(function(_, i) { return data.map(function(d) { return {x: d.x, y: d.y[i]}; }); }))
-              .enter().append("path").attr("class", "line").style("stroke", function(_, i) { return d3.schemeCategory10[i]; })
+              .enter().append("path").attr("class", "line").style("stroke", function(_, i) { return d3.schemeCategory10[i % 10]; })
               .attr("d", d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y); }));
       };
       //
