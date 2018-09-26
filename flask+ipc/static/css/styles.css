@@ -157,26 +157,7 @@ input:indeterminate + .slider::before {
     stroke-width: 2px;
 }
 
-.legend {
-    font-size: 0.83em;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-    margin-left: 1em;
-}
-
-.key-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin-right: 0.5em;
-    margin-left: 0.5em;
-}
-
-.category10-0 {
-    background-color: #1f77b4;
-}
-
-.category10-1 {
-    background-color: #ff7f0e;
+.legend .text {
+    font-size: 10px;
+    fill: #ff0000;
 }
