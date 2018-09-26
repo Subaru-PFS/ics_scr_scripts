@@ -333,11 +333,9 @@
           svg.select(".x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
           svg.select(".y-axis").call(d3.axisLeft(y_scale).ticks(4));
           svg.select(".data").selectAll(".line").remove();
-          for (let i = 0; i < data[0].y.length; ++i) {
-              svg.select(".data")
-                  .append("path").datum(data).attr("class", "line").style("stroke", d3.schemeCategory10[i])
-                  .attr("d", d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y[i]); }));
-          }
+          svg.select(".data").selectAll(".line").data(data[0].y.map(function(_, i) { return data.map(function(d) { return {x: d.x, y: d.y[i]}; }); }))
+              .enter().append("path").attr("class", "line").style("stroke", function(_, i) { return d3.schemeCategory10[i]; })
+              .attr("d", d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y); }));
       };
       //
       // An application can open a connection on multiple namespaces, and
