@@ -5,11 +5,10 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
-    <p>Average latency: <span class="bold"><span id="ping-pong"></span> ms</span></p>
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
-      <div><p>SCR</p><svg id="tcs-chart"></svg></div>
-      <div><p>SCR Chiller</p><svg id="smc1-chart"></svg></div>
-      <div><p>SM Chiller</p><svg id="smc2-chart"></svg></div>
+      <div><p>TCS</p><svg id="tcs-chart"></svg></div>
+      <div><p>SMC Chiller (SCR)</p><svg id="smc1-chart"></svg></div>
+      <div><p>SMC Chiller (SMs)</p><svg id="smc2-chart"></svg></div>
     </div>
     <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
       <div>
@@ -34,7 +33,7 @@
         <br>
         <div>
           <table>
-            <caption>ENU 1</caption>
+            <caption>ENU 1 Temps.</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="enu1-tc1"></td><td><form id="tcs1-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v1" id="tcs1-weight-v1"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="enu1-tc2"></td><td><form id="tcs1-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v2" id="tcs1-weight-v2"></form></td></tr>
@@ -49,7 +48,7 @@
         <br>
         <div>
           <table>
-            <caption>ENU 2</caption>
+            <caption>ENU 2 Temps.</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="enu2-tc1"></td><td><form id="tcs1-set-weight-v9" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v9" id="tcs1-weight-v9"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="enu2-tc2"></td><td><form id="tcs1-set-weight-v10" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v10" id="tcs1-weight-v10"></form></td></tr>
@@ -64,7 +63,7 @@
         <br>
         <div>
           <table>
-            <caption>ENU 3</caption>
+            <caption>ENU 3 Temps.</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="enu3-tc1"></td><td><form id="tcs1-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v17" id="tcs1-weight-v17"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="enu3-tc2"></td><td><form id="tcs1-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v18" id="tcs1-weight-v18"></form></td></tr>
@@ -79,7 +78,7 @@
         <br>
         <div>
           <table>
-            <caption>ENU 4</caption>
+            <caption>ENU 4 Temps.</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="enu4-tc1"></td><td><form id="tcs1-set-weight-v25" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v25" id="tcs1-weight-v25"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="enu4-tc2"></td><td><form id="tcs1-set-weight-v26" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v26" id="tcs1-weight-v26"></form></td></tr>
@@ -114,7 +113,7 @@
         <br>
         <div>
           <table>
-            <caption>SCR</caption>
+            <caption>SCR Temps.</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="keys3-v1"></td><td><form id="tcs-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v1" id="tcs-weight-v1"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="keys3-v2"></td><td><form id="tcs-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v2" id="tcs-weight-v2"></form></td></tr>
@@ -137,7 +136,7 @@
         <br>
         <div>
           <table>
-            <caption>SCR (Outside)</caption>
+            <caption>SCR Temps. (Outside)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 17</th><td id="keys3-v17"></td><td><form id="tcs-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v17" id="tcs-weight-v17"></form></td></tr>
             <tr><th class="row">TC 18</th><td id="keys3-v18"></td><td><form id="tcs-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v18" id="tcs-weight-v18"></form></td></tr>
@@ -149,7 +148,7 @@
       <div>
         <div>
           <table>
-            <caption>SCR Chiller (SMC)</caption>
+            <caption>SMC Chiller (SCR)</caption>
             <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
@@ -159,7 +158,7 @@
                 </form>
               </td>
             </tr>
-            <tr><th class="row">Sup. Flow Rate (&#8467;/m)</th><td id="smc1-flow-rate"></td></tr>
+            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc1-flow-rate"></td></tr>
             <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc1-pressure"></td></tr>
             <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
             <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
@@ -168,8 +167,8 @@
         <br>
         <div>
           <table>
-            <caption>SCR Coolant Flow Status</caption>
-            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/m)</th><th>Temp.<br>(&#8451;)</th></tr>
+            <caption>Coolant Temps. &amp; Flow Rates (SCR)</caption>
+            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
             <tr><th class="row">Lytron Inp.</th><td id="keys1-v1"></td><td id="keys1-v2"></td></tr>
             <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v3"></td></tr>
             <tr><th class="row">SMC Inp.</th><td id="keys1-v4"></td><td id="keys1-v5"></td></tr>
@@ -185,7 +184,7 @@
         <br>
         <div>
           <table>
-            <caption>SCR Coolant Flow Control</caption>
+            <caption>Coolant Valves (SCR)</caption>
             <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-supply-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-return-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
           </table>
@@ -194,7 +193,7 @@
       <div>
         <div>
           <table>
-            <caption>SM Chiller (SMC)</caption>
+            <caption>SMC Chiller (SMs)</caption>
             <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
@@ -204,7 +203,7 @@
                 </form>
               </td>
             </tr>
-            <tr><th class="row">Sup. Flow Rate (&#8467;/m)</th><td id="smc2-flow-rate"></td></tr>
+            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc2-flow-rate"></td></tr>
             <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc2-pressure"></td></tr>
             <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
             <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
@@ -213,8 +212,8 @@
         <br>
         <div>
           <table>
-            <caption>SM Coolant Flow Status</caption>
-            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/m)</th><th>Temp.<br>(&#8451;)</th></tr>
+            <caption>Coolant Temps. &amp; Flow Rates (SMs)</caption>
+            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
             <tr><th class="row">Lytron Inp.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
             <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v8"></td></tr>
             <tr><th class="row">SMC Inp.</th><td id="keys1-v9"></td><td id="keys1-v10"></td></tr>
@@ -233,7 +232,7 @@
         <br>
         <div>
           <table>
-            <caption>SM Coolant Flow Control</caption>
+            <caption>Coolant Valves (SMs)</caption>
             <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Manf. Inp.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-power"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
@@ -248,8 +247,8 @@
       <div>
         <div>
           <table>
-            <caption>Rack Coolant Flow Status</caption>
-            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/m)</th><th>Temp.<br>(&#8451;)</th></tr>
+            <caption>Coolant Temps. &amp; Flow Rates (Racks)</caption>
+            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
             <tr><th class="row">Manf. Inp.</th><td id="keys2-v29"></td><td id="keys2-v30"></td></tr>
             <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v31"></td><td id="keys2-v32"></td></tr>
             <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v33"></td><td id="keys2-v34"></td></tr>
@@ -261,7 +260,7 @@
         <br>
         <div>
           <table>
-            <caption>SCR Chiller Power Control</caption>
+            <caption>Chiller Main Powers (SCR)</caption>
             <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
@@ -269,7 +268,7 @@
         <br>
         <div>
           <table>
-            <caption>SM Chiller Power Control</caption>
+            <caption>Chiller Main Powers (SMs)</caption>
             <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
@@ -277,7 +276,7 @@
         <br>
         <div>
           <table>
-            <caption>Backend</caption>
+            <caption>Services</caption>
             <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
             <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
             <tr><th class="row">TCS</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
@@ -289,6 +288,8 @@
             <tr><th class="row">Keysight (IR3)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys1-timestamp"></td></tr>
             <tr><th class="row">Keysight (IR4-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys2-timestamp"></td></tr>
             <tr><th class="row">Keysight (IR4-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys3-timestamp"></td></tr>
+            <tr><th class="row"></th><th colspan="2">Round-trip Delay<br>(ms)</th></tr>
+            <tr><th class="row">UI Server</th><td colspan="2" id="ping-pong"></td></tr>
           </table>
         </div>
       </div>
