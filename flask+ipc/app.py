@@ -1,15 +1,11 @@
 #!/usr/bin/env python
-from flask import Flask, render_template, request
-from flask_socketio import SocketIO, emit, disconnect
+from flask import Flask, render_template
+from flask_socketio import SocketIO, emit
 
-# Set this variable to "threading", "eventlet" or "gevent" to test the
-# different async modes, or leave it set to None for the application to choose
-# the best option based on installed packages.
-async_mode = None
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'fHkDUGtm5ZrqtIrlDV2X/UslVkj6z0CEe9tbZBR67dxFA/6ChhSYf7rXy6uSExZRvwykvqxutK+Vwz8s'
-socketio = SocketIO(app, async_mode=async_mode)
+socketio = SocketIO(app, async_mode='eventlet')
 
 
 from process_relay import ProcessRelay
@@ -271,7 +267,7 @@ def tcs1_set_weight(message):
 @app.route('/')
 @app.route('/main')
 def main():
-    return render_template('main', async_mode=socketio.async_mode)
+    return render_template('main')
 
 
 @app.route('/dashboard')
