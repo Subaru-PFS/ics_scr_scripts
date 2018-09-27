@@ -311,18 +311,17 @@
       let smc2_data = [];
       let tcs_data = [];
       //
-      function create_chart(selector, legends) {
+      function create_chart(selector, legends, size=10) {
           const svg = d3.select(selector).attr("width", canvas.width).attr("height", canvas.height);
           svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
               .append("rect").attr("width", width).attr("height", height).style("fill", "#f7f7f7");
           svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
           svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
-          const u = 10;
-          const g = svg.append("g").attr("transform", "translate(" + (margin.left + u) + "," + (margin.top + u) + ")")
+          const g = svg.append("g").attr("transform", "translate(" + (margin.left + size) + "," + (margin.top + size) + ")")
               .selectAll(".legend").data(legends).enter().append("g").attr("class", "legend")
-              .attr("transform", function(_, i) { return "translate(0," + i * (u + u / 2) + ")"; });
-          g.append("rect").attr("width", u).attr("height", u).style("fill", function(_, i) { return d3.schemeCategory10[i % 10]; });
-          g.append("text").attr("x", u + u / 2).attr("y", u - 1).style("font-size", u).text(function(d) { return d; });
+              .attr("transform", function(_, i) { return "translate(0," + i * (size + size / 2) + ")"; });
+          g.append("rect").attr("width", size).attr("height", size).style("fill", function(_, i) { return d3.schemeCategory10[i % 10]; });
+          g.append("text").attr("x", size + size / 2).attr("y", size - 1).style("font-size", size).text(function(d) { return d; });
           return svg;
       };
       function update_chart(svg, data) {
