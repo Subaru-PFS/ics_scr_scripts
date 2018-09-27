@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-from flask import Flask, render_template, session, request
+from flask import Flask, render_template, request
 from flask_socketio import SocketIO, emit, disconnect
 
 # Set this variable to "threading", "eventlet" or "gevent" to test the
@@ -269,21 +269,14 @@ def tcs1_set_weight(message):
 
 
 @app.route('/')
-def index():
-    return render_template('index.html', async_mode=socketio.async_mode)
+@app.route('/main')
+def main():
+    return render_template('main', async_mode=socketio.async_mode)
 
 
 @app.route('/dashboard')
 def dashboard():
-    return render_template('dashboard', async_mode=socketio.async_mode)
-
-
-@socketio.on('disconnect_request')
-def disconnect_request():
-
-    session['receive_count'] = session.get('receive_count', 0) + 1
-    emit('my_response', {'data': 'Disconnected!', 'count': session['receive_count']})
-    disconnect()
+    return render_template('dashboard')
 
 
 @socketio.on('my_ping')
@@ -311,13 +304,12 @@ def _connect():
     enu3.start_background_task()
     enu4.start_background_task()
     tcs1.start_background_task()
-    emit('my_response', {'data': 'Connected', 'count': 0})
 
 
 @socketio.on('disconnect')
 def _disconnect():
 
-    print('Client disconnected', request.sid)
+    pass
 
 
 if __name__ == '__main__':
