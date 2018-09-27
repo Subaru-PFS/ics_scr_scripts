@@ -6,9 +6,9 @@
   </head>
   <body>
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
-      <div><p>SCR Temps. (TC1-TC8)</p><svg id="scr-temps-1-chart"></svg></div>
-      <div><p>SCR Temps. (TC9-TC16)</p><svg id="scr-temps-2-chart"></svg></div>
-      <div><p>SCR Temps. (TC17-TC20)</p><svg id="scr-temps-3-chart"></svg></div>
+      <div><p>SCR Temps. (TC 1 - TC 8)</p><svg id="scr-temps-1-chart"></svg></div>
+      <div><p>SCR Temps. (TC 9 - TC 16)</p><svg id="scr-temps-2-chart"></svg></div>
+      <div><p>SCR Temps. (TC 17 - TC 20)</p><svg id="scr-temps-3-chart"></svg></div>
       <div><p>Primary Coolant Temps. (SCR)</p><svg id="primary-temps-scr-chart"></svg></div>
       <div><p>Primary Coolant Temps. (SMs)</p><svg id="primary-temps-sm-chart"></svg></div>
       <div><p>Secondary Coolant Temps.</p><svg id="secondary-temps-chart"></svg></div>
@@ -30,9 +30,9 @@
       const margin = {top: 10, right: 10, bottom: 20, left: 40};
       const width = canvas.width - margin.left - margin.right;
       const height = canvas.height - margin.top - margin.bottom;
-      const scr_temps_1_svg = create_chart("svg#scr-temps-1-chart", [...Array(8).keys()].map(i => "TC" + (i + 1) + " (℃)"));
-      const scr_temps_2_svg = create_chart("svg#scr-temps-2-chart", [...Array(8).keys()].map(i => "TC" + (i + 9) + " (℃)"));
-      const scr_temps_3_svg = create_chart("svg#scr-temps-3-chart", [...Array(4).keys()].map(i => "TC" + (i + 17) + " (℃)"));
+      const scr_temps_1_svg = create_chart("svg#scr-temps-1-chart", [...Array(8).keys()].map(i => "TC " + (i + 1) + " (℃)"));
+      const scr_temps_2_svg = create_chart("svg#scr-temps-2-chart", [...Array(8).keys()].map(i => "TC " + (i + 9) + " (℃)"));
+      const scr_temps_3_svg = create_chart("svg#scr-temps-3-chart", [...Array(4).keys()].map(i => "TC " + (i + 17) + " (℃)"));
       const primary_temps_scr_svg = create_chart("svg#primary-temps-scr-chart", ["Manf. Inp. (℃)", "Manf. Rtn. 1 (℃)", "Manf. Rtn. 2 (℃)", "Manf. Rtn. 3 (℃)", "Manf. Rtn. 4 (℃)"]);
       const primary_rates_scr_svg = create_chart("svg#primary-rates-scr-chart", ["Manf. Inp. (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)"]);
       const primary_press_scr_svg = create_chart("svg#primary-press-scr-chart", ["Manf. Inp. (MPa)"]);
