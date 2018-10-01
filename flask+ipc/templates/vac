@@ -1,0 +1,106 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>SCR &amp; SM Temperature Control System AC Voltages</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <div style="display: grid; grid-template-columns: auto auto; gap: 8px;">
+      <div><p>AC Voltages (IR3)</p><svg id="keys1-chart"></svg></div>
+      <div><p>AC Voltages (IR4-1)</p><svg id="keys2-chart"></svg></div>
+      <div>
+        <table>
+          <caption>AC Voltages (IR3)</caption>
+          <tr><th>Channel</th><th>Value<br>(V)</th></tr>
+          <tr><th class="row">301</th><td id="keys1-v41"></td></tr>
+          <tr><th class="row">302</th><td id="keys1-v42"></td></tr>
+          <tr><th class="row">303</th><td id="keys1-v43"></td></tr>
+          <tr><th class="row">304</th><td id="keys1-v44"></td></tr>
+        </table>
+      </div>
+      <div>
+        <table>
+          <caption>AC Voltages (IR4-1)</caption>
+          <tr><th>Channel</th><th>Value<br>(V)</th></tr>
+          <tr><th class="row">301</th><td id="keys2-v41"></td></tr>
+          <tr><th class="row">302</th><td id="keys2-v42"></td></tr>
+          <tr><th class="row">303</th><td id="keys2-v43"></td></tr>
+          <tr><th class="row">304</th><td id="keys2-v44"></td></tr>
+          <tr><th class="row">305</th><td id="keys2-v45"></td></tr>
+          <tr><th class="row">306</th><td id="keys2-v46"></td></tr>
+          <tr><th class="row">307</th><td id="keys2-v47"></td></tr>
+          <tr><th class="row">308</th><td id="keys2-v48"></td></tr>
+        </table>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
+    <script>
+      //
+      const canvas = {width: 480, height: 240};
+      const margin = {top: 10, right: 10, bottom: 20, left: 40};
+      const width = canvas.width - margin.left - margin.right;
+      const height = canvas.height - margin.top - margin.bottom;
+      const keys1_svg = create_chart("svg#keys1-chart", ["301", "302", "303", "304"]);
+      const keys2_svg = create_chart("svg#keys2-chart", ["301", "302", "303", "304", "305", "306", "307", "308"]);
+      //
+      const data_size = 360;
+      let keys1_data = [];
+      let keys2_data = [];
+      //
+      function create_chart(selector, legends, size=10) {
+          const svg = d3.select(selector).attr("width", canvas.width).attr("height", canvas.height);
+          svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+              .append("rect").attr("width", width).attr("height", height).style("fill", "#f7f7f7");
+          svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
+          svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+          const g = svg.append("g").attr("transform", "translate(" + (margin.left + size) + "," + (margin.top + size) + ")")
+              .selectAll(".legend").data(legends).enter().append("g").attr("class", "legend")
+              .attr("transform", function(_, i) { return "translate(0," + i * (size + size / 2) + ")"; });
+          g.append("rect").attr("width", size).attr("height", size).style("fill", function(_, i) { return d3.schemeCategory10[i % 10]; });
+          g.append("text").attr("x", size + size / 2).attr("y", size - 1).style("font-size", size).text(function(d) { return d; });
+          return svg;
+      };
+      function update_chart(svg, data) {
+          const x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
+          const y_scale = d3.scaleLinear().domain([d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1]).range([height - 1, 0]);
+          svg.select(".x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
+          svg.select(".y-axis").call(d3.axisLeft(y_scale).ticks(4));
+          svg.select(".data").selectAll(".line").remove();
+          svg.select(".data").selectAll(".line").data(data[0].y.map(function(_, i) { return data.map(function(d) { return {x: d.x, y: d.y[i]}; }); }))
+              .enter().append("path").attr("class", "line").style("stroke", function(_, i) { return d3.schemeCategory10[i % 10]; })
+              .attr("d", d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y); }));
+      };
+      //
+      // An application can open a connection on multiple namespaces, and
+      // Socket.IO will multiplex all those connections on a single
+      // physical channel. If you don't care about multiple channels, you
+      // can set the namespace to an empty string.
+      const namespace = "";
+
+      // Connect to the Socket.IO server.
+      // The connection URL has the following format:
+      //     http[s]://<domain>:<port>[/<namespace>]
+      const socket = io.connect(location.protocol + "//" + document.domain + ":" + location.port + namespace);
+      //
+      socket.on("keys1", function(msg) {
+          for (let n = 41; n <= 44; ++n) {
+              d3.select("#keys1-v" + n).text((msg.data[n - 1]).toFixed(3));
+          }
+          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
+          keys1_data.push({x: timestamp, y: [msg.data[40], msg.data[41], msg.data[42], msg.data[43]]});
+          keys1_data = keys1_data.slice(- data_size);
+          update_chart(keys1_svg, keys1_data);
+      });
+      socket.on("keys2", function(msg) {
+          for (let n = 41; n <= 48; ++n) {
+              d3.select("#keys2-v" + n).text((msg.data[n - 1]).toFixed(3));
+          }
+          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
+          keys2_data.push({x: timestamp, y: [msg.data[40], msg.data[41], msg.data[42], msg.data[43], msg.data[44], msg.data[45], msg.data[46], msg.data[47]]});
+          keys2_data = keys2_data.slice(- data_size);
+          update_chart(keys2_svg, keys2_data);
+      });
+    </script>
+  </body>
+</html>

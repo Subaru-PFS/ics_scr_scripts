@@ -275,6 +275,11 @@ def dashboard():
     return render_template('dashboard')
 
 
+@app.route('/vac')
+def vac():
+    return render_template('vac')
+
+
 @socketio.on('my_ping')
 def my_ping(message):
 
