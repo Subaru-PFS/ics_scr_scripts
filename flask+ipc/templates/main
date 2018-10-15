@@ -235,8 +235,8 @@
             <caption>Coolant Valves (SMs)</caption>
             <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Inp.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-power"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
-            <tr><th class="row">Manf. Out.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-power"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
+            <tr><th class="row">Manf. Inp.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-power"><span class="slider round"></span></label>&nbsp;backup</td></tr>
+            <tr><th class="row">Manf. Out.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-power"><span class="slider round"></span></label>&nbsp;backup</td></tr>
             <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Manf. Sup. 3</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
