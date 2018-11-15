@@ -91,7 +91,7 @@ operator<<(std::ostream& os, const TCS1Command& command)
 inline std::ostream&
 operator<<(std::ostream& os, const TCS1Data& data)
 {
-    os << data.timestamp
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec
        << ' ' << data.process_value
        << ' ' << data.setpoint_value
        << ' ' << data.offset_value

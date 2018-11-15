@@ -14,7 +14,7 @@ main(int argc, char** argv)
     if (cl.find("--keys1") != -1)
     {
         KEYS::DAQIPC ipc("keys1");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
             std::cerr << ' ' << reading;
@@ -23,7 +23,7 @@ main(int argc, char** argv)
     if (cl.find("--keys2") != -1)
     {
         KEYS::DAQIPC ipc("keys2");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
             std::cerr << ' ' << reading;
@@ -32,7 +32,7 @@ main(int argc, char** argv)
     if (cl.find("--keys3") != -1)
     {
         KEYS::DAQIPC ipc("keys3");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
             std::cerr << ' ' << reading;
@@ -41,7 +41,7 @@ main(int argc, char** argv)
     if (cl.find("--sim-keys1") != -1)
     {
         KEYS::DAQIPC ipc("sim_keys1");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
             std::cerr << ' ' << reading;
@@ -50,7 +50,7 @@ main(int argc, char** argv)
     if (cl.find("--sim-keys2") != -1)
     {
         KEYS::DAQIPC ipc("sim_keys2");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
             std::cerr << ' ' << reading;
@@ -59,7 +59,7 @@ main(int argc, char** argv)
     if (cl.find("--sim-keys3") != -1)
     {
         KEYS::DAQIPC ipc("sim_keys3");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
             std::cerr << ' ' << reading;
@@ -68,7 +68,7 @@ main(int argc, char** argv)
     if (cl.find("--etn1") != -1)
     {
         ETN::PDUIPC ipc("etn1");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
             std::cerr << ' ' << state;
@@ -77,7 +77,7 @@ main(int argc, char** argv)
     if (cl.find("--etn2") != -1)
     {
         ETN::PDUIPC ipc("etn2");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
             std::cerr << ' ' << state;
@@ -86,7 +86,7 @@ main(int argc, char** argv)
     if (cl.find("--etn3") != -1)
     {
         ETN::PDUIPC ipc("etn3");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
             std::cerr << ' ' << state;
@@ -95,7 +95,7 @@ main(int argc, char** argv)
     if (cl.find("--sim-etn1") != -1)
     {
         ETN::PDUIPC ipc("sim_etn1");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
             std::cerr << ' ' << state;
@@ -104,7 +104,7 @@ main(int argc, char** argv)
     if (cl.find("--sim-etn2") != -1)
     {
         ETN::PDUIPC ipc("sim_etn2");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
             std::cerr << ' ' << state;
@@ -113,7 +113,7 @@ main(int argc, char** argv)
     if (cl.find("--sim-etn3") != -1)
     {
         ETN::PDUIPC ipc("sim_etn3");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
             std::cerr << ' ' << state;
@@ -122,7 +122,7 @@ main(int argc, char** argv)
     if (cl.find("--smc1") != -1)
     {
         SMC::HRZIPC ipc("smc1");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "registerss =";
         for (const auto& register_: ipc.ref_data().registers)
             std::cerr << ' ' << register_;
@@ -131,7 +131,7 @@ main(int argc, char** argv)
     if (cl.find("--smc2") != -1)
     {
         SMC::HRZIPC ipc("smc2");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "registerss =";
         for (const auto& register_: ipc.ref_data().registers)
             std::cerr << ' ' << register_;
@@ -140,7 +140,7 @@ main(int argc, char** argv)
     if (cl.find("--sim-smc1") != -1)
     {
         SMC::HRZIPC ipc("sim_smc1");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "registerss =";
         for (const auto& register_: ipc.ref_data().registers)
             std::cerr << ' ' << register_;
@@ -149,7 +149,7 @@ main(int argc, char** argv)
     if (cl.find("--sim-smc2") != -1)
     {
         SMC::HRZIPC ipc("sim_smc2");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "registerss =";
         for (const auto& register_: ipc.ref_data().registers)
             std::cerr << ' ' << register_;
@@ -158,7 +158,7 @@ main(int argc, char** argv)
     if (cl.find("--tcs1") != -1)
     {
         SCR::TCS1IPC ipc("tcs1");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "process_value = " << ipc.ref_data().process_value << std::endl
                   << "setpoint_value = " << ipc.ref_data().setpoint_value << std::endl
                   << "offset_value = " << ipc.ref_data().offset_value << std::endl
@@ -181,7 +181,7 @@ main(int argc, char** argv)
     if (cl.find("--tcs2") != -1 || cl.find("--tcs") != -1)
     {
         SCR::TCSIPC ipc("tcs");
-        std::cerr << "timestamp = " << ipc.ref_data().timestamp << std::endl
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "process_value = " << ipc.ref_data().process_value << std::endl
                   << "setpoint_value = " << ipc.ref_data().setpoint_value << std::endl
                   << "offset_value = " << ipc.ref_data().offset_value << std::endl

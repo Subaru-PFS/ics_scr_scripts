@@ -1,4 +1,5 @@
 import threading
+from std_ctime import timespec
 from keys_34972a_34901a_ipc import DAQIPC
 try:
     from __main__ import socketio
@@ -12,7 +13,7 @@ class DAQRelay(DAQIPC):
 
         super().__init__(device)
         self._device = device
-        self._timestamp = 0
+        self._timestamp = timespec(0, 0)
         self._thread = None
         self._lock = threading.Lock()
 
@@ -21,8 +22,9 @@ class DAQRelay(DAQIPC):
         while True:
             data = self.ref_data()
             if self._timestamp != data.timestamp:
-                self._timestamp = data.timestamp
-                socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp, 0], 'data': [x for x in data.readings]})
+                self._timestamp.tv_sec = data.timestamp.tv_sec
+                self._timestamp.tv_nsec = data.timestamp.tv_nsec
+                socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.readings]})
             socketio.sleep(0.1)
 
     def start_background_task(self):

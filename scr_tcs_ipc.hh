@@ -57,7 +57,7 @@ std::ostream& operator<<(std::ostream& os, const TCSCommand& command);
 
 struct TCSData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     double process_value;
     double setpoint_value;
     double offset_value;
@@ -79,10 +79,9 @@ std::ostream& operator<<(std::ostream& os, const TCSData& data);
 
 #ifdef PYTHON_BINDING
 
-
 struct PyTCSData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     double process_value;
     double setpoint_value;
     double offset_value;

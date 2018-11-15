@@ -38,7 +38,7 @@ std::ostream& operator<<(std::ostream& os, const PDUCommand& command);
 
 struct PDUData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     std::int32_t states[16];
 };
 
@@ -48,7 +48,7 @@ std::ostream& operator<<(std::ostream& os, const PDUData& data);
 
 struct PyPDUData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     std::array<std::int32_t, 16> states;
 };
 

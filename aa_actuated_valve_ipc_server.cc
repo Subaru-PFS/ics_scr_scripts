@@ -46,16 +46,16 @@ main(int argc, char** argv)
                 {
                     if (quantum == 0)
                     {
-                        struct ::timespec sample_time;
-                        ::clock_gettime(CLOCK_REALTIME, &sample_time);
+                        struct ::timespec timestamp;
+                        ::clock_gettime(CLOCK_REALTIME, &timestamp);
                         std::vector<std::tuple<bool, bool> > states;
                         for (std::size_t valve = 1; valve <= 8; ++valve)
                         {
                             states.push_back(av.get_state(valve));
                             ipc.ref_data().states[valve - 1] = static_cast<std::int32_t>(std::get<0>(states.back())) | (static_cast<std::int32_t>(std::get<1>(states.back())) << 1);
                         }
-                        ipc.ref_data().timestamp = sample_time.tv_sec;
-                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, ipc.ref_data());
+                        ipc.ref_data().timestamp = timestamp;
+                        logger->info("data = {}", ipc.ref_data());
                     }
                     ++quantum;
                     if (quantum == nquanta)

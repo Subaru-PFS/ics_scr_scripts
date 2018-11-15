@@ -43,16 +43,16 @@ main(int argc, char** argv)
                 {
                     if (quantum == 0)
                     {
-                        struct ::timespec sample_time;
-                        ::clock_gettime(CLOCK_REALTIME, &sample_time);
+                        struct ::timespec timestamp;
+                        ::clock_gettime(CLOCK_REALTIME, &timestamp);
                         auto states = pdu.get_state();
                         for (auto& state: ipc.ref_data().states)
                         {
                             state = states & 1;
                             states >>= 1;
                         }
-                        ipc.ref_data().timestamp = sample_time.tv_sec;
-                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, ipc.ref_data());
+                        ipc.ref_data().timestamp = timestamp;
+                        logger->info("data = {}", ipc.ref_data());
                     }
                     ++quantum;
                     if (quantum == nquanta)

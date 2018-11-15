@@ -132,8 +132,8 @@ main(int argc, char** argv)
                         pidc.process_value(process_value, timestamp);
                         tcs1.ref_data().process_value = process_value;
                         tcs1.ref_data().control_value = pidc.control_value();
-                        tcs1.ref_data().timestamp = timestamp.tv_sec;
-                        logger->info("data = {} {} {}", timestamp.tv_sec, timestamp.tv_nsec, tcs1.ref_data());
+                        tcs1.ref_data().timestamp = timestamp;
+                        logger->info("data = {}", tcs1.ref_data());
                         if (system_state == SCR::TCS1StateId::CLOSED_LOOP)
                         {
                             const SCR::TCSCommand command = { SCR::TCSCommandId::SETPOINT_VALUE, 0, tcs1.ref_data().control_value };

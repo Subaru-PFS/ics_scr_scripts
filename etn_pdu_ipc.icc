@@ -44,7 +44,7 @@ operator<<(std::ostream& os, const PDUCommand& command)
 inline std::ostream&
 operator<<(std::ostream& os, const PDUData& data)
 {
-    os << data.timestamp;
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
     for (const auto& state: data.states)
         os << ' ' << state;
     return os;

@@ -6,6 +6,7 @@
 PYBIND11_MODULE(smc_hrz_ipc, m)
 {
     pybind11::module::import("std_array");
+    pybind11::module::import("std_ctime");
     pybind11::enum_<SMC::HRZCommandId>(m, "HRZCommandId")
         .value("SET_TEMPERATURE", SMC::HRZCommandId::SET_TEMPERATURE)
         .value("SET_FLOW_RATE", SMC::HRZCommandId::SET_FLOW_RATE)

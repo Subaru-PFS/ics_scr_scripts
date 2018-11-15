@@ -6,6 +6,7 @@
 PYBIND11_MODULE(scr_tcs1_ipc, m)
 {
     pybind11::module::import("std_array");
+    pybind11::module::import("std_ctime");
     pybind11::enum_<SCR::TCS1StateId>(m, "TCS1StateId")
         .value("OPEN_LOOP", SCR::TCS1StateId::OPEN_LOOP)
         .value("CLOSED_LOOP", SCR::TCS1StateId::CLOSED_LOOP)

@@ -6,6 +6,7 @@
 PYBIND11_MODULE(etn_pdu_ipc, m)
 {
     pybind11::module::import("std_array");
+    pybind11::module::import("std_ctime");
     pybind11::enum_<ETN::PDUCommandId>(m, "PDUCommandId")
         .value("SET_STATE", ETN::PDUCommandId::SET_STATE)
         .value("TURN_ON", ETN::PDUCommandId::TURN_ON)

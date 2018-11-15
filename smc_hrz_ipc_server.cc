@@ -46,12 +46,12 @@ main(int argc, char** argv)
                 {
                     if (quantum == 0)
                     {
-                        struct ::timespec sample_time;
-                        ::clock_gettime(CLOCK_REALTIME, &sample_time);
+                        struct ::timespec timestamp;
+                        ::clock_gettime(CLOCK_REALTIME, &timestamp);
                         const auto registers = smc.read_registers(0x0000, 16);
                         std::copy(registers.cbegin(), registers.cend(), ipc.ref_data().registers);
-                        ipc.ref_data().timestamp = sample_time.tv_sec;
-                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, ipc.ref_data());
+                        ipc.ref_data().timestamp = timestamp;
+                        logger->info("data = {}", ipc.ref_data());
                     }
                     ++quantum;
                     if (quantum == nquanta)
@@ -60,7 +60,7 @@ main(int argc, char** argv)
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
-                        logger->info("command ={}", command);
+                        logger->info("command = {}", command);
                         if (command.id == SMC::HRZCommandId::SET_TEMPERATURE)
                             smc.set_temperature(static_cast<std::int16_t>(command.data));
                         else if (command.id == SMC::HRZCommandId::SET_FLOW_RATE)

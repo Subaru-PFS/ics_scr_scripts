@@ -38,7 +38,7 @@ operator<<(std::ostream& os, const DAQCommand& command)
 inline std::ostream&
 operator<<(std::ostream& os, const DAQData& data)
 {
-    os << data.timestamp;
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
     for (const auto& reading: data.readings)
         os << ' ' << reading;
     return os;

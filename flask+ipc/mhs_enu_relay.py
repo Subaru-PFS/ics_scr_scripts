@@ -1,4 +1,5 @@
 import threading
+from std_ctime import timespec
 from mhs_enu_ipc import ENUIPC
 try:
     from __main__ import socketio
@@ -12,7 +13,7 @@ class ENURelay(ENUIPC):
 
         super().__init__(device)
         self._device = device
-        self._timestamp = (0, 0)
+        self._timestamp = timespec(0, 0)
         self._thread = None
         self._lock = threading.Lock()
 
@@ -20,8 +21,9 @@ class ENURelay(ENUIPC):
 
         while True:
             data = self.ref_data()
-            if self._timestamp != data.timestamp.tv_sec:
-                self._timestamp = data.timestamp.tv_sec
+            if self._timestamp != data.timestamp:
+                self._timestamp.tv_sec = data.timestamp.tv_sec
+                self._timestamp.tv_nsec = data.timestamp.tv_nsec
                 socketio.emit(self._device, {'device': self._device, 'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec], 'data': [x for x in data.temps]})
             socketio.sleep(0.1)
 

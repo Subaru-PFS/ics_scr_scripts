@@ -1,4 +1,5 @@
 import threading
+from std_ctime import timespec
 from scr_tcs_ipc import TCSIPC, TCSCommand, TCSCommandId
 try:
     from __main__ import socketio
@@ -12,7 +13,7 @@ class TCSRelay(TCSIPC):
 
         super().__init__(device)
         self._device = device
-        self._timestamp = 0
+        self._timestamp = timespec(0, 0)
         self._thread = None
         self._lock = threading.Lock()
 
@@ -21,10 +22,11 @@ class TCSRelay(TCSIPC):
         while True:
             data = self.ref_data()
             if self._timestamp != data.timestamp:
-                self._timestamp = data.timestamp
+                self._timestamp.tv_sec = data.timestamp.tv_sec
+                self._timestamp.tv_nsec = data.timestamp.tv_nsec
                 socketio.emit(self._device, {
                     'device': self._device,
-                    'timestamp': [data.timestamp, 0],
+                    'timestamp': [data.timestamp.tv_sec, data.timestamp.tv_nsec],
                     'process_value': data.process_value,
                     'setpoint_value': data.setpoint_value,
                     'offset_value': data.offset_value,

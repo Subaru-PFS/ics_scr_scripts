@@ -6,6 +6,7 @@
 PYBIND11_MODULE(keys_34972a_34901a_ipc, m)
 {
     pybind11::module::import("std_array");
+    pybind11::module::import("std_ctime");
     pybind11::enum_<KEYS::DAQCommandId>(m, "DAQCommandId")
         .value("TRIGGER", KEYS::DAQCommandId::TRIGGER)
         .export_values()

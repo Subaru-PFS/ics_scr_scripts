@@ -47,7 +47,7 @@ operator<<(std::ostream& os, const HRZCommand& command)
 inline std::ostream&
 operator<<(std::ostream& os, const HRZData& data)
 {
-    os << data.timestamp;
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
     for (const auto& register_: data.registers)
         if (&register_ == &data.registers[0x0] || &register_ == &data.registers[0xb])
             os << ' ' << static_cast<std::int16_t>(register_);

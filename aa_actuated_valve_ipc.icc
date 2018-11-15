@@ -44,7 +44,7 @@ operator<<(std::ostream& os, const ActuatedValveCommand& command)
 inline std::ostream&
 operator<<(std::ostream& os, const ActuatedValveData& data)
 {
-    os << data.timestamp;
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
     for (const auto& state: data.states)
         os << ' ' << state;
     return os;

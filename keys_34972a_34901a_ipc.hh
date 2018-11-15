@@ -35,7 +35,7 @@ std::ostream& operator<<(std::ostream& os, const DAQCommand& command);
 
 struct DAQData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     double readings[60];
 };
 
@@ -45,7 +45,7 @@ std::ostream& operator<<(std::ostream& os, const DAQData& data);
 
 struct PyDAQData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     std::array<double, 60> readings;
 };
 

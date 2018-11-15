@@ -38,7 +38,7 @@ std::ostream& operator<<(std::ostream& os, const HRZCommand& command);
 
 struct HRZData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     std::uint16_t registers[16];
 };
 
@@ -48,7 +48,7 @@ std::ostream& operator<<(std::ostream& os, const HRZData& data);
 
 struct PyHRZData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     std::array<std::int16_t, 16> registers;
 };
 

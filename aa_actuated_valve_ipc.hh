@@ -39,7 +39,7 @@ std::ostream& operator<<(std::ostream& os, const ActuatedValveCommand& command);
 
 struct ActuatedValveData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     std::int32_t states[8];     // (power << 1) | valve
 };
 
@@ -49,7 +49,7 @@ std::ostream& operator<<(std::ostream& os, const ActuatedValveData& data);
 
 struct PyActuatedValveData
 {
-    std::time_t timestamp;
+    struct ::timespec timestamp;
     std::array<std::int32_t, 8> states; // (power << 1) | valve
 };
 

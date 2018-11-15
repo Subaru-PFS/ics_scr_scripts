@@ -49,8 +49,8 @@ main(int argc, char** argv)
                 {
                     if (quantum == 0)
                     {
-                        struct ::timespec sample_time;
-                        ::clock_gettime(CLOCK_REALTIME, &sample_time);
+                        struct ::timespec timestamp;
+                        ::clock_gettime(CLOCK_REALTIME, &timestamp);
                         scpi.execute("TRIGGER:COUNT 1");
                         const auto readings = scpi.query<std::vector<double> >("READ?");
                         if (readings.size() > scan_list.size())
@@ -60,8 +60,8 @@ main(int argc, char** argv)
                         auto it = scan_list.cbegin();
                         for (const auto& reading: readings)
                             ipc.ref_data().readings[*it++] = reading;
-                        ipc.ref_data().timestamp = sample_time.tv_sec;
-                        logger->info("data = {} {} {}", sample_time.tv_sec, sample_time.tv_nsec, ipc.ref_data());
+                        ipc.ref_data().timestamp = timestamp;
+                        logger->info("data = {}", ipc.ref_data());
                     }
                     ++quantum;
                     if (quantum == nquanta)

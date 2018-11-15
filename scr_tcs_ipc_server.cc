@@ -112,8 +112,8 @@ main(int argc, char** argv)
                         pidc.process_value(process_value, timestamp);
                         tcs.ref_data().process_value = process_value;
                         tcs.ref_data().control_value = pidc.control_value();
-                        tcs.ref_data().timestamp = timestamp.tv_sec;
-                        logger->info("data = {} {} {}", timestamp.tv_sec, timestamp.tv_nsec, tcs.ref_data());
+                        tcs.ref_data().timestamp = timestamp;
+                        logger->info("data = {}", tcs.ref_data());
                         if (system_state == SCR::TCSStateId::CLOSED_LOOP)
                         {
                             control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
