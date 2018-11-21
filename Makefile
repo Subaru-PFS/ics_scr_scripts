@@ -260,7 +260,7 @@ std_ctime_py.o:	std_ctime_py.cc
 smc_modbus_boost.so:	smc_modbus_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_modbus_boost_py.o smc_modbus.o \
 		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python36
+		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python37
 
 smc_modbus_boost_py.o:	smc_modbus_boost_py.cc smc_modbus.hh smc_modbus.icc smc_modbus.cc
 	$(COMPILE.cc) -o $@ smc_modbus_boost_py.cc
@@ -268,7 +268,7 @@ smc_modbus_boost_py.o:	smc_modbus_boost_py.cc smc_modbus.hh smc_modbus.icc smc_m
 smc_hrs_boost.so:	smc_hrs_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_hrs_boost_py.o smc_modbus.o \
 		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python36
+		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python37
 
 smc_hrs_boost_py.o:	smc_hrs_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrs.hh smc_hrs.icc
 	$(COMPILE.cc) -o $@ smc_hrs_boost_py.cc
@@ -276,7 +276,7 @@ smc_hrs_boost_py.o:	smc_hrs_boost_py.cc boost_python_type_converter.hh boost_pyt
 smc_hrz_boost.so:	smc_hrz_boost_py.o smc_modbus.o
 	$(LINK.cc) -shared -o $@ smc_hrz_boost_py.o smc_modbus.o \
 		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python36
+		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python37
 
 smc_hrz_boost_py.o:	smc_hrz_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrz.hh smc_hrz.icc
 	$(COMPILE.cc) -o $@ smc_hrz_boost_py.cc
