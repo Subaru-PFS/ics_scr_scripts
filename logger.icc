@@ -32,22 +32,22 @@ struct CustomDailyFileNameCalculator_
     calc_filename(const spdlog::filename_t& file_name)
     {
         const auto time = spdlog::details::os::gmtime();
-        const auto splitext = spdlog::details::file_helper::split_by_extenstion(file_name);
+        const auto path = spdlog::details::file_helper::split_by_extenstion(file_name);
         std::conditional<
             std::is_same<spdlog::filename_t::value_type, char>::value,
             fmt::MemoryWriter,
-            fmt::WMemoryWriter>::type writer;
-        writer.write(
-            SPDLOG_FILENAME_T("{}-{:04d}-{:02d}-{:02d}T{:02d}:{:02d}:{:02d}{}"),
-            std::get<0>(splitext),
+            fmt::WMemoryWriter>::type buffer;
+        buffer.write(
+            SPDLOG_FILENAME_T("{}-{:04d}-{:02d}-{:02d}T{:02d}:{:02d}:{:02d}Z{}"),
+            std::get<0>(path),
             time.tm_year + 1900,
             time.tm_mon + 1,
             time.tm_mday,
             time.tm_hour,
             time.tm_min,
             time.tm_sec,
-            std::get<1>(splitext));
-        return writer.str();
+            std::get<1>(path));
+        return buffer.str();
     }
 };
 
@@ -94,7 +94,7 @@ get_logger(const std::string& logger_name, const std::string& file_name)
 {
     const std::shared_ptr<spdlog::sinks::sink> sinks[] =
     {
-        std::make_shared<spdlog::sinks::daily_file_sink<std::mutex, CustomDailyFileNameCalculator_> >(file_name, 0, 0),
+        std::make_shared<spdlog::sinks::daily_file_sink<std::mutex, CustomDailyFileNameCalculator_> >(file_name, 14, 0),
         std::make_shared<spdlog::sinks::stderr_sink_mt>()
     };
     auto logger = std::make_shared<Logger>(logger_name, std::cbegin(sinks), std::cend(sinks));
