@@ -2,82 +2,88 @@
 
 PFSHOME=$HOME/src/pfs-sbr-id
 
-. $PFSHOME/env/bin/activate
-
-PATH=$PFSHOME:$PATH
-PYTHONPATH=$PFSHOME
-
-CONFIG=$PFSHOME/system_config.yml
-
+BINDIR=$PFSHOME
+LIBDIR=$PFSHOME
+ETCDIR=$PFSHOME
 LOGDIR=$PFSHOME/log
+
+PYENVDIR=$PFSHOME/env
+PYLIBDIR=$LIBDIR
+
+. $PYENVDIR/bin/activate
+
+PATH=$BINDIR:$PATH
+PYTHONPATH=$PYLIBDIR
+
+CONFIG=$ETCDIR/system_config.yml
 
 start_sim() {
 
     echo 1>&2 "Starting simulators"
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys1 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys2 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys3 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn1 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu8_simulator --config-file=$CONFIG --device=etn2 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_simulator --config-file=$CONFIG --device=etn3 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc1 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_simulator --config-file=$CONFIG --device=smc2 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=5,6 --channels=45,46 1>/dev/null 2>&1 &
-    $PFSHOME/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=7,8 --channels=47,48 1>/dev/null 2>&1 &
-    $PFSHOME/scr_simulator 1>/dev/null 2>&1 &
+    $BINDIR/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys1 1>/dev/null 2>&1 &
+    $BINDIR/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys2 1>/dev/null 2>&1 &
+    $BINDIR/keys_34972a_34901a_simulator --config-file=$CONFIG --device=keys3 1>/dev/null 2>&1 &
+    $BINDIR/etn_pdu_simulator --config-file=$CONFIG --device=etn1 1>/dev/null 2>&1 &
+    $BINDIR/etn_pdu8_simulator --config-file=$CONFIG --device=etn2 1>/dev/null 2>&1 &
+    $BINDIR/etn_pdu_simulator --config-file=$CONFIG --device=etn3 1>/dev/null 2>&1 &
+    $BINDIR/smc_hrz_simulator --config-file=$CONFIG --device=smc1 1>/dev/null 2>&1 &
+    $BINDIR/smc_hrz_simulator --config-file=$CONFIG --device=smc2 1>/dev/null 2>&1 &
+    $BINDIR/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
+    $BINDIR/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
+    $BINDIR/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
+    $BINDIR/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
+    $BINDIR/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=5,6 --channels=45,46 1>/dev/null 2>&1 &
+    $BINDIR/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=7,8 --channels=47,48 1>/dev/null 2>&1 &
+    $BINDIR/scr_simulator 1>/dev/null 2>&1 &
 }
 
 stop_sim() {
 
     echo 1>&2 "Stopping simulators"
-    pkill -KILL -f "$PFSHOME/scr_simulator.*"
-    pkill -KILL -f "$PFSHOME/aa_actuated_valve_simulator.*"
-    pkill -KILL -f "$PFSHOME/smc_hrz_simulator.*"
-    pkill -KILL -f "$PFSHOME/etn_pdu8_simulator.*"
-    pkill -KILL -f "$PFSHOME/etn_pdu_simulator.*"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_simulator.*"
+    pkill -KILL -f "$BINDIR/scr_simulator.*"
+    pkill -KILL -f "$BINDIR/aa_actuated_valve_simulator.*"
+    pkill -KILL -f "$BINDIR/smc_hrz_simulator.*"
+    pkill -KILL -f "$BINDIR/etn_pdu8_simulator.*"
+    pkill -KILL -f "$BINDIR/etn_pdu_simulator.*"
+    pkill -KILL -f "$BINDIR/keys_34972a_34901a_simulator.*"
 }
 
 start_srv() {
 
     echo 1>&2 "Starting services"
-    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys1 --command-file=$PFSHOME/keys1.conf --log-file=$LOGDIR/keys1.log 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys2 --command-file=$PFSHOME/keys2.conf --log-file=$LOGDIR/keys2.log 1>/dev/null 2>&1 &
-    $PFSHOME/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys3 --command-file=$PFSHOME/keys3.conf --log-file=$LOGDIR/keys3.log 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn1 --log-file=$LOGDIR/etn1.log 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu8_ipc_server --config-file=$CONFIG --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
-    $PFSHOME/etn_pdu_ipc_server --config-file=$CONFIG --device=etn3 --log-file=$LOGDIR/etn3.log 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
-    $PFSHOME/smc_hrz_ipc_server --config-file=$CONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
-    $PFSHOME/scr_tcs_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/tcs.log 1>/dev/null 2>&1 &
-    $PFSHOME/scr_tcs1_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/tcs1.log 1>/dev/null 2>&1 &
+    $BINDIR/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys1 --command-file=$ETCDIR/keys1.conf --log-file=$LOGDIR/keys1.log 1>/dev/null 2>&1 &
+    $BINDIR/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys2 --command-file=$ETCDIR/keys2.conf --log-file=$LOGDIR/keys2.log 1>/dev/null 2>&1 &
+    $BINDIR/keys_34972a_34901a_ipc_server --config-file=$CONFIG --device=keys3 --command-file=$ETCDIR/keys3.conf --log-file=$LOGDIR/keys3.log 1>/dev/null 2>&1 &
+    $BINDIR/etn_pdu_ipc_server --config-file=$CONFIG --device=etn1 --log-file=$LOGDIR/etn1.log 1>/dev/null 2>&1 &
+    $BINDIR/etn_pdu8_ipc_server --config-file=$CONFIG --device=etn2 --log-file=$LOGDIR/etn2.log 1>/dev/null 2>&1 &
+    $BINDIR/etn_pdu_ipc_server --config-file=$CONFIG --device=etn3 --log-file=$LOGDIR/etn3.log 1>/dev/null 2>&1 &
+    $BINDIR/smc_hrz_ipc_server --config-file=$CONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
+    $BINDIR/smc_hrz_ipc_server --config-file=$CONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
+    $BINDIR/scr_tcs_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/tcs.log 1>/dev/null 2>&1 &
+    $BINDIR/scr_tcs1_ipc_server --config-file=$CONFIG --log-file=$LOGDIR/tcs1.log 1>/dev/null 2>&1 &
 }
 
 stop_srv() {
 
     echo 1>&2 "Stopping services"
-    pkill -KILL -f "$PFSHOME/scr_tcs1_ipc_server.*"
-    pkill -KILL -f "$PFSHOME/scr_tcs_ipc_server.*"
-    pkill -KILL -f "$PFSHOME/smc_hrz_ipc_server.*"
-    pkill -KILL -f "$PFSHOME/etn_pdu8_ipc_server.*"
-    pkill -KILL -f "$PFSHOME/etn_pdu_ipc_server.*"
-    pkill -KILL -f "$PFSHOME/keys_34972a_34901a_ipc_server.*"
+    pkill -KILL -f "$BINDIR/scr_tcs1_ipc_server.*"
+    pkill -KILL -f "$BINDIR/scr_tcs_ipc_server.*"
+    pkill -KILL -f "$BINDIR/smc_hrz_ipc_server.*"
+    pkill -KILL -f "$BINDIR/etn_pdu8_ipc_server.*"
+    pkill -KILL -f "$BINDIR/etn_pdu_ipc_server.*"
+    pkill -KILL -f "$BINDIR/keys_34972a_34901a_ipc_server.*"
 }
 
 start_gui() {
 
     echo 1>&2 "Starting GUI"
-    PYTHONPATH=$PYTHONPATH:$PFSHOME/flask+ipc python $PFSHOME/flask+ipc/app.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PYLIBDIR/flask+ipc python $PYLIBDIR/flask+ipc/app.py 1>/dev/null 2>&1 &
 }
 
 stop_gui() {
 
     echo 1>&2 "Stopping GUI"
-    pkill -KILL -f "python $PFSHOME/flask\+ipc/app\.py.*"
+    pkill -KILL -f "python $PYLIBDIR/flask\+ipc/app\.py.*"
 }
 
 case "$1" in
