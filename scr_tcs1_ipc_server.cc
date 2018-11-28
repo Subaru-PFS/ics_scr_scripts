@@ -75,7 +75,7 @@ main(int argc, char** argv)
         pidc.setpoint_value(cl.get("--target-temperature", 5.0));
         pidc.offset_value(cl.get("--offset-temperature", 0.0));
         pidc.proportional_gain(cl.get("--proportional-gain", 1.0));
-        pidc.integral_gain(cl.get("--integral-gain", 0.005));
+        pidc.integral_gain(cl.get("--integral-gain", 0.00005));
         pidc.derivative_gain(cl.get("--derivative-gain", 0.0));
         pidc.integral_limit(cl.get("--integral-limit", 1.0));
         pidc.back_calculation_gain(cl.get("--back-calculation-gain", 1.0));
