@@ -3,7 +3,7 @@
 
 #include <memory>
 #include <string>
-//#define SPDLOG_FMT_PRINTF
+
 #include "spdlog/spdlog.h"
 
 namespace Logger

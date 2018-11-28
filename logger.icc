@@ -1,22 +1,16 @@
 #ifndef LOGGER_ICC_
 #define LOGGER_ICC_
 
-#include <algorithm>
-#include <chrono>
-#include <iterator>
 #include <memory>
 #include <mutex>
 #include <string>
-#include <tuple>
 #include <type_traits>
-#include <cctype>
-//#define SPDLOG_FMT_PRINTF
+#include <ctime>
+
 #include "spdlog/spdlog.h"
-#include "spdlog/formatter.h"
-#include "spdlog/details/log_msg.h"
-#include "spdlog/details/os.h"
-#include "spdlog/fmt/fmt.h"
 #include "spdlog/fmt/ostr.h"
+#include "spdlog/sinks/daily_file_sink.h"
+#include "spdlog/sinks/stdout_sinks.h"
 
 #include "logger.hh"
 
@@ -29,76 +23,45 @@ namespace
 struct CustomDailyFileNameCalculator_
 {
     static spdlog::filename_t
-    calc_filename(const spdlog::filename_t& file_name)
+    calc_filename(const spdlog::filename_t& file_name, const std::tm& now_tm)
     {
-        const auto time = spdlog::details::os::gmtime();
         const auto path = spdlog::details::file_helper::split_by_extenstion(file_name);
         std::conditional<
             std::is_same<spdlog::filename_t::value_type, char>::value,
-            fmt::MemoryWriter,
-            fmt::WMemoryWriter>::type buffer;
-        buffer.write(
-            SPDLOG_FILENAME_T("{}-{:04d}-{:02d}-{:02d}T{:02d}:{:02d}:{:02d}Z{}"),
+            fmt::memory_buffer,
+            fmt::wmemory_buffer
+        >::type buffer;
+        fmt::format_to(
+            buffer,
+            SPDLOG_FILENAME_T("{}-{:04d}-{:02d}-{:02d}T{:02d}:{:02d}:{:02d}{}"),
             std::get<0>(path),
-            time.tm_year + 1900,
-            time.tm_mon + 1,
-            time.tm_mday,
-            time.tm_hour,
-            time.tm_min,
-            time.tm_sec,
-            std::get<1>(path));
-        return buffer.str();
+            now_tm.tm_year + 1900,
+            now_tm.tm_mon + 1,
+            now_tm.tm_mday,
+            now_tm.tm_hour,
+            now_tm.tm_min,
+            now_tm.tm_sec,
+            std::get<1>(path)
+        );
+        return fmt::to_string(buffer);
     }
 };
-
-class CustomFormatter_
-    : public spdlog::formatter
-{
-public:
-    CustomFormatter_();
-    virtual void format(spdlog::details::log_msg& msg) override;
-private:
-    const std::string eol_;
-};
-
-inline
-CustomFormatter_::CustomFormatter_()
-    : eol_(spdlog::details::os::default_eol)
-{
-}
-
-inline void
-CustomFormatter_::format(spdlog::details::log_msg& msg)
-{
-    const auto time = spdlog::details::os::gmtime(spdlog::log_clock::to_time_t(msg.time));
-    const auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(msg.time.time_since_epoch()).count() % 1000;
-    std::string level = spdlog::level::to_str(msg.level);
-    std::transform(std::cbegin(level), std::cend(level), std::begin(level), [](unsigned char c){ return std::toupper(c); });
-    msg.formatted << static_cast<unsigned int>(time.tm_year + 1900)
-                  << '-' << fmt::pad(static_cast<unsigned int>(time.tm_mon + 1), 2, '0')
-                  << '-' << fmt::pad(static_cast<unsigned int>(time.tm_mday), 2, '0')
-                  << ' ' << fmt::pad(static_cast<unsigned int>(time.tm_hour), 2, '0')
-                  << ':' << fmt::pad(static_cast<unsigned int>(time.tm_min), 2, '0')
-                  << ':' << fmt::pad(static_cast<unsigned int>(time.tm_sec), 2, '0')
-                  << '.' << fmt::pad(static_cast<unsigned int>(milliseconds), 3, '0')
-                  << "Z " << *msg.logger_name
-                  << " [" << level
-                  << "]: " << fmt::StringRef(msg.raw.data(), msg.raw.size());
-    msg.formatted.write(eol_.data(), eol_.size());
-}
 
 }       // namespace
 
 inline std::shared_ptr<Logger>
 get_logger(const std::string& logger_name, const std::string& file_name)
 {
-    const std::shared_ptr<spdlog::sinks::sink> sinks[] =
-    {
-        std::make_shared<spdlog::sinks::daily_file_sink<std::mutex, CustomDailyFileNameCalculator_> >(file_name, 14, 0),
-        std::make_shared<spdlog::sinks::stderr_sink_mt>()
-    };
-    auto logger = std::make_shared<Logger>(logger_name, std::cbegin(sinks), std::cend(sinks));
-    logger->set_formatter(std::make_shared<CustomFormatter_>());
+    auto logger = std::make_shared<Logger>(
+        logger_name,
+        spdlog::sinks_init_list(
+            {
+                std::make_shared<spdlog::sinks::daily_file_sink<std::mutex, CustomDailyFileNameCalculator_> >(file_name, 0, 0),
+                std::make_shared<spdlog::sinks::stderr_sink_mt>()
+            }
+        )
+    );
+    logger->set_pattern("%Y-%m-%dT%H:%M:%S.%e [%L] %n: %v");
     logger->flush_on(spdlog::level::info);
     return logger;
 }
