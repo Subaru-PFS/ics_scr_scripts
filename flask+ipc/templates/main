@@ -33,7 +33,7 @@
         <br>
         <div>
           <table>
-            <caption>ENU 1 Temps.</caption>
+            <caption>Temps. (ENU 1)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="enu1-tc1"></td><td><form id="tcs1-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v1" id="tcs1-weight-v1"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="enu1-tc2"></td><td><form id="tcs1-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v2" id="tcs1-weight-v2"></form></td></tr>
@@ -48,7 +48,7 @@
         <br>
         <div>
           <table>
-            <caption>ENU 2 Temps.</caption>
+            <caption>Temps. (ENU 2)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="enu2-tc1"></td><td><form id="tcs1-set-weight-v9" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v9" id="tcs1-weight-v9"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="enu2-tc2"></td><td><form id="tcs1-set-weight-v10" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v10" id="tcs1-weight-v10"></form></td></tr>
@@ -63,7 +63,7 @@
         <br>
         <div>
           <table>
-            <caption>ENU 3 Temps.</caption>
+            <caption>Temps. (ENU 3)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="enu3-tc1"></td><td><form id="tcs1-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v17" id="tcs1-weight-v17"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="enu3-tc2"></td><td><form id="tcs1-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v18" id="tcs1-weight-v18"></form></td></tr>
@@ -78,7 +78,7 @@
         <br>
         <div>
           <table>
-            <caption>ENU 4 Temps.</caption>
+            <caption>Temps. (ENU 4)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="enu4-tc1"></td><td><form id="tcs1-set-weight-v25" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v25" id="tcs1-weight-v25"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="enu4-tc2"></td><td><form id="tcs1-set-weight-v26" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v26" id="tcs1-weight-v26"></form></td></tr>
@@ -113,7 +113,7 @@
         <br>
         <div>
           <table>
-            <caption>SCR Temps.</caption>
+            <caption>Temps. (SCR)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 1</th><td id="keys3-v1"></td><td><form id="tcs-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v1" id="tcs-weight-v1"></form></td></tr>
             <tr><th class="row">TC 2</th><td id="keys3-v2"></td><td><form id="tcs-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v2" id="tcs-weight-v2"></form></td></tr>
@@ -136,7 +136,7 @@
         <br>
         <div>
           <table>
-            <caption>SCR Temps. (Outside)</caption>
+            <caption>Temps. (Outside)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
             <tr><th class="row">TC 17</th><td id="keys3-v17"></td><td><form id="tcs-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v17" id="tcs-weight-v17"></form></td></tr>
             <tr><th class="row">TC 18</th><td id="keys3-v18"></td><td><form id="tcs-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v18" id="tcs-weight-v18"></form></td></tr>
@@ -185,8 +185,20 @@
         <div>
           <table>
             <caption>Coolant Valves (SCR)</caption>
-            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-supply-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-return-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Main Powers (SCR)</caption>
+            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">HEx 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">HEx 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">HEx 3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">HEx 4</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-4-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
       </div>
@@ -233,14 +245,23 @@
         <div>
           <table>
             <caption>Coolant Valves (SMs)</caption>
-            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Inp.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-power"><span class="slider round"></span></label>&nbsp;backup</td></tr>
-            <tr><th class="row">Manf. Out.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-power"><span class="slider round"></span></label>&nbsp;backup</td></tr>
-            <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Sup. 3</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Sup. 4</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-power"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Inp.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
+            <tr><th class="row">Manf. Out.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
+            <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 3</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 4</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Main Powers (SMs)</caption>
+            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Backup Pump</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-pump-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
       </div>
@@ -260,22 +281,6 @@
         <br>
         <div>
           <table>
-            <caption>Chiller Main Powers (SCR)</caption>
-            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Chiller Main Powers (SMs)</caption>
-            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
             <caption>Services</caption>
             <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
             <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
@@ -290,6 +295,19 @@
             <tr><th class="row">Keysight (IR4-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys3-timestamp"></td></tr>
             <tr><th class="row"></th><th colspan="2">Round-trip Delay<br>(ms)</th></tr>
             <tr><th class="row">UI Server</th><td colspan="2" id="ping-pong"></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Main Powers (Misc.)</caption>
+            <tr><th class="row">Sensors (IR3)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir3-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Sensors (IR4)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir4-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Lights (SCR)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-light-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) A7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-a7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) A8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-a8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR4) B7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR4) B8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
       </div>
@@ -527,18 +545,18 @@
           for (let n = 1; n <= 10; ++n) {
               d3.select("#keys1-v" + n).text((msg.data[n - 1]).toFixed(2));
           }
-          set_valve_state(msg.data[40], msg.data[41], "#sps-manf-intake-valve-power");
-          set_valve_state(msg.data[42], msg.data[43], "#sps-manf-output-valve-power");
+          set_valve_state(msg.data[40], msg.data[41], "#sps-manf-intake-valve-state");
+          set_valve_state(msg.data[42], msg.data[43], "#sps-manf-output-valve-state");
           d3.select("#keys1-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       socket.on("keys2", function(msg) {
           for (let n = 1; n <= 40; ++n) {
               d3.select("#keys2-v" + n).text((msg.data[n - 1]).toFixed(2));
           }
-          set_valve_state(msg.data[40], msg.data[41], "#sps-manf-supply-1-valve-power");
-          set_valve_state(msg.data[42], msg.data[43], "#sps-manf-supply-2-valve-power");
-          set_valve_state(msg.data[44], msg.data[45], "#sps-manf-supply-3-valve-power");
-          set_valve_state(msg.data[46], msg.data[47], "#sps-manf-supply-4-valve-power");
+          set_valve_state(msg.data[40], msg.data[41], "#sps-manf-supply-1-valve-state");
+          set_valve_state(msg.data[42], msg.data[43], "#sps-manf-supply-2-valve-state");
+          set_valve_state(msg.data[44], msg.data[45], "#sps-manf-supply-3-valve-state");
+          set_valve_state(msg.data[46], msg.data[47], "#sps-manf-supply-4-valve-state");
           d3.select("#keys2-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       socket.on("keys3", function(msg) {
@@ -548,31 +566,51 @@
           d3.select("#keys3-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       socket.on("etn1", function(msg) {
+          d3.select("#sps-pump-power").property("checked", !!(msg.data[4]));
+          d3.select("#ir3-sensor-power").property("checked", !!(msg.data[5]));
+          d3.select("#etn1-a7-power").property("checked", !!(msg.data[6]));
+          d3.select("#etn1-a8-power").property("checked", !!(msg.data[7]));
           d3.select("#etn1-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
-      d3.select("#sps-manf-intake-valve-power").on("change", function() {
+      d3.select("#sps-manf-intake-valve-state").on("change", function() {
           d3.event.preventDefault();
-          d3.select("#sps-manf-intake-valve-power").property("indeterminate", true)
-          const state = d3.select("#sps-manf-intake-valve-power").property("checked");
+          d3.select("#sps-manf-intake-valve-state").property("indeterminate", true)
+          const state = d3.select("#sps-manf-intake-valve-state").property("checked");
           socket.emit("etn1-set", {index: 1, value: state});
           socket.emit("etn1-set", {index: 2, value: true});
       });
-      d3.select("#sps-manf-output-valve-power").on("change", function() {
+      d3.select("#sps-manf-output-valve-state").on("change", function() {
           d3.event.preventDefault();
-          d3.select("#sps-manf-output-valve-power").property("indeterminate", true)
-          const state = d3.select("#sps-manf-output-valve-power").property("checked");
+          d3.select("#sps-manf-output-valve-state").property("indeterminate", true)
+          const state = d3.select("#sps-manf-output-valve-state").property("checked");
           socket.emit("etn1-set", {index: 3, value: state});
           socket.emit("etn1-set", {index: 4, value: true});
+      });
+      d3.select("#sps-pump-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn1-set", {index: 5, value: d3.select("#sps-pump-power").property("checked")});
+      });
+      d3.select("#ir3-sensor-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn1-set", {index: 6, value: d3.select("#ir3-sensor-power").property("checked")});
+      });
+      d3.select("#etn1-a7-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn1-set", {index: 7, value: d3.select("#etn1-a7-power").property("checked")});
+      });
+      d3.select("#etn1-a8-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn1-set", {index: 8, value: d3.select("#etn1-a8-power").property("checked")});
       });
       socket.on("etn2", function(msg) {
           d3.select("#scr-lytron-power").property("checked", !!(msg.data[0]));
           d3.select("#scr-smc-power").property("checked", !!(msg.data[1]));
-          d3.select("#sps-smc-supply-valve-power").property("checked", !!(msg.data[2]));
-          d3.select("#sps-smc-return-valve-power").property("checked", !!(msg.data[3]));
+          d3.select("#sps-smc-supply-valve-state").property("checked", !!(msg.data[2]));
+          d3.select("#sps-smc-return-valve-state").property("checked", !!(msg.data[3]));
           d3.select("#sps-lytron-power").property("checked", !!(msg.data[4]));
           d3.select("#sps-smc-power").property("checked", !!(msg.data[5]));
-          d3.select("#scr-smc-supply-valve-power").property("checked", !!(msg.data[6]));
-          d3.select("#scr-smc-return-valve-power").property("checked", !!(msg.data[7]));
+          d3.select("#scr-smc-supply-valve-state").property("checked", !!(msg.data[6]));
+          d3.select("#scr-smc-return-valve-state").property("checked", !!(msg.data[7]));
           d3.select("#etn2-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       d3.select("#scr-lytron-power").on("change", function() {
@@ -583,13 +621,13 @@
           d3.event.preventDefault();
           socket.emit("etn2-set", {index: 2, value: d3.select("#scr-smc-power").property("checked")});
       });
-      d3.select("#sps-smc-supply-valve-power").on("change", function() {
+      d3.select("#sps-smc-supply-valve-state").on("change", function() {
           d3.event.preventDefault();
-          socket.emit("etn2-set", {index: 3, value: d3.select("#sps-smc-supply-valve-power").property("checked")});
+          socket.emit("etn2-set", {index: 3, value: d3.select("#sps-smc-supply-valve-state").property("checked")});
       });
-      d3.select("#sps-smc-return-valve-power").on("change", function() {
+      d3.select("#sps-smc-return-valve-state").on("change", function() {
           d3.event.preventDefault();
-          socket.emit("etn2-set", {index: 4, value: d3.select("#sps-smc-return-valve-power").property("checked")});
+          socket.emit("etn2-set", {index: 4, value: d3.select("#sps-smc-return-valve-state").property("checked")});
       });
       d3.select("#sps-lytron-power").on("change", function() {
           d3.event.preventDefault();
@@ -599,44 +637,84 @@
           d3.event.preventDefault();
           socket.emit("etn2-set", {index: 6, value: d3.select("#sps-smc-power").property("checked")});
       });
-      d3.select("#scr-smc-supply-valve-power").on("change", function() {
+      d3.select("#scr-smc-supply-valve-state").on("change", function() {
           d3.event.preventDefault();
-          socket.emit("etn2-set", {index: 7, value: d3.select("#scr-smc-supply-valve-power").property("checked")});
+          socket.emit("etn2-set", {index: 7, value: d3.select("#scr-smc-supply-valve-state").property("checked")});
       });
-      d3.select("#scr-smc-return-valve-power").on("change", function() {
+      d3.select("#scr-smc-return-valve-state").on("change", function() {
           d3.event.preventDefault();
-          socket.emit("etn2-set", {index: 8, value: d3.select("#scr-smc-return-valve-power").property("checked")});
+          socket.emit("etn2-set", {index: 8, value: d3.select("#scr-smc-return-valve-state").property("checked")});
       });
       socket.on("etn3", function(msg) {
+          d3.select("#scr-hex-1-power").property("checked", !!(msg.data[8]));
+          d3.select("#scr-hex-2-power").property("checked", !!(msg.data[9]));
+          d3.select("#scr-hex-3-power").property("checked", !!(msg.data[10]));
+          d3.select("#scr-hex-4-power").property("checked", !!(msg.data[11]));
+          d3.select("#ir4-sensor-power").property("checked", !!(msg.data[12]));
+          d3.select("#scr-light-power").property("checked", !!(msg.data[13]));
+          d3.select("#etn3-b7-power").property("checked", !!(msg.data[14]));
+          d3.select("#etn3-b8-power").property("checked", !!(msg.data[15]));
           d3.select("#etn3-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
-      d3.select("#sps-manf-supply-1-valve-power").on("change", function() {
+      d3.select("#sps-manf-supply-1-valve-state").on("change", function() {
           d3.event.preventDefault();
-          d3.select("#sps-manf-supply-1-valve-power").property("indeterminate", true)
-          const state = d3.select("#sps-manf-supply-1-valve-power").property("checked");
+          d3.select("#sps-manf-supply-1-valve-state").property("indeterminate", true)
+          const state = d3.select("#sps-manf-supply-1-valve-state").property("checked");
           socket.emit("etn3-set", {index: 1, value: state});
           socket.emit("etn3-set", {index: 2, value: true});
       });
-      d3.select("#sps-manf-supply-2-valve-power").on("change", function() {
+      d3.select("#sps-manf-supply-2-valve-state").on("change", function() {
           d3.event.preventDefault();
-          d3.select("#sps-manf-supply-2-valve-power").property("indeterminate", true)
-          const state = d3.select("#sps-manf-supply-2-valve-power").property("checked");
+          d3.select("#sps-manf-supply-2-valve-state").property("indeterminate", true)
+          const state = d3.select("#sps-manf-supply-2-valve-state").property("checked");
           socket.emit("etn3-set", {index: 3, value: state});
           socket.emit("etn3-set", {index: 4, value: true});
       });
-      d3.select("#sps-manf-supply-3-valve-power").on("change", function() {
+      d3.select("#sps-manf-supply-3-valve-state").on("change", function() {
           d3.event.preventDefault();
-          d3.select("#sps-manf-supply-3-valve-power").property("indeterminate", true)
-          const state = d3.select("#sps-manf-supply-3-valve-power").property("checked");
+          d3.select("#sps-manf-supply-3-valve-state").property("indeterminate", true)
+          const state = d3.select("#sps-manf-supply-3-valve-state").property("checked");
           socket.emit("etn3-set", {index: 5, value: state});
           socket.emit("etn3-set", {index: 6, value: true});
       });
-      d3.select("#sps-manf-supply-4-valve-power").on("change", function() {
+      d3.select("#sps-manf-supply-4-valve-state").on("change", function() {
           d3.event.preventDefault();
-          d3.select("#sps-manf-supply-4-valve-power").property("indeterminate", true)
-          const state = d3.select("#sps-manf-supply-4-valve-power").property("checked");
+          d3.select("#sps-manf-supply-4-valve-state").property("indeterminate", true)
+          const state = d3.select("#sps-manf-supply-4-valve-state").property("checked");
           socket.emit("etn3-set", {index: 7, value: state});
           socket.emit("etn3-set", {index: 8, value: true});
+      });
+      d3.select("#scr-hex-1-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn3-set", {index: 9, value: d3.select("#scr-hex-1-power").property("checked")});
+      });
+      d3.select("#scr-hex-2-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn3-set", {index: 10, value: d3.select("#scr-hex-2-power").property("checked")});
+      });
+      d3.select("#scr-hex-3-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn3-set", {index: 11, value: d3.select("#scr-hex-3-power").property("checked")});
+      });
+      d3.select("#scr-hex-4-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn3-set", {index: 12, value: d3.select("#scr-hex-4-power").property("checked")});
+      });
+      d3.select("#ir4-sensor-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn3-set", {index: 13, value: d3.select("#ir4-sensor-power").property("checked")});
+      });
+      d3.select("#scr-light-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn3-set", {index: 14, value: d3.select("#scr-light-power").property("checked")});
+      });
+      d3.select("#etn3-b7-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn3-set", {index: 15, value: d3.select("#etn3-b7-power").property("checked")});
+      });
+      d3.select("#etn3-b8-power").on("change", function() {
+          d3.event.preventDefault();
+          socket.emit("etn3-set", {index: 16, value: d3.select("#etn3-b8-power").property("checked")});
       });
       socket.on("tcs", function(msg) {
           d3.select("#tcs-run").property("checked", (msg.system_state == 2));
