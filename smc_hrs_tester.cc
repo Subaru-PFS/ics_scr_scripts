@@ -4,7 +4,7 @@
 #include <memory>
 #include <string>
 #include <cmath>
-#include <cstdint>
+#include <cstddef>
 #include <ctime>
 #include "yaml-cpp/yaml.h"
 #include "signal_exception.hh"
@@ -23,7 +23,7 @@ main(int argc, char** argv)
         const auto device = cl.get("--device", "smc1");
         const auto address = cl.get("--address", config[device]["address"].as<std::string>());
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
-        const auto slave = cl.get("--slave", config[device]["slave"].as<std::uint8_t>());
+        const auto slave = cl.get("--slave", config[device]["slave"].as<std::size_t>());
         // System configuration file is no longer needed
         SMC::HRSThermoChiller smc(address, port, slave);
         if (cl.find("--run-start") != -1)

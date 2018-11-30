@@ -29,7 +29,7 @@ main(int argc, char** argv)
         const auto device = cl.get("--device", "smc1");
         const auto address = cl.get("--address", config[device]["address"].as<std::string>());
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
-        const auto slave = cl.get("--slave", config[device]["slave"].as<std::uint8_t>());
+        const auto slave = cl.get("--slave", config[device]["slave"].as<std::size_t>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
         SMC::HRZIPC ipc(device);

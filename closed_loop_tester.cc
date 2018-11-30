@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <ctime>
@@ -26,7 +27,7 @@ main(int argc, char** argv)
         const auto smc_device = cl.get("--smc-device", "smc1");
         const auto smc_address = cl.get("--smc-address", config[smc_device]["address"].as<std::string>());
         const auto smc_port = cl.get("--smc-port", config[smc_device]["port"].as<std::string>());
-        const auto smc_slave = cl.get("--slave", config[smc_device]["slave"].as<std::uint8_t>());
+        const auto smc_slave = cl.get("--slave", config[smc_device]["slave"].as<std::size_t>());
         const auto keys_device = cl.get("--keys-device", "keys1");
         const auto keys_address = cl.get("--keys-address", config[keys_device]["address"].as<std::string>());
         const auto keys_port = cl.get("--keys-port", config[keys_device]["port"].as<std::string>());

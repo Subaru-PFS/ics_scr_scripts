@@ -5,6 +5,7 @@
 #include <thread>
 #include <utility>
 #include <vector>
+#include <cstddef>
 #include <cstdint>
 #include "yaml-cpp/yaml.h"
 #include "socket_exception.hh"
@@ -231,7 +232,7 @@ main(int argc, char** argv)
         const auto config = YAML::LoadFile(cl.get("--config-file", "system_config.yml"));
         const auto device = cl.get("--device", "smc1");
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
-        const auto slave = cl.get("--slave", config[device]["slave"].as<std::uint8_t>());
+        const auto slave = cl.get("--slave", config[device]["slave"].as<std::size_t>());
         // System configuration file is no longer needed
         net::socket_address<net::TCPIPv6> a(("0.0.0.0:" + port).c_str(), AI_PASSIVE);
         net::socket<net::TCPIPv6> s0;
