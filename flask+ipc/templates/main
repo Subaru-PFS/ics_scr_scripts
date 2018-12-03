@@ -398,7 +398,7 @@
       });
       //
       socket.on("smc1", function(msg) {
-          d3.select("#smc1-run").property("checked", !!(msg.data[4] & 1));
+          d3.select("#smc1-run").property("checked", !!(msg.data[4] & 1)).property("indeterminate", false);
           if (d3.select("#smc1-sv").node() != document.activeElement) {
               d3.select("#smc1-sv").property("value", (msg.data[11] / 10.0).toFixed(1));
           }
@@ -414,7 +414,7 @@
           update_chart(smc1_svg, smc1_data);
       });
       socket.on("smc2", function(msg) {
-          d3.select("#smc2-run").property("checked", !!(msg.data[4] & 1));
+          d3.select("#smc2-run").property("checked", !!(msg.data[4] & 1)).property("indeterminate", false);
           if (d3.select("#smc2-sv").node() != document.activeElement) {
               d3.select("#smc2-sv").property("value", (msg.data[11] / 10.0).toFixed(1));
           }
@@ -527,6 +527,7 @@
       };
       d3.select("#smc1-run").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#smc1-run").property("indeterminate", true)
           socket.emit("smc1-run", {value: d3.select("#smc1-run").property("checked")});
       });
       d3.select("form#smc1-set-sv").on("submit", function() {
@@ -535,6 +536,7 @@
       });
       d3.select("#smc2-run").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#smc2-run").property("indeterminate", true)
           socket.emit("smc2-run", {value: d3.select("#smc2-run").property("checked")});
       });
       d3.select("form#smc2-set-sv").on("submit", function() {
@@ -566,10 +568,10 @@
           d3.select("#keys3-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       socket.on("etn1", function(msg) {
-          d3.select("#sps-pump-power").property("checked", !!(msg.data[4]));
-          d3.select("#ir3-sensor-power").property("checked", !!(msg.data[5]));
-          d3.select("#etn1-a7-power").property("checked", !!(msg.data[6]));
-          d3.select("#etn1-a8-power").property("checked", !!(msg.data[7]));
+          d3.select("#sps-pump-power").property("checked", !!(msg.data[4])).property("indeterminate", false);
+          d3.select("#ir3-sensor-power").property("checked", !!(msg.data[5])).property("indeterminate", false);
+          d3.select("#etn1-a7-power").property("checked", !!(msg.data[6])).property("indeterminate", false);
+          d3.select("#etn1-a8-power").property("checked", !!(msg.data[7])).property("indeterminate", false);
           d3.select("#etn1-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       d3.select("#sps-manf-intake-valve-state").on("change", function() {
@@ -588,72 +590,84 @@
       });
       d3.select("#sps-pump-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#sps-pump-power").property("indeterminate", true)
           socket.emit("etn1-set", {index: 5, value: d3.select("#sps-pump-power").property("checked")});
       });
       d3.select("#ir3-sensor-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#ir3-sensor-power").property("indeterminate", true)
           socket.emit("etn1-set", {index: 6, value: d3.select("#ir3-sensor-power").property("checked")});
       });
       d3.select("#etn1-a7-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#etn1-a7-power").property("indeterminate", true)
           socket.emit("etn1-set", {index: 7, value: d3.select("#etn1-a7-power").property("checked")});
       });
       d3.select("#etn1-a8-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#etn1-a8-power").property("indeterminate", true)
           socket.emit("etn1-set", {index: 8, value: d3.select("#etn1-a8-power").property("checked")});
       });
       socket.on("etn2", function(msg) {
-          d3.select("#sps-lytron-power").property("checked", !!(msg.data[0]));
-          d3.select("#sps-smc-power").property("checked", !!(msg.data[1]));
-          d3.select("#sps-smc-supply-valve-state").property("checked", !!(msg.data[2]));
-          d3.select("#sps-smc-return-valve-state").property("checked", !!(msg.data[3]));
-          d3.select("#scr-lytron-power").property("checked", !!(msg.data[4]));
-          d3.select("#scr-smc-power").property("checked", !!(msg.data[5]));
-          d3.select("#scr-smc-supply-valve-state").property("checked", !!(msg.data[6]));
-          d3.select("#scr-smc-return-valve-state").property("checked", !!(msg.data[7]));
+          d3.select("#sps-lytron-power").property("checked", !!(msg.data[0])).property("indeterminate", false);
+          d3.select("#sps-smc-power").property("checked", !!(msg.data[1])).property("indeterminate", false);
+          d3.select("#sps-smc-supply-valve-state").property("checked", !!(msg.data[2])).property("indeterminate", false);
+          d3.select("#sps-smc-return-valve-state").property("checked", !!(msg.data[3])).property("indeterminate", false);
+          d3.select("#scr-lytron-power").property("checked", !!(msg.data[4])).property("indeterminate", false);
+          d3.select("#scr-smc-power").property("checked", !!(msg.data[5])).property("indeterminate", false);
+          d3.select("#scr-smc-supply-valve-state").property("checked", !!(msg.data[6])).property("indeterminate", false);
+          d3.select("#scr-smc-return-valve-state").property("checked", !!(msg.data[7])).property("indeterminate", false);
           d3.select("#etn2-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       d3.select("#sps-lytron-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#sps-lytron-power").property("indeterminate", true)
           socket.emit("etn2-set", {index: 1, value: d3.select("#sps-lytron-power").property("checked")});
       });
       d3.select("#sps-smc-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#sps-smc-power").property("indeterminate", true)
           socket.emit("etn2-set", {index: 2, value: d3.select("#sps-smc-power").property("checked")});
       });
       d3.select("#sps-smc-supply-valve-state").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#sps-smc-supply-valve-state").property("indeterminate", true)
           socket.emit("etn2-set", {index: 3, value: d3.select("#sps-smc-supply-valve-state").property("checked")});
       });
       d3.select("#sps-smc-return-valve-state").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#sps-smc-return-valve-state").property("indeterminate", true)
           socket.emit("etn2-set", {index: 4, value: d3.select("#sps-smc-return-valve-state").property("checked")});
       });
       d3.select("#scr-lytron-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-lytron-power").property("indeterminate", true)
           socket.emit("etn2-set", {index: 5, value: d3.select("#scr-lytron-power").property("checked")});
       });
       d3.select("#scr-smc-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-smc-power").property("indeterminate", true)
           socket.emit("etn2-set", {index: 6, value: d3.select("#scr-smc-power").property("checked")});
       });
       d3.select("#scr-smc-supply-valve-state").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-smc-supply-valve-state").property("indeterminate", true)
           socket.emit("etn2-set", {index: 7, value: d3.select("#scr-smc-supply-valve-state").property("checked")});
       });
       d3.select("#scr-smc-return-valve-state").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-smc-return-valve-state").property("indeterminate", true)
           socket.emit("etn2-set", {index: 8, value: d3.select("#scr-smc-return-valve-state").property("checked")});
       });
       socket.on("etn3", function(msg) {
-          d3.select("#scr-hex-1-power").property("checked", !!(msg.data[8]));
-          d3.select("#scr-hex-2-power").property("checked", !!(msg.data[9]));
-          d3.select("#scr-hex-3-power").property("checked", !!(msg.data[10]));
-          d3.select("#scr-hex-4-power").property("checked", !!(msg.data[11]));
-          d3.select("#ir4-sensor-power").property("checked", !!(msg.data[12]));
-          d3.select("#scr-light-power").property("checked", !!(msg.data[13]));
-          d3.select("#etn3-b7-power").property("checked", !!(msg.data[14]));
-          d3.select("#etn3-b8-power").property("checked", !!(msg.data[15]));
+          d3.select("#scr-hex-1-power").property("checked", !!(msg.data[8])).property("indeterminate", false);
+          d3.select("#scr-hex-2-power").property("checked", !!(msg.data[9])).property("indeterminate", false);
+          d3.select("#scr-hex-3-power").property("checked", !!(msg.data[10])).property("indeterminate", false);
+          d3.select("#scr-hex-4-power").property("checked", !!(msg.data[11])).property("indeterminate", false);
+          d3.select("#ir4-sensor-power").property("checked", !!(msg.data[12])).property("indeterminate", false);
+          d3.select("#scr-light-power").property("checked", !!(msg.data[13])).property("indeterminate", false);
+          d3.select("#etn3-b7-power").property("checked", !!(msg.data[14])).property("indeterminate", false);
+          d3.select("#etn3-b8-power").property("checked", !!(msg.data[15])).property("indeterminate", false);
           d3.select("#etn3-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       d3.select("#sps-manf-supply-1-valve-state").on("change", function() {
@@ -686,38 +700,46 @@
       });
       d3.select("#scr-hex-1-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-hex-1-power").property("indeterminate", true)
           socket.emit("etn3-set", {index: 9, value: d3.select("#scr-hex-1-power").property("checked")});
       });
       d3.select("#scr-hex-2-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-hex-2-power").property("indeterminate", true)
           socket.emit("etn3-set", {index: 10, value: d3.select("#scr-hex-2-power").property("checked")});
       });
       d3.select("#scr-hex-3-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-hex-3-power").property("indeterminate", true)
           socket.emit("etn3-set", {index: 11, value: d3.select("#scr-hex-3-power").property("checked")});
       });
       d3.select("#scr-hex-4-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-hex-4-power").property("indeterminate", true)
           socket.emit("etn3-set", {index: 12, value: d3.select("#scr-hex-4-power").property("checked")});
       });
       d3.select("#ir4-sensor-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#ir4-sensor-power").property("indeterminate", true)
           socket.emit("etn3-set", {index: 13, value: d3.select("#ir4-sensor-power").property("checked")});
       });
       d3.select("#scr-light-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#scr-light-power").property("indeterminate", true)
           socket.emit("etn3-set", {index: 14, value: d3.select("#scr-light-power").property("checked")});
       });
       d3.select("#etn3-b7-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#etn3-b7-power").property("indeterminate", true)
           socket.emit("etn3-set", {index: 15, value: d3.select("#etn3-b7-power").property("checked")});
       });
       d3.select("#etn3-b8-power").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#etn3-b8-power").property("indeterminate", true)
           socket.emit("etn3-set", {index: 16, value: d3.select("#etn3-b8-power").property("checked")});
       });
       socket.on("tcs", function(msg) {
-          d3.select("#tcs-run").property("checked", (msg.system_state == 2));
+          d3.select("#tcs-run").property("checked", (msg.system_state == 2)).property("indeterminate", false);
           d3.select("#tcs-pv").text((msg.process_value).toFixed(2));
           d3.select("#tcs-cv").text((msg.control_value).toFixed(2));
           if (d3.select("#tcs-sv").node() != document.activeElement) {
@@ -763,6 +785,7 @@
       });
       d3.select("#tcs-run").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#tcs-run").property("indeterminate", true)
           socket.emit("tcs-run", {value: d3.select("#tcs-run").property("checked")});
       });
       d3.select("form#tcs-set-sv").on("submit", function() {
@@ -832,7 +855,7 @@
           }
       });
       socket.on("tcs1", function(msg) {
-          d3.select("#tcs1-run").property("checked", (msg.system_state == 2));
+          d3.select("#tcs1-run").property("checked", (msg.system_state == 2)).property("indeterminate", false);
           d3.select("#tcs1-pv").text((msg.process_value).toFixed(2));
           d3.select("#tcs1-cv").text((msg.control_value).toFixed(2));
           if (d3.select("#tcs1-sv").node() != document.activeElement) {
@@ -874,6 +897,7 @@
       });
       d3.select("#tcs1-run").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#tcs1-run").property("indeterminate", true)
           socket.emit("tcs1-run", {value: d3.select("#tcs1-run").property("checked")});
       });
       d3.select("form#tcs1-set-sv").on("submit", function() {
@@ -930,66 +954,74 @@
           };
           const state = get_valve_state(v_cw, v_ccw);
           if (state == 1) {
-              d3.select(selector).property("indeterminate", false);
-              d3.select(selector).property("checked", false);
+              d3.select(selector).property("checked", false).property("indeterminate", false);
           } else if (state == 2) {
-              d3.select(selector).property("indeterminate", false);
-              d3.select(selector).property("checked", true);
+              d3.select(selector).property("checked", true).property("indeterminate", false);
           } else {
               d3.select(selector).property("indeterminate", true);
           }
       };
       socket.on("proc", function(msg) {
-          d3.select("#keys1-proc").property("checked", msg.keys1);
-          d3.select("#keys2-proc").property("checked", msg.keys2);
-          d3.select("#keys3-proc").property("checked", msg.keys3);
-          d3.select("#etn1-proc").property("checked", msg.etn1);
-          d3.select("#etn2-proc").property("checked", msg.etn2);
-          d3.select("#etn3-proc").property("checked", msg.etn3);
-          d3.select("#smc1-proc").property("checked", msg.smc1);
-          d3.select("#smc2-proc").property("checked", msg.smc2);
-          d3.select("#tcs-proc").property("checked", msg.tcs);
-          d3.select("#tcs1-proc").property("checked", msg.tcs1);
+          d3.select("#keys1-proc").property("checked", msg.keys1).property("indeterminate", false);
+          d3.select("#keys2-proc").property("checked", msg.keys2).property("indeterminate", false);
+          d3.select("#keys3-proc").property("checked", msg.keys3).property("indeterminate", false);
+          d3.select("#etn1-proc").property("checked", msg.etn1).property("indeterminate", false);
+          d3.select("#etn2-proc").property("checked", msg.etn2).property("indeterminate", false);
+          d3.select("#etn3-proc").property("checked", msg.etn3).property("indeterminate", false);
+          d3.select("#smc1-proc").property("checked", msg.smc1).property("indeterminate", false);
+          d3.select("#smc2-proc").property("checked", msg.smc2).property("indeterminate", false);
+          d3.select("#tcs-proc").property("checked", msg.tcs).property("indeterminate", false);
+          d3.select("#tcs1-proc").property("checked", msg.tcs1).property("indeterminate", false);
           d3.select("#proc-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
       d3.select("#keys1-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#keys1-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "keys1", value: d3.select("#keys1-proc").property("checked")});
       });
       d3.select("#keys2-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#keys2-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "keys2", value: d3.select("#keys2-proc").property("checked")});
       });
       d3.select("#keys3-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#keys3-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "keys3", value: d3.select("#keys3-proc").property("checked")});
       });
       d3.select("#etn1-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#etn1-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "etn1", value: d3.select("#etn1-proc").property("checked")});
       });
       d3.select("#etn2-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#etn2-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "etn2", value: d3.select("#etn2-proc").property("checked")});
       });
       d3.select("#etn3-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#etn3-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "etn3", value: d3.select("#etn3-proc").property("checked")});
       });
       d3.select("#smc1-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#smc1-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "smc1", value: d3.select("#smc1-proc").property("checked")});
       });
       d3.select("#smc2-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#smc2-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "smc2", value: d3.select("#smc2-proc").property("checked")});
       });
       d3.select("#tcs-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#tcs-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "tcs", value: d3.select("#tcs-proc").property("checked")});
       });
       d3.select("#tcs1-proc").on("change", function() {
           d3.event.preventDefault();
+          d3.select("#tcs1-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "tcs1", value: d3.select("#tcs1-proc").property("checked")});
       });
     </script>
