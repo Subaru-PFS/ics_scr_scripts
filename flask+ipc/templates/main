@@ -603,23 +603,23 @@
           socket.emit("etn1-set", {index: 8, value: d3.select("#etn1-a8-power").property("checked")});
       });
       socket.on("etn2", function(msg) {
-          d3.select("#scr-lytron-power").property("checked", !!(msg.data[0]));
-          d3.select("#scr-smc-power").property("checked", !!(msg.data[1]));
+          d3.select("#sps-lytron-power").property("checked", !!(msg.data[0]));
+          d3.select("#sps-smc-power").property("checked", !!(msg.data[1]));
           d3.select("#sps-smc-supply-valve-state").property("checked", !!(msg.data[2]));
           d3.select("#sps-smc-return-valve-state").property("checked", !!(msg.data[3]));
-          d3.select("#sps-lytron-power").property("checked", !!(msg.data[4]));
-          d3.select("#sps-smc-power").property("checked", !!(msg.data[5]));
+          d3.select("#scr-lytron-power").property("checked", !!(msg.data[4]));
+          d3.select("#scr-smc-power").property("checked", !!(msg.data[5]));
           d3.select("#scr-smc-supply-valve-state").property("checked", !!(msg.data[6]));
           d3.select("#scr-smc-return-valve-state").property("checked", !!(msg.data[7]));
           d3.select("#etn2-timestamp").text(new Date(1e3 * msg.timestamp[0]).toTimeString().slice(0, 8));
       });
-      d3.select("#scr-lytron-power").on("change", function() {
+      d3.select("#sps-lytron-power").on("change", function() {
           d3.event.preventDefault();
-          socket.emit("etn2-set", {index: 1, value: d3.select("#scr-lytron-power").property("checked")});
+          socket.emit("etn2-set", {index: 1, value: d3.select("#sps-lytron-power").property("checked")});
       });
-      d3.select("#scr-smc-power").on("change", function() {
+      d3.select("#sps-smc-power").on("change", function() {
           d3.event.preventDefault();
-          socket.emit("etn2-set", {index: 2, value: d3.select("#scr-smc-power").property("checked")});
+          socket.emit("etn2-set", {index: 2, value: d3.select("#sps-smc-power").property("checked")});
       });
       d3.select("#sps-smc-supply-valve-state").on("change", function() {
           d3.event.preventDefault();
@@ -629,13 +629,13 @@
           d3.event.preventDefault();
           socket.emit("etn2-set", {index: 4, value: d3.select("#sps-smc-return-valve-state").property("checked")});
       });
-      d3.select("#sps-lytron-power").on("change", function() {
+      d3.select("#scr-lytron-power").on("change", function() {
           d3.event.preventDefault();
-          socket.emit("etn2-set", {index: 5, value: d3.select("#sps-lytron-power").property("checked")});
+          socket.emit("etn2-set", {index: 5, value: d3.select("#scr-lytron-power").property("checked")});
       });
-      d3.select("#sps-smc-power").on("change", function() {
+      d3.select("#scr-smc-power").on("change", function() {
           d3.event.preventDefault();
-          socket.emit("etn2-set", {index: 6, value: d3.select("#sps-smc-power").property("checked")});
+          socket.emit("etn2-set", {index: 6, value: d3.select("#scr-smc-power").property("checked")});
       });
       d3.select("#scr-smc-supply-valve-state").on("change", function() {
           d3.event.preventDefault();
