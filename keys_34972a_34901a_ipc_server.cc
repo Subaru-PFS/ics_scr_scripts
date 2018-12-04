@@ -30,6 +30,7 @@ main(int argc, char** argv)
         const auto device = cl.get("--device", "keys1");
         const auto address = cl.get("--address", config[device]["address"].as<std::string>());
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
+        const auto timeout = cl.get<std::time_t>("--timeout", 2);
         const auto command_file = cl.get("--command-file", config[device]["command_file"].as<std::string>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
@@ -38,7 +39,7 @@ main(int argc, char** argv)
         {
             try
             {
-                KEYS::SCPI scpi(address, port);
+                KEYS::SCPI scpi(address, port, timeout);
                 KEYS::initialize_from_file(scpi, command_file);
                 const auto scan_list = KEYS::to_index(KEYS::get_scan_list(scpi));
                 __BeginSignalExceptionTryContext1(SIGINT)
