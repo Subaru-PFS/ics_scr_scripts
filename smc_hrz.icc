@@ -126,30 +126,30 @@ HRZThermoChiller::auto_purge_stop()
 inline std::vector<std::uint16_t>
 HRZThermoChiller::read_registers(std::uint16_t address, std::vector<std::uint16_t>::size_type quantity)
 {
-    //return modbus_.read_write_registers(slave_, address, quantity, 0x0000, {});
-    return modbus_.read_write_registers(slave_, address, quantity, 0x000f, { 0x0000 });
+    return modbus_.read_write_registers(slave_, address, quantity, 0x0000, {});
+    //return modbus_.read_write_registers(slave_, address, quantity, 0x000f, { 0x0000 });
 }
 
 inline std::uint16_t
 HRZThermoChiller::read_register_(std::uint16_t address)
 {
-    //return modbus_.read_write_registers(slave_, address, 1, 0x0000, {})[0];
-    return modbus_.read_write_registers(slave_, address, 1, 0x000f, { 0x0000 })[0];
+    return modbus_.read_write_registers(slave_, address, 1, 0x0000, {})[0];
+    //return modbus_.read_write_registers(slave_, address, 1, 0x000f, { 0x0000 })[0];
 }
 
 inline void
 HRZThermoChiller::write_register_(std::uint16_t address, std::uint16_t data)
 {
-    //modbus_.read_write_registers(slave_, 0x0000, 0, address, { data });
-    modbus_.read_write_registers(slave_, 0x0000, 1, address, { data });
+    modbus_.read_write_registers(slave_, 0x0000, 0, address, { data });
+    //modbus_.read_write_registers(slave_, 0x0000, 1, address, { data });
 }
 
 #if 0
 inline void
 HRZThermoChiller::write_registers_(std::uint16_t address, const std::vector<std::uint16_t>& data)
 {
-    //modbus_.read_write_registers(slave_, 0x0000, 0, address, data);
-    modbus_.read_write_registers(slave_, 0x0000, 1, address, data);
+    modbus_.read_write_registers(slave_, 0x0000, 0, address, data);
+    //modbus_.read_write_registers(slave_, 0x0000, 1, address, data);
 }
 #endif
 
