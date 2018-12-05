@@ -113,16 +113,16 @@
       //
       socket.on("keys1", function(msg) {
           timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
-          secondary_temps_data.push({x: timestamp, y: [msg.data[2], msg.data[4], msg.data[7], msg.data[9]]});
+          secondary_temps_data.push({x: timestamp, y: [msg.data[7], msg.data[9], msg.data[2], msg.data[6]]});
           secondary_temps_data = secondary_temps_data.slice(- data_size);
           update_chart(secondary_temps_svg, secondary_temps_data);
-          secondary_rates_data.push({x: timestamp, y: [msg.data[3], msg.data[8]]});
+          secondary_rates_data.push({x: timestamp, y: [msg.data[8], msg.data[5]]});
           secondary_rates_data = secondary_rates_data.slice(- data_size);
           update_chart(secondary_rates_svg, secondary_rates_data);
-          facility_temps_ir3_data.push({x: timestamp, y: [msg.data[1], msg.data[6]]});
+          facility_temps_ir3_data.push({x: timestamp, y: [msg.data[4], msg.data[1]]});
           facility_temps_ir3_data = facility_temps_ir3_data.slice(- data_size);
           update_chart(facility_temps_ir3_svg, facility_temps_ir3_data);
-          facility_rates_ir3_data.push({x: timestamp, y: [msg.data[0], msg.data[5]]});
+          facility_rates_ir3_data.push({x: timestamp, y: [msg.data[3], msg.data[0]]});
           facility_rates_ir3_data = facility_rates_ir3_data.slice(- data_size);
           update_chart(facility_rates_ir3_svg, facility_rates_ir3_data);
       });

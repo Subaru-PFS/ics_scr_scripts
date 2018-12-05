@@ -149,19 +149,19 @@ scr:
             channel: 5
         intake_flow_rate:
             device: keys1
-            channel: 1
+            channel: 4
             gain: 10
             offset: -10
             unit: LPM
         intake_temperature:
             device: keys1
-            channel: 2
+            channel: 5
             gain: 25
             offset: -25
             unit: ℃
         discharge_temperature:
             device: keys1
-            channel: 3
+            channel: 8
             unit: ℃
     smc:
         device: smc1
@@ -170,13 +170,13 @@ scr:
             channel: 6
         intake_flow_rate:
             device: keys1
-            channel: 4
+            channel: 9
             gain: 10
             offset: -10
             unit: LPM
         intake_temperature:
             device: keys1
-            channel: 5
+            channel: 10
             gain: 25
             offset: -25
             unit: ℃
@@ -261,19 +261,19 @@ sps:
             channel: 1
         intake_flow_rate:
             device: keys1
-            channel: 6
+            channel: 1
             gain: 10
             offset: -10
             unit: LPM
         intake_temperature:
             device: keys1
-            channel: 7
+            channel: 2
             gain: 25
             offset: -25
             unit: ℃
         discharge_temperature:
             device: keys1
-            channel: 8
+            channel: 3
             unit: ℃
     smc:
         device: smc2
@@ -282,13 +282,13 @@ sps:
             channel: 2
         intake_flow_rate:
             device: keys1
-            channel: 9
+            channel: 6
             gain: 10
             offset: -10
             unit: LPM
         intake_temperature:
             device: keys1
-            channel: 10
+            channel: 7
             gain: 25
             offset: -25
             unit: ℃
