@@ -7,8 +7,8 @@
   <body>
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
       <div><p>TCS</p><svg id="tcs-chart"></svg></div>
-      <div><p>SMC Chiller (SCR)</p><svg id="smc1-chart"></svg></div>
-      <div><p>SMC Chiller (SMs)</p><svg id="smc2-chart"></svg></div>
+      <div><p>SMC Chiller (SCR)</p><svg id="smc2-chart"></svg></div>
+      <div><p>SMC Chiller (SMs)</p><svg id="smc1-chart"></svg></div>
     </div>
     <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
       <div>
@@ -149,19 +149,19 @@
         <div>
           <table>
             <caption>SMC Chiller (SCR)</caption>
-            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
-            <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
+            <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
-                <form id="smc1-set-sv" method="post" action="#">
-                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc1-sv" id="smc1-sv">
+                <form id="smc2-set-sv" method="post" action="#">
+                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc2-sv" id="smc2-sv">
                 </form>
               </td>
             </tr>
-            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc1-flow-rate"></td></tr>
-            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc1-pressure"></td></tr>
-            <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
-            <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
+            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc2-flow-rate"></td></tr>
+            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc2-pressure"></td></tr>
+            <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
+            <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
           </table>
         </div>
         <br>
@@ -206,19 +206,19 @@
         <div>
           <table>
             <caption>SMC Chiller (SMs)</caption>
-            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
-            <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
+            <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
             <tr><th class="row">SV (&#8451;)</th>
               <td>
-                <form id="smc2-set-sv" method="post" action="#">
-                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc2-sv" id="smc2-sv">
+                <form id="smc1-set-sv" method="post" action="#">
+                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc1-sv" id="smc1-sv">
                 </form>
               </td>
             </tr>
-            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc2-flow-rate"></td></tr>
-            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc2-pressure"></td></tr>
-            <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
-            <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
+            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc1-flow-rate"></td></tr>
+            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc1-pressure"></td></tr>
+            <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
+            <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
           </table>
         </div>
         <br>
@@ -285,8 +285,8 @@
             <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
             <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
             <tr><th class="row">TCS</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
-            <tr><th class="row">SMC (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc1-timestamp"></td></tr>
-            <tr><th class="row">SMC (SMs)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc2-timestamp"></td></tr>
+            <tr><th class="row">SMC (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc2-timestamp"></td></tr>
+            <tr><th class="row">SMC (SMs)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc1-timestamp"></td></tr>
             <tr><th class="row">Eaton (IR3-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn1-timestamp"></td></tr>
             <tr><th class="row">Eaton (IR3-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn2-timestamp"></td></tr>
             <tr><th class="row">Eaton (IR4)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn3-timestamp"></td></tr>

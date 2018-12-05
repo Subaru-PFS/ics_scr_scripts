@@ -59,7 +59,7 @@ main(int argc, char** argv)
     try
     {
         const auto keys_device = cl.get("--keys-device", "keys3");
-        const auto smc_device = cl.get("--smc-device", "smc1");
+        const auto smc_device = cl.get("--smc-device", "smc2");
         const auto tcs_device = cl.get("--tcs-device", "tcs");
         auto process_value_weights = cl.get<std::array<double, 20> >("--process-value-weights", { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0 });
         auto logger = Logger::get_logger(tcs_device, cl.get("--log-file", tcs_device + ".log"));

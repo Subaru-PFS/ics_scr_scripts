@@ -174,14 +174,14 @@ main(int argc, char** argv)
                 previous_time = current_time;
             const struct ::timespec elapsed_time = current_time - previous_time;
             const double elapsed_time_in_seconds = elapsed_time.tv_sec + 1e-9 * elapsed_time.tv_nsec;
-            smc1_run_state.push_front(smc1.ref_data().registers[0x0004] & 0x0001);
-            if (smc1_run_state[0])
+            smc2_run_state.push_front(smc2.ref_data().registers[0x0004] & 0x0001);
+            if (smc2_run_state[0])
             {
                 // running
-                const auto sv = 1e-1 * static_cast<std::int16_t>(smc1.ref_data().registers[0x000b]);
+                const auto sv = 1e-1 * static_cast<std::int16_t>(smc2.ref_data().registers[0x000b]);
                 pv1 = heat_transfer(pv1, elapsed_time_in_seconds, sv, scr_time_constant * (1e0 + 1e-1 * r(e)));
 
-                if (smc1_run_state.size() < 2 || !smc1_run_state[1])
+                if (smc2_run_state.size() < 2 || !smc2_run_state[1])
                 {
                     keys2.ref_data().readings[config["scr"]["manifold"]["intake_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate;
                     keys2.ref_data().readings[config["scr"]["manifold"]["intake_pressure"]["channel"].as<std::size_t>() - 1] = scr_flow_pressure;
@@ -229,20 +229,20 @@ main(int argc, char** argv)
             tc18 = heat_transfer(tc18, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
             tc19 = heat_transfer(tc19, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
             tc20 = heat_transfer(tc20, elapsed_time_in_seconds, pv1, scr_time_constant * (1e0 + 1e-1 * r(e)));
-            smc1.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv1)));
+            smc2.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv1)));
             keys2.ref_data().readings[config["scr"]["manifold"]["intake_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
             keys2.ref_data().readings[config["scr"]["manifold"]["return_1_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
             keys2.ref_data().readings[config["scr"]["manifold"]["return_2_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
             keys2.ref_data().readings[config["scr"]["manifold"]["return_3_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
             keys2.ref_data().readings[config["scr"]["manifold"]["return_4_temperature"]["channel"].as<std::size_t>() - 1] = pv1;
-            smc2_run_state.push_front(smc2.ref_data().registers[0x0004] & 0x0001);
-            if (smc2_run_state[0])
+            smc1_run_state.push_front(smc1.ref_data().registers[0x0004] & 0x0001);
+            if (smc1_run_state[0])
             {
                 // running
-                const auto sv = 1e-1 * static_cast<std::int16_t>(smc2.ref_data().registers[0x000b]);
+                const auto sv = 1e-1 * static_cast<std::int16_t>(smc1.ref_data().registers[0x000b]);
                 pv2 = heat_transfer(pv2, elapsed_time_in_seconds, sv, sps_time_constant * (1e0 + 1e-1 * r(e)));
 
-                if (smc2_run_state.size() < 2 || !smc2_run_state[1])
+                if (smc1_run_state.size() < 2 || !smc1_run_state[1])
                 {
                     keys2.ref_data().readings[config["sps"]["manifold"]["intake_pressure"]["channel"].as<std::size_t>() - 1] = sps_flow_pressure;
                     keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
@@ -279,7 +279,7 @@ main(int argc, char** argv)
                 keys2.ref_data().readings[config["sps"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1] = 0.0;
                 keys2.ref_data().readings[config["sps"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1] = 0.0;
             }
-            smc2.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv2)));
+            smc1.ref_data().registers[0x0000] = static_cast<std::uint16_t>(static_cast<std::int16_t>(std::round(1e1 * pv2)));
             keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
             keys2.ref_data().readings[config["sps"]["manifold"]["supply_2_temperature"]["channel"].as<std::size_t>() - 1] = pv2;
             keys2.ref_data().readings[config["sps"]["manifold"]["supply_3_temperature"]["channel"].as<std::size_t>() - 1] = pv2;

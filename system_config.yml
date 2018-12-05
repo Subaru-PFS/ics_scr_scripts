@@ -164,7 +164,7 @@ scr:
             channel: 8
             unit: ℃
     smc:
-        device: smc1
+        device: smc2
         power:
             device: etn2
             channel: 6
@@ -276,7 +276,7 @@ sps:
             channel: 3
             unit: ℃
     smc:
-        device: smc2
+        device: smc1
         power:
             device: etn2
             channel: 2
