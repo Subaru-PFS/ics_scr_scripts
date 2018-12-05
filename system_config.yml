@@ -189,67 +189,67 @@ scr:
     manifold:
         intake_pressure:
             device: keys2
-            channel: 1
+            channel: 12
             gain: 0.25
             offset: -0.25
             unit: MPa
         intake_flow_rate:
             device: keys2
-            channel: 2
+            channel: 19
             gain: 10
             offset: -10
             unit: LPM
         intake_temperature:
             device: keys2
-            channel: 3
+            channel: 20
             gain: 25
             offset: -25
             unit: ℃
         return_1_flow_rate:
             device: keys2
-            channel: 4
+            channel: 21
             gain: 10
             offset: -10
             unit: LPM
         return_1_temperature:
             device: keys2
-            channel: 5
+            channel: 22
             gain: 25
             offset: -25
             unit: ℃
         return_2_flow_rate:
             device: keys2
-            channel: 6
+            channel: 23
             gain: 10
             offset: -10
             unit: LPM
         return_2_temperature:
             device: keys2
-            channel: 7
+            channel: 24
             gain: 25
             offset: -25
             unit: ℃
         return_3_flow_rate:
             device: keys2
-            channel: 8
+            channel: 25
             gain: 10
             offset: -10
             unit: LPM
         return_3_temperature:
             device: keys2
-            channel: 9
+            channel: 26
             gain: 25
             offset: -25
             unit: ℃
         return_4_flow_rate:
             device: keys2
-            channel: 10
+            channel: 27
             gain: 10
             offset: -10
             unit: LPM
         return_4_temperature:
             device: keys2
-            channel: 11
+            channel: 28
             gain: 25
             offset: -25
             unit: ℃
@@ -301,103 +301,103 @@ sps:
     manifold:
         intake_pressure:
             device: keys2
-            channel: 12
+            channel: 1
             gain: 0.25
             offset: -0.25
             unit: MPa
         supply_1_flow_rate:
             device: keys2
-            channel: 13
+            channel: 2
             gain: 10
             offset: -10
             unit: LPM
         supply_1_temperature:
             device: keys2
-            channel: 14
+            channel: 3
             gain: 25
             offset: -25
             unit: ℃
         supply_2_flow_rate:
             device: keys2
-            channel: 15
+            channel: 4
             gain: 10
             offset: -10
             unit: LPM
         supply_2_temperature:
             device: keys2
-            channel: 16
+            channel: 5
             gain: 25
             offset: -25
             unit: ℃
         supply_3_flow_rate:
             device: keys2
-            channel: 17
+            channel: 6
             gain: 10
             offset: -10
             unit: LPM
         supply_3_temperature:
             device: keys2
-            channel: 18
+            channel: 7
             gain: 25
             offset: -25
             unit: ℃
         supply_4_flow_rate:
             device: keys2
-            channel: 19
+            channel: 8
             gain: 10
             offset: -10
             unit: LPM
         supply_4_temperature:
             device: keys2
-            channel: 20
+            channel: 9
             gain: 25
             offset: -25
             unit: ℃
         return_1_flow_rate:
             device: keys2
-            channel: 21
+            channel: 10
             gain: 10
             offset: -10
             unit: LPM
         return_1_temperature:
             device: keys2
-            channel: 22
+            channel: 11
             gain: 25
             offset: -25
             unit: ℃
         return_2_flow_rate:
             device: keys2
-            channel: 23
+            channel: 13
             gain: 10
             offset: -10
             unit: LPM
         return_2_temperature:
             device: keys2
-            channel: 24
+            channel: 14
             gain: 25
             offset: -25
             unit: ℃
         return_3_flow_rate:
             device: keys2
-            channel: 25
+            channel: 15
             gain: 10
             offset: -10
             unit: LPM
         return_3_temperature:
             device: keys2
-            channel: 26
+            channel: 16
             gain: 25
             offset: -25
             unit: ℃
         return_4_flow_rate:
             device: keys2
-            channel: 27
+            channel: 17
             gain: 10
             offset: -10
             unit: LPM
         return_4_temperature:
             device: keys2
-            channel: 28
+            channel: 18
             gain: 25
             offset: -25
             unit: ℃

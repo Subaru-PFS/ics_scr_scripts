@@ -172,13 +172,13 @@
             <tr><th class="row">Lytron Inp.</th><td id="keys1-v4"></td><td id="keys1-v5"></td></tr>
             <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v8"></td></tr>
             <tr><th class="row">SMC Inp.</th><td id="keys1-v9"></td><td id="keys1-v10"></td></tr>
-            <tr><th class="row">Manf. Inp.</th><td id="keys2-v2"></td><td id="keys2-v3"></td></tr>
-            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
-            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
-            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v8"></td><td id="keys2-v9"></td></tr>
-            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v10"></td><td id="keys2-v11"></td></tr>
+            <tr><th class="row">Manf. Inp.</th><td id="keys2-v19"></td><td id="keys2-v20"></td></tr>
+            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v21"></td><td id="keys2-v22"></td></tr>
+            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v23"></td><td id="keys2-v24"></td></tr>
+            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v25"></td><td id="keys2-v26"></td></tr>
+            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v27"></td><td id="keys2-v28"></td></tr>
             <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
-            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v1"></td></tr>
+            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v12"></td></tr>
           </table>
         </div>
         <br>
@@ -229,16 +229,16 @@
             <tr><th class="row">Lytron Inp.</th><td id="keys1-v1"></td><td id="keys1-v2"></td></tr>
             <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v3"></td></tr>
             <tr><th class="row">SMC Inp.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
-            <tr><th class="row">Manf. Sup. 1</th><td id="keys2-v13"></td><td id="keys2-v14"></td></tr>
-            <tr><th class="row">Manf. Sup. 2</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
-            <tr><th class="row">Manf. Sup. 3</th><td id="keys2-v17"></td><td id="keys2-v18"></td></tr>
-            <tr><th class="row">Manf. Sup. 4</th><td id="keys2-v19"></td><td id="keys2-v20"></td></tr>
-            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v21"></td><td id="keys2-v22"></td></tr>
-            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v23"></td><td id="keys2-v24"></td></tr>
-            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v25"></td><td id="keys2-v26"></td></tr>
-            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v27"></td><td id="keys2-v28"></td></tr>
+            <tr><th class="row">Manf. Sup. 1</th><td id="keys2-v2"></td><td id="keys2-v3"></td></tr>
+            <tr><th class="row">Manf. Sup. 2</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
+            <tr><th class="row">Manf. Sup. 3</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
+            <tr><th class="row">Manf. Sup. 4</th><td id="keys2-v8"></td><td id="keys2-v9"></td></tr>
+            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v10"></td><td id="keys2-v11"></td></tr>
+            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v13"></td><td id="keys2-v14"></td></tr>
+            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
+            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v17"></td><td id="keys2-v18"></td></tr>
             <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
-            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v12"></td></tr>
+            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v1"></td></tr>
           </table>
         </div>
         <br>

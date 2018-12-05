@@ -128,22 +128,22 @@
       });
       socket.on("keys2", function(msg) {
           timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
-          primary_temps_scr_data.push({x: timestamp, y: [msg.data[2], msg.data[4], msg.data[6], msg.data[8], msg.data[10]]});
+          primary_temps_scr_data.push({x: timestamp, y: [msg.data[19], msg.data[21], msg.data[23], msg.data[25], msg.data[27]]});
           primary_temps_scr_data = primary_temps_scr_data.slice(- data_size);
           update_chart(primary_temps_scr_svg, primary_temps_scr_data);
-          primary_rates_scr_data.push({x: timestamp, y: [msg.data[1], msg.data[3], msg.data[5], msg.data[7], msg.data[9]]});
+          primary_rates_scr_data.push({x: timestamp, y: [msg.data[18], msg.data[20], msg.data[22], msg.data[24], msg.data[26]]});
           primary_rates_scr_data = primary_rates_scr_data.slice(- data_size);
           update_chart(primary_rates_scr_svg, primary_rates_scr_data);
-          primary_press_scr_data.push({x: timestamp, y: [msg.data[0]]});
+          primary_press_scr_data.push({x: timestamp, y: [msg.data[11]]});
           primary_press_scr_data = primary_press_scr_data.slice(- data_size);
           update_chart(primary_press_scr_svg, primary_press_scr_data);
-          primary_temps_sm_data.push({x: timestamp, y: [msg.data[13], msg.data[15], msg.data[17], msg.data[19], msg.data[21], msg.data[23], msg.data[25], msg.data[27]]});
+          primary_temps_sm_data.push({x: timestamp, y: [msg.data[2], msg.data[4], msg.data[6], msg.data[8], msg.data[10], msg.data[13], msg.data[15], msg.data[17]]});
           primary_temps_sm_data = primary_temps_sm_data.slice(- data_size);
           update_chart(primary_temps_sm_svg, primary_temps_sm_data);
-          primary_rates_sm_data.push({x: timestamp, y: [msg.data[12], msg.data[14], msg.data[16], msg.data[18], msg.data[20], msg.data[22], msg.data[24], msg.data[26]]});
+          primary_rates_sm_data.push({x: timestamp, y: [msg.data[1], msg.data[3], msg.data[5], msg.data[7], msg.data[9], msg.data[12], msg.data[14], msg.data[16]]});
           primary_rates_sm_data = primary_rates_sm_data.slice(- data_size);
           update_chart(primary_rates_sm_svg, primary_rates_sm_data);
-          primary_press_sm_data.push({x: timestamp, y: [msg.data[11]]});
+          primary_press_sm_data.push({x: timestamp, y: [msg.data[0]]});
           primary_press_sm_data = primary_press_sm_data.slice(- data_size);
           update_chart(primary_press_sm_svg, primary_press_sm_data);
           facility_temps_ir4_data.push({x: timestamp, y: [msg.data[29], msg.data[31], msg.data[33], msg.data[35], msg.data[37], msg.data[39]]});
