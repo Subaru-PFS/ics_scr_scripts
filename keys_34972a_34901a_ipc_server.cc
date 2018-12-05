@@ -30,7 +30,7 @@ main(int argc, char** argv)
         const auto device = cl.get("--device", "keys1");
         const auto address = cl.get("--address", config[device]["address"].as<std::string>());
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
-        const auto timeout = cl.get<std::time_t>("--timeout", 2);
+        const auto timeout = cl.get("--timeout", config[device]["timeout"].as<std::time_t>());
         const auto command_file = cl.get("--command-file", config[device]["command_file"].as<std::string>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed

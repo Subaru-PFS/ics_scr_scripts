@@ -9,6 +9,7 @@ keys1:
 #    port: 5025
     address: 127.0.0.1
     port: 55001
+    timeout: 10
     command_file: keys1.conf
 
 keys2:
@@ -16,6 +17,7 @@ keys2:
 #    port: 5025
     address: 127.0.0.1
     port: 55002
+    timeout: 10
     command_file: keys2.conf
 
 keys3:
@@ -23,6 +25,7 @@ keys3:
 #    port: 5025
     address: 127.0.0.1
     port: 55003
+    timeout: 2
     command_file: keys3.conf
 
 smc1:
