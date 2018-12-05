@@ -34,12 +34,14 @@ start_sim() {
     $BINDIR/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
     $BINDIR/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=5,6 --channels=45,46 1>/dev/null 2>&1 &
     $BINDIR/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=7,8 --channels=47,48 1>/dev/null 2>&1 &
-    $BINDIR/scr_simulator 1>/dev/null 2>&1 &
+    $BINDIR/scr_simulator --config-file=$CONFIG 1>/dev/null 2>&1 &
+    $BINDIR/enu_simulator --config-file=$CONFIG 1>/dev/null 2>&1 &
 }
 
 stop_sim() {
 
     echo 1>&2 "Stopping simulators"
+    pkill -KILL -f "$BINDIR/enu_simulator.*"
     pkill -KILL -f "$BINDIR/scr_simulator.*"
     pkill -KILL -f "$BINDIR/aa_actuated_valve_simulator.*"
     pkill -KILL -f "$BINDIR/smc_hrz_simulator.*"
