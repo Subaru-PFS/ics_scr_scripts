@@ -9,6 +9,7 @@
 #include <ctime>
 #include "boost/circular_buffer.hpp"
 #include "yaml-cpp/yaml.h"
+#include "timespec.hh"
 #include "signal_exception.hh"
 #include "command_line.hh"
 #include "keys_34972a_34901a_ipc.hh"
@@ -16,30 +17,6 @@
 
 namespace
 {
-
-inline struct ::timespec
-operator+(const struct ::timespec& lhs, const struct ::timespec& rhs)
-{
-    struct ::timespec v = { lhs.tv_sec + rhs.tv_sec, lhs.tv_nsec + rhs.tv_nsec };
-    while (v.tv_nsec >= 1000000000)
-    {
-        v.tv_nsec -= 1000000000;
-        ++v.tv_sec;
-    }
-    return v;
-}
-
-inline struct ::timespec
-operator-(const struct ::timespec& lhs, const struct ::timespec& rhs)
-{
-    struct ::timespec v = { lhs.tv_sec - rhs.tv_sec, lhs.tv_nsec - rhs.tv_nsec };
-    while (v.tv_nsec < 0)
-    {
-        v.tv_nsec += 1000000000;
-        --v.tv_sec;
-    }
-    return v;
-}
 
 inline double
 heat_transfer(double t, double dt, double te, double t0)

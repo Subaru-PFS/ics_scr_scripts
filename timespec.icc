@@ -1,0 +1,225 @@
+// 
+// Copyright 2017 California Institute of Technology. For questions or
+// comments about this software, please contact the author, Hiroshige Yoshida
+// at <hyoshida@caltech.edu>.
+//
+// Permission to use, copy and distribute this software and its documentation
+// for academic and/or non-profit research purposes, without fee and without a
+// written agreement is hereby granted, provided that the above copyright
+// notice, this paragraph and the following three paragraphs appear in all
+// copies.
+//
+// The California Institute of Technology makes no proprietary claims to the
+// results, prototypes, or systems supporting and/or necessary for the use of
+// the research, results and/or prototypes for academic and/or non-profit
+// research uses only. However, to the extent that any software and system
+// built in collaboration with industry partners may incorporate proprietary
+// designs of the industry partners, it is possible that certain restrictions
+// may be imposed on the proprietary information.
+//
+// In no event shall California Institute of Technology be liable to any party
+// for direct, indirect, special, incidental or consequential damages,
+// including lost profits, arising out of the use of this software and its
+// documentation, even if the California Institute of Technology has been
+// advised of the possibility of such damage.
+//
+// The California Institute of Technology specifically disclaims any
+// warranties, including the implied warranties or merchantability and fitness
+// for a particular purpose. The software and documentation provided hereunder
+// is on an "as is" basis, and the California Institute of Technology has no
+// obligations to provide maintenance, support, updates, enhancements or
+// modifications.
+//
+
+#ifndef EXT_TIMESPEC_ICC_
+#define EXT_TIMESPEC_ICC_
+
+#include <ctime>
+#include "timespec.hh"
+
+inline struct ::timespec&
+operator+=(struct ::timespec& lhs, const struct ::timespec& rhs)
+{
+    lhs.tv_sec += rhs.tv_sec;
+    lhs.tv_nsec += rhs.tv_nsec;
+    if (lhs.tv_nsec >= 1000000000)
+    {
+        lhs.tv_nsec -= 1000000000;
+        ++lhs.tv_sec;
+    }
+    return lhs;
+}
+
+inline struct ::timespec&
+operator+=(struct ::timespec& lhs, std::time_t rhs)
+{
+    lhs.tv_sec += rhs;
+    return lhs;
+}
+
+inline struct ::timespec
+operator+(struct ::timespec lhs, const struct ::timespec& rhs)
+{
+    return lhs += rhs;
+}
+
+inline struct ::timespec
+operator+(struct ::timespec lhs, std::time_t rhs)
+{
+    return lhs += rhs;
+}
+
+inline struct ::timespec
+operator+(std::time_t lhs, struct ::timespec rhs)
+{
+    return rhs += lhs;
+}
+
+inline struct ::timespec&
+operator-=(struct ::timespec& lhs, const struct ::timespec& rhs)
+{
+    lhs.tv_sec -= rhs.tv_sec;
+    lhs.tv_nsec -= rhs.tv_nsec;
+    if (lhs.tv_nsec < 0)
+    {
+        lhs.tv_nsec += 1000000000;
+        --lhs.tv_sec;
+    }
+    return lhs;
+}
+
+inline struct ::timespec&
+operator-=(struct ::timespec& lhs, std::time_t rhs)
+{
+    lhs.tv_sec -= rhs;
+    return lhs;
+}
+
+inline struct ::timespec
+operator-(struct ::timespec lhs, const struct ::timespec& rhs)
+{
+    return lhs -= rhs;
+}
+
+inline struct ::timespec
+operator-(struct ::timespec lhs, std::time_t rhs)
+{
+    return lhs -= rhs;
+}
+
+inline struct ::timespec
+operator-(std::time_t lhs, const struct ::timespec& rhs)
+{
+    struct ::timespec rv = {lhs, 0};
+    return rv -= rhs;
+}
+
+inline bool
+operator==(const struct ::timespec& lhs, const struct ::timespec& rhs)
+{
+    return lhs.tv_sec == rhs.tv_sec && lhs.tv_nsec == rhs.tv_nsec;
+}
+
+inline bool
+operator!=(const struct ::timespec& lhs, const struct ::timespec& rhs)
+{
+    return !(lhs == rhs);
+}
+
+inline bool
+operator<(const struct ::timespec& lhs, const struct ::timespec& rhs)
+{
+    return lhs.tv_sec < rhs.tv_sec || (lhs.tv_sec == rhs.tv_sec && lhs.tv_nsec < rhs.tv_nsec);
+}
+
+inline bool
+operator>(const struct ::timespec& lhs, const struct ::timespec& rhs)
+{
+    return rhs < lhs;
+}
+
+inline bool
+operator<=(const struct ::timespec& lhs, const struct ::timespec& rhs)
+{
+    return !(rhs < lhs);
+}
+
+inline bool
+operator>=(const struct ::timespec& lhs, const struct ::timespec& rhs)
+{
+    return !(lhs < rhs);
+}
+
+inline bool
+operator==(const struct ::timespec& lhs, std::time_t rhs)
+{
+    return lhs.tv_sec == rhs && lhs.tv_nsec == 0;
+}
+
+inline bool
+operator!=(const struct ::timespec& lhs, std::time_t rhs)
+{
+    return !(lhs == rhs);
+}
+
+inline bool
+operator<(const struct ::timespec& lhs, std::time_t rhs)
+{
+    return lhs.tv_sec < rhs;
+}
+
+inline bool
+operator>(const struct ::timespec& lhs, std::time_t rhs)
+{
+    return lhs.tv_sec > rhs || (lhs.tv_sec == rhs && lhs.tv_nsec > 0);
+}
+
+inline bool
+operator<=(const struct ::timespec& lhs, std::time_t rhs)
+{
+    return !(lhs > rhs);
+}
+
+inline bool
+operator>=(const struct ::timespec& lhs, std::time_t rhs)
+{
+    return !(lhs < rhs);
+}
+
+inline bool
+operator==(std::time_t lhs, const struct ::timespec& rhs)
+{
+    return rhs == lhs;
+}
+
+inline bool
+operator!=(std::time_t lhs, const struct ::timespec& rhs)
+{
+    return rhs != lhs;
+}
+
+inline bool
+operator<(std::time_t lhs, const struct ::timespec& rhs)
+{
+    return rhs > lhs;
+}
+
+inline bool
+operator>(std::time_t lhs, const struct ::timespec& rhs)
+{
+    return rhs < lhs;
+}
+
+inline bool
+operator<=(std::time_t lhs, const struct ::timespec& rhs)
+{
+    return rhs >= lhs;
+}
+
+inline bool
+operator>=(std::time_t lhs, const struct ::timespec& rhs)
+{
+    return rhs <= lhs;
+}
+
+#endif  // !EXT_TIMESPEC_ICC_
