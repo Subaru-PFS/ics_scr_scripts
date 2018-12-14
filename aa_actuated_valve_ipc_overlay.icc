@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <ctime>
 #include "boost/logic/tribool.hpp"
+#include "boost/logic/tribool_io.hpp"
 #include "etn_pdu_ipc.hh"
 #include "keys_34972a_34901a_ipc.hh"
 #include "aa_exception.hh"
