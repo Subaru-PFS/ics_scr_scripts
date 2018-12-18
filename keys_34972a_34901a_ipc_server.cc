@@ -10,6 +10,7 @@
 
 #include "keys_34972a_34901a_ipc.hh"
 
+#include "timespec.hh"
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
@@ -17,6 +18,26 @@
 #include "keys_exception.hh"
 #include "keys_scpi.hh"
 #include "keys_34972a_34901a_utility.hh"
+
+namespace
+{
+
+inline struct ::timespec&
+operator/=(struct ::timespec& lhs, std::size_t rhs)
+{
+    lhs.tv_nsec += 1000000000 * (lhs.tv_sec % rhs);
+    lhs.tv_sec /= rhs;
+    lhs.tv_nsec /= rhs;
+    return lhs;
+}
+
+inline struct ::timespec
+operator/(struct ::timespec lhs, std::size_t rhs)
+{
+    return lhs /= rhs;
+}
+
+}       // namespace
 
 int
 main(int argc, char** argv)
@@ -50,10 +71,12 @@ main(int argc, char** argv)
                 {
                     if (quantum == 0)
                     {
-                        struct ::timespec timestamp;
-                        ::clock_gettime(CLOCK_REALTIME, &timestamp);
+                        struct ::timespec start;
+                        ::clock_gettime(CLOCK_REALTIME, &start);
                         scpi.execute("TRIGGER:COUNT 1");
                         const auto readings = scpi.query<std::vector<double> >("READ?");
+                        struct ::timespec finish;
+                        ::clock_gettime(CLOCK_REALTIME, &finish);
                         if (readings.size() > scan_list.size())
                             throw KEYS::Exception("Too many readings");
                         else if (readings.size() < scan_list.size())
@@ -61,11 +84,13 @@ main(int argc, char** argv)
                         auto it = scan_list.cbegin();
                         for (const auto& reading: readings)
                             ipc.ref_data().readings[*it++] = reading;
-                        ipc.ref_data().timestamp = timestamp;
+                        ipc.ref_data().timestamp = (start + finish) / 2;
                         logger->info("data = {}", ipc.ref_data());
+                        const auto elapsed = finish - start;
+                        quantum += 10 * (elapsed.tv_sec + 1e-9 * elapsed.tv_nsec);
                     }
                     ++quantum;
-                    if (quantum == nquanta)
+                    if (quantum >= nquanta)
                         quantum = 0;
                     KEYS::DAQCommand command;
                     unsigned int priority;
