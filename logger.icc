@@ -25,7 +25,7 @@ struct CustomDailyFileNameCalculator_
     static spdlog::filename_t
     calc_filename(const spdlog::filename_t& file_name, const std::tm& now_tm)
     {
-        const auto path = spdlog::details::file_helper::split_by_extenstion(file_name);
+        const auto path = spdlog::details::file_helper::split_by_extension(file_name);
         std::conditional<
             std::is_same<spdlog::filename_t::value_type, char>::value,
             fmt::memory_buffer,
