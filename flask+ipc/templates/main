@@ -6,11 +6,231 @@
   </head>
   <body>
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
-      <div><p>TCS</p><svg id="tcs-chart"></svg></div>
-      <div><p>SMC Chiller (SCR)</p><svg id="smc2-chart"></svg></div>
       <div><p>SMC Chiller (SMs)</p><svg id="smc1-chart"></svg></div>
+      <div><p>SMC Chiller (SCR)</p><svg id="smc2-chart"></svg></div>
+      <div><p>TCS</p><svg id="tcs-chart"></svg></div>
     </div>
     <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
+      <div>
+        <div>
+          <table>
+            <caption>Coolant Temps. &amp; Flow Rates (Racks)</caption>
+            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
+            <tr><th class="row">Manf. Inp.</th><td id="keys2-v29"></td><td id="keys2-v30"></td></tr>
+            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v31"></td><td id="keys2-v32"></td></tr>
+            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v33"></td><td id="keys2-v34"></td></tr>
+            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v35"></td><td id="keys2-v36"></td></tr>
+            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v37"></td><td id="keys2-v38"></td></tr>
+            <tr><th class="row">Manf. Rtn. 5</th><td id="keys2-v39"></td><td id="keys2-v40"></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Services</caption>
+            <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
+            <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
+            <tr><th class="row">TCS</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
+            <tr><th class="row">SMC (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc2-timestamp"></td></tr>
+            <tr><th class="row">SMC (SMs)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc1-timestamp"></td></tr>
+            <tr><th class="row">Eaton (IR3-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn1-timestamp"></td></tr>
+            <tr><th class="row">Eaton (IR3-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn2-timestamp"></td></tr>
+            <tr><th class="row">Eaton (IR4)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn3-timestamp"></td></tr>
+            <tr><th class="row">Keysight (IR3)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys1-timestamp"></td></tr>
+            <tr><th class="row">Keysight (IR4-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys2-timestamp"></td></tr>
+            <tr><th class="row">Keysight (IR4-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys3-timestamp"></td></tr>
+            <tr><th class="row"></th><th colspan="2">Round-trip Delay<br>(ms)</th></tr>
+            <tr><th class="row">UI Server</th><td colspan="2" id="ping-pong"></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Main Powers (Misc.)</caption>
+            <tr><th class="row">Sensors (IR3)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir3-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Sensors (IR4)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir4-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Lights (SCR)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-light-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) A7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-a7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) A8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-a8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR4) B7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR4) B8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div>
+          <table>
+            <caption>SMC Chiller (SMs)</caption>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
+            <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th>
+              <td>
+                <form id="smc1-set-sv" method="post" action="#">
+                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc1-sv" id="smc1-sv">
+                </form>
+              </td>
+            </tr>
+            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc1-flow-rate"></td></tr>
+            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc1-pressure"></td></tr>
+            <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
+            <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Coolant Temps. &amp; Flow Rates (SMs)</caption>
+            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
+            <tr><th class="row">Lytron Inp.</th><td id="keys1-v1"></td><td id="keys1-v2"></td></tr>
+            <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v3"></td></tr>
+            <tr><th class="row">SMC Inp.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
+            <tr><th class="row">Manf. Sup. 1</th><td id="keys2-v2"></td><td id="keys2-v3"></td></tr>
+            <tr><th class="row">Manf. Sup. 2</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
+            <tr><th class="row">Manf. Sup. 3</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
+            <tr><th class="row">Manf. Sup. 4</th><td id="keys2-v8"></td><td id="keys2-v9"></td></tr>
+            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v10"></td><td id="keys2-v11"></td></tr>
+            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v13"></td><td id="keys2-v14"></td></tr>
+            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
+            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v17"></td><td id="keys2-v18"></td></tr>
+            <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
+            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v1"></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Coolant Valves (SMs)</caption>
+            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Inp.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
+            <tr><th class="row">Manf. Out.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
+            <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 3</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Manf. Sup. 4</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Main Powers (SMs)</caption>
+            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Backup Pump</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-pump-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div>
+          <table>
+            <caption>SMC Chiller (SCR)</caption>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
+            <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th>
+              <td>
+                <form id="smc2-set-sv" method="post" action="#">
+                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc2-sv" id="smc2-sv">
+                </form>
+              </td>
+            </tr>
+            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc2-flow-rate"></td></tr>
+            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc2-pressure"></td></tr>
+            <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
+            <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Coolant Temps. &amp; Flow Rates (SCR)</caption>
+            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
+            <tr><th class="row">Lytron Inp.</th><td id="keys1-v4"></td><td id="keys1-v5"></td></tr>
+            <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v8"></td></tr>
+            <tr><th class="row">SMC Inp.</th><td id="keys1-v9"></td><td id="keys1-v10"></td></tr>
+            <tr><th class="row">Manf. Inp.</th><td id="keys2-v19"></td><td id="keys2-v20"></td></tr>
+            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v21"></td><td id="keys2-v22"></td></tr>
+            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v23"></td><td id="keys2-v24"></td></tr>
+            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v25"></td><td id="keys2-v26"></td></tr>
+            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v27"></td><td id="keys2-v28"></td></tr>
+            <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
+            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v12"></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Coolant Valves (SCR)</caption>
+            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Main Powers (SCR)</caption>
+            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">HEx 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">HEx 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">HEx 3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">HEx 4</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-4-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div>
+          <table>
+            <caption>TCS</caption>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
+            <tr><th class="row">PV (&#8451;)</th><td id="tcs-pv"></td></tr>
+            <tr><th class="row">CV (&#8451;)</th><td id="tcs-cv"></td></tr>
+            <tr><th class="row">SV (&#8451;)</th><td><form id="tcs-set-sv" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv" id="tcs-sv"></form></td></tr>
+            <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs-set-sv-offset" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv-offset" id="tcs-sv-offset"></form></td></tr>
+            <tr><th class="row">Proportional Gain</th><td><form id="tcs-set-proportional-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-proportional-gain" id="tcs-proportional-gain"></form></td></tr>
+            <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs-set-integral-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-gain" id="tcs-integral-gain"></form></td></tr>
+            <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs-set-derivative-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-derivative-gain" id="tcs-derivative-gain"></form></td></tr>
+            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs-set-back-calculation-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-back-calculation-gain" id="tcs-back-calculation-gain"></form></td></tr>
+            <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-limit" id="tcs-integral-limit"></form></td></tr>
+            <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs-set-control-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-limit" id="tcs-control-limit"></form></td></tr>
+            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs-set-control-hysteresis" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-hysteresis" id="tcs-control-hysteresis"></form></td></tr>
+            <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sampling-interval" id="tcs-sampling-interval"></form></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Temps. (SCR)</caption>
+            <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+            <tr><th class="row">TC 1</th><td id="keys3-v1"></td><td><form id="tcs-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v1" id="tcs-weight-v1"></form></td></tr>
+            <tr><th class="row">TC 2</th><td id="keys3-v2"></td><td><form id="tcs-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v2" id="tcs-weight-v2"></form></td></tr>
+            <tr><th class="row">TC 3</th><td id="keys3-v3"></td><td><form id="tcs-set-weight-v3" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v3" id="tcs-weight-v3"></form></td></tr>
+            <tr><th class="row">TC 4</th><td id="keys3-v4"></td><td><form id="tcs-set-weight-v4" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v4" id="tcs-weight-v4"></form></td></tr>
+            <tr><th class="row">TC 5</th><td id="keys3-v5"></td><td><form id="tcs-set-weight-v5" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v5" id="tcs-weight-v5"></form></td></tr>
+            <tr><th class="row">TC 6</th><td id="keys3-v6"></td><td><form id="tcs-set-weight-v6" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v6" id="tcs-weight-v6"></form></td></tr>
+            <tr><th class="row">TC 7</th><td id="keys3-v7"></td><td><form id="tcs-set-weight-v7" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v7" id="tcs-weight-v7"></form></td></tr>
+            <tr><th class="row">TC 8</th><td id="keys3-v8"></td><td><form id="tcs-set-weight-v8" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v8" id="tcs-weight-v8"></form></td></tr>
+            <tr><th class="row">TC 9</th><td id="keys3-v9"></td><td><form id="tcs-set-weight-v9" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v9" id="tcs-weight-v9"></form></td></tr>
+            <tr><th class="row">TC 10</th><td id="keys3-v10"></td><td><form id="tcs-set-weight-v10" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v10" id="tcs-weight-v10"></form></td></tr>
+            <tr><th class="row">TC 11</th><td id="keys3-v11"></td><td><form id="tcs-set-weight-v11" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v11" id="tcs-weight-v11"></form></td></tr>
+            <tr><th class="row">TC 12</th><td id="keys3-v12"></td><td><form id="tcs-set-weight-v12" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v12" id="tcs-weight-v12"></form></td></tr>
+            <tr><th class="row">TC 13</th><td id="keys3-v13"></td><td><form id="tcs-set-weight-v13" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v13" id="tcs-weight-v13"></form></td></tr>
+            <tr><th class="row">TC 14</th><td id="keys3-v14"></td><td><form id="tcs-set-weight-v14" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v14" id="tcs-weight-v14"></form></td></tr>
+            <tr><th class="row">TC 15</th><td id="keys3-v15"></td><td><form id="tcs-set-weight-v15" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v15" id="tcs-weight-v15"></form></td></tr>
+            <tr><th class="row">TC 16</th><td id="keys3-v16"></td><td><form id="tcs-set-weight-v16" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v16" id="tcs-weight-v16"></form></td></tr>
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>Temps. (Outside)</caption>
+            <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+            <tr><th class="row">TC 17</th><td id="keys3-v17"></td><td><form id="tcs-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v17" id="tcs-weight-v17"></form></td></tr>
+            <tr><th class="row">TC 18</th><td id="keys3-v18"></td><td><form id="tcs-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v18" id="tcs-weight-v18"></form></td></tr>
+            <tr><th class="row">TC 19</th><td id="keys3-v19"></td><td><form id="tcs-set-weight-v19" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v19" id="tcs-weight-v19"></form></td></tr>
+            <tr><th class="row">TC 20</th><td id="keys3-v20"></td><td><form id="tcs-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v20" id="tcs-weight-v20"></form></td></tr>
+          </table>
+        </div>
+      </div>
       <div>
         <div>
           <table>
@@ -88,226 +308,6 @@
             <tr><th class="row">TC 6</th><td id="enu4-tc6"></td><td><form id="tcs1-set-weight-v30" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v30" id="tcs1-weight-v30"></form></td></tr>
             <tr><th class="row">TC 7</th><td id="enu4-tc7"></td><td><form id="tcs1-set-weight-v31" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v31" id="tcs1-weight-v31"></form></td></tr>
             <tr><th class="row">TC 8</th><td id="enu4-tc8"></td><td><form id="tcs1-set-weight-v32" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v32" id="tcs1-weight-v32"></form></td></tr>
-          </table>
-        </div>
-      </div>
-      <div>
-        <div>
-          <table>
-            <caption>TCS</caption>
-            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
-            <tr><th class="row">PV (&#8451;)</th><td id="tcs-pv"></td></tr>
-            <tr><th class="row">CV (&#8451;)</th><td id="tcs-cv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th><td><form id="tcs-set-sv" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv" id="tcs-sv"></form></td></tr>
-            <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs-set-sv-offset" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sv-offset" id="tcs-sv-offset"></form></td></tr>
-            <tr><th class="row">Proportional Gain</th><td><form id="tcs-set-proportional-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-proportional-gain" id="tcs-proportional-gain"></form></td></tr>
-            <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs-set-integral-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-gain" id="tcs-integral-gain"></form></td></tr>
-            <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs-set-derivative-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-derivative-gain" id="tcs-derivative-gain"></form></td></tr>
-            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs-set-back-calculation-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-back-calculation-gain" id="tcs-back-calculation-gain"></form></td></tr>
-            <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-limit" id="tcs-integral-limit"></form></td></tr>
-            <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs-set-control-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-limit" id="tcs-control-limit"></form></td></tr>
-            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs-set-control-hysteresis" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-hysteresis" id="tcs-control-hysteresis"></form></td></tr>
-            <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sampling-interval" id="tcs-sampling-interval"></form></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Temps. (SCR)</caption>
-            <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="row">TC 1</th><td id="keys3-v1"></td><td><form id="tcs-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v1" id="tcs-weight-v1"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="keys3-v2"></td><td><form id="tcs-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v2" id="tcs-weight-v2"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="keys3-v3"></td><td><form id="tcs-set-weight-v3" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v3" id="tcs-weight-v3"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="keys3-v4"></td><td><form id="tcs-set-weight-v4" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v4" id="tcs-weight-v4"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="keys3-v5"></td><td><form id="tcs-set-weight-v5" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v5" id="tcs-weight-v5"></form></td></tr>
-            <tr><th class="row">TC 6</th><td id="keys3-v6"></td><td><form id="tcs-set-weight-v6" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v6" id="tcs-weight-v6"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="keys3-v7"></td><td><form id="tcs-set-weight-v7" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v7" id="tcs-weight-v7"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="keys3-v8"></td><td><form id="tcs-set-weight-v8" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v8" id="tcs-weight-v8"></form></td></tr>
-            <tr><th class="row">TC 9</th><td id="keys3-v9"></td><td><form id="tcs-set-weight-v9" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v9" id="tcs-weight-v9"></form></td></tr>
-            <tr><th class="row">TC 10</th><td id="keys3-v10"></td><td><form id="tcs-set-weight-v10" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v10" id="tcs-weight-v10"></form></td></tr>
-            <tr><th class="row">TC 11</th><td id="keys3-v11"></td><td><form id="tcs-set-weight-v11" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v11" id="tcs-weight-v11"></form></td></tr>
-            <tr><th class="row">TC 12</th><td id="keys3-v12"></td><td><form id="tcs-set-weight-v12" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v12" id="tcs-weight-v12"></form></td></tr>
-            <tr><th class="row">TC 13</th><td id="keys3-v13"></td><td><form id="tcs-set-weight-v13" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v13" id="tcs-weight-v13"></form></td></tr>
-            <tr><th class="row">TC 14</th><td id="keys3-v14"></td><td><form id="tcs-set-weight-v14" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v14" id="tcs-weight-v14"></form></td></tr>
-            <tr><th class="row">TC 15</th><td id="keys3-v15"></td><td><form id="tcs-set-weight-v15" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v15" id="tcs-weight-v15"></form></td></tr>
-            <tr><th class="row">TC 16</th><td id="keys3-v16"></td><td><form id="tcs-set-weight-v16" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v16" id="tcs-weight-v16"></form></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Temps. (Outside)</caption>
-            <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-            <tr><th class="row">TC 17</th><td id="keys3-v17"></td><td><form id="tcs-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v17" id="tcs-weight-v17"></form></td></tr>
-            <tr><th class="row">TC 18</th><td id="keys3-v18"></td><td><form id="tcs-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v18" id="tcs-weight-v18"></form></td></tr>
-            <tr><th class="row">TC 19</th><td id="keys3-v19"></td><td><form id="tcs-set-weight-v19" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v19" id="tcs-weight-v19"></form></td></tr>
-            <tr><th class="row">TC 20</th><td id="keys3-v20"></td><td><form id="tcs-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v20" id="tcs-weight-v20"></form></td></tr>
-          </table>
-        </div>
-      </div>
-      <div>
-        <div>
-          <table>
-            <caption>SMC Chiller (SCR)</caption>
-            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
-            <tr><th class="row">PV (&#8451;)</th><td id="smc2-pv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th>
-              <td>
-                <form id="smc2-set-sv" method="post" action="#">
-                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc2-sv" id="smc2-sv">
-                </form>
-              </td>
-            </tr>
-            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc2-flow-rate"></td></tr>
-            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc2-pressure"></td></tr>
-            <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
-            <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Coolant Temps. &amp; Flow Rates (SCR)</caption>
-            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
-            <tr><th class="row">Lytron Inp.</th><td id="keys1-v4"></td><td id="keys1-v5"></td></tr>
-            <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v8"></td></tr>
-            <tr><th class="row">SMC Inp.</th><td id="keys1-v9"></td><td id="keys1-v10"></td></tr>
-            <tr><th class="row">Manf. Inp.</th><td id="keys2-v19"></td><td id="keys2-v20"></td></tr>
-            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v21"></td><td id="keys2-v22"></td></tr>
-            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v23"></td><td id="keys2-v24"></td></tr>
-            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v25"></td><td id="keys2-v26"></td></tr>
-            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v27"></td><td id="keys2-v28"></td></tr>
-            <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
-            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v12"></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Coolant Valves (SCR)</caption>
-            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Main Powers (SCR)</caption>
-            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">HEx 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">HEx 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">HEx 3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">HEx 4</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-4-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-          </table>
-        </div>
-      </div>
-      <div>
-        <div>
-          <table>
-            <caption>SMC Chiller (SMs)</caption>
-            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
-            <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
-            <tr><th class="row">SV (&#8451;)</th>
-              <td>
-                <form id="smc1-set-sv" method="post" action="#">
-                  <input type="submit" class="hidden"><input type="text" class="value" size="8" name="smc1-sv" id="smc1-sv">
-                </form>
-              </td>
-            </tr>
-            <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc1-flow-rate"></td></tr>
-            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc1-pressure"></td></tr>
-            <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
-            <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Coolant Temps. &amp; Flow Rates (SMs)</caption>
-            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
-            <tr><th class="row">Lytron Inp.</th><td id="keys1-v1"></td><td id="keys1-v2"></td></tr>
-            <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v3"></td></tr>
-            <tr><th class="row">SMC Inp.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
-            <tr><th class="row">Manf. Sup. 1</th><td id="keys2-v2"></td><td id="keys2-v3"></td></tr>
-            <tr><th class="row">Manf. Sup. 2</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
-            <tr><th class="row">Manf. Sup. 3</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
-            <tr><th class="row">Manf. Sup. 4</th><td id="keys2-v8"></td><td id="keys2-v9"></td></tr>
-            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v10"></td><td id="keys2-v11"></td></tr>
-            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v13"></td><td id="keys2-v14"></td></tr>
-            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
-            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v17"></td><td id="keys2-v18"></td></tr>
-            <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
-            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v1"></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Coolant Valves (SMs)</caption>
-            <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Inp.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
-            <tr><th class="row">Manf. Out.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
-            <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Sup. 3</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Sup. 4</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Main Powers (SMs)</caption>
-            <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Backup Pump</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-pump-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-          </table>
-        </div>
-      </div>
-      <div>
-        <div>
-          <table>
-            <caption>Coolant Temps. &amp; Flow Rates (Racks)</caption>
-            <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
-            <tr><th class="row">Manf. Inp.</th><td id="keys2-v29"></td><td id="keys2-v30"></td></tr>
-            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v31"></td><td id="keys2-v32"></td></tr>
-            <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v33"></td><td id="keys2-v34"></td></tr>
-            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v35"></td><td id="keys2-v36"></td></tr>
-            <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v37"></td><td id="keys2-v38"></td></tr>
-            <tr><th class="row">Manf. Rtn. 5</th><td id="keys2-v39"></td><td id="keys2-v40"></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Services</caption>
-            <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
-            <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
-            <tr><th class="row">TCS</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
-            <tr><th class="row">SMC (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc2-timestamp"></td></tr>
-            <tr><th class="row">SMC (SMs)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc1-timestamp"></td></tr>
-            <tr><th class="row">Eaton (IR3-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn1-timestamp"></td></tr>
-            <tr><th class="row">Eaton (IR3-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn2-timestamp"></td></tr>
-            <tr><th class="row">Eaton (IR4)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn3-timestamp"></td></tr>
-            <tr><th class="row">Keysight (IR3)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys1-timestamp"></td></tr>
-            <tr><th class="row">Keysight (IR4-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys2-timestamp"></td></tr>
-            <tr><th class="row">Keysight (IR4-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys3-timestamp"></td></tr>
-            <tr><th class="row"></th><th colspan="2">Round-trip Delay<br>(ms)</th></tr>
-            <tr><th class="row">UI Server</th><td colspan="2" id="ping-pong"></td></tr>
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>Main Powers (Misc.)</caption>
-            <tr><th class="row">Sensors (IR3)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir3-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Sensors (IR4)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir4-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Lights (SCR)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-light-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Eaton (IR3-1) A7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-a7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Eaton (IR3-1) A8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-a8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Eaton (IR4) B7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Eaton (IR4) B8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
       </div>
