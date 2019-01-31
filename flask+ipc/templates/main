@@ -16,7 +16,7 @@
           <table>
             <caption>Coolant Temps. &amp; Flow Rates (Racks)</caption>
             <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
-            <tr><th class="row">Manf. Inp.</th><td id="keys2-v29"></td><td id="keys2-v30"></td></tr>
+            <tr><th class="row">Manf. Inl.</th><td id="keys2-v29"></td><td id="keys2-v30"></td></tr>
             <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v31"></td><td id="keys2-v32"></td></tr>
             <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v33"></td><td id="keys2-v34"></td></tr>
             <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v35"></td><td id="keys2-v36"></td></tr>
@@ -31,8 +31,8 @@
             <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
             <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
             <tr><th class="row">TCS</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
-            <tr><th class="row">SMC (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc2-timestamp"></td></tr>
             <tr><th class="row">SMC (SMs)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc1-timestamp"></td></tr>
+            <tr><th class="row">SMC (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc2-timestamp"></td></tr>
             <tr><th class="row">Eaton (IR3-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn1-timestamp"></td></tr>
             <tr><th class="row">Eaton (IR3-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn2-timestamp"></td></tr>
             <tr><th class="row">Eaton (IR4)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn3-timestamp"></td></tr>
@@ -71,7 +71,7 @@
               </td>
             </tr>
             <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc1-flow-rate"></td></tr>
-            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc1-pressure"></td></tr>
+            <tr><th class="row">Sup. Press. (MPa)</th><td id="smc1-pressure"></td></tr>
             <tr><th class="row">Status Flags</th><td class="left" id="smc1-status"></td></tr>
             <tr><th class="row">Alarm Flags</th><td class="left" id="smc1-alarm"></td></tr>
           </table>
@@ -81,9 +81,9 @@
           <table>
             <caption>Coolant Temps. &amp; Flow Rates (SMs)</caption>
             <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
-            <tr><th class="row">Lytron Inp.</th><td id="keys1-v1"></td><td id="keys1-v2"></td></tr>
+            <tr><th class="row">Lytron Fac. Inl.</th><td id="keys1-v1"></td><td id="keys1-v2"></td></tr>
             <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v3"></td></tr>
-            <tr><th class="row">SMC Inp.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
+            <tr><th class="row">SMC Fac. Inl.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
             <tr><th class="row">Manf. Sup. 1</th><td id="keys2-v2"></td><td id="keys2-v3"></td></tr>
             <tr><th class="row">Manf. Sup. 2</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
             <tr><th class="row">Manf. Sup. 3</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
@@ -93,7 +93,7 @@
             <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
             <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v17"></td><td id="keys2-v18"></td></tr>
             <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
-            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v1"></td></tr>
+            <tr><th class="row">Manf. Inl.</th><td colspan="2" id="keys2-v1"></td></tr>
           </table>
         </div>
         <br>
@@ -102,7 +102,7 @@
             <caption>Coolant Valves (SMs)</caption>
             <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Inp.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
+            <tr><th class="row">Manf. Inl.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
             <tr><th class="row">Manf. Out.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
             <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
@@ -134,7 +134,7 @@
               </td>
             </tr>
             <tr><th class="row">Sup. Flow Rate (&#8467;/min)</th><td id="smc2-flow-rate"></td></tr>
-            <tr><th class="row">Sup. Pressure (MPa)</th><td id="smc2-pressure"></td></tr>
+            <tr><th class="row">Sup. Press. (MPa)</th><td id="smc2-pressure"></td></tr>
             <tr><th class="row">Status Flags</th><td class="left" id="smc2-status"></td></tr>
             <tr><th class="row">Alarm Flags</th><td class="left" id="smc2-alarm"></td></tr>
           </table>
@@ -144,16 +144,16 @@
           <table>
             <caption>Coolant Temps. &amp; Flow Rates (SCR)</caption>
             <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
-            <tr><th class="row">Lytron Inp.</th><td id="keys1-v4"></td><td id="keys1-v5"></td></tr>
+            <tr><th class="row">Lytron Fac. Inl.</th><td id="keys1-v4"></td><td id="keys1-v5"></td></tr>
             <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v8"></td></tr>
-            <tr><th class="row">SMC Inp.</th><td id="keys1-v9"></td><td id="keys1-v10"></td></tr>
-            <tr><th class="row">Manf. Inp.</th><td id="keys2-v19"></td><td id="keys2-v20"></td></tr>
+            <tr><th class="row">SMC Fac. Inl.</th><td id="keys1-v9"></td><td id="keys1-v10"></td></tr>
+            <tr><th class="row">Manf. Inl.</th><td id="keys2-v19"></td><td id="keys2-v20"></td></tr>
             <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v21"></td><td id="keys2-v22"></td></tr>
             <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v23"></td><td id="keys2-v24"></td></tr>
             <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v25"></td><td id="keys2-v26"></td></tr>
             <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v27"></td><td id="keys2-v28"></td></tr>
             <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
-            <tr><th class="row">Manf. Inp.</th><td colspan="2" id="keys2-v12"></td></tr>
+            <tr><th class="row">Manf. Inl.</th><td colspan="2" id="keys2-v12"></td></tr>
           </table>
         </div>
         <br>
@@ -170,10 +170,10 @@
             <caption>Main Powers (SCR)</caption>
             <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">HEx 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">HEx 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">HEx 3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">HEx 4</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-4-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Hex. 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Hex. 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Hex. 3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Hex. 4</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-4-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
       </div>
