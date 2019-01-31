@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
   <head>
-    <title>SCR &amp; SM Temperature Control System Dashboard</title>
+    <title>SCR &amp; SMs Temperature Control System Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
@@ -33,18 +33,18 @@
       const scr_temps_1_svg = create_chart("svg#scr-temps-1-chart", [...Array(8).keys()].map(i => "TC " + (i + 1) + " (℃)"));
       const scr_temps_2_svg = create_chart("svg#scr-temps-2-chart", [...Array(8).keys()].map(i => "TC " + (i + 9) + " (℃)"));
       const scr_temps_3_svg = create_chart("svg#scr-temps-3-chart", [...Array(4).keys()].map(i => "TC " + (i + 17) + " (℃)"));
-      const primary_temps_scr_svg = create_chart("svg#primary-temps-scr-chart", ["Manf. Inp. (℃)", "Manf. Rtn. 1 (℃)", "Manf. Rtn. 2 (℃)", "Manf. Rtn. 3 (℃)", "Manf. Rtn. 4 (℃)"]);
-      const primary_rates_scr_svg = create_chart("svg#primary-rates-scr-chart", ["Manf. Inp. (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)"]);
-      const primary_press_scr_svg = create_chart("svg#primary-press-scr-chart", ["Manf. Inp. (MPa)"]);
+      const primary_temps_scr_svg = create_chart("svg#primary-temps-scr-chart", ["Manf. Inl. (℃)", "Manf. Rtn. 1 (℃)", "Manf. Rtn. 2 (℃)", "Manf. Rtn. 3 (℃)", "Manf. Rtn. 4 (℃)"]);
+      const primary_rates_scr_svg = create_chart("svg#primary-rates-scr-chart", ["Manf. Inl. (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)"]);
+      const primary_press_scr_svg = create_chart("svg#primary-press-scr-chart", ["Manf. Inl. (MPa)"]);
       const primary_temps_sm_svg = create_chart("svg#primary-temps-sm-chart", ["Manf. Sup. 1 (℃)", "Manf. Sup. 2 (℃)", "Manf. Sup. 3 (℃)", "Manf. Sup. 4 (℃)", "Manf. Rtn. 1 (℃)", "Manf. Rtn. 2 (℃)", "Manf. Rtn. 3 (℃)", "Manf. Rtn. 4 (℃)"]);
       const primary_rates_sm_svg = create_chart("svg#primary-rates-sm-chart", ["Manf. Sup. 1 (ℓ/min)", "Manf. Sup. 2 (ℓ/min)", "Manf. Sup. 3 (ℓ/min)", "Manf. Sup. 4 (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)"]);
-      const primary_press_sm_svg = create_chart("svg#primary-press-sm-chart", ["Manf. Inp. (MPa)"]);
-      const secondary_temps_svg = create_chart("svg#secondary-temps-chart", ["SCR Lytron Sup. (℃)", "SCR SMC Inp. (℃)", "SM Lytron Sup. (℃)", "SM SMC Inp. (℃)"]);
-      const secondary_rates_svg = create_chart("svg#secondary-rates-chart", ["SCR SMC Inp. (ℓ/min)", "SM SMC Inp. (ℓ/min)"]);
-      const facility_temps_ir3_svg = create_chart("svg#facility-temps-ir3-chart", ["SCR Lytron Inp. (℃)", "SM Lytron Inp. (℃)"]);
-      const facility_rates_ir3_svg = create_chart("svg#facility-rates-ir3-chart", ["SCR Lytron Inp. (ℓ/min)", "SM Lytron Inp. (ℓ/min)"]);
-      const facility_temps_ir4_svg = create_chart("svg#facility-temps-ir4-chart", ["Manf. Inp. (℃)", "Manf. Rtn. 1 (℃)", "Manf. Rtn. 2 (℃)", "Manf. Rtn. 3 (℃)", "Manf. Rtn. 4 (℃)", "Manf. Rtn. 5 (℃)"]);
-      const facility_rates_ir4_svg = create_chart("svg#facility-rates-ir4-chart", ["Manf. Inp. (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)", "Manf. Rtn. 5 (ℓ/min)"]);
+      const primary_press_sm_svg = create_chart("svg#primary-press-sm-chart", ["Manf. Inl. (MPa)"]);
+      const secondary_temps_svg = create_chart("svg#secondary-temps-chart", ["SCR Lytron Sup. (℃)", "SCR SMC Fac. Inl. (℃)", "SMs Lytron Sup. (℃)", "SMs SMC Fac. Inl. (℃)"]);
+      const secondary_rates_svg = create_chart("svg#secondary-rates-chart", ["SCR SMC Fac. Inl. (ℓ/min)", "SMs SMC Fac. Inl. (ℓ/min)"]);
+      const facility_temps_ir3_svg = create_chart("svg#facility-temps-ir3-chart", ["SCR Lytron Fac. Inl. (℃)", "SMs Lytron Fac. Inl. (℃)"]);
+      const facility_rates_ir3_svg = create_chart("svg#facility-rates-ir3-chart", ["SCR Lytron Fac. Inl. (ℓ/min)", "SMs Lytron Fac. Inl. (ℓ/min)"]);
+      const facility_temps_ir4_svg = create_chart("svg#facility-temps-ir4-chart", ["Manf. Inl. (℃)", "Manf. Rtn. 1 (℃)", "Manf. Rtn. 2 (℃)", "Manf. Rtn. 3 (℃)", "Manf. Rtn. 4 (℃)", "Manf. Rtn. 5 (℃)"]);
+      const facility_rates_ir4_svg = create_chart("svg#facility-rates-ir4-chart", ["Manf. Inl. (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)", "Manf. Rtn. 5 (ℓ/min)"]);
       //
       const data_size = 360;
       let scr_temps_1_data = [];
