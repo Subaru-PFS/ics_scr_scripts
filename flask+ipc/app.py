@@ -280,6 +280,11 @@ def vac():
     return render_template('vac')
 
 
+@app.route('/at')
+def at():
+    return render_template('at')
+
+
 @socketio.on('my_ping')
 def my_ping(message):
 

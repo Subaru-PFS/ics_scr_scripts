@@ -1,0 +1,116 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>SCR &amp; SM Temperature Control System Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <div style="display: grid; grid-template-columns: auto auto; gap: 8px;">
+      <div><p>Hex. 1 Temps. (TC 5 &amp; TC 9)</p><svg id="hex-1-temps-chart"></svg></div>
+      <div><p>Bench Temps. (TC 1 - TC 4)</p><svg id="bench-temps-chart"></svg></div>
+      <div><p>Hex. 2 Temps. (TC 6 &amp; TC 10)</p><svg id="hex-2-temps-chart"></svg></div>
+      <div><p>Ceiling Temps. (TC 13 - TC 16)</p><svg id="ceiling-temps-chart"></svg></div>
+      <div><p>Hex. 3 Temps. (TC 7 &amp; TC 11)</p><svg id="hex-3-temps-chart"></svg></div>
+      <div><p>Outside Temps. (TC 17 - TC 19)</p><svg id="outside-temps-chart"></svg></div>
+      <div><p>Hex. 4 Temps. (TC 8 &amp; TC 12)</p><svg id="hex-4-temps-chart"></svg></div>
+    </div>
+    <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
+    <script>
+      //
+      const canvas = {width: 720, height: 240};
+      const margin = {top: 10, right: 10, bottom: 20, left: 40};
+      const width = canvas.width - margin.left - margin.right;
+      const height = canvas.height - margin.top - margin.bottom;
+      const hex_1_temps_svg = create_chart("svg#hex-1-temps-chart", ["TC 5 - Inlet (℃)", "TC 9 - Exhaust (℃)"]);
+      const hex_2_temps_svg = create_chart("svg#hex-2-temps-chart", ["TC 6 - Inlet (℃)", "TC 10 - Exhaust (℃)"]);
+      const hex_3_temps_svg = create_chart("svg#hex-3-temps-chart", ["TC 7 - Exhaust (℃)", "TC 11 - Inlet (℃)"]);
+      const hex_4_temps_svg = create_chart("svg#hex-4-temps-chart", ["TC 8 - Exhaust (℃)", "TC 12 - Inlet (℃)"]);
+      const bench_temps_svg = create_chart("svg#bench-temps-chart", [...Array(4).keys()].map(i => "TC " + (i + 1) + " - Bench " + (i + 1) + " (℃)"));
+      const ceiling_temps_svg = create_chart("svg#ceiling-temps-chart", [...Array(4).keys()].map(i => "TC " + (i + 13) + " - Ceiling " + (i + 1) + " (℃)"));
+      const outside_temps_svg = create_chart("svg#outside-temps-chart", ["TC 17 - IR3 (℃)", "TC 18 - IR4 Rack (℃)", "TC 19 - IR4 Entrance (℃)"]);
+      //
+      const data_size = 360;
+      let hex_1_temps_data = [];
+      let hex_2_temps_data = [];
+      let hex_3_temps_data = [];
+      let hex_4_temps_data = [];
+      let bench_temps_data = [];
+      let ceiling_temps_data = [];
+      let outside_temps_data = [];
+      //
+      function create_chart(selector, legends, size=10) {
+          const svg = d3.select(selector).attr("width", canvas.width).attr("height", canvas.height);
+          svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+              .append("rect").attr("width", width).attr("height", height).style("fill", "#f7f7f7");
+          svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
+          svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+          const g = svg.append("g").attr("transform", "translate(" + (margin.left + size) + "," + (margin.top + size) + ")")
+              .selectAll(".legend").data(legends).enter().append("g").attr("class", "legend")
+              .attr("transform", function(_, i) { return "translate(0," + i * (size + size / 2) + ")"; });
+          g.append("rect").attr("width", size).attr("height", size).style("fill", function(_, i) { return d3.schemeCategory10[i % 10]; });
+          g.append("text").attr("x", size + size / 2).attr("y", size - 1).style("font-size", size).text(function(d) { return d; });
+          return svg;
+      };
+      function update_chart(svg, data) {
+          const x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
+          const y_scale = d3.scaleLinear().domain([d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1]).range([height - 1, 0]);
+          svg.select(".x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
+          svg.select(".y-axis").call(d3.axisLeft(y_scale).ticks(4));
+          svg.select(".data").selectAll(".line").remove();
+          svg.select(".data").selectAll(".line").data(data[0].y.map(function(_, i) { return data.map(function(d) { return {x: d.x, y: d.y[i]}; }); }))
+              .enter().append("path").attr("class", "line").style("stroke", function(_, i) { return d3.schemeCategory10[i % 10]; })
+              .attr("d", d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y); }));
+      };
+      //
+      // An application can open a connection on multiple namespaces, and
+      // Socket.IO will multiplex all those connections on a single
+      // physical channel. If you don't care about multiple channels, you
+      // can set the namespace to an empty string.
+      const namespace = "";
+
+      // Connect to the Socket.IO server.
+      // The connection URL has the following format:
+      //     http[s]://<domain>:<port>[/<namespace>]
+      const socket = io.connect(location.protocol + "//" + document.domain + ":" + location.port + namespace);
+
+      // Event handler for new connections.
+      // The callback function is invoked when a connection with the
+      // server is established.
+      socket.on("connect", function() {
+      });
+
+      // Event handler for server sent data.
+      // The callback function is invoked whenever the server emits data
+      // to the client. The data is then displayed in the "Received"
+      // section of the page.
+      socket.on("my_response", function(msg) {
+      });
+      //
+      socket.on("keys3", function(msg) {
+          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
+          hex_1_temps_data.push({x: timestamp, y: [msg.data[4], msg.data[8]]});
+          hex_1_temps_data = hex_1_temps_data.slice(- data_size);
+          update_chart(hex_1_temps_svg, hex_1_temps_data);
+          hex_2_temps_data.push({x: timestamp, y: [msg.data[5], msg.data[9]]});
+          hex_2_temps_data = hex_2_temps_data.slice(- data_size);
+          update_chart(hex_2_temps_svg, hex_2_temps_data);
+          hex_3_temps_data.push({x: timestamp, y: [msg.data[6], msg.data[10]]});
+          hex_3_temps_data = hex_3_temps_data.slice(- data_size);
+          update_chart(hex_3_temps_svg, hex_3_temps_data);
+          hex_4_temps_data.push({x: timestamp, y: [msg.data[7], msg.data[11]]});
+          hex_4_temps_data = hex_4_temps_data.slice(- data_size);
+          update_chart(hex_4_temps_svg, hex_4_temps_data);
+          bench_temps_data.push({x: timestamp, y: [...Array(4).keys()].map(i => msg.data[i])});
+          bench_temps_data = bench_temps_data.slice(- data_size);
+          update_chart(bench_temps_svg, bench_temps_data);
+          ceiling_temps_data.push({x: timestamp, y: [...Array(4).keys()].map(i => msg.data[i + 12])});
+          ceiling_temps_data = ceiling_temps_data.slice(- data_size);
+          update_chart(ceiling_temps_svg, ceiling_temps_data);
+          outside_temps_data.push({x: timestamp, y: [...Array(3).keys()].map(i => msg.data[i + 16])});
+          outside_temps_data = outside_temps_data.slice(- data_size);
+          update_chart(outside_temps_svg, outside_temps_data);
+      });
+    </script>
+  </body>
+</html>
