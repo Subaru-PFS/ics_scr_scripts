@@ -264,27 +264,6 @@ def tcs1_set_weight(message):
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.PROCESS_VALUE_WEIGHT, index, value), 0)
 
 
-@app.route('/')
-@app.route('/main')
-def main():
-    return render_template('main')
-
-
-@app.route('/dashboard')
-def dashboard():
-    return render_template('dashboard')
-
-
-@app.route('/vac')
-def vac():
-    return render_template('vac')
-
-
-@app.route('/at')
-def at():
-    return render_template('at')
-
-
 @socketio.on('my_ping')
 def my_ping(message):
 
@@ -316,6 +295,27 @@ def _connect():
 def _disconnect():
 
     pass
+
+
+@app.route('/')
+@app.route('/main')
+def main():
+    return render_template('main')
+
+
+@app.route('/dashboard')
+def dashboard():
+    return render_template('dashboard')
+
+
+@app.route('/vac')
+def vac():
+    return render_template('vac')
+
+
+@app.route('/at')
+def at():
+    return render_template('at')
 
 
 if __name__ == '__main__':
