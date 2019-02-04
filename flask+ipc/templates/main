@@ -17,11 +17,11 @@
             <caption>Coolant Temps. &amp; Flow Rates (Racks)</caption>
             <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
             <tr><th class="row">Manf. Inl.</th><td id="keys2-v29"></td><td id="keys2-v30"></td></tr>
-            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v31"></td><td id="keys2-v32"></td></tr>
+            <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v39"></td><td id="keys2-v40"></td></tr>
             <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v33"></td><td id="keys2-v34"></td></tr>
-            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v35"></td><td id="keys2-v36"></td></tr>
+            <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v31"></td><td id="keys2-v32"></td></tr>
             <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v37"></td><td id="keys2-v38"></td></tr>
-            <tr><th class="row">Manf. Rtn. 5</th><td id="keys2-v39"></td><td id="keys2-v40"></td></tr>
+            <tr><th class="row">Manf. Rtn. 5</th><td id="keys2-v35"></td><td id="keys2-v36"></td></tr>
           </table>
         </div>
         <br>

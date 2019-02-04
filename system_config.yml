@@ -490,13 +490,13 @@ electronics_rack:
             unit: ℃
         return_1_flow_rate:
             device: keys2
-            channel: 31
+            channel: 39
             gain: 10
             offset: -10
             unit: LPM
         return_1_temperature:
             device: keys2
-            channel: 32
+            channel: 40
             gain: 25
             offset: -25
             unit: ℃
@@ -514,13 +514,13 @@ electronics_rack:
             unit: ℃
         return_3_flow_rate:
             device: keys2
-            channel: 35
+            channel: 31
             gain: 10
             offset: -10
             unit: LPM
         return_3_temperature:
             device: keys2
-            channel: 36
+            channel: 32
             gain: 25
             offset: -25
             unit: ℃
@@ -538,13 +538,13 @@ electronics_rack:
             unit: ℃
         return_5_flow_rate:
             device: keys2
-            channel: 39
+            channel: 35
             gain: 10
             offset: -10
             unit: LPM
         return_5_temperature:
             device: keys2
-            channel: 40
+            channel: 36
             gain: 25
             offset: -25
             unit: ℃

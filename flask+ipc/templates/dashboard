@@ -146,10 +146,10 @@
           primary_press_sm_data.push({x: timestamp, y: [msg.data[0]]});
           primary_press_sm_data = primary_press_sm_data.slice(- data_size);
           update_chart(primary_press_sm_svg, primary_press_sm_data);
-          facility_temps_ir4_data.push({x: timestamp, y: [msg.data[29], msg.data[31], msg.data[33], msg.data[35], msg.data[37], msg.data[39]]});
+          facility_temps_ir4_data.push({x: timestamp, y: [msg.data[29], msg.data[39], msg.data[33], msg.data[31], msg.data[37], msg.data[35]]});
           facility_temps_ir4_data = facility_temps_ir4_data.slice(- data_size);
           update_chart(facility_temps_ir4_svg, facility_temps_ir4_data);
-          facility_rates_ir4_data.push({x: timestamp, y: [msg.data[28], msg.data[30], msg.data[32], msg.data[34], msg.data[36], msg.data[38]]});
+          facility_rates_ir4_data.push({x: timestamp, y: [msg.data[28], msg.data[38], msg.data[32], msg.data[30], msg.data[36], msg.data[34]]});
           facility_rates_ir4_data = facility_rates_ir4_data.slice(- data_size);
           update_chart(facility_rates_ir4_svg, facility_rates_ir4_data);
       });
