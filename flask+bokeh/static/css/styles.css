@@ -1,0 +1,163 @@
+/* styles.css */
+
+body {
+    font-family: Arial, Helvetica, san-serif;
+    font-size: 100%;
+    color: #1f1f1f;
+    background-color: #efefef;
+}
+
+table {
+    width: 100%;
+}
+
+table, th, td {
+    border: 1px solid #1f1f1f;
+    border-collapse: collapse;
+    background-color: #f7f7f7;
+}
+
+th, td {
+    padding: 4px;
+}
+
+th {
+    font-size: 0.83em;
+    background-color: #dfdfdf;
+}
+
+td {
+    text-align: right;
+    color: #1f77b4;
+}
+
+th.row {
+    text-align: right;
+}
+
+td.disabled {
+    background-color: #dfdfdf;
+}
+
+.left {
+    text-align: left;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.flag {
+    white-space: nowrap;
+    margin: 2px;
+    padding: 2px;
+    border: 0;
+    border-radius: 4px;
+}
+
+.flag.green {
+    color: #ffffff;
+    background-color: #2ca02c;
+}
+
+.flag.yellow {
+    color: #ffffff;
+    background-color: #bcbd22;
+}
+
+.flag.red {
+    color: #ffffff;
+    background-color: #d62728;
+}
+
+input.value {
+    font-size: 1em;
+    text-align: right;
+    color: #1f77b4;
+    border: 0;
+    padding: 0;
+    width: 100%;
+}
+
+input.hidden {
+    visibility: hidden;
+    border: 0;
+    padding: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cfcfcf;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+}
+
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: #1f1f1f;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+}
+
+input:checked + .slider {
+    background-color: #1f77b4;
+}
+
+input:checked + .slider::before {
+    -webkit-transform: translateX(20px);
+    -ms-transform: translateX(20px);
+    transform: translateX(20px);
+}
+
+input:indeterminate + .slider::before {
+    background-color: #9f9f9f;
+    -webkit-transform: translateX(10px);
+    -ms-transform: translateX(10px);
+    transform: translateX(10px);
+}
+
+.slider.round {
+    border-radius: 12px;
+}
+
+.slider.round::before {
+    border-radius: 10px;
+}
+
+.y-label {
+    fill: #000000;
+    text-anchor: end;
+}
+
+.line {
+    fill: none;
+    stroke-width: 2px;
+}
+
+.legend .text {
+    font-size: 10px;
+    fill: #ff0000;
+}

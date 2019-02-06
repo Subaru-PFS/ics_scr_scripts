@@ -82,11 +82,13 @@ start_gui() {
 
     echo 1>&2 "Starting GUI"
     PYTHONPATH=$PYTHONPATH:$PYLIBDIR/flask+ipc python $PYLIBDIR/flask+ipc/app.py 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PYLIBDIR/flask+bokeh python $PYLIBDIR/flask+bokeh/app.py 1>/dev/null 2>&1 &
 }
 
 stop_gui() {
 
     echo 1>&2 "Stopping GUI"
+    pkill -KILL -f "python $PYLIBDIR/flask\+bokeh/app\.py.*"
     pkill -KILL -f "python $PYLIBDIR/flask\+ipc/app\.py.*"
 }
 

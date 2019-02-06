@@ -1,0 +1,30 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>SCR &amp; SM Temperature Control System Graph</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% if content %}
+    {{ content[0]|safe }}
+{% endif %}
+  </head>
+  <body>
+    <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap 8px;">
+      <div style="grid-column-start: 2;">
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <table style="margin: 8px;">
+            <tr><th rowspan=3>Metrics</th><td rowspan=3>{{ form.metrics(size=5) }}</td><th>Start</th><td>{{ form.start_date() }} {{ form.start_time() }}</td></tr>
+            <tr><th>End</th><td>{{ form.end_date() }} {{ form.end_time() }}</td></tr>
+            <tr><td colspan=2>{{ form.graph() }} {{ form.csv() }} {{ form.json(disabled=True) }}</td></tr>
+          </table>
+        </form>
+      </div>
+      <div style="grid-column-start: span 3;">
+{% if content %}
+        {{ content[1]|safe }}
+        {{ content[2]|safe }}
+{% endif %}
+      </div>
+    </div>
+  </body>
+</html>
