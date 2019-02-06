@@ -3,7 +3,7 @@ from device_config import DEVICES
 
 def metric_choices():
 
-    return [('{},{}'.format(x, y), DEVICES[x][y]) for x in DEVICES for y in DEVICES[x]]
+    return sorted([('{},{}'.format(x, y), DEVICES[x][y]) for x in DEVICES for y in DEVICES[x]], key=lambda x: x[1])
 
 
 def coerce_metric(metric):
