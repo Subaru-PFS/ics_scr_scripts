@@ -28,7 +28,7 @@
       const hex_4_temps_svg = create_chart("svg#hex-4-temps-chart", ["TC 8 - Exhaust (℃)", "TC 12 - Inlet (℃)"]);
       const bench_temps_svg = create_chart("svg#bench-temps-chart", [...Array(4).keys()].map(i => "TC " + (i + 1) + " - Bench " + (i + 1) + " (℃)"));
       const ceiling_temps_svg = create_chart("svg#ceiling-temps-chart", [...Array(4).keys()].map(i => "TC " + (i + 13) + " - Ceiling " + (i + 1) + " (℃)"));
-      const outside_temps_svg = create_chart("svg#outside-temps-chart", ["TC 17 - IR3 (℃)", "TC 18 - IR4 Rack (℃)", "TC 19 - IR4 Entrance (℃)"]);
+      const outside_temps_svg = create_chart("svg#outside-temps-chart", ["TC 17 - Bottom (℃)", "TC 18 - Top Rack-side (℃)", "TC 19 - Top Entrance-side (℃)"]);
       //
       const data_size = 360;
       let hex_1_temps_data = [];
