@@ -1,14 +1,11 @@
 <!DOCTYPE HTML>
 <html>
   <head>
-    <title>SCR &amp; SMs Temperature Control System Dashboard</title>
+    <title>SCR &amp; SMs Temperature Control System Coolant Temperatures</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
-      <div><p>SCR Temps. (TC 1 - TC 8)</p><svg id="scr-temps-1-chart"></svg></div>
-      <div><p>SCR Temps. (TC 9 - TC 16)</p><svg id="scr-temps-2-chart"></svg></div>
-      <div><p>SCR Temps. (TC 17 - TC 20)</p><svg id="scr-temps-3-chart"></svg></div>
       <div><p>Primary Coolant Temps. (SCR)</p><svg id="primary-temps-scr-chart"></svg></div>
       <div><p>Primary Coolant Temps. (SMs)</p><svg id="primary-temps-sm-chart"></svg></div>
       <div><p>Secondary Coolant Temps.</p><svg id="secondary-temps-chart"></svg></div>
@@ -30,9 +27,6 @@
       const margin = {top: 10, right: 10, bottom: 20, left: 40};
       const width = canvas.width - margin.left - margin.right;
       const height = canvas.height - margin.top - margin.bottom;
-      const scr_temps_1_svg = create_chart("svg#scr-temps-1-chart", [...Array(8).keys()].map(i => "TC " + (i + 1) + " (℃)"));
-      const scr_temps_2_svg = create_chart("svg#scr-temps-2-chart", [...Array(8).keys()].map(i => "TC " + (i + 9) + " (℃)"));
-      const scr_temps_3_svg = create_chart("svg#scr-temps-3-chart", [...Array(3).keys()].map(i => "TC " + (i + 17) + " (℃)"));
       const primary_temps_scr_svg = create_chart("svg#primary-temps-scr-chart", ["Manf. Inl. (℃)", "Manf. Rtn. 1 (℃)", "Manf. Rtn. 2 (℃)", "Manf. Rtn. 3 (℃)", "Manf. Rtn. 4 (℃)"]);
       const primary_rates_scr_svg = create_chart("svg#primary-rates-scr-chart", ["Manf. Inl. (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)"]);
       const primary_press_scr_svg = create_chart("svg#primary-press-scr-chart", ["Manf. Inl. (MPa)"]);
@@ -47,9 +41,6 @@
       const facility_rates_ir4_svg = create_chart("svg#facility-rates-ir4-chart", ["Manf. Inl. (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)", "Manf. Rtn. 5 (ℓ/min)"]);
       //
       const data_size = 360;
-      let scr_temps_1_data = [];
-      let scr_temps_2_data = [];
-      let scr_temps_3_data = [];
       let primary_temps_scr_data = [];
       let primary_rates_scr_data = [];
       let primary_press_scr_data = [];
@@ -152,18 +143,6 @@
           facility_rates_ir4_data.push({x: timestamp, y: [msg.data[28], msg.data[38], msg.data[32], msg.data[30], msg.data[36], msg.data[34]]});
           facility_rates_ir4_data = facility_rates_ir4_data.slice(- data_size);
           update_chart(facility_rates_ir4_svg, facility_rates_ir4_data);
-      });
-      socket.on("keys3", function(msg) {
-          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
-          scr_temps_1_data.push({x: timestamp, y: [...Array(8).keys()].map(i => msg.data[i])});
-          scr_temps_1_data = scr_temps_1_data.slice(- data_size);
-          update_chart(scr_temps_1_svg, scr_temps_1_data);
-          scr_temps_2_data.push({x: timestamp, y: [...Array(8).keys()].map(i => msg.data[i + 8])});
-          scr_temps_2_data = scr_temps_2_data.slice(- data_size);
-          update_chart(scr_temps_2_svg, scr_temps_2_data);
-          scr_temps_3_data.push({x: timestamp, y: [...Array(3).keys()].map(i => msg.data[i + 16])});
-          scr_temps_3_data = scr_temps_3_data.slice(- data_size);
-          update_chart(scr_temps_3_svg, scr_temps_3_data);
       });
     </script>
   </body>

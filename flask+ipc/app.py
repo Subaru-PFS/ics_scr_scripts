@@ -303,9 +303,9 @@ def main():
     return render_template('main')
 
 
-@app.route('/dashboard')
-def dashboard():
-    return render_template('dashboard')
+@app.route('/ct')
+def ct():
+    return render_template('ct')
 
 
 @app.route('/vac')
