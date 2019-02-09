@@ -1,3 +1,4 @@
+from datetime import datetime
 from threading import Thread
 from time import sleep
 from etn_pdu_ipc import PDUIPC
@@ -13,7 +14,7 @@ class Telemetry(Thread):
 
         self._config = config[device]
         self._period = period
-        self._timestamp = 0
+        self._timestamp = datetime.now().timestamp()
         self._ipc = PDUIPC(device)
         self._radio = Radio()
 
@@ -31,7 +32,7 @@ class Telemetry(Thread):
                     ) for config in self._config
                 ]
                 print('tlm_data={}'.format(tlm_data))
-                # self._radio._transmit(tlm_data)
+                # self._radio.transmit(tlm_data)
                 sleep(self._period)
             else:
                 sleep(1)
