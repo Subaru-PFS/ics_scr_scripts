@@ -1,59 +1,71 @@
 keys1:
-- id: 1091
+- id: 1125
   type: float
-  index: 1
-- id: 1094
+  channel: 4
+- id: 1124
   type: float
-  index: 2
+  channel: 5
+- id: 1127
+  type: float
+  channel: 9
+- id: 1126
+  type: float
+  channel: 10
 keys2:
-- id: 1091
+- id: 1130
   type: float
-  index: 1
-- id: 1094
+  channel: 12
+- id: 1129
   type: float
-  index: 2
+  channel: 19
+- id: 1128
+  type: float
+  channel: 20
 keys3:
 - id: 1091
   type: float
-  index: 1
+  channel: 1
 - id: 1094
   type: float
-  index: 2
+  channel: 2
 etn1:
 - id: 1090
   type: integer
-  index: 1
+  channel: 1
 - id: 1093
   type: integer
-  index: 2
+  channel: 2
 etn2:
-- id: 1090
+- id: 1134
   type: integer
-  index: 1
-- id: 1093
+  channel: 7
+- id: 1135
   type: integer
-  index: 2
+  channel: 8
 etn3:
 - id: 1090
   type: integer
-  index: 1
+  channel: 1
 - id: 1093
   type: integer
-  index: 2
+  channel: 2
 smc1:
 - id: 1090
   type: integer
-  offset: 0
+  address: 0
 - id: 1093
   type: integer
-  offset: 11
+  address: 11
 smc2:
-- id: 1090
-  type: integer
-  offset: 0
-- id: 1093
-  type: integer
-  offset: 11
+- id: 1131
+  type: integer+text
+  address: 4
+- id: 1132
+  type: integer+text
+  address: 5
+- id: 1133
+  type: integer+text
+  address: 6
 tcs:
 - id: 1090
   type: integer

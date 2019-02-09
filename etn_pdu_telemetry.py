@@ -21,15 +21,16 @@ class Telemetry(Thread):
 
         while True:
             ipc_data = self._ipc.ref_data()
-            if ipc_data.timestamp >= self._timestamp + self._period:
-                self._timestamp = ipc_data.timestamp
+            if ipc_data.timestamp.tv_sec >= self._timestamp + self._period:
+                self._timestamp = ipc_data.timestamp.tv_sec
                 tlm_data = [
                     Datum.Integer(
                         id=config.id,
-                        timestamp=ipc_data.timestamp,
-                        value=ipc_data.states[config.index - 1]
+                        timestamp=ipc_data.timestamp.tv_sec,
+                        value=ipc_data.states[config.channel - 1]
                     ) for config in self._config
                 ]
+                print('tlm_data={}'.format(tlm_data))
                 # self._radio._transmit(tlm_data)
                 sleep(self._period)
             else:
@@ -42,7 +43,7 @@ if __name__ == '__main__':
 
     parser = ArgumentParser()
     parser.add_argument('--device', metavar='<device>', default='etn1')
-    parser.add_argument('--period', metavar='<period>', type=int, default=60)
+    parser.add_argument('--period', metavar='<period>', type=int, default=300)
     args, argv = parser.parse_known_args()
 
     telemetry = Telemetry(device=args.device, period=args.period)
