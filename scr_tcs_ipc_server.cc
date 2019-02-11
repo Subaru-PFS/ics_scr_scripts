@@ -61,7 +61,7 @@ main(int argc, char** argv)
         const auto keys_device = cl.get("--keys-device", "keys3");
         const auto smc_device = cl.get("--smc-device", "smc2");
         const auto tcs_device = cl.get("--tcs-device", "tcs");
-        auto process_value_weights = cl.get<std::array<double, 20> >("--process-value-weights", { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0 });
+        auto process_value_weights = cl.get<std::array<double, 20> >("--process-value-weights", { 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0 });
         auto logger = Logger::get_logger(tcs_device, cl.get("--log-file", tcs_device + ".log"));
         KEYS::DAQIPC keys(keys_device);
         SMC::HRZIPC smc(smc_device);
