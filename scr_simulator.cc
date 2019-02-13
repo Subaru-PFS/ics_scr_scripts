@@ -66,8 +66,9 @@ main(int argc, char** argv)
         const auto sps_flow_rate = cl.get("--sps-flow-rate", 10.0);
         const auto scr_flow_pressure = cl.get("--scr-flow-pressure", 0.5);
         const auto sps_flow_pressure = cl.get("--sps-flow-pressure", 0.5);
-        const auto scr_time_constant = cl.get("--scr-time-constant", 1e2);
-        const auto sps_time_constant = cl.get("--sps-time-constant", 1e2);
+        const auto scr_time_constant = cl.get("--scr-time-constant", 600.0);
+        const auto sps_time_constant = cl.get("--sps-time-constant", 600.0);
+        const auto smc_time_constant = cl.get("--smc-time-constant", 120.0);
         std::normal_distribution<> r(0.0, 1.0);
         std::default_random_engine e;
         SMC::HRZIPC smc1("sim_" + smc1_device);
@@ -156,7 +157,7 @@ main(int argc, char** argv)
             {
                 // running
                 const auto sv = 1e-1 * static_cast<std::int16_t>(smc2.ref_data().registers[0x000b]);
-                pv1 = heat_transfer(pv1, elapsed_time_in_seconds, sv, scr_time_constant * (1e0 + 1e-1 * r(e)));
+                pv1 = heat_transfer(pv1, elapsed_time_in_seconds, sv, smc_time_constant * (1e0 + 1e-1 * r(e)));
 
                 if (smc2_run_state.size() < 2 || !smc2_run_state[1])
                 {
@@ -177,7 +178,7 @@ main(int argc, char** argv)
             else
             {
                 // not running
-                pv1 = heat_transfer(pv1, elapsed_time_in_seconds, ambient_temperature, scr_time_constant * (1e0 + 1e-1 * r(e)));
+                pv1 = heat_transfer(pv1, elapsed_time_in_seconds, ambient_temperature, smc_time_constant * (1e0 + 1e-1 * r(e)));
 
                 keys2.ref_data().readings[config["scr"]["manifold"]["intake_flow_rate"]["channel"].as<std::size_t>() - 1] = 0.0;
                 keys2.ref_data().readings[config["scr"]["manifold"]["intake_pressure"]["channel"].as<std::size_t>() - 1] = 0.0;
@@ -217,7 +218,7 @@ main(int argc, char** argv)
             {
                 // running
                 const auto sv = 1e-1 * static_cast<std::int16_t>(smc1.ref_data().registers[0x000b]);
-                pv2 = heat_transfer(pv2, elapsed_time_in_seconds, sv, sps_time_constant * (1e0 + 1e-1 * r(e)));
+                pv2 = heat_transfer(pv2, elapsed_time_in_seconds, sv, smc_time_constant * (1e0 + 1e-1 * r(e)));
 
                 if (smc1_run_state.size() < 2 || !smc1_run_state[1])
                 {
@@ -244,7 +245,7 @@ main(int argc, char** argv)
             else
             {
                 // not running
-                pv2 = heat_transfer(pv2, elapsed_time_in_seconds, ambient_temperature, sps_time_constant * (1e0 + 1e-1 * r(e)));
+                pv2 = heat_transfer(pv2, elapsed_time_in_seconds, ambient_temperature, smc_time_constant * (1e0 + 1e-1 * r(e)));
 
                 keys2.ref_data().readings[config["sps"]["manifold"]["intake_pressure"]["channel"].as<std::size_t>() - 1] = 0.0;
                 keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_flow_rate"]["channel"].as<std::size_t>() - 1] = 0.0;
