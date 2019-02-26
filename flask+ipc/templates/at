@@ -11,8 +11,9 @@
       <div><p>Hex. 2 Temps. (TC 6 &amp; TC 10)</p><svg id="hex-2-temps-chart"></svg></div>
       <div><p>Ceiling Temps. (TC 13 - TC 16)</p><svg id="ceiling-temps-chart"></svg></div>
       <div><p>Hex. 3 Temps. (TC 7 &amp; TC 11)</p><svg id="hex-3-temps-chart"></svg></div>
-      <div><p>Outside Temps. (TC 17 - TC 19)</p><svg id="outside-temps-chart"></svg></div>
+      <div><p>Inside Temp. (Weighted)</p><svg id="inside-temp-chart"></svg></div>
       <div><p>Hex. 4 Temps. (TC 8 &amp; TC 12)</p><svg id="hex-4-temps-chart"></svg></div>
+      <div><p>Outside Temps. (TC 17 - TC 19)</p><svg id="outside-temps-chart"></svg></div>
     </div>
     <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
     <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
@@ -28,6 +29,7 @@
       const hex_4_temps_svg = create_chart("svg#hex-4-temps-chart", ["TC 8 - Exhaust (℃)", "TC 12 - Inlet (℃)"]);
       const bench_temps_svg = create_chart("svg#bench-temps-chart", [...Array(4).keys()].map(i => "TC " + (i + 1) + " - Bench " + (i + 1) + " (℃)"));
       const ceiling_temps_svg = create_chart("svg#ceiling-temps-chart", [...Array(4).keys()].map(i => "TC " + (i + 13) + " - Ceiling " + (i + 1) + " (℃)"));
+      const inside_temp_svg = create_chart("svg#inside-temp-chart", ["Weighted (℃)"]);
       const outside_temps_svg = create_chart("svg#outside-temps-chart", ["TC 17 - Bottom (℃)", "TC 18 - Top Rack-side (℃)", "TC 19 - Top Entrance-side (℃)"]);
       //
       const data_size = 360;
@@ -37,6 +39,7 @@
       let hex_4_temps_data = [];
       let bench_temps_data = [];
       let ceiling_temps_data = [];
+      let inside_temp_data = [];
       let outside_temps_data = [];
       //
       function create_chart(selector, legends, size=10) {
@@ -110,6 +113,12 @@
           outside_temps_data.push({x: timestamp, y: [...Array(3).keys()].map(i => msg.data[i + 16])});
           outside_temps_data = outside_temps_data.slice(- data_size);
           update_chart(outside_temps_svg, outside_temps_data);
+      });
+      socket.on("tcs", function(msg) {
+          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
+          inside_temp_data.push({x: timestamp, y: [msg.process_value]});
+          inside_temp_data = inside_temp_data.slice(- data_size);
+          update_chart(inside_temp_svg, inside_temp_data);
       });
     </script>
   </body>
