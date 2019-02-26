@@ -103,5 +103,6 @@ DEVICES = {
     'tcs1': {
     },
     'tcs': {
+        1: 'SCR Weighted Temp.',
     },
 }
