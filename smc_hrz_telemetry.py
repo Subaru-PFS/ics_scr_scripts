@@ -68,7 +68,7 @@ class Telemetry(Thread):
                                 text = 'REMOTE'
                         elif config.address == 5:
                             # alarm flags 1
-                            if number & 0xe55f:
+                            if number & 0xe99f:
                                 text = 'FAULT'
                             elif number:
                                 text = 'WARNING'
