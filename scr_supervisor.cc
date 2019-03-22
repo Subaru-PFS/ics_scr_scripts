@@ -26,7 +26,7 @@ main(int argc, char** argv)
         //const auto keys2_device = cl.get<std::string>("--keys2-device", "keys2");
         //const auto keys3_device = cl.get<std::string>("--keys3-device", "keys3");
         const auto smc2_device = cl.get<std::string>("--smc2-device", "smc2");
-        const auto smc2_timeout = cl.get<std::time_t>("--smc2-timeout", 30);
+        const auto smc2_timeout = cl.get<std::time_t>("--smc2-timeout", 90);
         const auto period = cl.get<std::time_t>("--period", 1);
         auto logger = Logger::get_logger("scr_supervisor", cl.get("--log-file", "scr_supervisor.log"));
         const auto smc2_supply_valve_power_channel = config["scr"]["smc"]["supply_valve_power"]["channel"].as<std::size_t>();
