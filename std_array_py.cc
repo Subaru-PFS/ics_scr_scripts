@@ -9,8 +9,8 @@ PYBIND11_MAKE_OPAQUE(std::array<std::int32_t, 8>)
 PYBIND11_MAKE_OPAQUE(std::array<std::int32_t, 16>)
 PYBIND11_MAKE_OPAQUE(std::array<double, 8>)
 PYBIND11_MAKE_OPAQUE(std::array<double, 20>)
-PYBIND11_MAKE_OPAQUE(std::array<double, 32>)
 PYBIND11_MAKE_OPAQUE(std::array<double, 60>)
+PYBIND11_MAKE_OPAQUE(std::array<double, 80>)
 
 PYBIND11_MODULE(std_array, m)
 {
@@ -49,18 +49,18 @@ PYBIND11_MODULE(std_array, m)
         .def("__getitem__", [](const std::array<double, 20>& self, std::size_t pos) { return self[pos]; })
         .def("__setitem__", [](std::array<double, 20>& self, std::size_t pos, double value) { self[pos] = value; })
         ;
-    pybind11::class_<std::array<double, 32> >(m, "array_double_32")
-        .def(pybind11::init<>())
-        .def("__len__", [](const std::array<double, 32>& self) { return self.size(); })
-        .def("__iter__", [](std::array<double, 32>& self) { return pybind11::make_iterator(self.begin(), self.end()); }, pybind11::keep_alive<0, 1>())
-        .def("__getitem__", [](const std::array<double, 32>& self, std::size_t pos) { return self[pos]; })
-        .def("__setitem__", [](std::array<double, 32>& self, std::size_t pos, double value) { self[pos] = value; })
-        ;
     pybind11::class_<std::array<double, 60> >(m, "array_double_60")
         .def(pybind11::init<>())
         .def("__len__", [](const std::array<double, 60>& self) { return self.size(); })
         .def("__iter__", [](std::array<double, 60>& self) { return pybind11::make_iterator(self.begin(), self.end()); }, pybind11::keep_alive<0, 1>())
         .def("__getitem__", [](const std::array<double, 60>& self, std::size_t pos) { return self[pos]; })
         .def("__setitem__", [](std::array<double, 60>& self, std::size_t pos, double value) { self[pos] = value; })
+        ;
+    pybind11::class_<std::array<double, 80> >(m, "array_double_80")
+        .def(pybind11::init<>())
+        .def("__len__", [](const std::array<double, 80>& self) { return self.size(); })
+        .def("__iter__", [](std::array<double, 80>& self) { return pybind11::make_iterator(self.begin(), self.end()); }, pybind11::keep_alive<0, 1>())
+        .def("__getitem__", [](const std::array<double, 80>& self, std::size_t pos) { return self[pos]; })
+        .def("__setitem__", [](std::array<double, 80>& self, std::size_t pos, double value) { self[pos] = value; })
         ;
 }

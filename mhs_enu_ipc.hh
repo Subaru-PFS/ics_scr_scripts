@@ -36,7 +36,7 @@ std::ostream& operator<<(std::ostream& os, const ENUCommand& command);
 struct ENUData
 {
     struct ::timespec timestamp;
-    double temps[8];
+    double temps[20];
 };
 
 std::ostream& operator<<(std::ostream& os, const ENUData& data);
@@ -46,7 +46,7 @@ std::ostream& operator<<(std::ostream& os, const ENUData& data);
 struct PyENUData
 {
     struct ::timespec timestamp;
-    std::array<double, 8> temps;
+    std::array<double, 20> temps;
 };
 
 #endif

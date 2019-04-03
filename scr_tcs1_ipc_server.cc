@@ -23,8 +23,8 @@
 #include "pid_controller.hh"
 
 template<>
-inline std::array<double, 32>
-CommandLine::get(const std::string& key, const std::array<double, 32>& values0) const
+inline std::array<double, 80>
+CommandLine::get(const std::string& key, const std::array<double, 80>& values0) const
 {
     const auto tokens_ = get<std::string>(key, "");
     if (tokens_.size() == 0)
@@ -33,7 +33,7 @@ CommandLine::get(const std::string& key, const std::array<double, 32>& values0) 
     boost::split(tokens, tokens_, boost::is_any_of(","));
     if (tokens.size() != values0.size())
         return values0;
-    std::array<double, 32> values;
+    std::array<double, 80> values;
     auto p = values.begin();
     for (const auto& token: tokens)
         try
@@ -63,7 +63,7 @@ main(int argc, char** argv)
         const auto enu4_device = cl.get("--enu4-device", "enu4");
         const auto tcs1_device = cl.get("--tcs1-device", "tcs1");
         const auto tcs2_device = cl.get("--tcs2-device", "tcs");
-        auto process_value_weights = cl.get<std::array<double, 32> >("--process-value-weights", { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 });
+        auto process_value_weights = cl.get<std::array<double, 80> >("--process-value-weights", { 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 });
         auto logger = Logger::get_logger(tcs1_device, cl.get("--log-file", tcs1_device + ".log"));
         MHS::ENUIPC enu1(enu1_device);
         MHS::ENUIPC enu2(enu2_device);
@@ -109,25 +109,25 @@ main(int argc, char** argv)
                     {
                         struct ::timespec timestamp;
                         ::clock_gettime(CLOCK_REALTIME, &timestamp);
-                        const auto divisor = std::accumulate(tcs1.ref_data().process_value_weights, tcs1.ref_data().process_value_weights + 32, 0.0);
+                        const auto divisor = std::accumulate(tcs1.ref_data().process_value_weights, tcs1.ref_data().process_value_weights + 80, 0.0);
                         const auto process_value = divisor == 0.0
                             ? std::accumulate(
-                                enu4.ref_data().temps, enu4.ref_data().temps + 8,
+                                enu4.ref_data().temps, enu4.ref_data().temps + 20,
                                 std::accumulate(
-                                    enu3.ref_data().temps, enu3.ref_data().temps + 8,
+                                    enu3.ref_data().temps, enu3.ref_data().temps + 20,
                                     std::accumulate(
-                                        enu2.ref_data().temps, enu2.ref_data().temps + 8,
+                                        enu2.ref_data().temps, enu2.ref_data().temps + 20,
                                         std::accumulate(
-                                            enu1.ref_data().temps, enu1.ref_data().temps + 8,
-                                            0.0)))) / 32.0
+                                            enu1.ref_data().temps, enu1.ref_data().temps + 20,
+                                            0.0)))) / 80.0
                             : std::inner_product(
-                                enu4.ref_data().temps, enu4.ref_data().temps + 8, tcs1.ref_data().process_value_weights + 24,
+                                enu4.ref_data().temps, enu4.ref_data().temps + 20, tcs1.ref_data().process_value_weights + 60,
                                 std::inner_product(
-                                    enu3.ref_data().temps, enu3.ref_data().temps + 8, tcs1.ref_data().process_value_weights + 16,
+                                    enu3.ref_data().temps, enu3.ref_data().temps + 20, tcs1.ref_data().process_value_weights + 40,
                                     std::inner_product(
-                                        enu2.ref_data().temps, enu2.ref_data().temps + 8, tcs1.ref_data().process_value_weights + 8,
+                                        enu2.ref_data().temps, enu2.ref_data().temps + 20, tcs1.ref_data().process_value_weights + 20,
                                         std::inner_product(
-                                            enu1.ref_data().temps, enu1.ref_data().temps + 8, tcs1.ref_data().process_value_weights,
+                                            enu1.ref_data().temps, enu1.ref_data().temps + 20, tcs1.ref_data().process_value_weights,
                                             0.0)))) / divisor;
                         pidc.process_value(process_value, timestamp);
                         tcs1.ref_data().process_value = process_value;

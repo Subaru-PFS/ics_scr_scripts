@@ -72,7 +72,7 @@ struct TCS1Data
     std::time_t sampling_interval;
     TCS1StateId system_state;
     std::int32_t pad_;
-    double process_value_weights[32];
+    double process_value_weights[80];
 };
 
 std::ostream& operator<<(std::ostream& os, const TCS1Data& data);
@@ -96,7 +96,7 @@ struct PyTCS1Data
     std::time_t sampling_interval;
     std::int32_t system_state;
     std::int32_t pad_;
-    std::array<double, 32> process_value_weights;
+    std::array<double, 80> process_value_weights;
 };
 
 #endif
