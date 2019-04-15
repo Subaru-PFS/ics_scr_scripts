@@ -101,7 +101,7 @@ main(int argc, char** argv)
                 {
                     struct ::timespec delay = { 0, sampling_interval > 0 ? 100000000 : 0 };
                     std::size_t nquanta = sampling_interval > 0 ? 10 * sampling_interval : 1;
-                    if (quantum == 0)
+                    if (quantum % 50 == 0) // at least every 5000 ms
                     {
                         struct ::timespec timestamp;
                         ::clock_gettime(CLOCK_REALTIME, &timestamp);
@@ -109,30 +109,46 @@ main(int argc, char** argv)
                         const auto process_value = divisor == 0.0
                             ? std::accumulate(keys.ref_data().readings, keys.ref_data().readings + 20, 0.0) / 20.0
                             : std::inner_product(keys.ref_data().readings, keys.ref_data().readings + 20, tcs.ref_data().process_value_weights, 0.0) / divisor;
-                        pidc.process_value(process_value, timestamp);
-                        tcs.ref_data().process_value = process_value;
-                        tcs.ref_data().control_value = pidc.control_value();
-                        tcs.ref_data().timestamp = timestamp;
-                        logger->info("data = {}", tcs.ref_data());
-                        if (system_state == SCR::TCSStateId::CLOSED_LOOP)
+                        if (quantum == 0)
                         {
-                            control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
-                            if (control_ivalue.size() > 1 && std::abs(control_ivalue[0] - control_ivalue[1]) == 1)
-                                control_ivalue[0] = static_cast<std::int16_t>(
-                                    std::round(1e1 * (pidc.control_value() - (control_ivalue[0] - control_ivalue[1]) * control_hysteresis)));
-                            if (control_ivalue.size() < 2 || control_ivalue[0] != control_ivalue[1])
+                            if (system_state == SCR::TCSStateId::CLOSED_LOOP)
                             {
-                                const SMC::HRZCommand command = { SMC::HRZCommandId::SET_TEMPERATURE, control_ivalue[0] };
-                                const unsigned int priority = 0;
-                                smc.enqueue_command(command, priority);
-                                if (control_ivalue.size() == 2)
-                                    logger->info("setpoint_value = {} -> {}", control_ivalue[1], control_ivalue[0]);
-                                else
-                                    logger->info("setpoint_value = {}", control_ivalue[0]);
+                                pidc.process_value(process_value, timestamp);
+                                tcs.ref_data().process_value = process_value;
+                                tcs.ref_data().control_value = pidc.control_value();
+                                tcs.ref_data().timestamp = timestamp;
+                                logger->info("data = {}", tcs.ref_data());
+                                control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
+                                if (control_ivalue.size() > 1 && std::abs(control_ivalue[0] - control_ivalue[1]) == 1)
+                                    control_ivalue[0] = static_cast<std::int16_t>(
+                                        std::round(1e1 * (pidc.control_value() - (control_ivalue[0] - control_ivalue[1]) * control_hysteresis)));
+                                if (control_ivalue.size() < 2 || control_ivalue[0] != control_ivalue[1])
+                                {
+                                    const SMC::HRZCommand command = { SMC::HRZCommandId::SET_TEMPERATURE, control_ivalue[0] };
+                                    const unsigned int priority = 0;
+                                    smc.enqueue_command(command, priority);
+                                    if (control_ivalue.size() == 2)
+                                        logger->info("setpoint_value = {} -> {}", control_ivalue[1], control_ivalue[0]);
+                                    else
+                                        logger->info("setpoint_value = {}", control_ivalue[0]);
+                                }
+                            }
+                            else if (system_state == SCR::TCSStateId::OPEN_LOOP)
+                            {
+                                pidc.integral_tracking(1e-1 * static_cast<std::int16_t>(smc.ref_data().registers[11]), process_value);
+                                tcs.ref_data().process_value = process_value;
+                                tcs.ref_data().control_value = pidc.control_value();
+                                tcs.ref_data().timestamp = timestamp;
+                                logger->info("data = {}", tcs.ref_data());
+                                control_ivalue.clear();
                             }
                         }
-                        else if (system_state == SCR::TCSStateId::OPEN_LOOP)
-                            control_ivalue.clear();
+                        else
+                        {
+                            tcs.ref_data().process_value = process_value;
+                            tcs.ref_data().timestamp = timestamp;
+                            logger->info("data = {}", tcs.ref_data());
+                        }
                     }
                     ++quantum;
                     if (quantum >= nquanta)

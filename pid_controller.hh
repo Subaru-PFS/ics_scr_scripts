@@ -13,9 +13,10 @@ public:
     //~PIDController();
     void process_value(double value, const struct ::timespec& sample_time);
     void process_value(double value);
-    void setpoint_value(double value);
+    void integral_tracking(double control_value, double process_value);
     void sleep(std::time_t value);
     // Setters
+    void setpoint_value(double value);
     void offset_value(double value);
     void proportional_gain(double value);
     void integral_gain(double value);
@@ -33,6 +34,7 @@ public:
     double integral_limit() const;
     double back_calculation_gain() const;
     double control_limit() const;
+    double integral_term() const;
 private:
     double setpoint_value_;
     double offset_value_;
@@ -43,7 +45,7 @@ private:
     double integral_limit_;
     double back_calculation_gain_;
     double control_limit_;
-    double integral_;
+    double integral_term_;
     boost::circular_buffer<struct ::timespec> sample_time_;
     boost::circular_buffer<double> process_value_;
     boost::circular_buffer<double> error_;

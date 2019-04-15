@@ -17,7 +17,7 @@ PIDController::PIDController()
       integral_limit_(0.0),
       back_calculation_gain_(0.0),
       control_limit_(std::numeric_limits<double>::infinity()),
-      integral_(0.0),
+      integral_term_(0.0),
       sample_time_(2),
       process_value_(2),
       error_(2)
@@ -28,10 +28,11 @@ inline void
 PIDController::sleep(std::time_t value)
 {
     const struct ::timespec delay = { value > 0 ? value - 1 : 0, value > 0 ? 700000000 : 0 };
-    ::nanosleep(&delay, 0);
+    ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
 }
 
 // Setters
+inline void PIDController::setpoint_value(double value) { setpoint_value_ = value; }
 inline void PIDController::offset_value(double value) { offset_value_ = value; }
 inline void PIDController::proportional_gain(double value) { proportional_gain_ = std::max(0.0, value); }
 inline void PIDController::integral_gain(double value) { integral_gain_ = std::max(0.0, value); }
@@ -50,5 +51,6 @@ inline double PIDController::derivative_gain() const { return derivative_gain_; 
 inline double PIDController::integral_limit() const { return integral_limit_; }
 inline double PIDController::back_calculation_gain() const { return back_calculation_gain_; }
 inline double PIDController::control_limit() const { return control_limit_; }
+inline double PIDController::integral_term() const { return integral_term_; }
 
 #endif  // !PID_CONTROLLER_ICC_
