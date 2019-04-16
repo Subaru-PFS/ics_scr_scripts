@@ -67,9 +67,10 @@ main(int argc, char** argv)
                 const struct ::timespec delay = { 0, period > 0 ? 100000000 : 0 };
                 const std::size_t nquanta = period > 0 ? 10 * period : 1;
                 std::size_t quantum = 0;
+                bool sample_now = false;
                 for (;;)
                 {
-                    if (quantum == 0)
+                    if (quantum == 0 || sample_now)
                     {
                         struct ::timespec start;
                         ::clock_gettime(CLOCK_REALTIME, &start);
@@ -88,6 +89,7 @@ main(int argc, char** argv)
                         logger->info("data = {}", ipc.ref_data());
                         const auto elapsed = finish - start;
                         quantum += 10 * (elapsed.tv_sec + 1e-9 * elapsed.tv_nsec);
+                        sample_now = false;
                     }
                     ++quantum;
                     if (quantum >= nquanta)
@@ -95,7 +97,11 @@ main(int argc, char** argv)
                     KEYS::DAQCommand command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
+                    {
                         logger->info("command = {}", command);
+                        if (command.id == KEYS::DAQCommandId::TRIGGER)
+                            sample_now = true;
+                    }
                     ::nanosleep(&delay, 0);
                 }
             }
