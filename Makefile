@@ -33,7 +33,7 @@ YAML_CPP_ROOT = $(HOME)/src/yaml-cpp
 YAML_CPP_INCLUDE = $(YAML_CPP_ROOT)/include
 YAML_CPP_LIB = $(YAML_CPP_ROOT)
 
-BOOST_ROOT = /opt/boost/1.69.0
+BOOST_ROOT = /opt/boost/1.70.0
 BOOST_INCLUDE = $(BOOST_ROOT)/include
 BOOST_LIB = $(BOOST_ROOT)/lib
 
