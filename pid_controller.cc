@@ -7,15 +7,15 @@ PIDController::process_value(double value, const struct ::timespec& sample_time)
 {
     sample_time_.push_front(sample_time);
     process_value_.push_front(value);
-    error_.push_front(setpoint_value_ - process_value_[0]);
-    const double proportional_term = proportional_gain_ * error_[0];
+    const double error = setpoint_value_ - process_value_[0];
+    const double proportional_term = proportional_gain_ * error;
     double sampling_interval = 0.0;
     double derivative_term = 0.0;
     if (sample_time_.size() > 1)
     {
         sampling_interval = (sample_time_[0].tv_sec - sample_time_[1].tv_sec) + 1e-9 * (sample_time_[0].tv_nsec - sample_time_[1].tv_nsec);
-        integral_term_ = std::max(- integral_limit_, std::min(integral_term_ + integral_gain_ * (error_[0] * sampling_interval), integral_limit_));
-        derivative_term = derivative_gain_ * (error_[0] - error_[1]) / sampling_interval;
+        integral_term_ = std::max(- integral_limit_, std::min(integral_term_ + integral_gain_ * (error * sampling_interval), integral_limit_));
+        derivative_term = derivative_gain_ * (- process_value_[0] + process_value_[1]) / sampling_interval;
     }
     const double unsaturated_control_output = proportional_term + integral_term_ + derivative_term;
     const double saturated_control_output = std::max(- control_limit_, std::min(unsaturated_control_output, control_limit_));
@@ -39,7 +39,6 @@ PIDController::integral_tracking(double control_value, double process_value)
     {
         sample_time_.clear();
         process_value_.clear();
-        error_.clear();
     }
     const double proportional_term = proportional_gain_ * (setpoint_value_ - process_value);
     integral_term_ = control_value - (setpoint_value_ + offset_value_ + proportional_term);
