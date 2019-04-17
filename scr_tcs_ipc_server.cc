@@ -9,7 +9,6 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <cstdlib>
 #include <ctime>
 #include "boost/algorithm/string.hpp"
 #include "boost/circular_buffer.hpp"
@@ -119,9 +118,6 @@ main(int argc, char** argv)
                                 tcs.ref_data().timestamp = timestamp;
                                 logger->info("data = {}", tcs.ref_data());
                                 control_ivalue.push_front(static_cast<std::int16_t>(std::round(1e1 * pidc.control_value())));
-                                if (control_ivalue.size() > 1 && std::abs(control_ivalue[0] - control_ivalue[1]) == 1)
-                                    control_ivalue[0] = static_cast<std::int16_t>(
-                                        std::round(1e1 * (pidc.control_value() - (control_ivalue[0] - control_ivalue[1]) * control_hysteresis)));
                                 if (control_ivalue.size() < 2 || control_ivalue[0] != control_ivalue[1])
                                 {
                                     const SMC::HRZCommand command = { SMC::HRZCommandId::SET_TEMPERATURE, control_ivalue[0] };

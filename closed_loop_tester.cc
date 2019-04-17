@@ -6,7 +6,6 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <cstdlib>
 #include <ctime>
 #include "boost/circular_buffer.hpp"
 #include "yaml-cpp/yaml.h"
@@ -68,9 +67,6 @@ main(int argc, char** argv)
                       << ' ' << smc_registers[0x000b]
                       << ' ' << process_temperature << ' ' << pidc.control_value() << std::endl;
             control_ivalue.push_front(static_cast<std::int16_t>(std::round(pidc.control_value() * 10.0)));
-            if (control_ivalue.size() > 1 && std::abs(control_ivalue[0] - control_ivalue[1]) == 1)
-                control_ivalue[0] = static_cast<std::int16_t>(
-                    std::round((pidc.control_value() - (control_ivalue[0] - control_ivalue[1]) * control_hysteresis) * 10.0));
             if (control_ivalue.size() < 2 || control_ivalue[0] != control_ivalue[1])
             {
                 modbus.write_register(
