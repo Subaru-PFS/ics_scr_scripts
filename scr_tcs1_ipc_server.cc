@@ -77,7 +77,7 @@ main(int argc, char** argv)
         pidc.integral_gain(cl.get("--integral-gain", 0.00005));
         pidc.derivative_gain(cl.get("--derivative-gain", 0.0));
         pidc.integral_limit(cl.get("--integral-limit", 1.0));
-        pidc.back_calculation_gain(cl.get("--back-calculation-gain", 1.0));
+        pidc.back_calculation_gain(cl.get("--back-calculation-gain", 0.0));
         pidc.control_limit(cl.get("--control-limit", 1.0));
         auto control_hysteresis = cl.get("--control-hysteresis", 0.0);
         auto sampling_interval = cl.get<std::time_t>("--period", 5);

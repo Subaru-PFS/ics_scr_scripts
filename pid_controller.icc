@@ -14,7 +14,7 @@ PIDController::PIDController()
       proportional_gain_(0.0),
       integral_gain_(0.0),
       derivative_gain_(0.0),
-      integral_limit_(0.0),
+      integral_limit_(std::numeric_limits<double>::infinity()),
       back_calculation_gain_(0.0),
       control_limit_(std::numeric_limits<double>::infinity()),
       integral_term_(0.0),
