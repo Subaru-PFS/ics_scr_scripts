@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cmath>
 #include <ctime>
 #include "pid_controller.hh"
 
@@ -7,7 +8,8 @@ PIDController::process_value(double value, const struct ::timespec& sample_time)
 {
     sample_time_.push_front(sample_time);
     process_value_.push_front(value);
-    error_.push_front(setpoint_value_ - process_value_[0]);
+    const double error = setpoint_value_ - process_value_[0];
+    error_.push_front(error_deadband_ < std::abs(error) ? error : 0.0);
     const double proportional_term = proportional_gain_ * error_[0];
     double sampling_interval = 0.0;
     double derivative_term = 0.0;

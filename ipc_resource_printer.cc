@@ -169,7 +169,7 @@ main(int argc, char** argv)
                   << "integral_limit = " << ipc.ref_data().integral_limit << std::endl
                   << "back_calculation_gain = " << ipc.ref_data().back_calculation_gain << std::endl
                   << "control_limit = " << ipc.ref_data().control_limit << std::endl
-                  << "control_hysteresis = " << ipc.ref_data().control_hysteresis << std::endl
+                  << "error_deadband = " << ipc.ref_data().error_deadband << std::endl
                   << "sampling_interval = " << ipc.ref_data().sampling_interval << std::endl
                   << "system_state = " << static_cast<int>(ipc.ref_data().system_state) << std::endl
                   << "pad_ = " << ipc.ref_data().pad_ << std::endl
@@ -192,7 +192,7 @@ main(int argc, char** argv)
                   << "integral_limit = " << ipc.ref_data().integral_limit << std::endl
                   << "back_calculation_gain = " << ipc.ref_data().back_calculation_gain << std::endl
                   << "control_limit = " << ipc.ref_data().control_limit << std::endl
-                  << "control_hysteresis = " << ipc.ref_data().control_hysteresis << std::endl
+                  << "error_deadband = " << ipc.ref_data().error_deadband << std::endl
                   << "sampling_interval = " << ipc.ref_data().sampling_interval << std::endl
                   << "system_state = " << static_cast<int>(ipc.ref_data().system_state) << std::endl
                   << "pad_ = " << ipc.ref_data().pad_ << std::endl

@@ -41,7 +41,7 @@ main(int argc, char** argv)
         pidc.integral_limit(cl.get("--integral-limit", 1.0));
         pidc.back_calculation_gain(cl.get("--back-calculation-gain", 0.0));
         pidc.control_limit(cl.get("--control-limit", 1.0));
-        const auto control_hysteresis = cl.get("--control-hysteresis", 0.0);
+        const auto error_deadband = cl.get("--error-deadband", 0.0);
         const auto sampling_interval = cl.get<std::time_t>("--sampling-interval", 5);
         boost::circular_buffer<std::int16_t> control_ivalue(2);
         scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101)");

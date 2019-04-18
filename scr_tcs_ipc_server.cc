@@ -74,7 +74,7 @@ main(int argc, char** argv)
         pidc.integral_limit(cl.get("--integral-limit", 6.0));
         pidc.back_calculation_gain(cl.get("--back-calculation-gain", 0.0));
         pidc.control_limit(cl.get("--control-limit", 6.0));
-        auto control_hysteresis = cl.get("--control-hysteresis", 0.0);
+        auto error_deadband = cl.get("--error-deadband", 0.0);
         auto sampling_interval = cl.get<std::time_t>("--period", 5);
         auto system_state = SCR::TCSStateId::OPEN_LOOP;
         boost::circular_buffer<std::int16_t> control_ivalue(2);
@@ -86,7 +86,7 @@ main(int argc, char** argv)
         tcs.ref_data().integral_limit = pidc.integral_limit();
         tcs.ref_data().back_calculation_gain = pidc.back_calculation_gain();
         tcs.ref_data().control_limit = pidc.control_limit();
-        tcs.ref_data().control_hysteresis = control_hysteresis;
+        tcs.ref_data().error_deadband = error_deadband;
         tcs.ref_data().sampling_interval = sampling_interval;
         tcs.ref_data().system_state = system_state;
         std::copy(process_value_weights.begin(), process_value_weights.end(), tcs.ref_data().process_value_weights);
@@ -194,10 +194,10 @@ main(int argc, char** argv)
                             tcs.ref_data().control_limit = command.data;
                             pidc.control_limit(command.data);
                         }
-                        else if (command.id == SCR::TCSCommandId::CONTROL_HYSTERESIS)
+                        else if (command.id == SCR::TCSCommandId::ERROR_DEADBAND)
                         {
-                            tcs.ref_data().control_hysteresis = command.data;
-                            control_hysteresis = command.data;
+                            tcs.ref_data().error_deadband = command.data;
+                            error_deadband = command.data;
                         }
                         else if (command.id == SCR::TCSCommandId::SAMPLING_INTERVAL)
                         {

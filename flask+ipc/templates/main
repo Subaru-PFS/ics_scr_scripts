@@ -192,7 +192,7 @@
             <tr><th class="row">Back Calculation Gain</th><td><form id="tcs-set-back-calculation-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-back-calculation-gain" id="tcs-back-calculation-gain"></form></td></tr>
             <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-limit" id="tcs-integral-limit"></form></td></tr>
             <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs-set-control-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-limit" id="tcs-control-limit"></form></td></tr>
-            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs-set-control-hysteresis" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-hysteresis" id="tcs-control-hysteresis"></form></td></tr>
+            <tr><th class="row">Error Deadband (&#8451;)</th><td><form id="tcs-set-error-deadband" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-error-deadband" id="tcs-error-deadband"></form></td></tr>
             <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-sampling-interval" id="tcs-sampling-interval"></form></td></tr>
           </table>
         </div>
@@ -246,7 +246,7 @@
             <tr><th class="row">Back Calculation Gain</th><td><form id="tcs1-set-back-calculation-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-back-calculation-gain" id="tcs1-back-calculation-gain"></form></td></tr>
             <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs1-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-limit" id="tcs1-integral-limit"></form></td></tr>
             <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs1-set-control-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-limit" id="tcs1-control-limit"></form></td></tr>
-            <tr><th class="row">Control Hysteresis (&#8451;)</th><td><form id="tcs1-set-control-hysteresis" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-hysteresis" id="tcs1-control-hysteresis"></form></td></tr>
+            <tr><th class="row">Error Deadband (&#8451;)</th><td><form id="tcs1-set-error-deadband" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-error-deadband" id="tcs1-error-deadband"></form></td></tr>
             <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs1-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sampling-interval" id="tcs1-sampling-interval"></form></td></tr>
           </table>
         </div>
@@ -814,8 +814,8 @@
           if (d3.select("#tcs-control-limit").node() != document.activeElement) {
               d3.select("#tcs-control-limit").property("value", (msg.control_limit).toFixed(2));
           }
-          if (d3.select("#tcs-control-hysteresis").node() != document.activeElement) {
-              d3.select("#tcs-control-hysteresis").property("value", (msg.control_hysteresis).toFixed(2));
+          if (d3.select("#tcs-error-deadband").node() != document.activeElement) {
+              d3.select("#tcs-error-deadband").property("value", (msg.error_deadband).toFixed(2));
           }
           if (d3.select("#tcs-sampling-interval").node() != document.activeElement) {
               d3.select("#tcs-sampling-interval").property("value", (msg.sampling_interval));
@@ -868,9 +868,9 @@
           d3.event.preventDefault();
           socket.emit("tcs-set-control-limit", {value: d3.select("#tcs-control-limit").property("value")});
       });
-      d3.select("form#tcs-set-control-hysteresis").on("submit", function() {
+      d3.select("form#tcs-set-error-deadband").on("submit", function() {
           d3.event.preventDefault();
-          socket.emit("tcs-set-control-hysteresis", {value: d3.select("#tcs-control-hysteresis").property("value")});
+          socket.emit("tcs-set-error-deadband", {value: d3.select("#tcs-error-deadband").property("value")});
       });
       d3.select("form#tcs-set-sampling-interval").on("submit", function() {
           d3.event.preventDefault();
@@ -930,8 +930,8 @@
           if (d3.select("#tcs1-control-limit").node() != document.activeElement) {
               d3.select("#tcs1-control-limit").property("value", (msg.control_limit).toFixed(2));
           }
-          if (d3.select("#tcs1-control-hysteresis").node() != document.activeElement) {
-              d3.select("#tcs1-control-hysteresis").property("value", (msg.control_hysteresis).toFixed(2));
+          if (d3.select("#tcs1-error-deadband").node() != document.activeElement) {
+              d3.select("#tcs1-error-deadband").property("value", (msg.error_deadband).toFixed(2));
           }
           if (d3.select("#tcs1-sampling-interval").node() != document.activeElement) {
               d3.select("#tcs1-sampling-interval").property("value", (msg.sampling_interval));
@@ -980,9 +980,9 @@
           d3.event.preventDefault();
           socket.emit("tcs1-set-control-limit", {value: d3.select("#tcs1-control-limit").property("value")});
       });
-      d3.select("form#tcs1-set-control-hysteresis").on("submit", function() {
+      d3.select("form#tcs1-set-error-deadband").on("submit", function() {
           d3.event.preventDefault();
-          socket.emit("tcs1-set-control-hysteresis", {value: d3.select("#tcs1-control-hysteresis").property("value")});
+          socket.emit("tcs1-set-error-deadband", {value: d3.select("#tcs1-error-deadband").property("value")});
       });
       d3.select("form#tcs1-set-sampling-interval").on("submit", function() {
           d3.event.preventDefault();

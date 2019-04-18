@@ -37,7 +37,7 @@ enum struct TCS1CommandId
     INTEGRAL_LIMIT = 6,
     BACK_CALCULATION_GAIN = 7,
     CONTROL_LIMIT = 8,
-    CONTROL_HYSTERESIS = 9,
+    ERROR_DEADBAND = 9,
     SAMPLING_INTERVAL = 10,
     RUN_START = 11,
     RUN_STOP = 12,
@@ -68,7 +68,7 @@ struct TCS1Data
     double integral_limit;
     double back_calculation_gain;
     double control_limit;
-    double control_hysteresis;
+    double error_deadband;
     std::time_t sampling_interval;
     TCS1StateId system_state;
     std::int32_t pad_;
@@ -92,7 +92,7 @@ struct PyTCS1Data
     double integral_limit;
     double back_calculation_gain;
     double control_limit;
-    double control_hysteresis;
+    double error_deadband;
     std::time_t sampling_interval;
     std::int32_t system_state;
     std::int32_t pad_;

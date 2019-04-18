@@ -60,8 +60,8 @@ operator<<(std::ostream& os, TCS1CommandId id)
     case TCS1CommandId::CONTROL_LIMIT:
         os << "control_limit";
         break;
-    case TCS1CommandId::CONTROL_HYSTERESIS:
-        os << "control_hysteresis";
+    case TCS1CommandId::ERROR_DEADBAND:
+        os << "error_deadband";
         break;
     case TCS1CommandId::SAMPLING_INTERVAL:
         os << "sampling_interval";
@@ -102,7 +102,7 @@ operator<<(std::ostream& os, const TCS1Data& data)
        << ' ' << data.integral_limit
        << ' ' << data.back_calculation_gain
        << ' ' << data.control_limit
-       << ' ' << data.control_hysteresis
+       << ' ' << data.error_deadband
        << ' ' << data.sampling_interval
        << ' ' << data.system_state;
     for (const auto& weight: data.process_value_weights)

@@ -108,13 +108,13 @@ def main():
             ipc.enqueue_command(command, 0)
         else:
             print('control_limit={}'.format(ipc.ref_data().control_limit))
-    elif arguments.attribute.startswith('control_hysteresis'):
+    elif arguments.attribute.startswith('error_deadband'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
-            command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.CONTROL_HYSTERESIS, 0, float(value))
+            command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.ERROR_DEADBAND, 0, float(value))
             ipc.enqueue_command(command, 0)
         else:
-            print('control_hysteresis={}'.format(ipc.ref_data().control_hysteresis))
+            print('error_deadband={}'.format(ipc.ref_data().error_deadband))
     elif arguments.attribute.startswith('sampling_interval'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
