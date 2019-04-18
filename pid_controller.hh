@@ -48,6 +48,7 @@ private:
     double integral_term_;
     boost::circular_buffer<struct ::timespec> sample_time_;
     boost::circular_buffer<double> process_value_;
+    boost::circular_buffer<double> error_;
 };
 
 #include "pid_controller.icc"

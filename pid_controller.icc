@@ -19,7 +19,8 @@ PIDController::PIDController()
       control_limit_(std::numeric_limits<double>::infinity()),
       integral_term_(0.0),
       sample_time_(2),
-      process_value_(2)
+      process_value_(2),
+      error_(2)
 {
 }
 
