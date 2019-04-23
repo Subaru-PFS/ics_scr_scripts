@@ -18,6 +18,7 @@ PIDController::PIDController()
       back_calculation_gain_(0.0),
       control_limit_(std::numeric_limits<double>::infinity()),
       error_deadband_(0.0),
+      error_transition_band_(0.0),
       integral_term_(0.0),
       sample_time_(2),
       process_value_(2),
@@ -42,6 +43,7 @@ inline void PIDController::integral_limit(double value) { integral_limit_ = std:
 inline void PIDController::back_calculation_gain(double value) { back_calculation_gain_ = std::max(0.0, value); }
 inline void PIDController::control_limit(double value) { control_limit_ = std::max(0.0, value); }
 inline void PIDController::error_deadband(double value) { error_deadband_ = std::max(0.0, value); }
+inline void PIDController::error_transition_band(double value) { error_transition_band_ = std::max(0.0, value); }
 
 // Getters
 inline double PIDController::setpoint_value() const { return setpoint_value_; }
@@ -54,6 +56,7 @@ inline double PIDController::integral_limit() const { return integral_limit_; }
 inline double PIDController::back_calculation_gain() const { return back_calculation_gain_; }
 inline double PIDController::control_limit() const { return control_limit_; }
 inline double PIDController::error_deadband() const { return error_deadband_; }
+inline double PIDController::error_transition_band() const { return error_transition_band_; }
 inline double PIDController::integral_term() const { return integral_term_; }
 
 #endif  // !PID_CONTROLLER_ICC_

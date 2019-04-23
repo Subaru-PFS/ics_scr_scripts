@@ -63,6 +63,9 @@ operator<<(std::ostream& os, TCSCommandId id)
     case TCSCommandId::ERROR_DEADBAND:
         os << "error_deadband";
         break;
+    case TCSCommandId::ERROR_TRANSITION_BAND:
+        os << "error_transition_band";
+        break;
     case TCSCommandId::SAMPLING_INTERVAL:
         os << "sampling_interval";
         break;
@@ -103,6 +106,7 @@ operator<<(std::ostream& os, const TCSData& data)
        << ' ' << data.back_calculation_gain
        << ' ' << data.control_limit
        << ' ' << data.error_deadband
+       << ' ' << data.error_transition_band
        << ' ' << data.sampling_interval
        << ' ' << data.system_state;
     for (const auto& weight: data.process_value_weights)

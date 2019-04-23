@@ -41,7 +41,8 @@ enum struct TCSCommandId
     SAMPLING_INTERVAL = 10,
     RUN_START = 11,
     RUN_STOP = 12,
-    PROCESS_VALUE_WEIGHT = 13
+    PROCESS_VALUE_WEIGHT = 13,
+    ERROR_TRANSITION_BAND = 14
 };
 
 std::ostream& operator<<(std::ostream& os, TCSCommandId id);
@@ -69,6 +70,7 @@ struct TCSData
     double back_calculation_gain;
     double control_limit;
     double error_deadband;
+    double error_transition_band;
     std::time_t sampling_interval;
     TCSStateId system_state;
     std::int32_t pad_;
@@ -93,6 +95,7 @@ struct PyTCSData
     double back_calculation_gain;
     double control_limit;
     double error_deadband;
+    double error_transition_band;
     std::time_t sampling_interval;
     std::int32_t system_state;
     std::int32_t pad_;

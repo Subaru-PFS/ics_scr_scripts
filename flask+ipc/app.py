@@ -164,6 +164,13 @@ def tcs_set_error_deadband(message):
     tcs.enqueue_command(TCSCommand(TCSCommandId.ERROR_DEADBAND, 0, value), 0)
 
 
+@socketio.on('tcs-set-error-transition-band')
+def tcs_set_error_transition_band(message):
+
+    value = float(message['value'])
+    tcs.enqueue_command(TCSCommand(TCSCommandId.ERROR_TRANSITION_BAND, 0, value), 0)
+
+
 @socketio.on('tcs-set-sampling-interval')
 def tcs_set_sampling_interval(message):
 
@@ -240,13 +247,6 @@ def tcs1_set_control_limit(message):
 
     value = float(message['value'])
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_LIMIT, 0, value), 0)
-
-
-@socketio.on('tcs1-set-error-deadband')
-def tcs1_set_error_deadband(message):
-
-    value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.ERROR_DEADBAND, 0, value), 0)
 
 
 @socketio.on('tcs1-set-sampling-interval')

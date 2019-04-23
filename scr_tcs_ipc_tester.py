@@ -115,6 +115,13 @@ def main():
             ipc.enqueue_command(command, 0)
         else:
             print('error_deadband={}'.format(ipc.ref_data().error_deadband))
+    elif arguments.attribute.startswith('error_transition_band'):
+        if '=' in arguments.attribute:
+            attribute, value = arguments.attribute.split('=')
+            command = scr_tcs_ipc.TCSCommand(scr_tcs_ipc.TCSCommandId.ERROR_TRANSITION_BAND, 0, float(value))
+            ipc.enqueue_command(command, 0)
+        else:
+            print('error_transition_band={}'.format(ipc.ref_data().error_transition_band))
     elif arguments.attribute.startswith('sampling_interval'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')

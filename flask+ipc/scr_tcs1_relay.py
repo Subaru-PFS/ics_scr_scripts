@@ -37,7 +37,6 @@ class TCS1Relay(TCS1IPC):
                     'integral_limit': data.integral_limit,
                     'back_calculation_gain': data.back_calculation_gain,
                     'control_limit': data.control_limit,
-                    'error_deadband': data.error_deadband,
                     'sampling_interval': data.sampling_interval,
                     'system_state': data.system_state,
                     'process_value_weights': [x for x in data.process_value_weights]

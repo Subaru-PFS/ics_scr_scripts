@@ -79,7 +79,6 @@ main(int argc, char** argv)
         pidc.integral_limit(cl.get("--integral-limit", 1.0));
         pidc.back_calculation_gain(cl.get("--back-calculation-gain", 0.0));
         pidc.control_limit(cl.get("--control-limit", 1.0));
-        pidc.error_deadband(cl.get("--error-deadband", 0.0));
         auto sampling_interval = cl.get<std::time_t>("--period", 5);
         auto system_state = SCR::TCS1StateId::OPEN_LOOP;
         tcs1.ref_data().setpoint_value = pidc.setpoint_value();
@@ -90,7 +89,6 @@ main(int argc, char** argv)
         tcs1.ref_data().integral_limit = pidc.integral_limit();
         tcs1.ref_data().back_calculation_gain = pidc.back_calculation_gain();
         tcs1.ref_data().control_limit = pidc.control_limit();
-        tcs1.ref_data().error_deadband = pidc.error_deadband();
         tcs1.ref_data().sampling_interval = sampling_interval;
         tcs1.ref_data().system_state = system_state;
         std::copy(process_value_weights.begin(), process_value_weights.end(), tcs1.ref_data().process_value_weights);
@@ -188,11 +186,6 @@ main(int argc, char** argv)
                         {
                             tcs1.ref_data().control_limit = command.data;
                             pidc.control_limit(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::ERROR_DEADBAND)
-                        {
-                            tcs1.ref_data().error_deadband = command.data;
-                            pidc.error_deadband(command.data);
                         }
                         else if (command.id == SCR::TCS1CommandId::SAMPLING_INTERVAL)
                         {

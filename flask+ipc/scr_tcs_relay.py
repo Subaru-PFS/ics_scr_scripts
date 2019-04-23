@@ -38,6 +38,7 @@ class TCSRelay(TCSIPC):
                     'back_calculation_gain': data.back_calculation_gain,
                     'control_limit': data.control_limit,
                     'error_deadband': data.error_deadband,
+                    'error_transition_band': data.error_transition_band,
                     'sampling_interval': data.sampling_interval,
                     'system_state': data.system_state,
                     'process_value_weights': [x for x in data.process_value_weights]

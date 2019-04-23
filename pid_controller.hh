@@ -25,6 +25,7 @@ public:
     void back_calculation_gain(double value);
     void control_limit(double value);
     void error_deadband(double value);
+    void error_transition_band(double value);
     // Getters
     double setpoint_value() const;
     double offset_value() const;
@@ -36,6 +37,7 @@ public:
     double back_calculation_gain() const;
     double control_limit() const;
     double error_deadband() const;
+    double error_transition_band() const;
     double integral_term() const;
 private:
     double setpoint_value_;
@@ -48,6 +50,7 @@ private:
     double back_calculation_gain_;
     double control_limit_;
     double error_deadband_;
+    double error_transition_band_;
     double integral_term_;
     boost::circular_buffer<struct ::timespec> sample_time_;
     boost::circular_buffer<double> process_value_;
