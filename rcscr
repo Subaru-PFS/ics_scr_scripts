@@ -62,7 +62,7 @@ start_srv() {
     $BINDIR/etn_pdu_ipc_server --config-file=$SYSCONFIG --device=etn3 --log-file=$LOGDIR/etn3.log 1>/dev/null 2>&1 &
     $BINDIR/smc_hrz_ipc_server --config-file=$SYSCONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
     $BINDIR/smc_hrz_ipc_server --config-file=$SYSCONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
-    $BINDIR/scr_tcs_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs.log --period=300 1>/dev/null 2>&1 &
+    $BINDIR/scr_tcs_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs.log --period=60 1>/dev/null 2>&1 &
     $BINDIR/scr_tcs1_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs1.log 1>/dev/null 2>&1 &
     $BINDIR/scr_supervisor --config-file=$SYSCONFIG --log-file=$LOGDIR/scr_supervisor.log 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/keys_34972a_34901a_telemetry.py --config-file=$TLMCONFIG --device=keys1 1>/dev/null 2>&1 &
