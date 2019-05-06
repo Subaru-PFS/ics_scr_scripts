@@ -1,5 +1,7 @@
 #!/usr/bin/env python
 from flask import Flask
+from eventlet import listen
+from eventlet.wsgi import server
 
 
 app = Flask(__name__)
@@ -14,4 +16,4 @@ if __name__ == '__main__':
 
     import signal
     signal.signal(signal.SIGINT, signal.SIG_DFL)
-    app.run(host='0.0.0.0', port=30001, debug=True)
+    server(listen(('0.0.0.0', 30001)), app)
