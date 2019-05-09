@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+from eventlet import monkey_patch
+monkey_patch()
 from flask import Flask
 from eventlet import listen
 from eventlet.wsgi import server
