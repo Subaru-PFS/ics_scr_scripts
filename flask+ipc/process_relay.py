@@ -55,7 +55,7 @@ class ProcessRelay(object):
         while True:
             data = {x: len(self.pid(x)) > 0 for x in self.__class__._dict}
             timestamp = datetime.datetime.now().timestamp()
-            socketio.emit('proc', {'timestamp': [int(timestamp), int(1e9 * (timestamp % 1))], **data})
+            socketio.emit('proc', {'timestamp': {'tv_sec': int(timestamp), 'tv_nsec': int(1e9 * (timestamp % 1))}, **data})
             socketio.sleep(self._period)
 
     def start_background_task(self):

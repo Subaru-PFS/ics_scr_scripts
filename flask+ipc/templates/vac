@@ -83,21 +83,21 @@
       //     http[s]://<domain>:<port>[/<namespace>]
       const socket = io.connect(location.protocol + "//" + document.domain + ":" + location.port + namespace);
       //
-      socket.on("keys1", function(msg) {
+      socket.on("keys1", function(message) {
           for (let n = 41; n <= 44; ++n) {
-              d3.select("#keys1-v" + n).text((msg.data[n - 1]).toFixed(3));
+              d3.select("#keys1-v" + n).text((message.data[n - 1]).toFixed(3));
           }
-          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
-          keys1_data.push({x: timestamp, y: [msg.data[40], msg.data[41], msg.data[42], msg.data[43]]});
+          timestamp = new Date(1e3 * (message.timestamp.tv_sec + 1e-9 * message.timestamp.tv_nsec));
+          keys1_data.push({x: timestamp, y: [message.data[40], message.data[41], message.data[42], message.data[43]]});
           keys1_data = keys1_data.slice(- data_size);
           update_chart(keys1_svg, keys1_data);
       });
-      socket.on("keys2", function(msg) {
+      socket.on("keys2", function(message) {
           for (let n = 41; n <= 48; ++n) {
-              d3.select("#keys2-v" + n).text((msg.data[n - 1]).toFixed(3));
+              d3.select("#keys2-v" + n).text((message.data[n - 1]).toFixed(3));
           }
-          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
-          keys2_data.push({x: timestamp, y: [msg.data[40], msg.data[41], msg.data[42], msg.data[43], msg.data[44], msg.data[45], msg.data[46], msg.data[47]]});
+          timestamp = new Date(1e3 * (message.timestamp.tv_sec + 1e-9 * message.timestamp.tv_nsec));
+          keys2_data.push({x: timestamp, y: [message.data[40], message.data[41], message.data[42], message.data[43], message.data[44], message.data[45], message.data[46], message.data[47]]});
           keys2_data = keys2_data.slice(- data_size);
           update_chart(keys2_svg, keys2_data);
       });

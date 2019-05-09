@@ -1,6 +1,7 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
+#include "pybind11/stl.h"
 #include "smc_hrz_ipc.hh"
 
 PYBIND11_MODULE(smc_hrz_ipc, m)
@@ -21,6 +22,7 @@ PYBIND11_MODULE(smc_hrz_ipc, m)
         ;
     pybind11::class_<SMC::PyHRZData>(m, "HRZData")
         .def(pybind11::init<>())
+        .def("json", [](const SMC::PyHRZData& self) { using namespace pybind11::literals; return pybind11::dict("timestamp"_a = pybind11::cast(self.timestamp).attr("json")(), "data"_a = self.registers); })
         .def_readwrite("timestamp", &SMC::PyHRZData::timestamp)
         .def_readwrite("registers", &SMC::PyHRZData::registers)
         ;

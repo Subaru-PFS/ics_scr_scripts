@@ -1,6 +1,7 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
+#include "pybind11/stl.h"
 #include "etn_pdu_ipc.hh"
 
 PYBIND11_MODULE(etn_pdu_ipc, m)
@@ -21,6 +22,7 @@ PYBIND11_MODULE(etn_pdu_ipc, m)
         ;
     pybind11::class_<ETN::PyPDUData>(m, "PDUData")
         .def(pybind11::init<>())
+        .def("json", [](const ETN::PyPDUData& self) { using namespace pybind11::literals; return pybind11::dict("timestamp"_a = pybind11::cast(self.timestamp).attr("json")(), "data"_a = self.states); })
         .def_readwrite("timestamp", &ETN::PyPDUData::timestamp)
         .def_readwrite("states", &ETN::PyPDUData::states)
         ;

@@ -87,36 +87,36 @@
       // The callback function is invoked whenever the server emits data
       // to the client. The data is then displayed in the "Received"
       // section of the page.
-      socket.on("my_response", function(msg) {
+      socket.on("my_response", function(message) {
       });
       //
-      socket.on("keys3", function(msg) {
-          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
-          hex_1_temps_data.push({x: timestamp, y: [msg.data[4], msg.data[8]]});
+      socket.on("keys3", function(message) {
+          timestamp = new Date(1e3 * (message.timestamp.tv_sec + 1e-9 * message.timestamp.tv_nsec));
+          hex_1_temps_data.push({x: timestamp, y: [message.data[4], message.data[8]]});
           hex_1_temps_data = hex_1_temps_data.slice(- data_size);
           update_chart(hex_1_temps_svg, hex_1_temps_data);
-          hex_2_temps_data.push({x: timestamp, y: [msg.data[5], msg.data[9]]});
+          hex_2_temps_data.push({x: timestamp, y: [message.data[5], message.data[9]]});
           hex_2_temps_data = hex_2_temps_data.slice(- data_size);
           update_chart(hex_2_temps_svg, hex_2_temps_data);
-          hex_3_temps_data.push({x: timestamp, y: [msg.data[6], msg.data[10]]});
+          hex_3_temps_data.push({x: timestamp, y: [message.data[6], message.data[10]]});
           hex_3_temps_data = hex_3_temps_data.slice(- data_size);
           update_chart(hex_3_temps_svg, hex_3_temps_data);
-          hex_4_temps_data.push({x: timestamp, y: [msg.data[7], msg.data[11]]});
+          hex_4_temps_data.push({x: timestamp, y: [message.data[7], message.data[11]]});
           hex_4_temps_data = hex_4_temps_data.slice(- data_size);
           update_chart(hex_4_temps_svg, hex_4_temps_data);
-          bench_temps_data.push({x: timestamp, y: [...Array(4).keys()].map(i => msg.data[i])});
+          bench_temps_data.push({x: timestamp, y: [...Array(4).keys()].map(i => message.data[i])});
           bench_temps_data = bench_temps_data.slice(- data_size);
           update_chart(bench_temps_svg, bench_temps_data);
-          ceiling_temps_data.push({x: timestamp, y: [...Array(4).keys()].map(i => msg.data[i + 12])});
+          ceiling_temps_data.push({x: timestamp, y: [...Array(4).keys()].map(i => message.data[i + 12])});
           ceiling_temps_data = ceiling_temps_data.slice(- data_size);
           update_chart(ceiling_temps_svg, ceiling_temps_data);
-          outside_temps_data.push({x: timestamp, y: [...Array(3).keys()].map(i => msg.data[i + 16])});
+          outside_temps_data.push({x: timestamp, y: [...Array(3).keys()].map(i => message.data[i + 16])});
           outside_temps_data = outside_temps_data.slice(- data_size);
           update_chart(outside_temps_svg, outside_temps_data);
       });
-      socket.on("tcs", function(msg) {
-          timestamp = new Date(1e3 * (msg.timestamp[0] + 1e-9 * msg.timestamp[1]));
-          inside_temp_data.push({x: timestamp, y: [msg.process_value]});
+      socket.on("tcs", function(message) {
+          timestamp = new Date(1e3 * (message.timestamp.tv_sec + 1e-9 * message.timestamp.tv_nsec));
+          inside_temp_data.push({x: timestamp, y: [message.process_value]});
           inside_temp_data = inside_temp_data.slice(- data_size);
           update_chart(inside_temp_svg, inside_temp_data);
       });
