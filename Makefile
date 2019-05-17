@@ -11,7 +11,7 @@ LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
 %.o:	%.cc
 	$(COMPILE.cc) -o $@ $<
 
-TARGETS = keys_scpi_tester keys_alarm_tester keys_34972a_34901a_tester keys_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator etn_pdu_tester etn_pdu_simulator etn_pdu8_simulator aa_actuated_valve_tester aa_actuated_valve_simulator scr_simulator enu_simulator sensatronics_tester $(IPC_TARGETS)
+TARGETS = keys_scpi_tester keys_alarm_tester keys_34972a_34901a_tester keys_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator etn_pdu_tester etn_pdu_simulator etn_pdu8_simulator aa_actuated_valve_tester aa_actuated_valve_simulator scr_simulator enu_simulator sensatronics_tester sensatronics.so $(IPC_TARGETS)
 
 IPC_TARGETS = keys_34972a_34901a_ipc_server keys_34972a_34901a_ipc_client keys_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so scr_tcs1_ipc_server scr_tcs1_ipc.so scr_tcs_ipc_server scr_tcs_ipc.so etn_pdu_ipc_server etn_pdu8_ipc_server etn_pdu_ipc_client etn_pdu_ipc.so aa_actuated_valve_ipc_server aa_actuated_valve_ipc_overlay_tester mhs_enu_ipc.so std_array.so std_ctime.so ipc_resource_allocator ipc_resource_remover ipc_resource_printer ipc_resource_checker scr_supervisor
 
@@ -260,6 +260,13 @@ std_ctime.so:	std_ctime_py.o
 
 std_ctime_py.o:	std_ctime_py.cc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ std_ctime_py.cc
+
+sensatronics.so:	sensatronics_py.o
+	$(LINK.cc) -shared -o $@ sensatronics_py.o \
+		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+
+sensatronics_py.o:	sensatronics_py.cc
+	$(COMPILE.cc) -o $@ sensatronics_py.cc
 
 ### Boost.Python (legacy)
 
