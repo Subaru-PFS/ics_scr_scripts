@@ -18,16 +18,6 @@ PYBIND11_MODULE(keys_34972a_34901a_ipc, m)
         ;
     pybind11::class_<KEYS::PyDAQData>(m, "DAQData")
         .def(pybind11::init<>())
-        .def("json", [](const KEYS::PyDAQData& self) {
-                pybind11::list l;
-                for (const auto& x: self.readings)
-                    l.append(x);
-                using namespace pybind11::literals;
-                return pybind11::dict(
-                    "timestamp"_a = pybind11::cast(self.timestamp).attr("json")(),
-                    "data"_a = l
-                    );
-            })
         .def_readwrite("timestamp", &KEYS::PyDAQData::timestamp)
         .def_readwrite("readings", &KEYS::PyDAQData::readings)
         ;

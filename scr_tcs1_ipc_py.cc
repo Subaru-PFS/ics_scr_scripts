@@ -35,28 +35,6 @@ PYBIND11_MODULE(scr_tcs1_ipc, m)
         ;
     pybind11::class_<SCR::PyTCS1Data>(m, "TCS1Data")
         .def(pybind11::init<>())
-        .def("json", [](const SCR::PyTCS1Data& self) {
-                pybind11::list l;
-                for (const auto& x: self.process_value_weights)
-                    l.append(x);
-                using namespace pybind11::literals;
-                return pybind11::dict(
-                    "timestamp"_a = pybind11::cast(self.timestamp).attr("json")(),
-                    "process_value"_a = self.process_value,
-                    "setpoint_value"_a = self.setpoint_value,
-                    "offset_value"_a = self.offset_value,
-                    "control_value"_a = self.control_value,
-                    "proportional_gain"_a = self.proportional_gain,
-                    "integral_gain"_a = self.integral_gain,
-                    "derivative_gain"_a = self.derivative_gain,
-                    "integral_limit"_a = self.integral_limit,
-                    "back_calculation_gain"_a = self.back_calculation_gain,
-                    "control_limit"_a = self.control_limit,
-                    "sampling_interval"_a = self.sampling_interval,
-                    "system_state"_a = self.system_state,
-                    "process_value_weights"_a = l
-                    );
-            })
         .def_readwrite("timestamp", &SCR::PyTCS1Data::timestamp)
         .def_readwrite("process_value", &SCR::PyTCS1Data::process_value)
         .def_readwrite("setpoint_value", &SCR::PyTCS1Data::setpoint_value)

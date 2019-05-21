@@ -21,16 +21,6 @@ PYBIND11_MODULE(etn_pdu_ipc, m)
         ;
     pybind11::class_<ETN::PyPDUData>(m, "PDUData")
         .def(pybind11::init<>())
-        .def("json", [](const ETN::PyPDUData& self) {
-                pybind11::list l;
-                for (const auto& x: self.states)
-                    l.append(x);
-                using namespace pybind11::literals;
-                return pybind11::dict(
-                    "timestamp"_a = pybind11::cast(self.timestamp).attr("json")(),
-                    "data"_a = l
-                    );
-            })
         .def_readwrite("timestamp", &ETN::PyPDUData::timestamp)
         .def_readwrite("states", &ETN::PyPDUData::states)
         ;

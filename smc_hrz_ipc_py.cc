@@ -21,16 +21,6 @@ PYBIND11_MODULE(smc_hrz_ipc, m)
         ;
     pybind11::class_<SMC::PyHRZData>(m, "HRZData")
         .def(pybind11::init<>())
-        .def("json", [](const SMC::PyHRZData& self) {
-                pybind11::list l;
-                for (const auto& x: self.registers)
-                    l.append(x);
-                using namespace pybind11::literals;
-                return pybind11::dict(
-                    "timestamp"_a = pybind11::cast(self.timestamp).attr("json")(),
-                    "data"_a = l
-                    );
-            })
         .def_readwrite("timestamp", &SMC::PyHRZData::timestamp)
         .def_readwrite("registers", &SMC::PyHRZData::registers)
         ;
