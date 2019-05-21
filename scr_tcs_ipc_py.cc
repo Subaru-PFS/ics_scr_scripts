@@ -1,7 +1,6 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
-#include "pybind11/stl.h"
 #include "scr_tcs_ipc.hh"
 
 PYBIND11_MODULE(scr_tcs_ipc, m)
@@ -39,6 +38,9 @@ PYBIND11_MODULE(scr_tcs_ipc, m)
     pybind11::class_<SCR::PyTCSData>(m, "TCSData")
         .def(pybind11::init<>())
         .def("json", [](const SCR::PyTCSData& self) {
+                pybind11::list l;
+                for (const auto& x: self.process_value_weights)
+                    l.append(x);
                 using namespace pybind11::literals;
                 return pybind11::dict(
                     "timestamp"_a = pybind11::cast(self.timestamp).attr("json")(),
@@ -56,7 +58,7 @@ PYBIND11_MODULE(scr_tcs_ipc, m)
                     "error_transition_band"_a = self.error_transition_band,
                     "sampling_interval"_a = self.sampling_interval,
                     "system_state"_a = self.system_state,
-                    "process_value_weights"_a = self.process_value_weights
+                    "process_value_weights"_a = l
                     );
             })
         .def_readwrite("timestamp", &SCR::PyTCSData::timestamp)

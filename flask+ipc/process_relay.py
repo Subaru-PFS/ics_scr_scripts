@@ -10,15 +10,16 @@ except ImportError:
 class ProcessRelay(object):
 
     _dict = dict(
-        keys1=('keys_34972a_34901a_ipc_server .* --device=keys1', ('/home/hiro/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=keys1', '--command-file=/home/hiro/src/pfs-sbr-id/keys1.conf', '--log-file=/home/hiro/src/pfs-sbr-id/log/keys1.log')),
-        keys2=('keys_34972a_34901a_ipc_server .* --device=keys2', ('/home/hiro/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=keys2', '--command-file=/home/hiro/src/pfs-sbr-id/keys2.conf', '--log-file=/home/hiro/src/pfs-sbr-id/log/keys2.log')),
-        keys3=('keys_34972a_34901a_ipc_server .* --device=keys3', ('/home/hiro/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=keys3', '--command-file=/home/hiro/src/pfs-sbr-id/keys3.conf', '--log-file=/home/hiro/src/pfs-sbr-id/log/keys3.log')),
+        keys1=('keys_34972a_34901a_ipc_server .* --device=keys1', ('/home/hiro/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=keys1', '--command-file=/home/hiro/src/pfs-sbr-id/keys1.conf', '--log-file=/home/hiro/src/pfs-sbr-id/log/keys1.log', '--period=60')),
+        keys2=('keys_34972a_34901a_ipc_server .* --device=keys2', ('/home/hiro/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=keys2', '--command-file=/home/hiro/src/pfs-sbr-id/keys2.conf', '--log-file=/home/hiro/src/pfs-sbr-id/log/keys2.log', '--period=60')),
+        keys3=('keys_34972a_34901a_ipc_server .* --device=keys3', ('/home/hiro/src/pfs-sbr-id/keys_34972a_34901a_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=keys3', '--command-file=/home/hiro/src/pfs-sbr-id/keys3.conf', '--log-file=/home/hiro/src/pfs-sbr-id/log/keys3.log', '--period=60')),
         etn1=('etn_pdu_ipc_server .* --device=etn1', ('/home/hiro/src/pfs-sbr-id/etn_pdu_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=etn1', '--log-file=/home/hiro/src/pfs-sbr-id/log/etn1.log')),
         etn2=('etn_pdu8_ipc_server .* --device=etn2', ('/home/hiro/src/pfs-sbr-id/etn_pdu8_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=etn2', '--log-file=/home/hiro/src/pfs-sbr-id/log/etn2.log')),
         etn3=('etn_pdu_ipc_server .* --device=etn3', ('/home/hiro/src/pfs-sbr-id/etn_pdu_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=etn3', '--log-file=/home/hiro/src/pfs-sbr-id/log/etn3.log')),
         smc1=('smc_hrz_ipc_server .* --device=smc1', ('/home/hiro/src/pfs-sbr-id/smc_hrz_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=smc1', '--log-file=/home/hiro/src/pfs-sbr-id/log/smc1.log')),
         smc2=('smc_hrz_ipc_server .* --device=smc2', ('/home/hiro/src/pfs-sbr-id/smc_hrz_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=smc2', '--log-file=/home/hiro/src/pfs-sbr-id/log/smc2.log')),
-        tcs=('scr_tcs_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_tcs_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/tcs.log')),
+        htpb1=('edgetech_htpb_ipc_server .* --device=htpb1', ('/home/hiro/src/pfs-sbr-id/edgetech_htpb_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=htpb1', '--log-file=/home/hiro/src/pfs-sbr-id/log/htpb1.log', '--period=60')),
+        tcs=('scr_tcs_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_tcs_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/tcs.log', '--period=60')),
         tcs1=('scr_tcs1_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_tcs1_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/tcs1.log'))
     )
 

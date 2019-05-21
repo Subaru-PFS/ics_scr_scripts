@@ -14,6 +14,7 @@ from process_relay import ProcessRelay
 from keys_34972a_34901a_relay import DAQRelay
 from etn_pdu_relay import PDURelay, PDUCommand, PDUCommandId
 from smc_hrz_relay import HRZRelay, HRZCommand, HRZCommandId
+from edgetech_htpb_relay import HTPBRelay
 from scr_tcs_relay import TCSRelay, TCSCommand, TCSCommandId
 from mhs_enu_relay import ENURelay
 from scr_tcs1_relay import TCS1Relay, TCS1Command, TCS1CommandId
@@ -28,6 +29,7 @@ etn2 = PDURelay('etn2')
 etn3 = PDURelay('etn3')
 smc1 = HRZRelay('smc1')
 smc2 = HRZRelay('smc2')
+htpb1 = HTPBRelay('htpb1')
 tcs = TCSRelay('tcs')
 enu1 = ENURelay('enu1')
 enu2 = ENURelay('enu2')
@@ -285,6 +287,7 @@ def _connect():
     etn3.start_background_task()
     smc1.start_background_task()
     smc2.start_background_task()
+    htpb1.start_background_task()
     tcs.start_background_task()
     enu1.start_background_task()
     enu2.start_background_task()
@@ -318,6 +321,11 @@ def vac():
 @app.route('/at')
 def at():
     return render_template('at')
+
+
+@app.route('/rh')
+def rh():
+    return render_template('rh')
 
 
 if __name__ == '__main__':

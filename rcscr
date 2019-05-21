@@ -29,6 +29,7 @@ start_sim() {
     $BINDIR/etn_pdu_simulator --config-file=$SYSCONFIG --device=etn3 1>/dev/null 2>&1 &
     $BINDIR/smc_hrz_simulator --config-file=$SYSCONFIG --device=smc1 1>/dev/null 2>&1 &
     $BINDIR/smc_hrz_simulator --config-file=$SYSCONFIG --device=smc2 1>/dev/null 2>&1 &
+    $BINDIR/edgetech_htpb_simulator --config-file=$SYSCONFIG --device=htpb1 1>/dev/null 2>&1 &
     $BINDIR/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
     $BINDIR/aa_actuated_valve_simulator --devices=etn1,keys1 --outlets=3,4 --channels=43,44 1>/dev/null 2>&1 &
     $BINDIR/aa_actuated_valve_simulator --devices=etn3,keys2 --outlets=1,2 --channels=41,42 1>/dev/null 2>&1 &
@@ -45,6 +46,7 @@ stop_sim() {
     pkill -KILL -f "$BINDIR/enu_simulator.*"
     pkill -KILL -f "$BINDIR/scr_simulator.*"
     pkill -KILL -f "$BINDIR/aa_actuated_valve_simulator.*"
+    pkill -KILL -f "$BINDIR/edgetech_htpb_simulator.*"
     pkill -KILL -f "$BINDIR/smc_hrz_simulator.*"
     pkill -KILL -f "$BINDIR/etn_pdu8_simulator.*"
     pkill -KILL -f "$BINDIR/etn_pdu_simulator.*"
@@ -62,6 +64,7 @@ start_srv() {
     $BINDIR/etn_pdu_ipc_server --config-file=$SYSCONFIG --device=etn3 --log-file=$LOGDIR/etn3.log 1>/dev/null 2>&1 &
     $BINDIR/smc_hrz_ipc_server --config-file=$SYSCONFIG --device=smc1 --log-file=$LOGDIR/smc1.log 1>/dev/null 2>&1 &
     $BINDIR/smc_hrz_ipc_server --config-file=$SYSCONFIG --device=smc2 --log-file=$LOGDIR/smc2.log 1>/dev/null 2>&1 &
+    $BINDIR/edgetech_htpb_ipc_server --config-file=$SYSCONFIG --device=htpb1 --log-file=$LOGDIR/htpb1.log --period=60 1>/dev/null 2>&1 &
     $BINDIR/scr_tcs_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs.log --period=60 1>/dev/null 2>&1 &
     $BINDIR/scr_tcs1_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs1.log 1>/dev/null 2>&1 &
     $BINDIR/scr_supervisor --config-file=$SYSCONFIG --log-file=$LOGDIR/scr_supervisor.log 1>/dev/null 2>&1 &
@@ -69,17 +72,20 @@ start_srv() {
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/keys_34972a_34901a_telemetry.py --config-file=$TLMCONFIG --device=keys2 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/etn_pdu_telemetry.py --config-file=$TLMCONFIG --device=etn2 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/smc_hrz_telemetry.py --config-file=$TLMCONFIG --device=smc2 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/edgetech_htpb_telemetry.py --config-file=$TLMCONFIG --device=htpb1 1>/dev/null 2>&1 &
 }
 
 stop_srv() {
 
     echo 1>&2 "Stopping services"
+    pkill -KILL -f "python $PYLIBDIR/edgetech_htpb_telemetry\.py.*"
     pkill -KILL -f "python $PYLIBDIR/smc_hrz_telemetry\.py.*"
     pkill -KILL -f "python $PYLIBDIR/etn_pdu_telemetry\.py.*"
     pkill -KILL -f "python $PYLIBDIR/keys_34972a_34901a_telemetry\.py.*"
     pkill -KILL -f "$BINDIR/scr_supervisor.*"
     pkill -KILL -f "$BINDIR/scr_tcs1_ipc_server.*"
     pkill -KILL -f "$BINDIR/scr_tcs_ipc_server.*"
+    pkill -KILL -f "$BINDIR/edgetech_htpb_ipc_server.*"
     pkill -KILL -f "$BINDIR/smc_hrz_ipc_server.*"
     pkill -KILL -f "$BINDIR/etn_pdu8_ipc_server.*"
     pkill -KILL -f "$BINDIR/etn_pdu_ipc_server.*"

@@ -1,0 +1,40 @@
+#!/usr/bin/python3
+
+import configparser
+import argparse
+import edgetech_htpb_ipc
+
+
+def main():
+    '''Function to test C++ class Edgetech::HTPBIPC from Python via pybind11'''
+    parser = argparse.ArgumentParser(description='Test C++ class Edgetech::HTPBIPC from Python via pybind11')
+    parser.add_argument('-d', '--device', metavar='<device>', nargs=1, default=['htpb1'], help='device')
+    parser.add_argument('attribute', metavar='<attribute>', nargs='?', default='', help='attribute')
+    arguments = parser.parse_args()
+    ipc = edgetech_htpb_ipc.HTPBIPC(arguments.device[0])
+    if not arguments.attribute:
+        print('timestamp={{"tv_sec":{},"tv_nsec":{}}}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+        print('readings={}'.format([x for x in ipc.ref_data().readings]))
+    elif arguments.attribute.startswith('timestamp'):
+        if '=' in arguments.attribute:
+            attribute, value = arguments.attribute.split('=')
+            ipc.ref_data().timestamp = int(value)
+        else:
+            print('timestamp={{"tv_sec":{},"tv_nsec":{}}}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+    elif arguments.attribute.startswith('readings'):
+        if '=' in arguments.attribute:
+            attribute, values = arguments.attribute.split('=')
+            readings = [float(x) for x in values.split(',')]
+            for i in range(min(len(ipc.ref_data().readings), len(readings))):
+                ipc.ref_data().readings[i] = readings[i]
+        else:
+            print('readings={}'.format([x for x in ipc.ref_data().readings]))
+    elif arguments.attribute == 'measure':
+        command = edgetech_htpb_ipc.HTPBCommand(edgetech_htpb_ipc.HTPBCommandId.MEASURE, 0)
+        ipc.enqueue_command(command, 0)
+    else:
+        print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
+
+
+if __name__ == '__main__':
+    main()

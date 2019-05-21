@@ -1,0 +1,94 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>SCR &amp; SM Temperature Control System Relative Humidity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
+      <div><p>Edgetech HTPB Channel 1</p><svg id="dp-chart"></svg></div>
+      <div><p>Edgetech HTPB Channel 2</p><svg id="at-chart"></svg></div>
+      <div><p>Edgetech HTPB Channel 3</p><svg id="rh-chart"></svg></div>
+      <div>
+      </div>
+      <div>
+        <table>
+          <caption>Edgetech HTPB</caption>
+          <tr><th class="row">Dew Point (℃)</th><td id="htpb1-v1"></td></tr>
+          <tr><th class="row">Air Temperature (℃)</th><td id="htpb1-v2"></td></tr>
+          <tr><th class="row">Relative Humidity (%)</th><td id="htpb1-v3"></td></tr>
+        </table>
+      </div>
+      <div>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
+    <script>
+      //
+      const canvas = {width: 480, height: 240};
+      const margin = {top: 10, right: 10, bottom: 20, left: 40};
+      const width = canvas.width - margin.left - margin.right;
+      const height = canvas.height - margin.top - margin.bottom;
+      const dp_svg = create_chart("svg#dp-chart", ["Dew Point (℃)"]);
+      const at_svg = create_chart("svg#at-chart", ["Air Temperature (℃)"]);
+      const rh_svg = create_chart("svg#rh-chart", ["Relative Humidity (%)"]);
+      //
+      const data_size = 360;
+      let dp_data = [];
+      let at_data = [];
+      let rh_data = [];
+      //
+      function create_chart(selector, legends, size=10) {
+          const svg = d3.select(selector).attr("width", canvas.width).attr("height", canvas.height);
+          svg.append("g").attr("class", "data").attr("transform", "translate(" + margin.left + "," + margin.top + ")")
+              .append("rect").attr("width", width).attr("height", height).style("fill", "#f7f7f7");
+          svg.append("g").attr("class", "x-axis").attr("transform", "translate(" + margin.left + "," + (margin.top + height - 1) + ")");
+          svg.append("g").attr("class", "y-axis").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+          const g = svg.append("g").attr("transform", "translate(" + (margin.left + size) + "," + (margin.top + size) + ")")
+              .selectAll(".legend").data(legends).enter().append("g").attr("class", "legend")
+              .attr("transform", function(_, i) { return "translate(0," + i * (size + size / 2) + ")"; });
+          g.append("rect").attr("width", size).attr("height", size).style("fill", function(_, i) { return d3.schemeCategory10[i % 10]; });
+          g.append("text").attr("x", size + size / 2).attr("y", size - 1).style("font-size", size).text(function(d) { return d; });
+          return svg;
+      };
+      function update_chart(svg, data) {
+          const x_scale = d3.scaleTime().domain(d3.extent(data, function(d) { return d.x; })).range([0, width - 1]);
+          const y_scale = d3.scaleLinear().domain([d3.min(data, function(d) { return Math.min(...d.y); }) - 0.1, d3.max(data, function(d) { return Math.max(...d.y); }) + 0.1]).range([height - 1, 0]);
+          svg.select(".x-axis").call(d3.axisBottom(x_scale).ticks(4).tickFormat(d3.timeFormat("%H:%M:%S")));
+          svg.select(".y-axis").call(d3.axisLeft(y_scale).ticks(4));
+          svg.select(".data").selectAll(".line").remove();
+          svg.select(".data").selectAll(".line").data(data[0].y.map(function(_, i) { return data.map(function(d) { return {x: d.x, y: d.y[i]}; }); }))
+              .enter().append("path").attr("class", "line").style("stroke", function(_, i) { return d3.schemeCategory10[i % 10]; })
+              .attr("d", d3.line().curve(d3.curveStepAfter).x(function(d) { return x_scale(d.x); }).y(function(d) { return y_scale(d.y); }));
+      };
+      //
+      // An application can open a connection on multiple namespaces, and
+      // Socket.IO will multiplex all those connections on a single
+      // physical channel. If you don't care about multiple channels, you
+      // can set the namespace to an empty string.
+      const namespace = "";
+
+      // Connect to the Socket.IO server.
+      // The connection URL has the following format:
+      //     http[s]://<domain>:<port>[/<namespace>]
+      const socket = io.connect(location.protocol + "//" + document.domain + ":" + location.port + namespace);
+      //
+      socket.on("htpb1", function(message) {
+          for (let n = 1; n <= 3; ++n) {
+              d3.select("#htpb1-v" + n).text((message.data[n - 1]).toFixed(2));
+          }
+          timestamp = new Date(1e3 * (message.timestamp.tv_sec + 1e-9 * message.timestamp.tv_nsec));
+          dp_data.push({x: timestamp, y: [message.data[0]]});
+          dp_data = dp_data.slice(- data_size);
+          update_chart(dp_svg, dp_data);
+          at_data.push({x: timestamp, y: [message.data[1]]});
+          at_data = at_data.slice(- data_size);
+          update_chart(at_svg, at_data);
+          rh_data.push({x: timestamp, y: [message.data[2]]});
+          rh_data = rh_data.slice(- data_size);
+          update_chart(rh_svg, rh_data);
+      });
+    </script>
+  </body>
+</html>

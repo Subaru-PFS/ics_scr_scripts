@@ -1,7 +1,6 @@
 #include <string>
 #include <cstdint>
 #include "pybind11/pybind11.h"
-#include "pybind11/stl.h"
 #include "mhs_enu_ipc.hh"
 
 PYBIND11_MODULE(mhs_enu_ipc, m)
@@ -19,7 +18,16 @@ PYBIND11_MODULE(mhs_enu_ipc, m)
         ;
     pybind11::class_<MHS::PyENUData>(m, "ENUData")
         .def(pybind11::init<>())
-        .def("json", [](const MHS::PyENUData& self) { using namespace pybind11::literals; return pybind11::dict("timestamp"_a = pybind11::cast(self.timestamp).attr("json")(), "data"_a = self.temps); })
+        .def("json", [](const MHS::PyENUData& self) {
+                pybind11::list l;
+                for (const auto& x: self.temps)
+                    l.append(x);
+                using namespace pybind11::literals;
+                return pybind11::dict(
+                    "timestamp"_a = pybind11::cast(self.timestamp).attr("json")(),
+                    "data"_a = l
+                    );
+            })
         .def_readwrite("timestamp", &MHS::PyENUData::timestamp)
         .def_readwrite("temps", &MHS::PyENUData::temps)
         ;

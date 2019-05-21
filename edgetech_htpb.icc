@@ -1,0 +1,111 @@
+#ifndef EDGETECH_HTPB_ICC_
+#define EDGETECH_HTPB_ICC_
+
+#include <array>
+#include <limits>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include <cstddef>
+#include "boost/algorithm/string.hpp"
+#include "socket.hh"
+#include "edgetech_htpb.hh"
+
+#include <cctype>
+#include <iostream>
+
+namespace
+{
+#if 0
+}
+#endif
+
+const char* STATE_STR[] = { "INITIAL", "WAIT_LF", "WAIT_CR", "WAIT_FIRST", "WAIT_MORE" };
+
+}       // namespace
+
+namespace Edgetech
+{
+#if 0
+}
+#endif
+
+inline
+HTPB::HTPB(const std::string& host, const std::string& port, long timeout /* = TIMEOUT */)
+    : a_(host.c_str(), port.c_str()), tv_({ timeout / 1000, 1000 * (timeout % 1000) })
+{
+}
+
+inline std::array<double, 3>
+HTPB::get_data()
+{
+    net::socket<net::TCPIPv6> s;
+    s.connect(a_);
+    s.setsockopt(SOL_SOCKET, SO_RCVTIMEO, &tv_, sizeof (tv_));
+    enum State { INITIAL, WAIT_LF, WAIT_CR, WAIT_FIRST, WAIT_MORE };
+    State state = INITIAL;
+    std::string line;
+    for (;;)
+        try
+        {
+            char c;
+            s.recvn(&c, 1, 0);
+std::cerr << "c='" << (std::isprint(c) ? c : '*') << "'(" << static_cast<int>(static_cast<unsigned char>(c)) << "),state=" << STATE_STR[static_cast<unsigned long>(state)] << std::endl;
+            if (c == '\n')
+                state = WAIT_CR;
+            else if (c == '\r')
+                state = state == WAIT_CR ? WAIT_FIRST : WAIT_LF;
+            else if (state == WAIT_FIRST)
+            {
+                line.clear();
+                line.shrink_to_fit();
+                line += c;
+                state = WAIT_MORE;
+            }
+            else if (state == WAIT_MORE)
+                line += c;
+            else if (state == INITIAL)
+                state = WAIT_LF;
+        }
+        catch (const net::resource_temporarily_unavailable&)
+        {
+std::cerr << "timeout,state=" << STATE_STR[static_cast<unsigned long>(state)] << std::endl;
+            if (state == WAIT_MORE)
+                break;
+            else if (state == INITIAL)
+                state = WAIT_LF;
+        }
+    s.close();
+    std::array<double, 3> data = {
+        std::numeric_limits<double>::quiet_NaN(),
+        std::numeric_limits<double>::quiet_NaN(),
+        std::numeric_limits<double>::quiet_NaN()
+    };
+    std::vector<std::string> tokens;
+    boost::split(tokens, line, boost::is_any_of(","));
+    if (tokens.size() == 3)
+    {
+        auto p = data.begin();
+        for (const auto& token: tokens)
+        {
+            const auto n = token.find('=');
+            if (n != std::string::npos)
+                try
+                {
+                    *p = std::stod(token.substr(n + 1));
+                }
+                catch (const std::invalid_argument&)
+                {
+                }
+                catch (const std::out_of_range&)
+                {
+                }
+            ++p;
+        }
+    }
+    return data;
+}
+
+}       // namespace Edgetech
+
+#endif  // !EDGETECH_HTPB_ICC_

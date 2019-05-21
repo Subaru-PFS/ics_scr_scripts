@@ -66,6 +66,16 @@ smc2:
 - id: 1133
   type: integer+text
   address: 6
+htpb1:
+- id: 1136
+  type: float
+  channel: 1
+- id: 1137
+  type: float
+  channel: 2
+- id: 1138
+  type: float
+  channel: 3
 tcs:
 - id: 1090
   type: integer

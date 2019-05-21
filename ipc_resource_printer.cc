@@ -6,6 +6,7 @@
 #include "scr_tcs1_ipc.hh"
 #include "scr_tcs_ipc.hh"
 #include "mhs_enu_ipc.hh"
+#include "edgetech_htpb_ipc.hh"
 
 int
 main(int argc, char** argv)
@@ -235,6 +236,24 @@ main(int argc, char** argv)
                   << "temps =";
         for (const auto& temp: ipc.ref_data().temps)
             std::cerr << ' ' << temp;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--htpb1") != -1)
+    {
+        Edgetech::HTPBIPC ipc("htpb1");
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
+                  << "readings =";
+        for (const auto& reading: ipc.ref_data().readings)
+            std::cerr << ' ' << reading;
+        std::cerr << std::endl;
+    }
+    if (cl.find("--sim-htpb1") != -1)
+    {
+        Edgetech::HTPBIPC ipc("sim_htpb1");
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
+                  << "readings =";
+        for (const auto& reading: ipc.ref_data().readings)
+            std::cerr << ' ' << reading;
         std::cerr << std::endl;
     }
     return 0;
