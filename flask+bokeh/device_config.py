@@ -100,6 +100,11 @@ DEVICES = {
         12: 'SCR SMC Set Temp. (0.1)',
         13: 'SCR SMC Run',
     },
+    'htpb1': {
+        1: 'SCR Dew Point Inside',
+        2: 'SCR Air Temperature Inside',
+        3: 'SCR Relative Humidity Inside',
+    },
     'tcs1': {
     },
     'tcs': {
