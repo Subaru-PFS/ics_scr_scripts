@@ -13,19 +13,16 @@ def main():
     arguments = parser.parse_args()
     ipc = scr_tcs1_ipc.TCS1IPC(arguments.device[0])
     if not arguments.attribute:
-        #print('timestamp=({},{})'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
-        print('timestamp={}'.format(ipc.ref_data().timestamp))
+        print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
         print('process_value_weights={}'.format([x for x in ipc.ref_data().process_value_weights]))
     elif arguments.attribute.startswith('timestamp'):
         if '=' in arguments.attribute:
-            attribute, value = arguments.attribute.split('=')
-            #timestamp = [int(x) for x in value.split(',')]
-            #ipc.ref_data().timestamp.tv_sec = timestamp[0]
-            #ipc.ref_data().timestamp.tv_nsec = timestamp[1]
-            ipc.ref_data().timestamp = int(value)
+            attribute, values = arguments.attribute.split('=')
+            tv_sec, tv_nsec = [int(x) for x in values.split(',')]
+            ipc.ref_data().timestamp.tv_sec = tv_sec
+            ipc.ref_data().timestamp.tv_nsec = tv_nsec
         else:
-            #print('timestamp=({},{})'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
-            print('timestamp={}'.format(ipc.ref_data().timestamp))
+            print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
     elif arguments.attribute.startswith('process_value_weights'):
         if '=' in arguments.attribute:
             attribute, values = arguments.attribute.split('=')
