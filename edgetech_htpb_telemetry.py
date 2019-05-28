@@ -1,20 +1,17 @@
 from datetime import datetime
-from threading import Thread
 from time import sleep
 from edgetech_htpb_ipc import HTPBIPC
 from STSpy import Datum, Radio
 from telemetry_config import config
 
 
-class Telemetry(Thread):
+class Telemetry(object):
 
     def __init__(self, device, period):
 
-        super().__init__()
-
         self._config = config[device]
         self._period = period
-        self._timestamp = datetime.now().timestamp()
+        self._timestamp = datetime.now().timestamp() - period
         self._ipc = HTPBIPC(device)
         self._radio = Radio()
 
@@ -45,8 +42,13 @@ if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('--device', metavar='<device>', default='htpb1')
     parser.add_argument('--period', metavar='<period>', type=int, default=300)
-    args, argv = parser.parse_known_args()
+    parser.add_argument('--retry-wait', metavar='<retry_wait>', type=int, default=30)
+    args, _ = parser.parse_known_args()
 
-    telemetry = Telemetry(device=args.device, period=args.period)
-    telemetry.start()
-    telemetry.join()
+    while True:
+        try:
+            telemetry = Telemetry(device=args.device, period=args.period)
+            telemetry.run()
+        except OSError as e:
+            print(e)
+        sleep(args.retry_wait)
