@@ -1,5 +1,5 @@
 CC = cc
-CPPFLAGS = -I$(PYTHON_INCLUDE) -I$(PYBIND11_INCLUDE) -I$(YAML_CPP_INCLUDE) -I$(SPDLOG_INCLUDE) -I$(BOOST_INCLUDE) -DBOOST_NO_AUTO_PTR -DNDEBUG
+CPPFLAGS = -I$(CIT_INCLUDE) -I$(PYTHON_INCLUDE) -I$(PYBIND11_INCLUDE) -I$(YAML_CPP_INCLUDE) -I$(SPDLOG_INCLUDE) -I$(BOOST_INCLUDE) -DBOOST_NO_AUTO_PTR -DNDEBUG
 CFLAGS = -pedantic -O3 -fPIC -pthread -Wall -Wextra
 CXX = c++
 CXXFLAGS = -pedantic -std=c++17 -O3 -fPIC -pthread -Wall -Wextra
@@ -18,6 +18,10 @@ IPC_TARGETS = keys_34972a_34901a_ipc_server keys_34972a_34901a_ipc_client keys_3
 GENERATED_FILES = etn_pdu8_simulator.cc etn_pdu8_ipc_server.cc
 
 GENERATED_DIRECTORIES = __pycache__ SMC KEYS ETN
+
+CIT_ROOT = cit
+CIT_INCLUDE = $(CIT_ROOT)
+CIT_SRC = $(CIT_ROOT)
 
 PYTHON_ROOT = $(HOME)/miniconda3
 PYTHON_INCLUDE = $(PYTHON_ROOT)/include/python3.7m
@@ -316,5 +320,10 @@ smc_hrz_boost.so:	smc_hrz_boost_py.o smc_modbus.o
 
 smc_hrz_boost_py.o:	smc_hrz_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrz.hh smc_hrz.icc
 	$(COMPILE.cc) -o $@ smc_hrz_boost_py.cc
+
+### CIT licensed code
+
+signal_exception.o:	$(CIT_SRC)/signal_exception.cc
+	$(COMPILE.cc) -o $@ $<
 
 # DO NOT DELETE
