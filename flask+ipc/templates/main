@@ -51,8 +51,14 @@
             <tr><th class="row">Sensors (IR3)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir3-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Sensors (IR4)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir4-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Lights (SCR)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-light-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Eaton (IR3-1) A7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-a7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Eaton (IR3-1) A8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-a8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) B1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) B2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) B3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) B4</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b4-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) B5</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b5-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) B6</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b6-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) B7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Eaton (IR3-1) B8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Eaton (IR4) B7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Eaton (IR4) B8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
@@ -118,6 +124,8 @@
             <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Backup Pump</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-pump-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Backup Hex. 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Backup Hex. 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
       </div>
@@ -619,8 +627,16 @@
       socket.on("etn1", function(message) {
           d3.select("#sps-pump-power").property("checked", !!(message.data[4])).property("indeterminate", false);
           d3.select("#ir3-sensor-power").property("checked", !!(message.data[5])).property("indeterminate", false);
-          d3.select("#etn1-a7-power").property("checked", !!(message.data[6])).property("indeterminate", false);
-          d3.select("#etn1-a8-power").property("checked", !!(message.data[7])).property("indeterminate", false);
+          d3.select("#sps-hex-1-power").property("checked", !!(message.data[6])).property("indeterminate", false);
+          d3.select("#sps-hex-2-power").property("checked", !!(message.data[7])).property("indeterminate", false);
+          d3.select("#etn1-b1-power").property("checked", !!(message.data[8])).property("indeterminate", false);
+          d3.select("#etn1-b2-power").property("checked", !!(message.data[9])).property("indeterminate", false);
+          d3.select("#etn1-b3-power").property("checked", !!(message.data[10])).property("indeterminate", false);
+          d3.select("#etn1-b4-power").property("checked", !!(message.data[11])).property("indeterminate", false);
+          d3.select("#etn1-b5-power").property("checked", !!(message.data[12])).property("indeterminate", false);
+          d3.select("#etn1-b6-power").property("checked", !!(message.data[13])).property("indeterminate", false);
+          d3.select("#etn1-b7-power").property("checked", !!(message.data[14])).property("indeterminate", false);
+          d3.select("#etn1-b8-power").property("checked", !!(message.data[15])).property("indeterminate", false);
           d3.select("#etn1-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       d3.select("#sps-manf-intake-valve-state").on("change", function() {
@@ -647,15 +663,55 @@
           d3.select("#ir3-sensor-power").property("indeterminate", true)
           socket.emit("etn1-set", {index: 6, value: d3.select("#ir3-sensor-power").property("checked")});
       });
-      d3.select("#etn1-a7-power").on("change", function() {
+      d3.select("#sps-hex-1-power").on("change", function() {
           d3.event.preventDefault();
-          d3.select("#etn1-a7-power").property("indeterminate", true)
-          socket.emit("etn1-set", {index: 7, value: d3.select("#etn1-a7-power").property("checked")});
+          d3.select("#sps-hex-1-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 7, value: d3.select("#sps-hex-1-power").property("checked")});
       });
-      d3.select("#etn1-a8-power").on("change", function() {
+      d3.select("#sps-hex-2-power").on("change", function() {
           d3.event.preventDefault();
-          d3.select("#etn1-a8-power").property("indeterminate", true)
-          socket.emit("etn1-set", {index: 8, value: d3.select("#etn1-a8-power").property("checked")});
+          d3.select("#sps-hex-2-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 8, value: d3.select("#sps-hex-2-power").property("checked")});
+      });
+      d3.select("#etn1-b1-power").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#etn1-b1-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 9, value: d3.select("#etn1-b1-power").property("checked")});
+      });
+      d3.select("#etn1-b2-power").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#etn1-b2-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 10, value: d3.select("#etn1-b2-power").property("checked")});
+      });
+      d3.select("#etn1-b3-power").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#etn1-b3-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 11, value: d3.select("#etn1-b3-power").property("checked")});
+      });
+      d3.select("#etn1-b4-power").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#etn1-b4-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 12, value: d3.select("#etn1-b4-power").property("checked")});
+      });
+      d3.select("#etn1-b5-power").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#etn1-b5-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 13, value: d3.select("#etn1-b5-power").property("checked")});
+      });
+      d3.select("#etn1-b6-power").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#etn1-b6-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 14, value: d3.select("#etn1-b6-power").property("checked")});
+      });
+      d3.select("#etn1-b7-power").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#etn1-b7-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 15, value: d3.select("#etn1-b7-power").property("checked")});
+      });
+      d3.select("#etn1-b8-power").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#etn1-b8-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 16, value: d3.select("#etn1-b8-power").property("checked")});
       });
       socket.on("etn2", function(message) {
           d3.select("#sps-lytron-power").property("checked", !!(message.data[0])).property("indeterminate", false);
