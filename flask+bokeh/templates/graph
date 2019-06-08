@@ -22,6 +22,19 @@
       <div style="grid-column-start: span 3;">
 {% if content %}
         {{ content[1]|safe }}
+  {% if format in ('csv', 'json') %}
+        <button onclick="copyData()">Copy to Clipboard</button>
+        <script>
+          function copyData() {
+            var range = document.createRange();
+            range.selectNodeContents(document.getElementById("data"));
+            var selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            document.execCommand("copy");
+          }
+        </script>
+  {% endif %}
         {{ content[2]|safe }}
 {% endif %}
       </div>

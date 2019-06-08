@@ -13,7 +13,7 @@ def render_csv(logdir=None, metrics=None, start=None, end=None):
     for metric in metrics:
         devices.setdefault(metric[0], []).append(metric[1])
     for device in devices:
-        div += '<pre>\n'
+        div += '<pre id="data">\n'
         div += '"Datetime"' + ','.join([''] + ['"{}"'.format(DEVICES[device][channel]) for channel in devices[device]]) + '\r\n'
         for date in datetime_range(datetime(year=start.year, month=start.month, day=start.day), end):
             pattern = '{}/{}-{}T*.log'.format(logdir, device, date.strftime('%Y-%m-%d'))
