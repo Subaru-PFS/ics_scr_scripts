@@ -12,8 +12,8 @@ def render_csv(logdir=None, metrics=None, start=None, end=None):
     devices = {}
     for metric in metrics:
         devices.setdefault(metric[0], []).append(metric[1])
+    div += '<pre id="data">\n'
     for device in devices:
-        div += '<pre id="data">\n'
         div += '"Datetime"' + ','.join([''] + ['"{}"'.format(DEVICES[device][channel]) for channel in devices[device]]) + '\r\n'
         for date in datetime_range(datetime(year=start.year, month=start.month, day=start.day), end):
             pattern = '{}/{}-{}T*.log'.format(logdir, device, date.strftime('%Y-%m-%d'))
@@ -27,5 +27,5 @@ def render_csv(logdir=None, metrics=None, start=None, end=None):
                             ts = int(columns[0]) + 1e-9 * int(columns[1])
                             if ts_start <= ts and ts < ts_end:
                                 div += '"{}"'.format(datetime.fromtimestamp(ts)) + ','.join([''] + ['{}'.format(column) for column in [columns[channel + 1] for channel in devices[device]]]) + '\r\n'
-        div += '</pre>\n'
+    div += '</pre>\n'
     return head, script, div
