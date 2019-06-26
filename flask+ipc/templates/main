@@ -109,8 +109,8 @@
             <caption>Coolant Valves (SMs)</caption>
             <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-            <tr><th class="row">Manf. Inl.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
-            <tr><th class="row">Manf. Out.</th><td class="left">norm.&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;backup</td></tr>
+            <tr><th class="row">Manf. Inl.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
+            <tr><th class="row">Manf. Out.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
             <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
             <tr><th class="row">Manf. Sup. 3</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
@@ -642,14 +642,14 @@
       d3.select("#sps-manf-intake-valve-state").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-intake-valve-state").property("indeterminate", true)
-          const state = d3.select("#sps-manf-intake-valve-state").property("checked");
+          const state = !d3.select("#sps-manf-intake-valve-state").property("checked");
           socket.emit("etn1-set", {index: 1, value: state});
           socket.emit("etn1-set", {index: 2, value: true});
       });
       d3.select("#sps-manf-output-valve-state").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-output-valve-state").property("indeterminate", true)
-          const state = d3.select("#sps-manf-output-valve-state").property("checked");
+          const state = !d3.select("#sps-manf-output-valve-state").property("checked");
           socket.emit("etn1-set", {index: 3, value: state});
           socket.emit("etn1-set", {index: 4, value: true});
       });
@@ -778,28 +778,28 @@
       d3.select("#sps-manf-supply-1-valve-state").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-supply-1-valve-state").property("indeterminate", true)
-          const state = d3.select("#sps-manf-supply-1-valve-state").property("checked");
+          const state = !d3.select("#sps-manf-supply-1-valve-state").property("checked");
           socket.emit("etn3-set", {index: 1, value: state});
           socket.emit("etn3-set", {index: 2, value: true});
       });
       d3.select("#sps-manf-supply-2-valve-state").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-supply-2-valve-state").property("indeterminate", true)
-          const state = d3.select("#sps-manf-supply-2-valve-state").property("checked");
+          const state = !d3.select("#sps-manf-supply-2-valve-state").property("checked");
           socket.emit("etn3-set", {index: 3, value: state});
           socket.emit("etn3-set", {index: 4, value: true});
       });
       d3.select("#sps-manf-supply-3-valve-state").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-supply-3-valve-state").property("indeterminate", true)
-          const state = d3.select("#sps-manf-supply-3-valve-state").property("checked");
+          const state = !d3.select("#sps-manf-supply-3-valve-state").property("checked");
           socket.emit("etn3-set", {index: 5, value: state});
           socket.emit("etn3-set", {index: 6, value: true});
       });
       d3.select("#sps-manf-supply-4-valve-state").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-supply-4-valve-state").property("indeterminate", true)
-          const state = d3.select("#sps-manf-supply-4-valve-state").property("checked");
+          const state = !d3.select("#sps-manf-supply-4-valve-state").property("checked");
           socket.emit("etn3-set", {index: 7, value: state});
           socket.emit("etn3-set", {index: 8, value: true});
       });
@@ -1057,13 +1057,13 @@
               socket.emit("tcs1-set-weight", {index: n, value: d3.select("#tcs1-weight-v" + n).property("value")});
           });
       }
-      function set_valve_state(v_cw, v_ccw, selector) {
-          function get_valve_state(v_cw, v_ccw) {
+      function set_valve_state(v_ccw, v_cw, selector) {
+          function get_valve_state(v_ccw, v_cw) {
               // 0: indeterminate, 1: closed, 2: open, 3: error
               const v_thold = 60.0;
               return (v_cw > v_thold ? 1 : 0) + (v_ccw > v_thold ? 2 : 0);
           };
-          const state = get_valve_state(v_cw, v_ccw);
+          const state = get_valve_state(v_ccw, v_cw);
           if (state == 1) {
               d3.select(selector).property("checked", false).property("indeterminate", false);
           } else if (state == 2) {
