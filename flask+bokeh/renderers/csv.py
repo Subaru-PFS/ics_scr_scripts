@@ -26,6 +26,12 @@ def render_csv(logdir=None, metrics=None, start=None, end=None):
                             columns = line[offset:].strip().split(' ')
                             ts = int(columns[0]) + 1e-9 * int(columns[1])
                             if ts_start <= ts and ts < ts_end:
+                                if device in ('smc1', 'smc2'):
+                                    for channel in devices[device]:
+                                        if channel in (1, 2, 12):
+                                            columns[channel + 1] = '{:.1f}'.format(1e-1 * int(columns[channel + 1]))
+                                        elif channel in (3,):
+                                            columns[channel + 1] = '{:.2f}'.format(1e-2 * int(columns[channel + 1]))
                                 div += '"{}"'.format(datetime.fromtimestamp(ts)) + ','.join([''] + ['{}'.format(column) for column in [columns[channel + 1] for channel in devices[device]]]) + '\r\n'
     div += '</pre>\n'
     return head, script, div

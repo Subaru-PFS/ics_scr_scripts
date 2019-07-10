@@ -38,8 +38,15 @@ def render_graph(logdir=None, metrics=None, start=None, end=None, options={}):
                             ts = int(columns[0]) + 1e-9 * int(columns[1])
                             if ts_start <= ts and ts < ts_end:
                                 timestamp.append(datetime.fromtimestamp(ts))
-                                for channel in devices[device]:
-                                    data[channel].append(float(columns[channel + 1]))
+                                if device in ('smc1', 'smc2'):
+                                    for channel in devices[device]:
+                                        if channel in (1, 2, 12):
+                                            data[channel].append(1e-1 * float(columns[channel + 1]))
+                                        elif channel in (3,):
+                                            data[channel].append(1e-2 * float(columns[channel + 1]))
+                                else:
+                                    for channel in devices[device]:
+                                        data[channel].append(float(columns[channel + 1]))
         for channel in devices[device]:
             p.line(x=timestamp, y=data[channel], color=next(color), line_width=2, legend=DEVICES[device][channel])
     if p.legend:
