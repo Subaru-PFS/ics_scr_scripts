@@ -58,12 +58,12 @@ main(int argc, char** argv)
         const auto smc2_device = cl.get<std::string>("--smc2-device", "smc2");
         const auto period = cl.get<std::time_t>("--period", 1);
         const auto ambient_temperature = cl.get("--ambient-temperature", 10.0);
-        const auto facility_temperature = cl.get("--facility-temperature", 5.0);
+        const auto facility_temperature = cl.get("--facility-temperature", 2.0);
         const auto facility_flow_rate = cl.get("--facility-flow-rate", 10.0);
-        const auto lytron_temperature = cl.get("--lytron-temperature", 5.0);
-        const auto lytron_flow_rate = cl.get("--lytron-flow-rate", 10.0);
-        const auto scr_flow_rate = cl.get("--scr-flow-rate", 10.0);
-        const auto sps_flow_rate = cl.get("--sps-flow-rate", 10.0);
+        const auto lytron_temperature = cl.get("--lytron-temperature", 25.0);
+        const auto lytron_flow_rate = cl.get("--lytron-flow-rate", 15.0);
+        const auto scr_flow_rate = cl.get("--scr-flow-rate", 25.0);
+        const auto sps_flow_rate = cl.get("--sps-flow-rate", 25.0);
         const auto scr_flow_pressure = cl.get("--scr-flow-pressure", 0.5);
         const auto sps_flow_pressure = cl.get("--sps-flow-pressure", 0.5);
         const auto scr_time_constant = cl.get("--scr-time-constant", 600.0);
@@ -138,11 +138,11 @@ main(int argc, char** argv)
         keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_3_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
         keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_4_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
         keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_5_temperature"]["channel"].as<std::size_t>() - 1] = facility_temperature;
-        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate;
-        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate;
-        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate;
-        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate;
-        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_5_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate / 5;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate / 5;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate / 5;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate / 5;
+        keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_5_flow_rate"]["channel"].as<std::size_t>() - 1] = facility_flow_rate / 5;
         __BeginSignalExceptionTryContext1(SIGINT)
         for (;;)
         {
@@ -163,17 +163,17 @@ main(int argc, char** argv)
                 {
                     keys2.ref_data().readings[config["scr"]["manifold"]["intake_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate;
                     keys2.ref_data().readings[config["scr"]["manifold"]["intake_pressure"]["channel"].as<std::size_t>() - 1] = scr_flow_pressure;
-                    keys2.ref_data().readings[config["scr"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate;
-                    keys2.ref_data().readings[config["scr"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate;
-                    keys2.ref_data().readings[config["scr"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate;
-                    keys2.ref_data().readings[config["scr"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate;
+                    keys2.ref_data().readings[config["scr"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate / 4;
+                    keys2.ref_data().readings[config["scr"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate / 4;
+                    keys2.ref_data().readings[config["scr"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate / 4;
+                    keys2.ref_data().readings[config["scr"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1] = scr_flow_rate / 4;
                 }
                 random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["intake_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate, 2e-1, 1e-2);
                 random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["intake_pressure"]["channel"].as<std::size_t>() - 1], scr_flow_pressure, 2e-2, 1e-3);
-                random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["scr"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1], scr_flow_rate / 4, 2e-1, 1e-2);
             }
             else
             {
@@ -223,24 +223,24 @@ main(int argc, char** argv)
                 if (smc1_run_state.size() < 2 || !smc1_run_state[1])
                 {
                     keys2.ref_data().readings[config["sps"]["manifold"]["intake_pressure"]["channel"].as<std::size_t>() - 1] = sps_flow_pressure;
-                    keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
-                    keys2.ref_data().readings[config["sps"]["manifold"]["supply_2_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
-                    keys2.ref_data().readings[config["sps"]["manifold"]["supply_3_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
-                    keys2.ref_data().readings[config["sps"]["manifold"]["supply_4_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
-                    keys2.ref_data().readings[config["sps"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
-                    keys2.ref_data().readings[config["sps"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
-                    keys2.ref_data().readings[config["sps"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
-                    keys2.ref_data().readings[config["sps"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate;
+                    keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate / 4;
+                    keys2.ref_data().readings[config["sps"]["manifold"]["supply_2_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate / 4;
+                    keys2.ref_data().readings[config["sps"]["manifold"]["supply_3_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate / 4;
+                    keys2.ref_data().readings[config["sps"]["manifold"]["supply_4_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate / 4;
+                    keys2.ref_data().readings[config["sps"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate / 4;
+                    keys2.ref_data().readings[config["sps"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate / 4;
+                    keys2.ref_data().readings[config["sps"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate / 4;
+                    keys2.ref_data().readings[config["sps"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1] = sps_flow_rate / 4;
                 }
                 random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["intake_pressure"]["channel"].as<std::size_t>() - 1], sps_flow_pressure, 2e-2, 1e-3);
-                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["supply_2_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["supply_3_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["supply_4_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate, 2e-1, 1e-2);
-                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["supply_1_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["supply_2_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["supply_3_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["supply_4_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate / 4, 2e-1, 1e-2);
+                random_walk(keys2.ref_data().readings[config["sps"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1], sps_flow_rate / 4, 2e-1, 1e-2);
             }
             else
             {
@@ -284,11 +284,11 @@ main(int argc, char** argv)
             random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_3_temperature"]["channel"].as<std::size_t>() - 1], facility_temperature, 2e-1, 1e-2);
             random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_4_temperature"]["channel"].as<std::size_t>() - 1], facility_temperature, 2e-1, 1e-2);
             random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_5_temperature"]["channel"].as<std::size_t>() - 1], facility_temperature, 2e-1, 1e-2);
-            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate, 2e-1, 1e-2);
-            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate, 2e-1, 1e-2);
-            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate, 2e-1, 1e-2);
-            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate, 2e-1, 1e-2);
-            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_5_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate, 2e-1, 1e-2);
+            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_1_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate / 5, 2e-1, 1e-2);
+            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_2_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate / 5, 2e-1, 1e-2);
+            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_3_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate / 5, 2e-1, 1e-2);
+            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_4_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate / 5, 2e-1, 1e-2);
+            random_walk(keys2.ref_data().readings[config["electronics_rack"]["manifold"]["return_5_flow_rate"]["channel"].as<std::size_t>() - 1], facility_flow_rate / 5, 2e-1, 1e-2);
 
             previous_time = current_time;
             const struct ::timespec delay = { period, 0 };
