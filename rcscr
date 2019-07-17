@@ -68,6 +68,7 @@ start_srv() {
     $BINDIR/scr_tcs_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs.log --period=60 1>/dev/null 2>&1 &
     $BINDIR/scr_tcs1_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs1.log 1>/dev/null 2>&1 &
     $BINDIR/scr_supervisor --config-file=$SYSCONFIG --log-file=$LOGDIR/scr_supervisor.log 1>/dev/null 2>&1 &
+    $BINDIR/sps_supervisor --config-file=$SYSCONFIG --log-file=$LOGDIR/sps_supervisor.log 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/keys_34972a_34901a_telemetry.py --config-file=$TLMCONFIG --device=keys1 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/keys_34972a_34901a_telemetry.py --config-file=$TLMCONFIG --device=keys2 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/etn_pdu_telemetry.py --config-file=$TLMCONFIG --device=etn2 1>/dev/null 2>&1 &
@@ -82,6 +83,7 @@ stop_srv() {
     pkill -KILL -f "python $PYLIBDIR/smc_hrz_telemetry\.py.*"
     pkill -KILL -f "python $PYLIBDIR/etn_pdu_telemetry\.py.*"
     pkill -KILL -f "python $PYLIBDIR/keys_34972a_34901a_telemetry\.py.*"
+    pkill -KILL -f "$BINDIR/sps_supervisor.*"
     pkill -KILL -f "$BINDIR/scr_supervisor.*"
     pkill -KILL -f "$BINDIR/scr_tcs1_ipc_server.*"
     pkill -KILL -f "$BINDIR/scr_tcs_ipc_server.*"

@@ -13,7 +13,7 @@ LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
 
 TARGETS = keys_scpi_tester keys_alarm_tester keys_34972a_34901a_tester keys_34972a_34901a_simulator smc_modbus_tester smc_hrs_tester smc_hrz_tester closed_loop_tester open_loop_logger step_response_logger digi_client_tester smc_modbus.so smc_hrs.so smc_hrz.so smc_modbus_boost.so smc_hrs_boost.so smc_hrz_boost.so smc_hrz_simulator etn_pdu_tester etn_pdu_simulator etn_pdu8_simulator aa_actuated_valve_tester aa_actuated_valve_simulator scr_simulator enu_simulator sensatronics_tester sensatronics.so edgetech_htpb_tester edgetech_htpb_simulator edgetech_htpb.so $(IPC_TARGETS)
 
-IPC_TARGETS = keys_34972a_34901a_ipc_server keys_34972a_34901a_ipc_client keys_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so scr_tcs1_ipc_server scr_tcs1_ipc.so scr_tcs_ipc_server scr_tcs_ipc.so etn_pdu_ipc_server etn_pdu8_ipc_server etn_pdu_ipc_client etn_pdu_ipc.so aa_actuated_valve_ipc_server aa_actuated_valve_ipc_overlay_tester mhs_enu_ipc.so edgetech_htpb_ipc_server edgetech_htpb_ipc.so std_array.so std_ctime.so ipc_resource_allocator ipc_resource_remover ipc_resource_printer ipc_resource_checker scr_supervisor
+IPC_TARGETS = keys_34972a_34901a_ipc_server keys_34972a_34901a_ipc_client keys_34972a_34901a_ipc.so smc_hrz_ipc_server smc_hrz_ipc_client smc_hrz_ipc.so scr_tcs1_ipc_server scr_tcs1_ipc.so scr_tcs_ipc_server scr_tcs_ipc.so etn_pdu_ipc_server etn_pdu8_ipc_server etn_pdu_ipc_client etn_pdu_ipc.so aa_actuated_valve_ipc_server aa_actuated_valve_ipc_overlay_tester mhs_enu_ipc.so edgetech_htpb_ipc_server edgetech_htpb_ipc.so std_array.so std_ctime.so ipc_resource_allocator ipc_resource_remover ipc_resource_printer ipc_resource_checker scr_supervisor sps_supervisor
 
 GENERATED_FILES = etn_pdu8_simulator.cc etn_pdu8_ipc_server.cc
 
@@ -194,6 +194,9 @@ ipc_resource_checker:	ipc_resource_checker.o
 
 scr_supervisor:	scr_supervisor.o signal_exception.o
 	$(LINK.cc) -o $@ scr_supervisor.o signal_exception.o -lrt
+
+sps_supervisor:	sps_supervisor.o signal_exception.o
+	$(LINK.cc) -o $@ sps_supervisor.o signal_exception.o -lrt
 
 ### pybind11 (default)
 
