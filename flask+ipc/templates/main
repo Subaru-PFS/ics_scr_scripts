@@ -29,6 +29,8 @@
           <table>
             <caption>Services</caption>
             <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
+            <tr><th class="row">SMs Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
+            <tr><th class="row">SCR Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="scrsupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
             <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
             <tr><th class="row">TCS</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
             <tr><th class="row">SMC (SMs)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc1-timestamp"></td></tr>
@@ -1094,6 +1096,8 @@
           d3.select("#htpb1-proc").property("checked", message.htpb1).property("indeterminate", false);
           d3.select("#tcs-proc").property("checked", message.tcs).property("indeterminate", false);
           d3.select("#tcs1-proc").property("checked", message.tcs1).property("indeterminate", false);
+          d3.select("#scrsupv-proc").property("checked", message.scrsupv).property("indeterminate", false);
+          d3.select("#spssupv-proc").property("checked", message.spssupv).property("indeterminate", false);
           d3.select("#proc-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       d3.select("#keys1-proc").on("change", function() {
@@ -1150,6 +1154,16 @@
           d3.event.preventDefault();
           d3.select("#tcs1-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "tcs1", value: d3.select("#tcs1-proc").property("checked")});
+      });
+      d3.select("#scrsupv-proc").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#scrsupv-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "scrsupv", value: d3.select("#scrsupv-proc").property("checked")});
+      });
+      d3.select("#spssupv-proc").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#spssupv-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "spssupv", value: d3.select("#spssupv-proc").property("checked")});
       });
     </script>
   </body>

@@ -20,7 +20,9 @@ class ProcessRelay(object):
         smc2=('smc_hrz_ipc_server .* --device=smc2', ('/home/hiro/src/pfs-sbr-id/smc_hrz_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=smc2', '--log-file=/home/hiro/src/pfs-sbr-id/log/smc2.log')),
         htpb1=('edgetech_htpb_ipc_server .* --device=htpb1', ('/home/hiro/src/pfs-sbr-id/edgetech_htpb_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=htpb1', '--log-file=/home/hiro/src/pfs-sbr-id/log/htpb1.log', '--period=60')),
         tcs=('scr_tcs_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_tcs_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/tcs.log', '--period=60')),
-        tcs1=('scr_tcs1_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_tcs1_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/tcs1.log'))
+        tcs1=('scr_tcs1_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_tcs1_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/tcs1.log')),
+        scrsupv=('scr_supervisor', ('/home/hiro/src/pfs-sbr-id/scr_supervisor', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/scr_supervisor.log')),
+        spssupv=('sps_supervisor', ('/home/hiro/src/pfs-sbr-id/sps_supervisor', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/sps_supervisor.log'))
     )
 
     def __init__(self, period=5):
