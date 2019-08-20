@@ -43,6 +43,7 @@ main(int argc, char** argv)
             try
             {
                 boost::circular_buffer<boost::tribool> smc1_run_state(2);
+                smc1_run_state.push_front(boost::indeterminate);
                 __BeginSignalExceptionTryContext1(SIGINT)
                 for (;;)
                 {
@@ -52,46 +53,60 @@ main(int argc, char** argv)
                         smc1_run_state.push_front(boost::indeterminate);
                     else
                         smc1_run_state.push_front(smc1.ref_data().registers[0x0004] & 0x0001);
-                    for (const auto channel: {smc1_supply_valve_power_channel, smc1_return_valve_power_channel})
-                        //
-                        // V - valve state (C: closed, O: open)
-                        // N - chiller state (S: stopped, R: running, ?: unavailable)
-                        // P - previous chiller state (S: stopped, R: running, ?: unavailable)
-                        // A - action (C: close, O: open, W: warn)
-                        //
-                        // =======  =======  =======  =======  =======  =======
-                        // V N P A  V N P A  V N P A  V N P A  V N P A  V N P A
-                        // -------  -------  -------  -------  -------  -------
-                        // C S      C R   O  C ?      O S   C  O R      O ?   C
-                        // C S S    C R S O  C ? S    O S S W  O R S    O ? S W
-                        // C S R    C R R W  C ? R    O S R C  O R R    O ? R C
-                        // C S ?    C R ? O  C ? ?    O S ? C  O R ?    O ? ? W
-                        // -------  -------  -------  -------  -------  -------
-                        //
-                        if (etn2.ref_data().states[channel - 1] && (!smc1_run_state[0] || boost::indeterminate(smc1_run_state[0])))
+                    //
+                    // V - valve state (C: closed, O: open)
+                    // N - chiller state (S: stopped, R: running, ?: unavailable)
+                    // P - previous chiller state (S: stopped, R: running, ?: unavailable)
+                    // A - action (C: close, O: open, W: warn)
+                    //
+                    // =======  =======  =======  =======  =======  =======
+                    // V N P A  V N P A  V N P A  V N P A  V N P A  V N P A
+                    // -------  -------  -------  -------  -------  -------
+                    // C S S    C R S O  C ? S    O S S W  O R S    O ? S W
+                    // C S R    C R R W  C ? R    O S R C  O R R    O ? R C
+                    // C S ?    C R ? O  C ? ?    O S ? C  O R ?    O ? ? W
+                    // -------  -------  -------  -------  -------  -------
+                    //
+                    if (!smc1_run_state[0] || boost::indeterminate(smc1_run_state[0]))
+                    {
+                        if (smc1_run_state[1] || !smc1_run_state[0] && boost::indeterminate(smc1_run_state[1]))
                         {
-                            if (smc1_run_state.size() < 2 || smc1_run_state[1] || !smc1_run_state[0] && boost::indeterminate(smc1_run_state[1]))
-                            {
-                                logger->info("SMC1: {}, ETN2 outlet #{}: on --> off", !smc1_run_state[0] ? "stop" : "unavailable", channel);
-                                const ETN::PDUCommand command = {ETN::PDUCommandId::TURN_OFF, channel, 0};
-                                const unsigned int priority = 0;
-                                etn2.enqueue_command(command, priority);
-                            }
-                            else
-                                logger->warn("SMC1: {}, ETN2 outlet #{}: on", !smc1_run_state[0] ? "stop" : "unavailable", channel);
+                            for (const auto channel: {smc1_supply_valve_power_channel, smc1_return_valve_power_channel})
+                                if (etn2.ref_data().states[channel - 1])
+                                {
+                                    logger->info("SMC1: {}, ETN2 outlet #{}: on --> off", !smc1_run_state[0] ? "stop" : "unavailable", channel);
+                                    const ETN::PDUCommand command = {ETN::PDUCommandId::TURN_OFF, channel, 0};
+                                    const unsigned int priority = 0;
+                                    etn2.enqueue_command(command, priority);
+                                }
                         }
-                        else if (!etn2.ref_data().states[channel - 1] && smc1_run_state[0])
+                        else
                         {
-                            if (smc1_run_state.size() < 2 || !smc1_run_state[1] || boost::indeterminate(smc1_run_state[1]))
-                            {
-                                logger->info("SMC1: run, ETN2 outlet #{}: off --> on", channel);
-                                const ETN::PDUCommand command = {ETN::PDUCommandId::TURN_ON, channel, 0};
-                                const unsigned int priority = 0;
-                                etn2.enqueue_command(command, priority);
-                            }
-                            else
-                                logger->warn("SMC1: run, ETN2 outlet #{}: off", channel);
+                            for (const auto channel: {smc1_supply_valve_power_channel, smc1_return_valve_power_channel})
+                                if (etn2.ref_data().states[channel - 1])
+                                    logger->warn("SMC1: {}, ETN2 outlet #{}: on", !smc1_run_state[0] ? "stop" : "unavailable", channel);
                         }
+                    }
+                    else
+                    {
+                        if (!smc1_run_state[1] || boost::indeterminate(smc1_run_state[1]))
+                        {
+                            for (const auto channel: {smc1_supply_valve_power_channel, smc1_return_valve_power_channel})
+                                if (!etn2.ref_data().states[channel - 1])
+                                {
+                                    logger->info("SMC1: run, ETN2 outlet #{}: off --> on", channel);
+                                    const ETN::PDUCommand command = {ETN::PDUCommandId::TURN_ON, channel, 0};
+                                    const unsigned int priority = 0;
+                                    etn2.enqueue_command(command, priority);
+                                }
+                        }
+                        else
+                        {
+                            for (const auto channel: {smc1_supply_valve_power_channel, smc1_return_valve_power_channel})
+                                if (!etn2.ref_data().states[channel - 1])
+                                    logger->warn("SMC1: run, ETN2 outlet #{}: off", channel);
+                        }
+                    }
                     const struct ::timespec delay = {period, 0};
                     ::nanosleep(&delay, 0);
                 }
