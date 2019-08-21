@@ -438,6 +438,9 @@
       // The callback function is invoked when a connection with the
       // server is established.
       socket.on("connect", function() {
+          socket.emit("keys1-trigger", {});
+          socket.emit("keys2-trigger", {});
+          socket.emit("keys3-trigger", {});
       });
 
       // Event handler for server sent data.

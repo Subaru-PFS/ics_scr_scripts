@@ -1,6 +1,6 @@
 import threading
 from std_ctime import timespec
-from keys_34972a_34901a_ipc import DAQIPC
+from keys_34972a_34901a_ipc import DAQIPC, DAQCommand, DAQCommandId
 try:
     from __main__ import socketio
 except ImportError:

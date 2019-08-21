@@ -11,7 +11,7 @@ socketio = SocketIO(app, async_mode='eventlet')
 
 
 from process_relay import ProcessRelay
-from keys_34972a_34901a_relay import DAQRelay
+from keys_34972a_34901a_relay import DAQRelay, DAQCommand, DAQCommandId
 from etn_pdu_relay import PDURelay, PDUCommand, PDUCommandId
 from smc_hrz_relay import HRZRelay, HRZCommand, HRZCommandId
 from edgetech_htpb_relay import HTPBRelay
@@ -44,6 +44,24 @@ def proc_rc(message):
     key = message['key']
     value = bool(message['value'])
     proc.start(key) if value else proc.stop(key)
+
+
+@socketio.on('keys1-trigger')
+def keys1_trigger(message):
+
+    keys1.enqueue_command(DAQCommand(DAQCommandId.TRIGGER, 0), 0)
+
+
+@socketio.on('keys2-trigger')
+def keys2_trigger(message):
+
+    keys2.enqueue_command(DAQCommand(DAQCommandId.TRIGGER, 0), 0)
+
+
+@socketio.on('keys3-trigger')
+def keys3_trigger(message):
+
+    keys3.enqueue_command(DAQCommand(DAQCommandId.TRIGGER, 0), 0)
 
 
 @socketio.on('etn1-set')
