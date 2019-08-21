@@ -33,9 +33,9 @@ main(int argc, char** argv)
         const auto sps_manifold_output_valve_power_channel = config["sps"]["manifold"]["output_valve_power"]["channel"].as<std::size_t>();
         const auto sps_manifold_output_valve_ccw_limit_channel = config["sps"]["manifold"]["output_valve_ccw_limit"]["channel"].as<std::size_t>();
         const auto sps_manifold_output_valve_cw_limit_channel = config["sps"]["manifold"]["output_valve_cw_limit"]["channel"].as<std::size_t>();
-        const auto sps_backup_pump_power_channel = 5;
-        const auto sps_backup_heat_exchanger_1_power_channel = 7;
-        const auto sps_backup_heat_exchanger_2_power_channel = 8;
+        const auto sps_backup_pump_power_channel = config["sps"]["backup"]["pump_power"]["channel"].as<std::size_t>();
+        const auto sps_backup_heat_exchanger_1_power_channel = config["sps"]["backup"]["heat_exchanger_1_power"]["channel"].as<std::size_t>();
+        const auto sps_backup_heat_exchanger_2_power_channel = config["sps"]["backup"]["heat_exchanger_2_power"]["channel"].as<std::size_t>();
         const auto sps_manifold_supply_1_flow_rate_channel = config["sps"]["manifold"]["supply_1_flow_rate"]["channel"].as<std::size_t>();
         const auto sps_manifold_supply_2_flow_rate_channel = config["sps"]["manifold"]["supply_2_flow_rate"]["channel"].as<std::size_t>();
         const auto sps_manifold_supply_3_flow_rate_channel = config["sps"]["manifold"]["supply_3_flow_rate"]["channel"].as<std::size_t>();
@@ -51,7 +51,7 @@ main(int argc, char** argv)
                 enum struct system_state {UNARMED, ARMED, ENGAGED} system_state = system_state::UNARMED;
                 enum struct valve_state {NORMAL, INDETERMINATE, BACKUP} valve_state = valve_state::NORMAL;
                 enum struct pump_state {OFF, ON} pump_state = pump_state::OFF;
-                enum struct fan_state {OFF, ON} fan_state = fan_state::OFF;
+                enum struct heat_exchanger_state {OFF, ON} heat_exchanger_state = heat_exchanger_state::OFF;
                 __BeginSignalExceptionTryContext1(SIGINT)
                 for (;;)
                 {
@@ -68,44 +68,63 @@ main(int argc, char** argv)
                             system_state = system_state::ARMED;
                         }
                     }
-                    else if (system_state == system_state::ARMED)
+                    if (system_state == system_state::ARMED)
                     {
                         if (keys2.ref_data().readings[sps_manifold_supply_1_flow_rate_channel - 1] < flow_rate_threshold
                             || keys2.ref_data().readings[sps_manifold_supply_2_flow_rate_channel - 1] < flow_rate_threshold
                             || keys2.ref_data().readings[sps_manifold_supply_3_flow_rate_channel - 1] < flow_rate_threshold
                             || keys2.ref_data().readings[sps_manifold_supply_4_flow_rate_channel - 1] < flow_rate_threshold)
                         {
-                            logger->info("system_state: ARMED --> ENGAGED");
+                            logger->warn("system_state: ARMED --> ENGAGED");
                             system_state = system_state::ENGAGED;
-
+                        }
+                    }
+                    if (system_state == system_state::ENGAGED)
+                    {
+                        if (valve_state == valve_state::NORMAL)
+                        {
                             const unsigned int priority = 0;
                             etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_manifold_intake_valve_direction_channel, 0}, priority);
                             etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_manifold_intake_valve_power_channel, 0}, priority);
                             etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_manifold_output_valve_direction_channel, 0}, priority);
                             etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_manifold_output_valve_power_channel, 0}, priority);
-                            logger->info("valve_state: NORMAL --> INDETERMINATE");
+                            logger->warn("valve_state: NORMAL --> INDETERMINATE");
                             valve_state = valve_state::INDETERMINATE;
                         }
-                    }
-                    else if (valve_state == valve_state::INDETERMINATE)
-                    {
-                        const auto voltage_threshold = 60.0;    // volts
-                        if (keys1.ref_data().readings[sps_manifold_intake_valve_ccw_limit_channel - 1] < voltage_threshold
-                            && keys1.ref_data().readings[sps_manifold_intake_valve_cw_limit_channel - 1] > voltage_threshold
-                            && keys1.ref_data().readings[sps_manifold_output_valve_ccw_limit_channel - 1] < voltage_threshold
-                            && keys1.ref_data().readings[sps_manifold_output_valve_cw_limit_channel - 1] > voltage_threshold)
+                        if (valve_state == valve_state::INDETERMINATE)
                         {
-                            logger->info("valve_state: INDETERMINATE --> BACKUP");
-                            valve_state = valve_state::BACKUP;
-
-                            const unsigned int priority = 0;
-                            etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_pump_power_channel, 0}, priority);
-                            logger->info("pump_state: OFF --> ON");
-                            pump_state = pump_state::ON;
-                            etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_heat_exchanger_1_power_channel, 0}, priority);
-                            etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_heat_exchanger_2_power_channel, 0}, priority);
-                            logger->info("fan_state: OFF --> ON");
-                            fan_state = fan_state::ON;
+                            const auto voltage_threshold = 60.0;    // volts
+                            if (keys1.ref_data().readings[sps_manifold_intake_valve_ccw_limit_channel - 1] < voltage_threshold
+                                && keys1.ref_data().readings[sps_manifold_intake_valve_cw_limit_channel - 1] > voltage_threshold
+                                && keys1.ref_data().readings[sps_manifold_output_valve_ccw_limit_channel - 1] < voltage_threshold
+                                && keys1.ref_data().readings[sps_manifold_output_valve_cw_limit_channel - 1] > voltage_threshold)
+                            {
+                                logger->warn("valve_state: INDETERMINATE --> BACKUP");
+                                valve_state = valve_state::BACKUP;
+                            }
+                            else
+                            {
+                                const unsigned int priority = 0;
+                                keys1.enqueue_command(KEYS::DAQCommand{KEYS::DAQCommandId::TRIGGER, 0}, priority);
+                            }
+                        }
+                        if (valve_state == valve_state::BACKUP)
+                        {
+                            if (pump_state == pump_state::OFF)
+                            {
+                                const unsigned int priority = 0;
+                                etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_pump_power_channel, 0}, priority);
+                                logger->warn("pump_state: OFF --> ON");
+                                pump_state = pump_state::ON;
+                            }
+                            if (heat_exchanger_state == heat_exchanger_state::OFF)
+                            {
+                                const unsigned int priority = 0;
+                                etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_heat_exchanger_1_power_channel, 0}, priority);
+                                etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_heat_exchanger_2_power_channel, 0}, priority);
+                                logger->warn("heat_exchanger_state: OFF --> ON");
+                                heat_exchanger_state = heat_exchanger_state::ON;
+                            }
                         }
                     }
                     const struct ::timespec delay = {period, 0};

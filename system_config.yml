@@ -479,6 +479,16 @@ sps:
         supply_4_valve_power:
             device: etn3
             channel: 8
+    backup:
+        pump_power:
+            device: etn1
+            channel: 5
+        heat_exchanger_1_power:
+            device: etn1
+            channel: 7
+        heat_exchanger_2_power:
+            device: etn1
+            channel: 8
 
 electronics_rack:
     manifold:
