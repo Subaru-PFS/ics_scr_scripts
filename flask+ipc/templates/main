@@ -29,6 +29,7 @@
           <table>
             <caption>Services</caption>
             <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
+            <tr><th class="row">SMs Supervisor (Backup Hex.)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv2-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
             <tr><th class="row">SMs Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
             <tr><th class="row">SCR Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="scrsupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
             <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
@@ -1098,6 +1099,7 @@
           d3.select("#tcs1-proc").property("checked", message.tcs1).property("indeterminate", false);
           d3.select("#scrsupv-proc").property("checked", message.scrsupv).property("indeterminate", false);
           d3.select("#spssupv-proc").property("checked", message.spssupv).property("indeterminate", false);
+          d3.select("#spssupv2-proc").property("checked", message.spssupv2).property("indeterminate", false);
           d3.select("#proc-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       d3.select("#keys1-proc").on("change", function() {
@@ -1164,6 +1166,11 @@
           d3.event.preventDefault();
           d3.select("#spssupv-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "spssupv", value: d3.select("#spssupv-proc").property("checked")});
+      });
+      d3.select("#spssupv2-proc").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#spssupv2-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "spssupv2", value: d3.select("#spssupv2-proc").property("checked")});
       });
     </script>
   </body>

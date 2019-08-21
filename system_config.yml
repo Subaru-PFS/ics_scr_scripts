@@ -407,16 +407,16 @@ sps:
             gain: 25
             offset: -25
             unit: ℃
-        intake_valve_cw_limit:
-            device: keys1
-            channel: 41
         intake_valve_ccw_limit:
             device: keys1
+            channel: 41
+        intake_valve_cw_limit:
+            device: keys1
             channel: 42
-        output_valve_cw_limit:
+        output_valve_ccw_limit:
             device: keys1
             channel: 43
-        output_valve_ccw_limit:
+        output_valve_cw_limit:
             device: keys1
             channel: 44
         supply_1_valve_cw_limit:
