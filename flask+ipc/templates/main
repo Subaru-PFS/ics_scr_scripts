@@ -477,7 +477,7 @@
           }
           d3.select("#smc1-pv").text((message.data[0] / 10.0).toFixed(1));
           d3.select("#smc1-flow-rate").text((message.data[1] / 10.0).toFixed(1));
-          d3.select("#smc1-pressure").text((message.data[2] / 10.0).toFixed(1));
+          d3.select("#smc1-pressure").text((message.data[2] / 100.0).toFixed(2));
           d3.select("#smc1-status").html(render_status_flags(message.data[4]));
           d3.select("#smc1-alarm").html(render_alarm_1_flags(message.data[5]) + render_alarm_2_flags(message.data[6]));
           d3.select("#smc1-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
@@ -493,7 +493,7 @@
           }
           d3.select("#smc2-pv").text((message.data[0] / 10.0).toFixed(1));
           d3.select("#smc2-flow-rate").text((message.data[1] / 10.0).toFixed(1));
-          d3.select("#smc2-pressure").text((message.data[2] / 10.0).toFixed(1));
+          d3.select("#smc2-pressure").text((message.data[2] / 100.0).toFixed(2));
           d3.select("#smc2-status").html(render_status_flags(message.data[4]));
           d3.select("#smc2-alarm").html(render_alarm_1_flags(message.data[5]) + render_alarm_2_flags(message.data[6]));
           d3.select("#smc2-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
