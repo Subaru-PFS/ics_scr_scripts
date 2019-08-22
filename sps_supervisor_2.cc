@@ -22,7 +22,7 @@ main(int argc, char** argv)
         const auto etn2_device = cl.get<std::string>("--etn2-device", "etn2");
         const auto keys1_device = cl.get<std::string>("--keys1-device", "keys1");
         const auto keys2_device = cl.get<std::string>("--keys2-device", "keys2");
-        const auto flow_rate_threshold = cl.get<double>("--flow-rate-threshold", 1.0);
+        const auto flow_rate_threshold = cl.get<double>("--flow-rate-threshold", 4.0);
         const auto period = cl.get<std::time_t>("--period", 1);
         auto logger = Logger::get_logger("sps_supervisor_2", cl.get("--log-file", "sps_supervisor_2.log"));
         const auto sps_manifold_intake_valve_direction_channel = config["sps"]["manifold"]["intake_valve_direction"]["channel"].as<std::size_t>();
@@ -59,10 +59,10 @@ main(int argc, char** argv)
                     ::clock_gettime(CLOCK_REALTIME, &timestamp);
                     if (system_state == system_state::UNARMED)
                     {
-                        if (keys2.ref_data().readings[sps_manifold_supply_1_flow_rate_channel - 1] >= flow_rate_threshold
-                            || keys2.ref_data().readings[sps_manifold_supply_2_flow_rate_channel - 1] >= flow_rate_threshold
-                            || keys2.ref_data().readings[sps_manifold_supply_3_flow_rate_channel - 1] >= flow_rate_threshold
-                            || keys2.ref_data().readings[sps_manifold_supply_4_flow_rate_channel - 1] >= flow_rate_threshold)
+                        if (keys2.ref_data().readings[sps_manifold_supply_1_flow_rate_channel - 1]
+                            + keys2.ref_data().readings[sps_manifold_supply_2_flow_rate_channel - 1]
+                            + keys2.ref_data().readings[sps_manifold_supply_3_flow_rate_channel - 1]
+                            + keys2.ref_data().readings[sps_manifold_supply_4_flow_rate_channel - 1] >= flow_rate_threshold)
                         {
                             logger->info("system_state: UNARMED --> ARMED");
                             system_state = system_state::ARMED;
@@ -70,10 +70,10 @@ main(int argc, char** argv)
                     }
                     if (system_state == system_state::ARMED)
                     {
-                        if (keys2.ref_data().readings[sps_manifold_supply_1_flow_rate_channel - 1] < flow_rate_threshold
-                            || keys2.ref_data().readings[sps_manifold_supply_2_flow_rate_channel - 1] < flow_rate_threshold
-                            || keys2.ref_data().readings[sps_manifold_supply_3_flow_rate_channel - 1] < flow_rate_threshold
-                            || keys2.ref_data().readings[sps_manifold_supply_4_flow_rate_channel - 1] < flow_rate_threshold)
+                        if (keys2.ref_data().readings[sps_manifold_supply_1_flow_rate_channel - 1]
+                            + keys2.ref_data().readings[sps_manifold_supply_2_flow_rate_channel - 1]
+                            + keys2.ref_data().readings[sps_manifold_supply_3_flow_rate_channel - 1]
+                            + keys2.ref_data().readings[sps_manifold_supply_4_flow_rate_channel - 1] < flow_rate_threshold)
                         {
                             logger->warn("system_state: ARMED --> ENGAGED");
                             system_state = system_state::ENGAGED;
