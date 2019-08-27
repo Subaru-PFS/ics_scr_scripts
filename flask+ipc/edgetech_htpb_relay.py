@@ -1,4 +1,4 @@
-from time import clock_gettime_ns, CLOCK_REALTIME
+from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
 from edgetech_htpb_ipc import HTPBIPC
@@ -23,9 +23,14 @@ class HTPBRelay(HTPBIPC):
 
         _ONE_BILLION = 1000000000
 
-        tv_nsec = clock_gettime_ns(clk_id)
-        tv_sec = tv_nsec // _ONE_BILLION
-        tv_nsec %= _ONE_BILLION
+        sec = clock_gettime(clk_id)
+        tv_sec = int(sec)
+        sec -= tv_sec
+        sec *= _ONE_BILLION
+        tv_nsec = round(sec)
+        if tv_nsec >= _ONE_BILLION:
+            tv_nsec -= _ONE_BILLION
+            tv_sec += 1
         return timespec(tv_sec, tv_nsec)
 
     def _background_task(self):
