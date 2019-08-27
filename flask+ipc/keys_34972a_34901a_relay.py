@@ -1,3 +1,4 @@
+from time import clock_gettime_ns, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
 from keys_34972a_34901a_ipc import DAQIPC, DAQCommand, DAQCommandId
@@ -13,15 +14,25 @@ class DAQRelay(DAQIPC):
 
         super().__init__(device)
         self._device = device
-        self._timestamp = timespec(0, 0)
+        self._timestamp = self._clock_gettime(CLOCK_REALTIME)
         self._thread = None
         self._lock = threading.Lock()
+
+    @staticmethod
+    def _clock_gettime(clk_id):
+
+        _ONE_BILLION = 1000000000
+
+        tv_nsec = clock_gettime_ns(clk_id)
+        tv_sec = tv_nsec // _ONE_BILLION
+        tv_nsec %= _ONE_BILLION
+        return timespec(tv_sec, tv_nsec)
 
     def _background_task(self):
 
         while True:
             data = self.ref_data()
-            if self._timestamp != data.timestamp:
+            if self._timestamp < data.timestamp:
                 self._timestamp.tv_sec = data.timestamp.tv_sec
                 self._timestamp.tv_nsec = data.timestamp.tv_nsec
                 socketio.emit(self._device, {'timestamp': data.timestamp.json(), 'data': data.readings.json()})
