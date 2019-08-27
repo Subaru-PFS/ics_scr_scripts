@@ -8,7 +8,7 @@
     <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
       <div><p>SMC Chiller (SMs)</p><svg id="smc1-chart"></svg></div>
       <div><p>SMC Chiller (SCR)</p><svg id="smc2-chart"></svg></div>
-      <div><p>TCS</p><svg id="tcs-chart"></svg></div>
+      <div><p>SCR Temp. Controller</p><svg id="tcs-chart"></svg></div>
     </div>
     <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
       <div>
@@ -32,8 +32,8 @@
             <tr><th class="row">SMs Supervisor (Backup Hex.)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv2-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
             <tr><th class="row">SMs Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
             <tr><th class="row">SCR Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="scrsupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
-            <tr><th class="row">TCS 1</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
-            <tr><th class="row">TCS</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
+            <tr><th class="row">SMs Temp. Controller</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
+            <tr><th class="row">SCR Temp. Controller</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
             <tr><th class="row">SMC (SMs)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc1-timestamp"></td></tr>
             <tr><th class="row">SMC (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc2-timestamp"></td></tr>
             <tr><th class="row">Eaton (IR3-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn1-timestamp"></td></tr>
@@ -192,7 +192,7 @@
       <div>
         <div>
           <table>
-            <caption>TCS</caption>
+            <caption>SCR Temp. Controller</caption>
             <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs-cv"></td></tr>
@@ -249,7 +249,7 @@
       <div>
         <div>
           <table>
-            <caption>TCS 1</caption>
+            <caption>SMs Temp. Controller</caption>
             <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
             <tr><th class="row">PV (&#8451;)</th><td id="tcs1-pv"></td></tr>
             <tr><th class="row">CV (&#8451;)</th><td id="tcs1-cv"></td></tr>
