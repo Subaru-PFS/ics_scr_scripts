@@ -22,7 +22,7 @@ public:
     void integral_gain(double value);
     void derivative_gain(double value);
     void integral_limit(double value);
-    void back_calculation_gain(double value);
+    void control_lower_limit(double value);
     void control_limit(double value);
     void error_deadband(double value);
     void error_transition_band(double value);
@@ -34,7 +34,7 @@ public:
     double integral_gain() const;
     double derivative_gain() const;
     double integral_limit() const;
-    double back_calculation_gain() const;
+    double control_lower_limit() const;
     double control_limit() const;
     double error_deadband() const;
     double error_transition_band() const;
@@ -47,7 +47,7 @@ private:
     double integral_gain_;
     double derivative_gain_;
     double integral_limit_;
-    double back_calculation_gain_;
+    double control_lower_limit_;
     double control_limit_;
     double error_deadband_;
     double error_transition_band_;

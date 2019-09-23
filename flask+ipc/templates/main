@@ -201,7 +201,6 @@
             <tr><th class="row">Proportional Gain</th><td><form id="tcs-set-proportional-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-proportional-gain" id="tcs-proportional-gain"></form></td></tr>
             <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs-set-integral-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-gain" id="tcs-integral-gain"></form></td></tr>
             <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs-set-derivative-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-derivative-gain" id="tcs-derivative-gain"></form></td></tr>
-            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs-set-back-calculation-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-back-calculation-gain" id="tcs-back-calculation-gain"></form></td></tr>
             <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-integral-limit" id="tcs-integral-limit"></form></td></tr>
             <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs-set-control-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-control-limit" id="tcs-control-limit"></form></td></tr>
             <tr><th class="row">Error Deadband (&#8451;)</th><td><form id="tcs-set-error-deadband" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-error-deadband" id="tcs-error-deadband"></form></td></tr>
@@ -258,7 +257,6 @@
             <tr><th class="row">Proportional Gain</th><td><form id="tcs1-set-proportional-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-proportional-gain" id="tcs1-proportional-gain"></form></td></tr>
             <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs1-set-integral-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-gain" id="tcs1-integral-gain"></form></td></tr>
             <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs1-set-derivative-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-derivative-gain" id="tcs1-derivative-gain"></form></td></tr>
-            <tr><th class="row">Back Calculation Gain</th><td><form id="tcs1-set-back-calculation-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-back-calculation-gain" id="tcs1-back-calculation-gain"></form></td></tr>
             <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs1-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-limit" id="tcs1-integral-limit"></form></td></tr>
             <tr><th class="row">Control Limit (&#8451;)</th><td><form id="tcs1-set-control-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-limit" id="tcs1-control-limit"></form></td></tr>
             <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs1-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sampling-interval" id="tcs1-sampling-interval"></form></td></tr>
@@ -884,8 +882,8 @@
           if (d3.select("#tcs-derivative-gain").node() != document.activeElement) {
               d3.select("#tcs-derivative-gain").property("value", (message.derivative_gain));
           }
-          if (d3.select("#tcs-back-calculation-gain").node() != document.activeElement) {
-              d3.select("#tcs-back-calculation-gain").property("value", (message.back_calculation_gain));
+          if (d3.select("#tcs-control-lower-limit").node() != document.activeElement) {
+              d3.select("#tcs-control-lower-limit").property("value", (message.control_lower_limit));
           }
           if (d3.select("#tcs-integral-limit").node() != document.activeElement) {
               d3.select("#tcs-integral-limit").property("value", (message.integral_limit).toFixed(2));
@@ -938,9 +936,9 @@
           d3.event.preventDefault();
           socket.emit("tcs-set-derivative-gain", {value: d3.select("#tcs-derivative-gain").property("value")});
       });
-      d3.select("form#tcs-set-back-calculation-gain").on("submit", function() {
+      d3.select("form#tcs-set-control-lower-limit").on("submit", function() {
           d3.event.preventDefault();
-          socket.emit("tcs-set-back-calculation-gain", {value: d3.select("#tcs-back-calculation-gain").property("value")});
+          socket.emit("tcs-set-control-lower-limit", {value: d3.select("#tcs-control-lower-limit").property("value")});
       });
       d3.select("form#tcs-set-integral-limit").on("submit", function() {
           d3.event.preventDefault();
@@ -1007,8 +1005,8 @@
           if (d3.select("#tcs1-derivative-gain").node() != document.activeElement) {
               d3.select("#tcs1-derivative-gain").property("value", (message.derivative_gain));
           }
-          if (d3.select("#tcs1-back-calculation-gain").node() != document.activeElement) {
-              d3.select("#tcs1-back-calculation-gain").property("value", (message.back_calculation_gain));
+          if (d3.select("#tcs1-control-lower-limit").node() != document.activeElement) {
+              d3.select("#tcs1-control-lower-limit").property("value", (message.control_lower_limit));
           }
           if (d3.select("#tcs1-integral-limit").node() != document.activeElement) {
               d3.select("#tcs1-integral-limit").property("value", (message.integral_limit).toFixed(2));
@@ -1051,9 +1049,9 @@
           d3.event.preventDefault();
           socket.emit("tcs1-set-derivative-gain", {value: d3.select("#tcs1-derivative-gain").property("value")});
       });
-      d3.select("form#tcs1-set-back-calculation-gain").on("submit", function() {
+      d3.select("form#tcs1-set-control-lower-limit").on("submit", function() {
           d3.event.preventDefault();
-          socket.emit("tcs1-set-back-calculation-gain", {value: d3.select("#tcs1-back-calculation-gain").property("value")});
+          socket.emit("tcs1-set-control-lower-limit", {value: d3.select("#tcs1-control-lower-limit").property("value")});
       });
       d3.select("form#tcs1-set-integral-limit").on("submit", function() {
           d3.event.preventDefault();

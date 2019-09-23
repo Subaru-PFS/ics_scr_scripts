@@ -22,8 +22,6 @@ PIDController::process_value(double value, const struct ::timespec& sample_time)
     const double unsaturated_control_output = proportional_term + integral_term_ + derivative_term;
     const double saturated_control_output = std::max(- control_limit_, std::min(unsaturated_control_output, control_limit_));
     control_value_ = setpoint_value_ + offset_value_ + saturated_control_output;
-    // back-calculation
-    integral_term_ += back_calculation_gain_ * (saturated_control_output - unsaturated_control_output);
 }
 
 void
@@ -48,6 +46,4 @@ PIDController::integral_tracking(double control_value, double process_value)
     const double unsaturated_control_output = proportional_term + integral_term_;
     const double saturated_control_output = std::max(- control_limit_, std::min(unsaturated_control_output, control_limit_));
     control_value_ = setpoint_value_ + offset_value_ + saturated_control_output;
-    // back-calculation
-    integral_term_ += back_calculation_gain_ * (saturated_control_output - unsaturated_control_output);
 }

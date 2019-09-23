@@ -35,7 +35,7 @@ enum struct TCS1CommandId
     INTEGRAL_GAIN = 4,
     DERIVATIVE_GAIN = 5,
     INTEGRAL_LIMIT = 6,
-    BACK_CALCULATION_GAIN = 7,
+    CONTROL_LOWER_LIMIT = 7,
     CONTROL_LIMIT = 8,
     SAMPLING_INTERVAL = 10,
     RUN_START = 11,
@@ -65,7 +65,7 @@ struct TCS1Data
     double integral_gain;
     double derivative_gain;
     double integral_limit;
-    double back_calculation_gain;
+    double control_lower_limit;
     double control_limit;
     std::time_t sampling_interval;
     TCS1StateId system_state;
@@ -88,7 +88,7 @@ struct PyTCS1Data
     double integral_gain;
     double derivative_gain;
     double integral_limit;
-    double back_calculation_gain;
+    double control_lower_limit;
     double control_limit;
     std::time_t sampling_interval;
     std::int32_t system_state;

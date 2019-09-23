@@ -91,13 +91,13 @@ def main():
             ipc.enqueue_command(command, 0)
         else:
             print('integral_limit={}'.format(ipc.ref_data().integral_limit))
-    elif arguments.attribute.startswith('back_calculation_gain'):
+    elif arguments.attribute.startswith('control_lower_limit'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
-            command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.BACK_CALCULATION_GAIN, 0, float(value))
+            command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.CONTROL_LOWER_LIMIT, 0, float(value))
             ipc.enqueue_command(command, 0)
         else:
-            print('back_calculation_gain={}'.format(ipc.ref_data().back_calculation_gain))
+            print('control_lower_limit={}'.format(ipc.ref_data().control_lower_limit))
     elif arguments.attribute.startswith('control_limit'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')

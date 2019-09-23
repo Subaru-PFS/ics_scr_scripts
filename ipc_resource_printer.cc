@@ -168,7 +168,7 @@ main(int argc, char** argv)
                   << "integral_gain = " << ipc.ref_data().integral_gain << std::endl
                   << "derivative_gain = " << ipc.ref_data().derivative_gain << std::endl
                   << "integral_limit = " << ipc.ref_data().integral_limit << std::endl
-                  << "back_calculation_gain = " << ipc.ref_data().back_calculation_gain << std::endl
+                  << "control_lower_limit = " << ipc.ref_data().control_lower_limit << std::endl
                   << "control_limit = " << ipc.ref_data().control_limit << std::endl
                   << "sampling_interval = " << ipc.ref_data().sampling_interval << std::endl
                   << "system_state = " << static_cast<int>(ipc.ref_data().system_state) << std::endl
@@ -190,7 +190,7 @@ main(int argc, char** argv)
                   << "integral_gain = " << ipc.ref_data().integral_gain << std::endl
                   << "derivative_gain = " << ipc.ref_data().derivative_gain << std::endl
                   << "integral_limit = " << ipc.ref_data().integral_limit << std::endl
-                  << "back_calculation_gain = " << ipc.ref_data().back_calculation_gain << std::endl
+                  << "control_lower_limit = " << ipc.ref_data().control_lower_limit << std::endl
                   << "control_limit = " << ipc.ref_data().control_limit << std::endl
                   << "error_deadband = " << ipc.ref_data().error_deadband << std::endl
                   << "error_transition_band = " << ipc.ref_data().error_transition_band << std::endl

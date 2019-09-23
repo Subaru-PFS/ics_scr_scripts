@@ -68,14 +68,14 @@ main(int argc, char** argv)
         PIDController pidc;
         pidc.setpoint_value(cl.get("--target-temperature", 4.0));
         pidc.offset_value(cl.get("--offset-temperature", 0.0));
-        pidc.proportional_gain(cl.get("--proportional-gain", 6.35));
-        pidc.integral_gain(cl.get("--integral-gain", 0.0131));
+        pidc.proportional_gain(cl.get("--proportional-gain", 7.41));
+        pidc.integral_gain(cl.get("--integral-gain", 0.0128));
         pidc.derivative_gain(cl.get("--derivative-gain", 0.0));
         pidc.integral_limit(cl.get("--integral-limit", 6.0));
-        pidc.back_calculation_gain(cl.get("--back-calculation-gain", 0.0));
+        pidc.control_lower_limit(cl.get("--control-lower-limit", -2.0));
         pidc.control_limit(cl.get("--control-limit", 6.0));
-        pidc.error_deadband(cl.get("--error-deadband", 0.0));
-        pidc.error_transition_band(cl.get("--error-transition-band", 0.0));
+        pidc.error_deadband(cl.get("--error-deadband", 0.05));
+        pidc.error_transition_band(cl.get("--error-transition-band", 0.05));
         auto sampling_interval = cl.get<std::time_t>("--period", 5);
         auto system_state = SCR::TCSStateId::OPEN_LOOP;
         boost::circular_buffer<std::int16_t> control_ivalue(2);
@@ -85,7 +85,7 @@ main(int argc, char** argv)
         tcs.ref_data().integral_gain = pidc.integral_gain();
         tcs.ref_data().derivative_gain = pidc.derivative_gain();
         tcs.ref_data().integral_limit = pidc.integral_limit();
-        tcs.ref_data().back_calculation_gain = pidc.back_calculation_gain();
+        tcs.ref_data().control_lower_limit = pidc.control_lower_limit();
         tcs.ref_data().control_limit = pidc.control_limit();
         tcs.ref_data().error_deadband = pidc.error_deadband();
         tcs.ref_data().error_transition_band = pidc.error_transition_band();
@@ -186,10 +186,10 @@ main(int argc, char** argv)
                             tcs.ref_data().integral_limit = command.data;
                             pidc.integral_limit(command.data);
                         }
-                        else if (command.id == SCR::TCSCommandId::BACK_CALCULATION_GAIN)
+                        else if (command.id == SCR::TCSCommandId::CONTROL_LOWER_LIMIT)
                         {
-                            tcs.ref_data().back_calculation_gain = command.data;
-                            pidc.back_calculation_gain(command.data);
+                            tcs.ref_data().control_lower_limit = command.data;
+                            pidc.control_lower_limit(command.data);
                         }
                         else if (command.id == SCR::TCSCommandId::CONTROL_LIMIT)
                         {

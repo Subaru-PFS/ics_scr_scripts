@@ -50,7 +50,7 @@ class TCSRelay(TCSIPC):
                     'integral_gain': data.integral_gain,
                     'derivative_gain': data.derivative_gain,
                     'integral_limit': data.integral_limit,
-                    'back_calculation_gain': data.back_calculation_gain,
+                    'control_lower_limit': data.control_lower_limit,
                     'control_limit': data.control_limit,
                     'error_deadband': data.error_deadband,
                     'error_transition_band': data.error_transition_band,

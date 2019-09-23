@@ -158,11 +158,11 @@ def tcs_set_derivative_gain(message):
     tcs.enqueue_command(TCSCommand(TCSCommandId.DERIVATIVE_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs-set-back-calculation-gain')
-def tcs_set_back_calculation_gain(message):
+@socketio.on('tcs-set-control-lower-limit')
+def tcs_set_control_lower_limit(message):
 
     value = float(message['value'])
-    tcs.enqueue_command(TCSCommand(TCSCommandId.BACK_CALCULATION_GAIN, 0, value), 0)
+    tcs.enqueue_command(TCSCommand(TCSCommandId.CONTROL_LOWER_LIMIT, 0, value), 0)
 
 
 @socketio.on('tcs-set-integral-limit')
@@ -250,11 +250,11 @@ def tcs1_set_derivative_gain(message):
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.DERIVATIVE_GAIN, 0, value), 0)
 
 
-@socketio.on('tcs1-set-back-calculation-gain')
-def tcs1_set_back_calculation_gain(message):
+@socketio.on('tcs1-set-control-lower-limit')
+def tcs1_set_control_lower_limit(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.BACK_CALCULATION_GAIN, 0, value), 0)
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_LOWER_LIMIT, 0, value), 0)
 
 
 @socketio.on('tcs1-set-integral-limit')
