@@ -30,6 +30,7 @@
           <tr><th class="row">306</th><td id="keys2-v46"></td></tr>
           <tr><th class="row">307</th><td id="keys2-v47"></td></tr>
           <tr><th class="row">308</th><td id="keys2-v48"></td></tr>
+          <tr><th class="row">309</th><td id="keys2-v49"></td></tr>
         </table>
       </div>
     </div>
@@ -42,7 +43,7 @@
       const width = canvas.width - margin.left - margin.right;
       const height = canvas.height - margin.top - margin.bottom;
       const keys1_svg = create_chart("svg#keys1-chart", ["301", "302", "303", "304"]);
-      const keys2_svg = create_chart("svg#keys2-chart", ["301", "302", "303", "304", "305", "306", "307", "308"]);
+      const keys2_svg = create_chart("svg#keys2-chart", ["301", "302", "303", "304", "305", "306", "307", "308", "309"]);
       //
       const data_size = 360;
       let keys1_data = [];
@@ -93,11 +94,11 @@
           update_chart(keys1_svg, keys1_data);
       });
       socket.on("keys2", function(message) {
-          for (let n = 41; n <= 48; ++n) {
+          for (let n = 41; n <= 49; ++n) {
               d3.select("#keys2-v" + n).text((message.data[n - 1]).toFixed(3));
           }
           timestamp = new Date(1e3 * (message.timestamp.tv_sec + 1e-9 * message.timestamp.tv_nsec));
-          keys2_data.push({x: timestamp, y: [message.data[40], message.data[41], message.data[42], message.data[43], message.data[44], message.data[45], message.data[46], message.data[47]]});
+          keys2_data.push({x: timestamp, y: [message.data[40], message.data[41], message.data[42], message.data[43], message.data[44], message.data[45], message.data[46], message.data[47], message.data[48]]});
           keys2_data = keys2_data.slice(- data_size);
           update_chart(keys2_svg, keys2_data);
       });
