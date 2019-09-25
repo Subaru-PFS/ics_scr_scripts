@@ -40,8 +40,9 @@ main(int argc, char** argv)
         pidc.integral_gain(cl.get("--integral-gain", 0.005));
         pidc.integral_limit(cl.get("--integral-limit", 1.0));
         pidc.control_lower_limit(cl.get("--control-lower-limit", -2.0));
-        pidc.control_limit(cl.get("--control-limit", 1.0));
+        pidc.control_upper_limit(cl.get("--control-upper-limit", 10.0));
         const auto error_deadband = cl.get("--error-deadband", 0.0);
+        const auto error_transition_band = cl.get("--error-transition-band", 0.0);
         const auto sampling_interval = cl.get<std::time_t>("--sampling-interval", 5);
         boost::circular_buffer<std::int16_t> control_ivalue(2);
         scpi.execute("CONFIGURE:TEMPERATURE TCOUPLE,J,(@101)");

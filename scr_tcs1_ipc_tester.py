@@ -98,13 +98,13 @@ def main():
             ipc.enqueue_command(command, 0)
         else:
             print('control_lower_limit={}'.format(ipc.ref_data().control_lower_limit))
-    elif arguments.attribute.startswith('control_limit'):
+    elif arguments.attribute.startswith('control_upper_limit'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
-            command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.CONTROL_LIMIT, 0, float(value))
+            command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.CONTROL_UPPER_LIMIT, 0, float(value))
             ipc.enqueue_command(command, 0)
         else:
-            print('control_limit={}'.format(ipc.ref_data().control_limit))
+            print('control_upper_limit={}'.format(ipc.ref_data().control_upper_limit))
     elif arguments.attribute.startswith('sampling_interval'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')

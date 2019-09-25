@@ -16,12 +16,11 @@ PIDController::process_value(double value, const struct ::timespec& sample_time)
     if (sample_time_.size() > 1)
     {
         sampling_interval = (sample_time_[0].tv_sec - sample_time_[1].tv_sec) + 1e-9 * (sample_time_[0].tv_nsec - sample_time_[1].tv_nsec);
-        integral_term_ = std::max(- integral_limit_, std::min(integral_term_ + integral_gain_ * 5e-1 * (error_[0] + error_[1]) * sampling_interval, integral_limit_));
+        integral_term_ = std::clamp(integral_term_ + integral_gain_ * 5e-1 * (error_[0] + error_[1]) * sampling_interval, - integral_limit_, integral_limit_);
         derivative_term = derivative_gain_ * (- process_value_[0] + process_value_[1]) / sampling_interval;
     }
-    const double unsaturated_control_output = proportional_term + integral_term_ + derivative_term;
-    const double saturated_control_output = std::max(- control_limit_, std::min(unsaturated_control_output, control_limit_));
-    control_value_ = setpoint_value_ + offset_value_ + saturated_control_output;
+    const double unsaturated_terms = proportional_term + integral_term_ + derivative_term;
+    control_value_ = std::clamp(setpoint_value_ + offset_value_ + unsaturated_terms, control_lower_limit_, control_upper_limit_);
 }
 
 void
@@ -43,7 +42,6 @@ PIDController::integral_tracking(double control_value, double process_value)
     }
     const double proportional_term = proportional_gain_ * (setpoint_value_ - process_value);
     integral_term_ = control_value - (setpoint_value_ + offset_value_ + proportional_term);
-    const double unsaturated_control_output = proportional_term + integral_term_;
-    const double saturated_control_output = std::max(- control_limit_, std::min(unsaturated_control_output, control_limit_));
-    control_value_ = setpoint_value_ + offset_value_ + saturated_control_output;
+    const double unsaturated_terms = proportional_term + integral_term_;
+    control_value_ = std::clamp(setpoint_value_ + offset_value_ + unsaturated_terms, control_lower_limit_, control_upper_limit_);
 }

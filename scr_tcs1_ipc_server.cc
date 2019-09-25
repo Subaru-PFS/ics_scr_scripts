@@ -78,7 +78,7 @@ main(int argc, char** argv)
         pidc.derivative_gain(cl.get("--derivative-gain", 0.0));
         pidc.integral_limit(cl.get("--integral-limit", 1.0));
         pidc.control_lower_limit(cl.get("--control-lower-limit", 3.0));
-        pidc.control_limit(cl.get("--control-limit", 1.0));
+        pidc.control_upper_limit(cl.get("--control-upper-limit", 5.0));
         auto sampling_interval = cl.get<std::time_t>("--period", 5);
         auto system_state = SCR::TCS1StateId::OPEN_LOOP;
         tcs1.ref_data().setpoint_value = pidc.setpoint_value();
@@ -88,7 +88,7 @@ main(int argc, char** argv)
         tcs1.ref_data().derivative_gain = pidc.derivative_gain();
         tcs1.ref_data().integral_limit = pidc.integral_limit();
         tcs1.ref_data().control_lower_limit = pidc.control_lower_limit();
-        tcs1.ref_data().control_limit = pidc.control_limit();
+        tcs1.ref_data().control_upper_limit = pidc.control_upper_limit();
         tcs1.ref_data().sampling_interval = sampling_interval;
         tcs1.ref_data().system_state = system_state;
         std::copy(process_value_weights.begin(), process_value_weights.end(), tcs1.ref_data().process_value_weights);
@@ -182,10 +182,10 @@ main(int argc, char** argv)
                             tcs1.ref_data().control_lower_limit = command.data;
                             pidc.control_lower_limit(command.data);
                         }
-                        else if (command.id == SCR::TCS1CommandId::CONTROL_LIMIT)
+                        else if (command.id == SCR::TCS1CommandId::CONTROL_UPPER_LIMIT)
                         {
-                            tcs1.ref_data().control_limit = command.data;
-                            pidc.control_limit(command.data);
+                            tcs1.ref_data().control_upper_limit = command.data;
+                            pidc.control_upper_limit(command.data);
                         }
                         else if (command.id == SCR::TCS1CommandId::SAMPLING_INTERVAL)
                         {

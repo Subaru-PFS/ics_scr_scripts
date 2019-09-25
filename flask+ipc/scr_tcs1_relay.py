@@ -51,7 +51,7 @@ class TCS1Relay(TCS1IPC):
                     'derivative_gain': data.derivative_gain,
                     'integral_limit': data.integral_limit,
                     'control_lower_limit': data.control_lower_limit,
-                    'control_limit': data.control_limit,
+                    'control_upper_limit': data.control_upper_limit,
                     'sampling_interval': data.sampling_interval,
                     'system_state': data.system_state,
                     'process_value_weights': data.process_value_weights.json()

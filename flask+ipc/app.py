@@ -172,11 +172,11 @@ def tcs_set_integral_limit(message):
     tcs.enqueue_command(TCSCommand(TCSCommandId.INTEGRAL_LIMIT, 0, value), 0)
 
 
-@socketio.on('tcs-set-control-limit')
-def tcs_set_control_limit(message):
+@socketio.on('tcs-set-control-upper-limit')
+def tcs_set_control_upper_limit(message):
 
     value = float(message['value'])
-    tcs.enqueue_command(TCSCommand(TCSCommandId.CONTROL_LIMIT, 0, value), 0)
+    tcs.enqueue_command(TCSCommand(TCSCommandId.CONTROL_UPPER_LIMIT, 0, value), 0)
 
 
 @socketio.on('tcs-set-error-deadband')
@@ -264,11 +264,11 @@ def tcs1_set_integral_limit(message):
     tcs1.enqueue_command(TCS1Command(TCS1CommandId.INTEGRAL_LIMIT, 0, value), 0)
 
 
-@socketio.on('tcs1-set-control-limit')
-def tcs1_set_control_limit(message):
+@socketio.on('tcs1-set-control-upper-limit')
+def tcs1_set_control_upper_limit(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_LIMIT, 0, value), 0)
+    tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_UPPER_LIMIT, 0, value), 0)
 
 
 @socketio.on('tcs1-set-sampling-interval')

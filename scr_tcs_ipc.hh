@@ -36,7 +36,7 @@ enum struct TCSCommandId
     DERIVATIVE_GAIN = 5,
     INTEGRAL_LIMIT = 6,
     CONTROL_LOWER_LIMIT = 7,
-    CONTROL_LIMIT = 8,
+    CONTROL_UPPER_LIMIT = 8,
     ERROR_DEADBAND = 9,
     SAMPLING_INTERVAL = 10,
     RUN_START = 11,
@@ -68,7 +68,7 @@ struct TCSData
     double derivative_gain;
     double integral_limit;
     double control_lower_limit;
-    double control_limit;
+    double control_upper_limit;
     double error_deadband;
     double error_transition_band;
     std::time_t sampling_interval;
@@ -93,7 +93,7 @@ struct PyTCSData
     double derivative_gain;
     double integral_limit;
     double control_lower_limit;
-    double control_limit;
+    double control_upper_limit;
     double error_deadband;
     double error_transition_band;
     std::time_t sampling_interval;

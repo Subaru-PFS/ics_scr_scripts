@@ -57,8 +57,8 @@ operator<<(std::ostream& os, TCS1CommandId id)
     case TCS1CommandId::CONTROL_LOWER_LIMIT:
         os << "control_lower_limit";
         break;
-    case TCS1CommandId::CONTROL_LIMIT:
-        os << "control_limit";
+    case TCS1CommandId::CONTROL_UPPER_LIMIT:
+        os << "control_upper_limit";
         break;
     case TCS1CommandId::SAMPLING_INTERVAL:
         os << "sampling_interval";
@@ -98,7 +98,7 @@ operator<<(std::ostream& os, const TCS1Data& data)
        << ' ' << data.derivative_gain
        << ' ' << data.integral_limit
        << ' ' << data.control_lower_limit
-       << ' ' << data.control_limit
+       << ' ' << data.control_upper_limit
        << ' ' << data.sampling_interval
        << ' ' << data.system_state;
     for (const auto& weight: data.process_value_weights)

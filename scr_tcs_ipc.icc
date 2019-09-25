@@ -57,8 +57,8 @@ operator<<(std::ostream& os, TCSCommandId id)
     case TCSCommandId::CONTROL_LOWER_LIMIT:
         os << "control_lower_limit";
         break;
-    case TCSCommandId::CONTROL_LIMIT:
-        os << "control_limit";
+    case TCSCommandId::CONTROL_UPPER_LIMIT:
+        os << "control_upper_limit";
         break;
     case TCSCommandId::ERROR_DEADBAND:
         os << "error_deadband";
@@ -104,7 +104,7 @@ operator<<(std::ostream& os, const TCSData& data)
        << ' ' << data.derivative_gain
        << ' ' << data.integral_limit
        << ' ' << data.control_lower_limit
-       << ' ' << data.control_limit
+       << ' ' << data.control_upper_limit
        << ' ' << data.error_deadband
        << ' ' << data.error_transition_band
        << ' ' << data.sampling_interval

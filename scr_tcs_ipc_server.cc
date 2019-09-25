@@ -73,7 +73,7 @@ main(int argc, char** argv)
         pidc.derivative_gain(cl.get("--derivative-gain", 0.0));
         pidc.integral_limit(cl.get("--integral-limit", 6.0));
         pidc.control_lower_limit(cl.get("--control-lower-limit", -2.0));
-        pidc.control_limit(cl.get("--control-limit", 6.0));
+        pidc.control_upper_limit(cl.get("--control-upper-limit", 10.0));
         pidc.error_deadband(cl.get("--error-deadband", 0.05));
         pidc.error_transition_band(cl.get("--error-transition-band", 0.05));
         auto sampling_interval = cl.get<std::time_t>("--period", 5);
@@ -86,7 +86,7 @@ main(int argc, char** argv)
         tcs.ref_data().derivative_gain = pidc.derivative_gain();
         tcs.ref_data().integral_limit = pidc.integral_limit();
         tcs.ref_data().control_lower_limit = pidc.control_lower_limit();
-        tcs.ref_data().control_limit = pidc.control_limit();
+        tcs.ref_data().control_upper_limit = pidc.control_upper_limit();
         tcs.ref_data().error_deadband = pidc.error_deadband();
         tcs.ref_data().error_transition_band = pidc.error_transition_band();
         tcs.ref_data().sampling_interval = sampling_interval;
@@ -191,10 +191,10 @@ main(int argc, char** argv)
                             tcs.ref_data().control_lower_limit = command.data;
                             pidc.control_lower_limit(command.data);
                         }
-                        else if (command.id == SCR::TCSCommandId::CONTROL_LIMIT)
+                        else if (command.id == SCR::TCSCommandId::CONTROL_UPPER_LIMIT)
                         {
-                            tcs.ref_data().control_limit = command.data;
-                            pidc.control_limit(command.data);
+                            tcs.ref_data().control_upper_limit = command.data;
+                            pidc.control_upper_limit(command.data);
                         }
                         else if (command.id == SCR::TCSCommandId::ERROR_DEADBAND)
                         {
