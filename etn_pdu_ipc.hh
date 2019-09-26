@@ -18,7 +18,7 @@ namespace ETN
 #endif
 
 enum struct PDUCommandId
-    : std::int32_t
+    : long
 {
     SET_STATE = 1,
     TURN_ON = 2,
@@ -30,8 +30,8 @@ std::ostream& operator<<(std::ostream& os, PDUCommandId id);
 struct PDUCommand
 {
     PDUCommandId id;
-    std::int32_t data1;
-    std::int32_t data2;
+    long data1;
+    long data2;
 };
 
 std::ostream& operator<<(std::ostream& os, const PDUCommand& command);

@@ -1,5 +1,4 @@
 #include <string>
-#include <cstdint>
 #include "pybind11/pybind11.h"
 #include "etn_pdu_ipc.hh"
 
@@ -14,7 +13,7 @@ PYBIND11_MODULE(etn_pdu_ipc, m)
         .export_values()
         ;
     pybind11::class_<ETN::PDUCommand>(m, "PDUCommand")
-        .def(pybind11::init<enum ETN::PDUCommandId, std::int32_t, std::int32_t>())
+        .def(pybind11::init<enum ETN::PDUCommandId, long, long>())
         .def_readwrite("id", &ETN::PDUCommand::id)
         .def_readwrite("data1", &ETN::PDUCommand::data1)
         .def_readwrite("data2", &ETN::PDUCommand::data2)
