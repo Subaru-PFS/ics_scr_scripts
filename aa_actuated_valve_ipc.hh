@@ -18,7 +18,7 @@ namespace AA
 #endif
 
 enum struct ActuatedValveCommandId
-    : std::int32_t
+    : long
 {
     SET_VALVE_STATE = 1,
     SET_POWER_STATE = 2,
@@ -30,9 +30,9 @@ std::ostream& operator<<(std::ostream& os, ActuatedValveCommandId id);
 struct ActuatedValveCommand
 {
     ActuatedValveCommandId id;
-    std::int32_t data1; // valve id
-    std::int32_t data2; // valve state
-    std::int32_t data3; // power state
+    long data1; // valve id
+    long data2; // valve state
+    long data3; // power state
 };
 
 std::ostream& operator<<(std::ostream& os, const ActuatedValveCommand& command);
