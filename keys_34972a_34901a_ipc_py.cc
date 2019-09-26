@@ -1,5 +1,4 @@
 #include <string>
-#include <cstdint>
 #include "pybind11/pybind11.h"
 #include "keys_34972a_34901a_ipc.hh"
 
@@ -12,7 +11,7 @@ PYBIND11_MODULE(keys_34972a_34901a_ipc, m)
         .export_values()
         ;
     pybind11::class_<KEYS::DAQCommand>(m, "DAQCommand")
-        .def(pybind11::init<enum KEYS::DAQCommandId, std::int32_t>())
+        .def(pybind11::init<enum KEYS::DAQCommandId, long>())
         .def_readwrite("id", &KEYS::DAQCommand::id)
         .def_readwrite("data", &KEYS::DAQCommand::data)
         ;
