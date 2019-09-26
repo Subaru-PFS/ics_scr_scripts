@@ -6,7 +6,6 @@
 #endif
 #include <iostream>
 #include <string>
-#include <cstdint>
 #include <ctime>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
@@ -18,7 +17,7 @@ namespace MHS
 #endif
 
 enum struct ENUCommandId
-    : std::int32_t
+    : long
 {
     NOP = 1
 };
@@ -28,7 +27,7 @@ std::ostream& operator<<(std::ostream& os, ENUCommandId id);
 struct ENUCommand
 {
     ENUCommandId id;
-    std::int32_t data;
+    long data;
 };
 
 std::ostream& operator<<(std::ostream& os, const ENUCommand& command);

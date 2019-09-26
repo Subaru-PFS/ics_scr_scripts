@@ -1,5 +1,4 @@
 #include <string>
-#include <cstdint>
 #include "pybind11/pybind11.h"
 #include "mhs_enu_ipc.hh"
 
@@ -12,7 +11,7 @@ PYBIND11_MODULE(mhs_enu_ipc, m)
         .export_values()
         ;
     pybind11::class_<MHS::ENUCommand>(m, "ENUCommand")
-        .def(pybind11::init<enum MHS::ENUCommandId, std::int32_t>())
+        .def(pybind11::init<enum MHS::ENUCommandId, long>())
         .def_readwrite("id", &MHS::ENUCommand::id)
         .def_readwrite("data", &MHS::ENUCommand::data)
         ;
