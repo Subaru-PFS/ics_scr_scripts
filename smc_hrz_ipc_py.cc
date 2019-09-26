@@ -1,5 +1,4 @@
 #include <string>
-#include <cstdint>
 #include "pybind11/pybind11.h"
 #include "smc_hrz_ipc.hh"
 
@@ -15,7 +14,7 @@ PYBIND11_MODULE(smc_hrz_ipc, m)
         .export_values()
         ;
     pybind11::class_<SMC::HRZCommand>(m, "HRZCommand")
-        .def(pybind11::init<enum SMC::HRZCommandId, std::int32_t>())
+        .def(pybind11::init<enum SMC::HRZCommandId, long>())
         .def_readwrite("id", &SMC::HRZCommand::id)
         .def_readwrite("data", &SMC::HRZCommand::data)
         ;

@@ -18,7 +18,7 @@ namespace SMC
 #endif
 
 enum struct HRZCommandId
-    : std::int32_t
+    : long
 {
     SET_TEMPERATURE = 1,
     SET_FLOW_RATE = 2,
@@ -31,7 +31,7 @@ std::ostream& operator<<(std::ostream& os, HRZCommandId id);
 struct HRZCommand
 {
     HRZCommandId id;
-    std::int32_t data;
+    long data;
 };
 
 std::ostream& operator<<(std::ostream& os, const HRZCommand& command);
