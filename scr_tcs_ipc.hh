@@ -6,7 +6,6 @@
 #endif
 #include <iostream>
 #include <string>
-#include <cstdint>
 #include <ctime>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
@@ -18,7 +17,7 @@ namespace SCR
 #endif
 
 enum struct TCSStateId
-    : std::int32_t
+    : long
 {
     OPEN_LOOP = 1,
     CLOSED_LOOP = 2
@@ -27,7 +26,7 @@ enum struct TCSStateId
 std::ostream& operator<<(std::ostream& os, TCSStateId id);
 
 enum struct TCSCommandId
-    : std::int32_t
+    : long
 {
     SETPOINT_VALUE = 1,
     OFFSET_VALUE = 2,
@@ -50,7 +49,7 @@ std::ostream& operator<<(std::ostream& os, TCSCommandId id);
 struct TCSCommand
 {
     TCSCommandId id;
-    std::int32_t idata;
+    long idata;
     double data;
 };
 
@@ -73,7 +72,6 @@ struct TCSData
     double error_transition_band;
     std::time_t sampling_interval;
     TCSStateId system_state;
-    std::int32_t pad_;
     double process_value_weights[20];
 };
 
@@ -97,8 +95,7 @@ struct PyTCSData
     double error_deadband;
     double error_transition_band;
     std::time_t sampling_interval;
-    std::int32_t system_state;
-    std::int32_t pad_;
+    long system_state;
     std::array<double, 20> process_value_weights;
 };
 

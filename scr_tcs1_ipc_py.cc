@@ -1,5 +1,4 @@
 #include <string>
-#include <cstdint>
 #include "pybind11/pybind11.h"
 #include "scr_tcs1_ipc.hh"
 
@@ -28,7 +27,7 @@ PYBIND11_MODULE(scr_tcs1_ipc, m)
         .export_values()
         ;
     pybind11::class_<SCR::TCS1Command>(m, "TCS1Command")
-        .def(pybind11::init<enum SCR::TCS1CommandId, std::int32_t, double>())
+        .def(pybind11::init<enum SCR::TCS1CommandId, long, double>())
         .def_readwrite("id", &SCR::TCS1Command::id)
         .def_readwrite("idata", &SCR::TCS1Command::idata)
         .def_readwrite("data", &SCR::TCS1Command::data)

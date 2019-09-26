@@ -171,8 +171,7 @@ main(int argc, char** argv)
                   << "control_lower_limit = " << ipc.ref_data().control_lower_limit << std::endl
                   << "control_upper_limit = " << ipc.ref_data().control_upper_limit << std::endl
                   << "sampling_interval = " << ipc.ref_data().sampling_interval << std::endl
-                  << "system_state = " << static_cast<int>(ipc.ref_data().system_state) << std::endl
-                  << "pad_ = " << ipc.ref_data().pad_ << std::endl
+                  << "system_state = " << static_cast<long>(ipc.ref_data().system_state) << std::endl
                   << "process_value_weights =";
         for (const auto& weight: ipc.ref_data().process_value_weights)
             std::cerr << ' ' << weight;
@@ -195,8 +194,7 @@ main(int argc, char** argv)
                   << "error_deadband = " << ipc.ref_data().error_deadband << std::endl
                   << "error_transition_band = " << ipc.ref_data().error_transition_band << std::endl
                   << "sampling_interval = " << ipc.ref_data().sampling_interval << std::endl
-                  << "system_state = " << static_cast<int>(ipc.ref_data().system_state) << std::endl
-                  << "pad_ = " << ipc.ref_data().pad_ << std::endl
+                  << "system_state = " << static_cast<long>(ipc.ref_data().system_state) << std::endl
                   << "process_value_weights =";
         for (const auto& weight: ipc.ref_data().process_value_weights)
             std::cerr << ' ' << weight;
