@@ -23,7 +23,7 @@ PYBIND11_MODULE(edgetech_htpb_ipc, m)
         ;
     pybind11::class_<Edgetech::HTPBIPC>(m, "HTPBIPC")
         .def(pybind11::init<const std::string&>())
-        .def("enqueue_command", &Edgetech::HTPBIPC::enqueue_command)
+        .def("enqueue_command", &Edgetech::HTPBIPC::enqueue_command, pybind11::arg("command"), pybind11::arg("priority") = 0)
         .def("dequeue_command", &Edgetech::HTPBIPC::dequeue_command)
         .def("ref_data", pybind11::overload_cast<>(&Edgetech::HTPBIPC::ref_data), pybind11::return_value_policy::reference)
         .def("cref_data", pybind11::overload_cast<>(&Edgetech::HTPBIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)

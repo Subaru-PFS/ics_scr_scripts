@@ -35,17 +35,17 @@ def main():
         attribute, values = arguments.attribute.split('=')
         outlet, state = [int(x) for x in values.split(',')]
         command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.SET_STATE, outlet, state)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     elif arguments.attribute.startswith('turn_on'):
         attribute, value = arguments.attribute.split('=')
         outlet = int(value)
         command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.TURN_ON, outlet, 0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     elif arguments.attribute.startswith('turn_off'):
         attribute, value = arguments.attribute.split('=')
         outlet = int(value)
         command = etn_pdu_ipc.PDUCommand(etn_pdu_ipc.PDUCommandId.TURN_OFF, outlet, 0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     else:
         print('{}={}'.format(arguments.attribute, getattr(ipc, arguments.attribute)))
 

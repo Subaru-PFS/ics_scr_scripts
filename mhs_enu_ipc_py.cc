@@ -23,7 +23,7 @@ PYBIND11_MODULE(mhs_enu_ipc, m)
         ;
     pybind11::class_<MHS::ENUIPC>(m, "ENUIPC")
         .def(pybind11::init<const std::string&>())
-        .def("enqueue_command", &MHS::ENUIPC::enqueue_command)
+        .def("enqueue_command", &MHS::ENUIPC::enqueue_command, pybind11::arg("command"), pybind11::arg("priority") = 0)
         .def("dequeue_command", &MHS::ENUIPC::dequeue_command)
         .def("ref_data", pybind11::overload_cast<>(&MHS::ENUIPC::ref_data), pybind11::return_value_policy::reference)
         .def("cref_data", pybind11::overload_cast<>(&MHS::ENUIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)

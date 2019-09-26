@@ -23,7 +23,7 @@ PYBIND11_MODULE(keys_34972a_34901a_ipc, m)
         ;
     pybind11::class_<KEYS::DAQIPC>(m, "DAQIPC")
         .def(pybind11::init<const std::string&>())
-        .def("enqueue_command", &KEYS::DAQIPC::enqueue_command)
+        .def("enqueue_command", &KEYS::DAQIPC::enqueue_command, pybind11::arg("command"), pybind11::arg("priority") = 0)
         .def("dequeue_command", &KEYS::DAQIPC::dequeue_command)
         .def("ref_data", pybind11::overload_cast<>(&KEYS::DAQIPC::ref_data), pybind11::return_value_policy::reference)
         .def("cref_data", pybind11::overload_cast<>(&KEYS::DAQIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)

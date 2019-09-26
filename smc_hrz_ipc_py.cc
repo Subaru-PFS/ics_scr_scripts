@@ -26,7 +26,7 @@ PYBIND11_MODULE(smc_hrz_ipc, m)
         ;
     pybind11::class_<SMC::HRZIPC>(m, "HRZIPC")
         .def(pybind11::init<const std::string&>())
-        .def("enqueue_command", &SMC::HRZIPC::enqueue_command)
+        .def("enqueue_command", &SMC::HRZIPC::enqueue_command, pybind11::arg("command"), pybind11::arg("priority") = 0)
         .def("dequeue_command", &SMC::HRZIPC::dequeue_command)
         .def("ref_data", pybind11::overload_cast<>(&SMC::HRZIPC::ref_data), pybind11::return_value_policy::reference)
         .def("cref_data", pybind11::overload_cast<>(&SMC::HRZIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)

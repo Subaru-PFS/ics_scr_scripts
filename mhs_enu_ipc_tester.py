@@ -33,7 +33,7 @@ def main():
             print('temps={}'.format([x for x in ipc.ref_data().temps]))
     elif arguments.attribute == 'nop':
         command = mhs_enu_ipc.ENUCommand(mhs_enu_ipc.ENUCommandId.NOP, 0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 

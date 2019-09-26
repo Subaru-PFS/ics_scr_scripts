@@ -41,17 +41,17 @@ def main():
     wait(epoch)
     setpoint += step
     print('bump {} C'.format(setpoint))
-    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)), 0)
+    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)))
     epoch += timedelta(seconds=duration)
     wait(epoch)
     setpoint -= 2 * step
     print('bump {} C'.format(setpoint))
-    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)), 0)
+    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)))
     epoch += timedelta(seconds=duration)
     wait(epoch)
     setpoint += step
     print('bump {} C'.format(setpoint))
-    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)), 0)
+    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)))
     epoch += timedelta(seconds=duration)
     wait(epoch)
     print('after {} s'.format(after))

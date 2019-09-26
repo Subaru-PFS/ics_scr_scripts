@@ -26,7 +26,7 @@ PYBIND11_MODULE(etn_pdu_ipc, m)
         ;
     pybind11::class_<ETN::PDUIPC>(m, "PDUIPC")
         .def(pybind11::init<const std::string&>())
-        .def("enqueue_command", &ETN::PDUIPC::enqueue_command)
+        .def("enqueue_command", &ETN::PDUIPC::enqueue_command, pybind11::arg("command"), pybind11::arg("priority") = 0)
         .def("dequeue_command", &ETN::PDUIPC::dequeue_command)
         .def("ref_data", pybind11::overload_cast<>(&ETN::PDUIPC::ref_data), pybind11::return_value_policy::reference)
         .def("cref_data", pybind11::overload_cast<>(&ETN::PDUIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)

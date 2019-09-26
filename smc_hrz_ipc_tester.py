@@ -49,22 +49,22 @@ def main():
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.SET_TEMPERATURE, int(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('set_temperature={}'.format(ipc.ref_data().registers[11]))
     elif arguments.attribute.startswith('set_flow_rate'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.SET_FLOW_RATE, int(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('set_flow_rate={}'.format(ipc.ref_data().registers[13]))
     elif arguments.attribute == 'run_start':
         command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.RUN_START, 0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     elif arguments.attribute == 'run_stop':
         command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.RUN_STOP, 0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 

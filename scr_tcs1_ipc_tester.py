@@ -35,26 +35,26 @@ def main():
         attribute, values = arguments.attribute.split('=')
         pos, value = values.split(',')
         command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.PROCESS_VALUE_WEIGHT, int(pos), float(value))
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     elif arguments.attribute.startswith('process_value'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.PROCESS_VALUE, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('process_value={}'.format(ipc.ref_data().process_value))
     elif arguments.attribute.startswith('setpoint_value'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.SETPOINT_VALUE, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('setpoint_value={}'.format(ipc.ref_data().setpoint_value))
     elif arguments.attribute.startswith('offset_value'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.OFFSET_VALUE, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('offset_value={}'.format(ipc.ref_data().offset_value))
     elif arguments.attribute.startswith('control_value'):
@@ -67,49 +67,49 @@ def main():
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.PROPORTIONAL_GAIN, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('proportional_gain={}'.format(ipc.ref_data().proportional_gain))
     elif arguments.attribute.startswith('integral_gain'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.INTEGRAL_GAIN, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('integral_gain={}'.format(ipc.ref_data().integral_gain))
     elif arguments.attribute.startswith('derivative_gain'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.DERIVATIVE_GAIN, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('derivative_gain={}'.format(ipc.ref_data().derivative_gain))
     elif arguments.attribute.startswith('integral_limit'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.INTEGRAL_LIMIT, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('integral_limit={}'.format(ipc.ref_data().integral_limit))
     elif arguments.attribute.startswith('control_lower_limit'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.CONTROL_LOWER_LIMIT, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('control_lower_limit={}'.format(ipc.ref_data().control_lower_limit))
     elif arguments.attribute.startswith('control_upper_limit'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.CONTROL_UPPER_LIMIT, 0, float(value))
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('control_upper_limit={}'.format(ipc.ref_data().control_upper_limit))
     elif arguments.attribute.startswith('sampling_interval'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
             command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.SAMPLING_INTERVAL, int(value), 0.0)
-            ipc.enqueue_command(command, 0)
+            ipc.enqueue_command(command)
         else:
             print('sampling_interval={}'.format(ipc.ref_data().sampling_interval))
     elif arguments.attribute.startswith('system_state'):
@@ -120,10 +120,10 @@ def main():
             print('system_state={}'.format(ipc.ref_data().system_state))
     elif arguments.attribute == 'run_start':
         command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.RUN_START, 0, 0.0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     elif arguments.attribute == 'run_stop':
         command = scr_tcs1_ipc.TCS1Command(scr_tcs1_ipc.TCS1CommandId.RUN_STOP, 0, 0.0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 

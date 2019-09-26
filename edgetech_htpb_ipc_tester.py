@@ -33,7 +33,7 @@ def main():
             print('readings={}'.format([x for x in ipc.ref_data().readings]))
     elif arguments.attribute == 'measure':
         command = edgetech_htpb_ipc.HTPBCommand(edgetech_htpb_ipc.HTPBCommandId.MEASURE, 0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 

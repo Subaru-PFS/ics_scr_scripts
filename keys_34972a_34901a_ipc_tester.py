@@ -33,7 +33,7 @@ def main():
             print('readings={}'.format([x for x in ipc.ref_data().readings]))
     elif arguments.attribute == 'trigger':
         command = keys_34972a_34901a_ipc.DAQCommand(keys_34972a_34901a_ipc.DAQCommandId.TRIGGER, 0)
-        ipc.enqueue_command(command, 0)
+        ipc.enqueue_command(command)
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 
