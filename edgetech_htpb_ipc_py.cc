@@ -1,5 +1,4 @@
 #include <string>
-#include <cstdint>
 #include "pybind11/pybind11.h"
 #include "edgetech_htpb_ipc.hh"
 
@@ -12,7 +11,7 @@ PYBIND11_MODULE(edgetech_htpb_ipc, m)
         .export_values()
         ;
     pybind11::class_<Edgetech::HTPBCommand>(m, "HTPBCommand")
-        .def(pybind11::init<enum Edgetech::HTPBCommandId, std::int32_t>())
+        .def(pybind11::init<enum Edgetech::HTPBCommandId, long>())
         .def_readwrite("id", &Edgetech::HTPBCommand::id)
         .def_readwrite("data", &Edgetech::HTPBCommand::data)
         ;

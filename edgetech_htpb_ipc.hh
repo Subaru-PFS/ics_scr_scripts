@@ -6,7 +6,6 @@
 #endif
 #include <iostream>
 #include <string>
-#include <cstdint>
 #include <ctime>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
@@ -18,7 +17,7 @@ namespace Edgetech
 #endif
 
 enum struct HTPBCommandId
-    : std::int32_t
+    : long
 {
     MEASURE = 1
 };
@@ -28,7 +27,7 @@ std::ostream& operator<<(std::ostream& os, HTPBCommandId id);
 struct HTPBCommand
 {
     HTPBCommandId id;
-    std::int32_t data;
+    long data;
 };
 
 std::ostream& operator<<(std::ostream& os, const HTPBCommand& command);
