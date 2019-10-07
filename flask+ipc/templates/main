@@ -53,7 +53,7 @@
             <caption>Main Powers (Misc.)</caption>
             <tr><th class="row">Sensors (IR3)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir3-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Sensors (IR4)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir4-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Lights (SCR)</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-light-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">Lights (SCR)</th><td><span id="scr-light-state"></span>&nbsp;3-way&nbsp;<label class="switch"><input type="checkbox" id="scr-light-power"><span class="slider round"></span></label>&nbsp;<span style="visibility: hidden;">on</span></td></tr>
             <tr><th class="row">Eaton (IR3-1) B1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Eaton (IR3-1) B2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Eaton (IR3-1) B3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
@@ -640,8 +640,13 @@
           set_valve_state(message.data[42], message.data[43], "#sps-manf-supply-2-valve-state");
           set_valve_state(message.data[44], message.data[45], "#sps-manf-supply-3-valve-state");
           set_valve_state(message.data[46], message.data[47], "#sps-manf-supply-4-valve-state");
+          d3.select("#scr-light-state").html(render_scr_light_state(message.data[48]));
           d3.select("#keys2-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
+      function render_scr_light_state(v) {
+          const v_thold = 60.0;
+          return v > v_thold ? "<span class=\"flag yellow\">Lights On</span>" : "";
+      };
       socket.on("keys3", function(message) {
           for (let n = 1; n <= 20; ++n) {
               d3.select("#keys3-v" + n).text((message.data[n - 1]).toFixed(2));
