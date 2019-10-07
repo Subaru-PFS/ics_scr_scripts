@@ -245,6 +245,14 @@
 -->
           </table>
         </div>
+        <br>
+        <div>
+          <table>
+            <caption>SCR R.H. Controller</caption>
+            <tr><th class="row"></th><th>Press.<br>(psi)</th></tr>
+            <tr><th class="row">Dry Air</th><td id="keys3-v21"></td></tr>
+          </table>
+        </div>
       </div>
       <div>
         <div>
@@ -638,6 +646,7 @@
           for (let n = 1; n <= 20; ++n) {
               d3.select("#keys3-v" + n).text((message.data[n - 1]).toFixed(2));
           }
+          d3.select("#keys3-v21").text((message.data[21 - 1]).toFixed(1));
           d3.select("#keys3-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("etn1", function(message) {
