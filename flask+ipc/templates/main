@@ -131,6 +131,14 @@
             <tr><th class="row">Backup Hex. 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
+        <br>
+        <div>
+          <table>
+            <caption>Gate Valve (SMs)</caption>
+            <tr><th class="row"></th><th>Press.<br>(psi)</th></tr>
+            <tr><th class="row">Dry Air</th><td id="keys3-v21"></td></tr>
+          </table>
+        </div>
       </div>
       <div>
         <div>
@@ -243,14 +251,6 @@
 <!--
             <tr><th class="row">Spare (4E)</th><td id="keys3-v20"></td><td><form id="tcs-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v20" id="tcs-weight-v20"></form></td></tr>
 -->
-          </table>
-        </div>
-        <br>
-        <div>
-          <table>
-            <caption>SCR R.H. Controller</caption>
-            <tr><th class="row"></th><th>Press.<br>(psi)</th></tr>
-            <tr><th class="row">Dry Air</th><td id="keys3-v21"></td></tr>
           </table>
         </div>
       </div>
