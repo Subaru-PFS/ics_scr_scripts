@@ -1,0 +1,151 @@
+#ifndef SCR_RHC_IPC_ICC_
+#define SCR_RHC_IPC_ICC_
+
+#include <iostream>
+#include <string>
+#include "boost/interprocess/ipc/message_queue.hpp"
+#include "boost/interprocess/managed_shared_memory.hpp"
+#include "scr_rhc_ipc.hh"
+
+namespace SCR
+{
+#if 0
+}
+#endif
+
+inline std::ostream&
+operator<<(std::ostream& os, RHCStateId id)
+{
+    switch (id)
+    {
+    case RHCStateId::OPEN_LOOP:
+        os << "open_loop";
+        break;
+    case RHCStateId::CLOSED_LOOP:
+        os << "closed_loop";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, RHCValveStateId id)
+{
+    switch (id)
+    {
+    case RHCValveStateId::VALVE_CLOSED:
+        os << "valve_closed";
+        break;
+    case RHCValveStateId::VALVE_OPEN:
+        os << "valve_open";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, RHCCommandId id)
+{
+    switch (id)
+    {
+    case RHCCommandId::RUN_START:
+        os << "run_start";
+        break;
+    case RHCCommandId::RUN_STOP:
+        os << "run_stop";
+        break;
+    case RHCCommandId::UPPER_THRESHOLD:
+        os << "upper_threshold";
+        break;
+    case RHCCommandId::LOWER_THRESHOLD:
+        os << "lower_threshold";
+        break;
+    case RHCCommandId::DRY_AIR_ON:
+        os << "dry_air_on";
+        break;
+    case RHCCommandId::DRY_AIR_OFF:
+        os << "dry_air_off";
+        break;
+    default:
+        os.setstate(std::ios_base::failbit);
+    }
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHCCommand& command)
+{
+    os << command.id << ' ' << command.data;
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHCData& data)
+{
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec
+       << ' ' << data.process_variable
+       << ' ' << data.upper_threshold
+       << ' ' << data.lower_threshold
+       << ' ' << data.valve_state
+       << ' ' << data.system_state;
+    return os;
+}
+
+inline
+RHCIPC::RHCIPC(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (RHCCommand)),
+      p_(m_.find_or_construct<RHCData>(name.c_str())())
+{
+}
+
+inline bool
+RHCIPC::enqueue_command(const RHCCommand& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+RHCIPC::dequeue_command(RHCCommand& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline PyRHCData*
+RHCIPC::ref_data()
+{
+    return reinterpret_cast<PyRHCData*>(p_);
+}
+
+inline const PyRHCData*
+RHCIPC::ref_data() const
+{
+    return reinterpret_cast<PyRHCData*>(p_);
+}
+
+#else
+
+inline RHCData&
+RHCIPC::ref_data()
+{
+    return *p_;
+}
+
+inline const RHCData&
+RHCIPC::ref_data() const
+{
+    return *p_;
+}
+
+#endif
+
+}       // namespace SCR
+
+#endif  // !SCR_RHC_IPC_ICC_

@@ -7,6 +7,7 @@
 #include "scr_tcs_ipc.hh"
 #include "mhs_enu_ipc.hh"
 #include "edgetech_htpb_ipc.hh"
+#include "scr_rhc_ipc.hh"
 
 int
 main(int argc, char** argv)
@@ -253,6 +254,16 @@ main(int argc, char** argv)
         for (const auto& reading: ipc.ref_data().readings)
             std::cerr << ' ' << reading;
         std::cerr << std::endl;
+    }
+    if (cl.find("--rhc") != -1)
+    {
+        SCR::RHCIPC ipc("rhc");
+        std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
+                  << "process_variable = " << ipc.ref_data().process_variable << std::endl
+                  << "upper_threshold = " << ipc.ref_data().upper_threshold << std::endl
+                  << "lower_threshold = " << ipc.ref_data().lower_threshold << std::endl
+                  << "valve_state = " << static_cast<long>(ipc.ref_data().valve_state) << std::endl
+                  << "system_state = " << static_cast<long>(ipc.ref_data().system_state) << std::endl;
     }
     return 0;
 }

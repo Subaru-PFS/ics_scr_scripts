@@ -34,6 +34,7 @@
             <tr><th class="row">SCR Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="scrsupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
             <tr><th class="row">SMs Temp. Controller</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
             <tr><th class="row">SCR Temp. Controller</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs-timestamp"></td></tr>
+            <tr><th class="row">SCR R.H. Controller</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="rhc-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="rhc-timestamp"></td></tr>
             <tr><th class="row">SMC (SMs)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc1-timestamp"></td></tr>
             <tr><th class="row">SMC (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="smc2-timestamp"></td></tr>
             <tr><th class="row">Eaton (IR3-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="etn1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="etn1-timestamp"></td></tr>
@@ -63,7 +64,6 @@
             <tr><th class="row">Eaton (IR3-1) B7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Eaton (IR3-1) B8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn1-b8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             <tr><th class="row">Eaton (IR4) B7</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b7-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-            <tr><th class="row">Eaton (IR4) B8</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="etn3-b8-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
           </table>
         </div>
       </div>
@@ -251,6 +251,19 @@
 <!--
             <tr><th class="row">Spare (4E)</th><td id="keys3-v20"></td><td><form id="tcs-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v20" id="tcs-weight-v20"></form></td></tr>
 -->
+          </table>
+        </div>
+        <br>
+        <div>
+          <table>
+            <caption>SCR Relative Humidity Controller</caption>
+            <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="rhc-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
+            <tr><th class="row">Upper R.H. Thold. (%)</th><td><form id="rhc-set-upper-threshold" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="rhc-upper-threshold" id="rhc-upper-threshold"></form></td></tr>
+            <tr><th class="row">Lower R.H. Thold. (%)</th><td><form id="rhc-set-lower-threshold" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="rhc-lower-threshold" id="rhc-lower-threshold"></form></td></tr>
+            <tr><th class="row">Dry Air</th><td class="left">off&nbsp;<label class="switch"><input type="checkbox" id="rhc-dry-air"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            <tr><th class="row">R.H. (%)</th><td id="htpb1-v3"></td></tr>
+            <tr><th class="row">Temp. (&#8451;)</th><td id="htpb1-v2"></td></tr>
+            <tr><th class="row">Dew Point (&#8451;)</th><td id="htpb1-v1"></td></tr>
           </table>
         </div>
       </div>
@@ -1087,6 +1100,36 @@
               socket.emit("tcs1-set-weight", {index: n, value: d3.select("#tcs1-weight-v" + n).property("value")});
           });
       }
+      socket.on("rhc", function(message) {
+          d3.select("#rhc-run").property("checked", (message.system_state == 2)).property("indeterminate", false);
+          d3.select("#rhc-dry-air").property("checked", (message.valve_state == 2)).property("indeterminate", false);
+          d3.select("#rhc-process-variable").text((message.process_variable).toFixed(2));
+          if (d3.select("#rhc-upper-threshold").node() != document.activeElement) {
+              d3.select("#rhc-upper-threshold").property("value", (message.upper_threshold).toFixed(2));
+          }
+          if (d3.select("#rhc-lower-threshold").node() != document.activeElement) {
+              d3.select("#rhc-lower-threshold").property("value", (message.lower_threshold).toFixed(2));
+          }
+          d3.select("#rhc-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
+      });
+      d3.select("#rhc-run").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#rhc-run").property("indeterminate", true)
+          socket.emit("rhc-run", {value: d3.select("#rhc-run").property("checked")});
+      });
+      d3.select("#rhc-dry-air").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#rhc-dry-air").property("indeterminate", true)
+          socket.emit("rhc-dry-air", {value: d3.select("#rhc-dry-air").property("checked")});
+      });
+      d3.select("form#rhc-set-upper-threshold").on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit("rhc-set-upper-threshold", {value: d3.select("#rhc-upper-threshold").property("value")});
+      });
+      d3.select("form#rhc-set-lower-threshold").on("submit", function() {
+          d3.event.preventDefault();
+          socket.emit("rhc-set-lower-threshold", {value: d3.select("#rhc-lower-threshold").property("value")});
+      });
       function set_valve_state(v_ccw, v_cw, selector) {
           function get_valve_state(v_ccw, v_cw) {
               // 0: indeterminate, 1: closed, 2: open, 3: error
@@ -1114,6 +1157,7 @@
           d3.select("#htpb1-proc").property("checked", message.htpb1).property("indeterminate", false);
           d3.select("#tcs-proc").property("checked", message.tcs).property("indeterminate", false);
           d3.select("#tcs1-proc").property("checked", message.tcs1).property("indeterminate", false);
+          d3.select("#rhc-proc").property("checked", message.rhc).property("indeterminate", false);
           d3.select("#scrsupv-proc").property("checked", message.scrsupv).property("indeterminate", false);
           d3.select("#spssupv-proc").property("checked", message.spssupv).property("indeterminate", false);
           d3.select("#spssupv2-proc").property("checked", message.spssupv2).property("indeterminate", false);
@@ -1173,6 +1217,11 @@
           d3.event.preventDefault();
           d3.select("#tcs1-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "tcs1", value: d3.select("#tcs1-proc").property("checked")});
+      });
+      d3.select("#rhc-proc").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#rhc-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "rhc", value: d3.select("#rhc-proc").property("checked")});
       });
       d3.select("#scrsupv-proc").on("change", function() {
           d3.event.preventDefault();

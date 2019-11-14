@@ -5,6 +5,7 @@
 #include "scr_tcs_ipc.hh"
 #include "mhs_enu_ipc.hh"
 #include "edgetech_htpb_ipc.hh"
+#include "scr_rhc_ipc.hh"
 
 int
 main()
@@ -32,5 +33,6 @@ main()
     MHS::ENUIPC enu3("enu3");
     MHS::ENUIPC enu4("enu4");
     Edgetech::HTPBIPC htpb1("htpb1");
+    SCR::RHCIPC rhc("rhc");
     return 0;
 }

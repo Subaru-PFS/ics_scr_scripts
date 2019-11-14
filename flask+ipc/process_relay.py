@@ -21,6 +21,7 @@ class ProcessRelay(object):
         htpb1=('edgetech_htpb_ipc_server .* --device=htpb1', ('/home/hiro/src/pfs-sbr-id/edgetech_htpb_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--device=htpb1', '--log-file=/home/hiro/src/pfs-sbr-id/log/htpb1.log', '--period=60')),
         tcs=('scr_tcs_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_tcs_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/tcs.log', '--period=60')),
         tcs1=('scr_tcs1_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_tcs1_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/tcs1.log')),
+        rhc=('scr_rhc_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_rhc_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/rhc.log', '--period=60')),
         scrsupv=('scr_supervisor', ('/home/hiro/src/pfs-sbr-id/scr_supervisor', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/scr_supervisor.log')),
         spssupv=('sps_supervisor', ('/home/hiro/src/pfs-sbr-id/sps_supervisor', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/sps_supervisor.log')),
         spssupv2=('sps_supervisor_2', ('/home/hiro/src/pfs-sbr-id/sps_supervisor_2', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/sps_supervisor_2.log'))
