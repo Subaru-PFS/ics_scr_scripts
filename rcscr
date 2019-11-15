@@ -67,6 +67,7 @@ start_srv() {
     $BINDIR/edgetech_htpb_ipc_server --config-file=$SYSCONFIG --device=htpb1 --log-file=$LOGDIR/htpb1.log --period=60 1>/dev/null 2>&1 &
     $BINDIR/scr_tcs_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs.log --period=60 1>/dev/null 2>&1 &
     $BINDIR/scr_tcs1_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/tcs1.log 1>/dev/null 2>&1 &
+    $BINDIR/scr_rhc_ipc_server --config-file=$SYSCONFIG --log-file=$LOGDIR/rhc.log --period=60 1>/dev/null 2>&1 &
     $BINDIR/scr_supervisor --config-file=$SYSCONFIG --log-file=$LOGDIR/scr_supervisor.log 1>/dev/null 2>&1 &
     $BINDIR/sps_supervisor --config-file=$SYSCONFIG --log-file=$LOGDIR/sps_supervisor.log 1>/dev/null 2>&1 &
     #$BINDIR/sps_supervisor_2 --config-file=$SYSCONFIG --log-file=$LOGDIR/sps_supervisor_2.log 1>/dev/null 2>&1 &
@@ -87,6 +88,7 @@ stop_srv() {
     pkill -KILL -f "$BINDIR/sps_supervisor_2.*"
     pkill -KILL -f "$BINDIR/sps_supervisor.*"
     pkill -KILL -f "$BINDIR/scr_supervisor.*"
+    pkill -KILL -f "$BINDIR/scr_rhc_ipc_server.*"
     pkill -KILL -f "$BINDIR/scr_tcs1_ipc_server.*"
     pkill -KILL -f "$BINDIR/scr_tcs_ipc_server.*"
     pkill -KILL -f "$BINDIR/edgetech_htpb_ipc_server.*"
