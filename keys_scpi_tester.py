@@ -55,5 +55,5 @@ if __name__ == '__main__':
     s.sendall('ROUTE:SCAN (@101)\n')
     s.sendall('TRIGGER:COUNT 1\n')
     s.sendall('READ?\n')
-    print s.readline()
+    print(s.readline())
     s.close()

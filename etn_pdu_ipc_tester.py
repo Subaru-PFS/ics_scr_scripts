@@ -1,6 +1,5 @@
 #!/usr/bin/python3
 
-import configparser
 import argparse
 import etn_pdu_ipc
 
