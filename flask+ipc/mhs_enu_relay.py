@@ -1,3 +1,5 @@
+from math import isfinite
+from numbers import Number
 from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
@@ -33,6 +35,11 @@ class ENURelay(ENUIPC):
             tv_sec += 1
         return timespec(tv_sec, tv_nsec)
 
+    @staticmethod
+    def _to_json_value(value):
+
+        return value if not isinstance(value, Number) or isfinite(value) else None
+
     def _background_task(self):
 
         while True:
@@ -40,7 +47,7 @@ class ENURelay(ENUIPC):
             if self._timestamp < data.timestamp:
                 self._timestamp.tv_sec = data.timestamp.tv_sec
                 self._timestamp.tv_nsec = data.timestamp.tv_nsec
-                socketio.emit(self._device, {'timestamp': data.timestamp.json(), 'data': data.temps.json()})
+                socketio.emit(self._device, {'timestamp': data.timestamp.json(), 'data': [self._to_json_value(v) for v in data.temps]})
             socketio.sleep(0.1)
 
     def start_background_task(self):
