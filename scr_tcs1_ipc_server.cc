@@ -62,7 +62,7 @@ main(int argc, char** argv)
         const auto enu4_device = cl.get("--enu4-device", "enu4");
         const auto tcs1_device = cl.get("--tcs1-device", "tcs1");
         const auto tcs2_device = cl.get("--tcs2-device", "tcs");
-        auto process_value_weights = cl.get<std::array<double, 80> >("--process-value-weights", { 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 });
+        auto process_value_weights = cl.get<std::array<double, 80> >("--process-value-weights", { 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 });
         auto logger = Logger::get_logger(tcs1_device, cl.get("--log-file", tcs1_device + ".log"));
         MHS::ENUIPC enu1(enu1_device);
         MHS::ENUIPC enu2(enu2_device);
@@ -92,6 +92,8 @@ main(int argc, char** argv)
         tcs1.ref_data().sampling_interval = sampling_interval;
         tcs1.ref_data().system_state = system_state;
         std::copy(process_value_weights.begin(), process_value_weights.end(), tcs1.ref_data().process_value_weights);
+        auto fsum = [](const double& a, const double& x){return std::isfinite(x) ? a + x : a;};
+        auto fproduct = [](const double& x, const double& y){return x * y;};
         for (;;)
         {
             try
@@ -116,7 +118,7 @@ main(int argc, char** argv)
                                         enu2.ref_data().temps, enu2.ref_data().temps + 20,
                                         std::accumulate(
                                             enu1.ref_data().temps, enu1.ref_data().temps + 20,
-                                            0.0)))) / 80.0
+                                            0.0, fsum)))) / 80.0
                             : std::inner_product(
                                 enu4.ref_data().temps, enu4.ref_data().temps + 20, tcs1.ref_data().process_value_weights + 60,
                                 std::inner_product(
@@ -125,7 +127,7 @@ main(int argc, char** argv)
                                         enu2.ref_data().temps, enu2.ref_data().temps + 20, tcs1.ref_data().process_value_weights + 20,
                                         std::inner_product(
                                             enu1.ref_data().temps, enu1.ref_data().temps + 20, tcs1.ref_data().process_value_weights,
-                                            0.0)))) / divisor;
+                                            0.0, fsum, fproduct), fsum, fproduct), fsum, fproduct), fsum, fproduct) / divisor;
                         pidc.process_value(process_value, timestamp);
                         tcs1.ref_data().process_value = process_value;
                         tcs1.ref_data().control_value = pidc.control_value();
