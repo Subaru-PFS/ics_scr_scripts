@@ -5,10 +5,11 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
-    <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
+    <div style="display: grid; grid-template-columns: auto auto auto auto; gap: 8px;">
       <div><p>SMC Chiller (SMs)</p><svg id="smc1-chart"></svg></div>
       <div><p>SMC Chiller (SCR)</p><svg id="smc2-chart"></svg></div>
       <div><p>SCR Temp. Controller</p><svg id="tcs-chart"></svg></div>
+      <div><p>SMs Temp. Controller</p><svg id="tcs1-chart"></svg></div>
     </div>
     <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
       <div>
@@ -290,56 +291,53 @@
           <table>
             <caption>Temps. (ENU 1)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-<!--
-            <tr><th class="row">TC 1</th><td id="enu1-tc1"></td><td><form id="tcs1-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v1" id="tcs1-weight-v1"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="enu1-tc2"></td><td><form id="tcs1-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v2" id="tcs1-weight-v2"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="enu1-tc3"></td><td><form id="tcs1-set-weight-v3" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v3" id="tcs1-weight-v3"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="enu1-tc4"></td><td><form id="tcs1-set-weight-v4" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v4" id="tcs1-weight-v4"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="enu1-tc5"></td><td><form id="tcs1-set-weight-v5" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v5" id="tcs1-weight-v5"></form></td></tr>
--->
-            <tr><th class="row">TC 6</th><td id="enu1-tc6"></td><td><form id="tcs1-set-weight-v6" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v6" id="tcs1-weight-v6"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="enu1-tc7"></td><td><form id="tcs1-set-weight-v7" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v7" id="tcs1-weight-v7"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="enu1-tc8"></td><td><form id="tcs1-set-weight-v8" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v8" id="tcs1-weight-v8"></form></td></tr>
-            <tr><th class="row">TC 9</th><td id="enu1-tc9"></td><td><form id="tcs1-set-weight-v9" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v9" id="tcs1-weight-v9"></form></td></tr>
-            <tr><th class="row">TC 10</th><td id="enu1-tc10"></td><td><form id="tcs1-set-weight-v10" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v10" id="tcs1-weight-v10"></form></td></tr>
-            <tr><th class="row">TC 11</th><td id="enu1-tc11"></td><td><form id="tcs1-set-weight-v11" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v11" id="tcs1-weight-v11"></form></td></tr>
-            <tr><th class="row">TC 12</th><td id="enu1-tc12"></td><td><form id="tcs1-set-weight-v12" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v12" id="tcs1-weight-v12"></form></td></tr>
-            <tr><th class="row">TC 13</th><td id="enu1-tc13"></td><td><form id="tcs1-set-weight-v13" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v13" id="tcs1-weight-v13"></form></td></tr>
-            <tr><th class="row">TC 14</th><td id="enu1-tc14"></td><td><form id="tcs1-set-weight-v14" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v14" id="tcs1-weight-v14"></form></td></tr>
-            <tr><th class="row">TC 15</th><td id="enu1-tc15"></td><td><form id="tcs1-set-weight-v15" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v15" id="tcs1-weight-v15"></form></td></tr>
-            <tr><th class="row">TC 16</th><td id="enu1-tc16"></td><td><form id="tcs1-set-weight-v16" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v16" id="tcs1-weight-v16"></form></td></tr>
-            <tr><th class="row">TC 17</th><td id="enu1-tc17"></td><td><form id="tcs1-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v17" id="tcs1-weight-v17"></form></td></tr>
-            <tr><th class="row">TC 18</th><td id="enu1-tc18"></td><td><form id="tcs1-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v18" id="tcs1-weight-v18"></form></td></tr>
-            <tr><th class="row">TC 19</th><td id="enu1-tc19"></td><td><form id="tcs1-set-weight-v19" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v19" id="tcs1-weight-v19"></form></td></tr>
+            <tr><th class="row">Motor RDA (1)</th><td id="enu1-tc1"></td><td><form id="tcs1-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v1" id="tcs1-weight-v1"></form></td></tr>
+            <tr><th class="row">Motor Shutter B (2)</th><td id="enu1-tc2"></td><td><form id="tcs1-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v2" id="tcs1-weight-v2"></form></td></tr>
+            <tr><th class="row">Motor Shutter R (3)</th><td id="enu1-tc3"></td><td><form id="tcs1-set-weight-v3" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v3" id="tcs1-weight-v3"></form></td></tr>
+            <tr><th class="row">BIA Box Upper (4)</th><td id="enu1-tc4"></td><td><form id="tcs1-set-weight-v4" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v4" id="tcs1-weight-v4"></form></td></tr>
+            <tr><th class="row">BIA Box Lower (5)</th><td id="enu1-tc5"></td><td><form id="tcs1-set-weight-v5" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v5" id="tcs1-weight-v5"></form></td></tr>
+            <tr><th class="row">Fiber Unit Bench Level (6)</th><td id="enu1-tc6"></td><td><form id="tcs1-set-weight-v6" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v6" id="tcs1-weight-v6"></form></td></tr>
+            <tr><th class="row">Fiber Unit Hexapod Top (7)</th><td id="enu1-tc7"></td><td><form id="tcs1-set-weight-v7" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v7" id="tcs1-weight-v7"></form></td></tr>
+            <tr><th class="row">Fiber Unit Fiber Frame Top (8)</th><td id="enu1-tc8"></td><td><form id="tcs1-set-weight-v8" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v8" id="tcs1-weight-v8"></form></td></tr>
+            <tr><th class="row">Collimator Frame Bench Level (9)</th><td id="enu1-tc9"></td><td><form id="tcs1-set-weight-v9" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v9" id="tcs1-weight-v9"></form></td></tr>
+            <tr><th class="row">Collimator Frame Top (10)</th><td id="enu1-tc10"></td><td><form id="tcs1-set-weight-v10" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v10" id="tcs1-weight-v10"></form></td></tr>
+            <tr><th class="row">Bench Left Top (11)</th><td id="enu1-tc11"></td><td><form id="tcs1-set-weight-v11" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v11" id="tcs1-weight-v11"></form></td></tr>
+            <tr><th class="row">Bench Left Bottom (12)</th><td id="enu1-tc12"></td><td><form id="tcs1-set-weight-v12" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v12" id="tcs1-weight-v12"></form></td></tr>
+            <tr><th class="row">Bench Right Top (13)</th><td id="enu1-tc13"></td><td><form id="tcs1-set-weight-v13" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v13" id="tcs1-weight-v13"></form></td></tr>
+            <tr><th class="row">Bench Right Bottom (14)</th><td id="enu1-tc14"></td><td><form id="tcs1-set-weight-v14" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v14" id="tcs1-weight-v14"></form></td></tr>
+            <tr><th class="row">Bench Far Top (15)</th><td id="enu1-tc15"></td><td><form id="tcs1-set-weight-v15" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v15" id="tcs1-weight-v15"></form></td></tr>
+            <tr><th class="row">Bench Far Bottom (16)</th><td id="enu1-tc16"></td><td><form id="tcs1-set-weight-v16" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v16" id="tcs1-weight-v16"></form></td></tr>
+            <tr><th class="row">Bench Near Top (17)</th><td id="enu1-tc17"></td><td><form id="tcs1-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v17" id="tcs1-weight-v17"></form></td></tr>
+            <tr><th class="row">Bench Near Bottom (18)</th><td id="enu1-tc18"></td><td><form id="tcs1-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v18" id="tcs1-weight-v18"></form></td></tr>
+            <tr><th class="row">Bench Central Bottom (19)</th><td id="enu1-tc19"></td><td><form id="tcs1-set-weight-v19" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v19" id="tcs1-weight-v19"></form></td></tr>
             <tr><th class="row">TC 20</th><td id="enu1-tc20"></td><td><form id="tcs1-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v20" id="tcs1-weight-v20"></form></td></tr>
           </table>
         </div>
+<!--
         <br>
         <div>
           <table>
             <caption>Temps. (ENU 2)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-<!--
-            <tr><th class="row">TC 1</th><td id="enu2-tc1"></td><td><form id="tcs1-set-weight-v21" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v21" id="tcs1-weight-v21"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="enu2-tc2"></td><td><form id="tcs1-set-weight-v22" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v22" id="tcs1-weight-v22"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="enu2-tc3"></td><td><form id="tcs1-set-weight-v23" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v23" id="tcs1-weight-v23"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="enu2-tc4"></td><td><form id="tcs1-set-weight-v24" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v24" id="tcs1-weight-v24"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="enu2-tc5"></td><td><form id="tcs1-set-weight-v25" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v25" id="tcs1-weight-v25"></form></td></tr>
--->
-            <tr><th class="row">TC 6</th><td id="enu2-tc6"></td><td><form id="tcs1-set-weight-v26" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v26" id="tcs1-weight-v26"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="enu2-tc7"></td><td><form id="tcs1-set-weight-v27" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v27" id="tcs1-weight-v27"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="enu2-tc8"></td><td><form id="tcs1-set-weight-v28" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v28" id="tcs1-weight-v28"></form></td></tr>
-            <tr><th class="row">TC 9</th><td id="enu2-tc9"></td><td><form id="tcs1-set-weight-v29" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v29" id="tcs1-weight-v29"></form></td></tr>
-            <tr><th class="row">TC 10</th><td id="enu2-tc10"></td><td><form id="tcs1-set-weight-v30" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v30" id="tcs1-weight-v30"></form></td></tr>
-            <tr><th class="row">TC 11</th><td id="enu2-tc11"></td><td><form id="tcs1-set-weight-v31" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v31" id="tcs1-weight-v31"></form></td></tr>
-            <tr><th class="row">TC 12</th><td id="enu2-tc12"></td><td><form id="tcs1-set-weight-v32" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v32" id="tcs1-weight-v32"></form></td></tr>
-            <tr><th class="row">TC 13</th><td id="enu2-tc13"></td><td><form id="tcs1-set-weight-v33" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v33" id="tcs1-weight-v33"></form></td></tr>
-            <tr><th class="row">TC 14</th><td id="enu2-tc14"></td><td><form id="tcs1-set-weight-v34" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v34" id="tcs1-weight-v34"></form></td></tr>
-            <tr><th class="row">TC 15</th><td id="enu2-tc15"></td><td><form id="tcs1-set-weight-v35" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v35" id="tcs1-weight-v35"></form></td></tr>
-            <tr><th class="row">TC 16</th><td id="enu2-tc16"></td><td><form id="tcs1-set-weight-v36" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v36" id="tcs1-weight-v36"></form></td></tr>
-            <tr><th class="row">TC 17</th><td id="enu2-tc17"></td><td><form id="tcs1-set-weight-v37" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v37" id="tcs1-weight-v37"></form></td></tr>
-            <tr><th class="row">TC 18</th><td id="enu2-tc18"></td><td><form id="tcs1-set-weight-v38" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v38" id="tcs1-weight-v38"></form></td></tr>
-            <tr><th class="row">TC 19</th><td id="enu2-tc19"></td><td><form id="tcs1-set-weight-v39" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v39" id="tcs1-weight-v39"></form></td></tr>
+            <tr><th class="row">Motor RDA (1)</th><td id="enu2-tc1"></td><td><form id="tcs1-set-weight-v21" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v21" id="tcs1-weight-v21"></form></td></tr>
+            <tr><th class="row">Motor Shutter B (2)</th><td id="enu2-tc2"></td><td><form id="tcs1-set-weight-v22" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v22" id="tcs1-weight-v22"></form></td></tr>
+            <tr><th class="row">Motor Shutter R (3)</th><td id="enu2-tc3"></td><td><form id="tcs1-set-weight-v23" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v23" id="tcs1-weight-v23"></form></td></tr>
+            <tr><th class="row">BIA Box Upper (4)</th><td id="enu2-tc4"></td><td><form id="tcs1-set-weight-v24" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v24" id="tcs1-weight-v24"></form></td></tr>
+            <tr><th class="row">BIA Box Lower (5)</th><td id="enu2-tc5"></td><td><form id="tcs1-set-weight-v25" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v25" id="tcs1-weight-v25"></form></td></tr>
+            <tr><th class="row">Fiber Unit Bench Level (6)</th><td id="enu2-tc6"></td><td><form id="tcs1-set-weight-v26" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v26" id="tcs1-weight-v26"></form></td></tr>
+            <tr><th class="row">Fiber Unit Hexapod Top (7)</th><td id="enu2-tc7"></td><td><form id="tcs1-set-weight-v27" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v27" id="tcs1-weight-v27"></form></td></tr>
+            <tr><th class="row">Fiber Unit Fiber Frame Top (8)</th><td id="enu2-tc8"></td><td><form id="tcs1-set-weight-v28" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v28" id="tcs1-weight-v28"></form></td></tr>
+            <tr><th class="row">Collimator Frame Bench Level (9)</th><td id="enu2-tc9"></td><td><form id="tcs1-set-weight-v29" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v29" id="tcs1-weight-v29"></form></td></tr>
+            <tr><th class="row">Collimator Frame Top (10)</th><td id="enu2-tc10"></td><td><form id="tcs1-set-weight-v30" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v30" id="tcs1-weight-v30"></form></td></tr>
+            <tr><th class="row">Bench Left Top (11)</th><td id="enu2-tc11"></td><td><form id="tcs1-set-weight-v31" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v31" id="tcs1-weight-v31"></form></td></tr>
+            <tr><th class="row">Bench Left Bottom (12)</th><td id="enu2-tc12"></td><td><form id="tcs1-set-weight-v32" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v32" id="tcs1-weight-v32"></form></td></tr>
+            <tr><th class="row">Bench Right Top (13)</th><td id="enu2-tc13"></td><td><form id="tcs1-set-weight-v33" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v33" id="tcs1-weight-v33"></form></td></tr>
+            <tr><th class="row">Bench Right Bottom (14)</th><td id="enu2-tc14"></td><td><form id="tcs1-set-weight-v34" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v34" id="tcs1-weight-v34"></form></td></tr>
+            <tr><th class="row">Bench Far Top (15)</th><td id="enu2-tc15"></td><td><form id="tcs1-set-weight-v35" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v35" id="tcs1-weight-v35"></form></td></tr>
+            <tr><th class="row">Bench Far Bottom (16)</th><td id="enu2-tc16"></td><td><form id="tcs1-set-weight-v36" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v36" id="tcs1-weight-v36"></form></td></tr>
+            <tr><th class="row">Bench Near Top (17)</th><td id="enu2-tc17"></td><td><form id="tcs1-set-weight-v37" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v37" id="tcs1-weight-v37"></form></td></tr>
+            <tr><th class="row">Bench Near Bottom (18)</th><td id="enu2-tc18"></td><td><form id="tcs1-set-weight-v38" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v38" id="tcs1-weight-v38"></form></td></tr>
+            <tr><th class="row">Bench Central Bottom (19)</th><td id="enu2-tc19"></td><td><form id="tcs1-set-weight-v39" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v39" id="tcs1-weight-v39"></form></td></tr>
             <tr><th class="row">TC 20</th><td id="enu2-tc20"></td><td><form id="tcs1-set-weight-v40" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v40" id="tcs1-weight-v40"></form></td></tr>
           </table>
         </div>
@@ -348,27 +346,25 @@
           <table>
             <caption>Temps. (ENU 3)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-<!--
-            <tr><th class="row">TC 1</th><td id="enu3-tc1"></td><td><form id="tcs1-set-weight-v41" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v41" id="tcs1-weight-v41"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="enu3-tc2"></td><td><form id="tcs1-set-weight-v42" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v42" id="tcs1-weight-v42"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="enu3-tc3"></td><td><form id="tcs1-set-weight-v43" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v43" id="tcs1-weight-v43"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="enu3-tc4"></td><td><form id="tcs1-set-weight-v44" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v44" id="tcs1-weight-v44"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="enu3-tc5"></td><td><form id="tcs1-set-weight-v45" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v45" id="tcs1-weight-v45"></form></td></tr>
--->
-            <tr><th class="row">TC 6</th><td id="enu3-tc6"></td><td><form id="tcs1-set-weight-v46" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v46" id="tcs1-weight-v46"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="enu3-tc7"></td><td><form id="tcs1-set-weight-v47" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v47" id="tcs1-weight-v47"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="enu3-tc8"></td><td><form id="tcs1-set-weight-v48" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v48" id="tcs1-weight-v48"></form></td></tr>
-            <tr><th class="row">TC 9</th><td id="enu3-tc9"></td><td><form id="tcs1-set-weight-v49" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v49" id="tcs1-weight-v49"></form></td></tr>
-            <tr><th class="row">TC 10</th><td id="enu3-tc10"></td><td><form id="tcs1-set-weight-v50" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v50" id="tcs1-weight-v50"></form></td></tr>
-            <tr><th class="row">TC 11</th><td id="enu3-tc11"></td><td><form id="tcs1-set-weight-v51" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v51" id="tcs1-weight-v51"></form></td></tr>
-            <tr><th class="row">TC 12</th><td id="enu3-tc12"></td><td><form id="tcs1-set-weight-v52" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v52" id="tcs1-weight-v52"></form></td></tr>
-            <tr><th class="row">TC 13</th><td id="enu3-tc13"></td><td><form id="tcs1-set-weight-v53" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v53" id="tcs1-weight-v53"></form></td></tr>
-            <tr><th class="row">TC 14</th><td id="enu3-tc14"></td><td><form id="tcs1-set-weight-v54" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v54" id="tcs1-weight-v54"></form></td></tr>
-            <tr><th class="row">TC 15</th><td id="enu3-tc15"></td><td><form id="tcs1-set-weight-v55" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v55" id="tcs1-weight-v55"></form></td></tr>
-            <tr><th class="row">TC 16</th><td id="enu3-tc16"></td><td><form id="tcs1-set-weight-v56" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v56" id="tcs1-weight-v56"></form></td></tr>
-            <tr><th class="row">TC 17</th><td id="enu3-tc17"></td><td><form id="tcs1-set-weight-v57" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v57" id="tcs1-weight-v57"></form></td></tr>
-            <tr><th class="row">TC 18</th><td id="enu3-tc18"></td><td><form id="tcs1-set-weight-v58" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v58" id="tcs1-weight-v58"></form></td></tr>
-            <tr><th class="row">TC 19</th><td id="enu3-tc19"></td><td><form id="tcs1-set-weight-v59" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v59" id="tcs1-weight-v59"></form></td></tr>
+            <tr><th class="row">Motor RDA (1)</th><td id="enu3-tc1"></td><td><form id="tcs1-set-weight-v41" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v41" id="tcs1-weight-v41"></form></td></tr>
+            <tr><th class="row">Motor Shutter B (2)</th><td id="enu3-tc2"></td><td><form id="tcs1-set-weight-v42" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v42" id="tcs1-weight-v42"></form></td></tr>
+            <tr><th class="row">Motor Shutter R (3)</th><td id="enu3-tc3"></td><td><form id="tcs1-set-weight-v43" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v43" id="tcs1-weight-v43"></form></td></tr>
+            <tr><th class="row">BIA Box Upper (4)</th><td id="enu3-tc4"></td><td><form id="tcs1-set-weight-v44" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v44" id="tcs1-weight-v44"></form></td></tr>
+            <tr><th class="row">BIA Box Lower (5)</th><td id="enu3-tc5"></td><td><form id="tcs1-set-weight-v45" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v45" id="tcs1-weight-v45"></form></td></tr>
+            <tr><th class="row">Fiber Unit Bench Level (6)</th><td id="enu3-tc6"></td><td><form id="tcs1-set-weight-v46" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v46" id="tcs1-weight-v46"></form></td></tr>
+            <tr><th class="row">Fiber Unit Hexapod Top (7)</th><td id="enu3-tc7"></td><td><form id="tcs1-set-weight-v47" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v47" id="tcs1-weight-v47"></form></td></tr>
+            <tr><th class="row">Fiber Unit Fiber Frame Top (8)</th><td id="enu3-tc8"></td><td><form id="tcs1-set-weight-v48" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v48" id="tcs1-weight-v48"></form></td></tr>
+            <tr><th class="row">Collimator Frame Bench Level (9)</th><td id="enu3-tc9"></td><td><form id="tcs1-set-weight-v49" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v49" id="tcs1-weight-v49"></form></td></tr>
+            <tr><th class="row">Collimator Frame Top (10)</th><td id="enu3-tc10"></td><td><form id="tcs1-set-weight-v50" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v50" id="tcs1-weight-v50"></form></td></tr>
+            <tr><th class="row">Bench Left Top (11)</th><td id="enu3-tc11"></td><td><form id="tcs1-set-weight-v51" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v51" id="tcs1-weight-v51"></form></td></tr>
+            <tr><th class="row">Bench Left Bottom (12)</th><td id="enu3-tc12"></td><td><form id="tcs1-set-weight-v52" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v52" id="tcs1-weight-v52"></form></td></tr>
+            <tr><th class="row">Bench Right Top (13)</th><td id="enu3-tc13"></td><td><form id="tcs1-set-weight-v53" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v53" id="tcs1-weight-v53"></form></td></tr>
+            <tr><th class="row">Bench Right Bottom (14)</th><td id="enu3-tc14"></td><td><form id="tcs1-set-weight-v54" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v54" id="tcs1-weight-v54"></form></td></tr>
+            <tr><th class="row">Bench Far Top (15)</th><td id="enu3-tc15"></td><td><form id="tcs1-set-weight-v55" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v55" id="tcs1-weight-v55"></form></td></tr>
+            <tr><th class="row">Bench Far Bottom (16)</th><td id="enu3-tc16"></td><td><form id="tcs1-set-weight-v56" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v56" id="tcs1-weight-v56"></form></td></tr>
+            <tr><th class="row">Bench Near Top (17)</th><td id="enu3-tc17"></td><td><form id="tcs1-set-weight-v57" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v57" id="tcs1-weight-v57"></form></td></tr>
+            <tr><th class="row">Bench Near Bottom (18)</th><td id="enu3-tc18"></td><td><form id="tcs1-set-weight-v58" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v58" id="tcs1-weight-v58"></form></td></tr>
+            <tr><th class="row">Bench Central Bottom (19)</th><td id="enu3-tc19"></td><td><form id="tcs1-set-weight-v59" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v59" id="tcs1-weight-v59"></form></td></tr>
             <tr><th class="row">TC 20</th><td id="enu3-tc20"></td><td><form id="tcs1-set-weight-v60" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v60" id="tcs1-weight-v60"></form></td></tr>
           </table>
         </div>
@@ -377,30 +373,29 @@
           <table>
             <caption>Temps. (ENU 4)</caption>
             <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
-<!--
-            <tr><th class="row">TC 1</th><td id="enu4-tc1"></td><td><form id="tcs1-set-weight-v61" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v61" id="tcs1-weight-v61"></form></td></tr>
-            <tr><th class="row">TC 2</th><td id="enu4-tc2"></td><td><form id="tcs1-set-weight-v62" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v62" id="tcs1-weight-v62"></form></td></tr>
-            <tr><th class="row">TC 3</th><td id="enu4-tc3"></td><td><form id="tcs1-set-weight-v63" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v63" id="tcs1-weight-v63"></form></td></tr>
-            <tr><th class="row">TC 4</th><td id="enu4-tc4"></td><td><form id="tcs1-set-weight-v64" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v64" id="tcs1-weight-v64"></form></td></tr>
-            <tr><th class="row">TC 5</th><td id="enu4-tc5"></td><td><form id="tcs1-set-weight-v65" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v65" id="tcs1-weight-v65"></form></td></tr>
--->
-            <tr><th class="row">TC 6</th><td id="enu4-tc6"></td><td><form id="tcs1-set-weight-v66" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v66" id="tcs1-weight-v66"></form></td></tr>
-            <tr><th class="row">TC 7</th><td id="enu4-tc7"></td><td><form id="tcs1-set-weight-v67" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v67" id="tcs1-weight-v67"></form></td></tr>
-            <tr><th class="row">TC 8</th><td id="enu4-tc8"></td><td><form id="tcs1-set-weight-v68" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v68" id="tcs1-weight-v68"></form></td></tr>
-            <tr><th class="row">TC 9</th><td id="enu4-tc9"></td><td><form id="tcs1-set-weight-v69" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v69" id="tcs1-weight-v69"></form></td></tr>
-            <tr><th class="row">TC 10</th><td id="enu4-tc10"></td><td><form id="tcs1-set-weight-v70" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v70" id="tcs1-weight-v70"></form></td></tr>
-            <tr><th class="row">TC 11</th><td id="enu4-tc11"></td><td><form id="tcs1-set-weight-v71" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v71" id="tcs1-weight-v71"></form></td></tr>
-            <tr><th class="row">TC 12</th><td id="enu4-tc12"></td><td><form id="tcs1-set-weight-v72" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v72" id="tcs1-weight-v72"></form></td></tr>
-            <tr><th class="row">TC 13</th><td id="enu4-tc13"></td><td><form id="tcs1-set-weight-v73" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v73" id="tcs1-weight-v73"></form></td></tr>
-            <tr><th class="row">TC 14</th><td id="enu4-tc14"></td><td><form id="tcs1-set-weight-v74" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v74" id="tcs1-weight-v74"></form></td></tr>
-            <tr><th class="row">TC 15</th><td id="enu4-tc15"></td><td><form id="tcs1-set-weight-v75" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v75" id="tcs1-weight-v75"></form></td></tr>
-            <tr><th class="row">TC 16</th><td id="enu4-tc16"></td><td><form id="tcs1-set-weight-v76" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v76" id="tcs1-weight-v76"></form></td></tr>
-            <tr><th class="row">TC 17</th><td id="enu4-tc17"></td><td><form id="tcs1-set-weight-v77" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v77" id="tcs1-weight-v77"></form></td></tr>
-            <tr><th class="row">TC 18</th><td id="enu4-tc18"></td><td><form id="tcs1-set-weight-v78" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v78" id="tcs1-weight-v78"></form></td></tr>
-            <tr><th class="row">TC 19</th><td id="enu4-tc19"></td><td><form id="tcs1-set-weight-v79" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v79" id="tcs1-weight-v79"></form></td></tr>
+            <tr><th class="row">Motor RDA (1)</th><td id="enu4-tc1"></td><td><form id="tcs1-set-weight-v61" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v61" id="tcs1-weight-v61"></form></td></tr>
+            <tr><th class="row">Motor Shutter B (2)</th><td id="enu4-tc2"></td><td><form id="tcs1-set-weight-v62" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v62" id="tcs1-weight-v62"></form></td></tr>
+            <tr><th class="row">Motor Shutter R (3)</th><td id="enu4-tc3"></td><td><form id="tcs1-set-weight-v63" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v63" id="tcs1-weight-v63"></form></td></tr>
+            <tr><th class="row">BIA Box Upper (4)</th><td id="enu4-tc4"></td><td><form id="tcs1-set-weight-v64" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v64" id="tcs1-weight-v64"></form></td></tr>
+            <tr><th class="row">BIA Box Lower (5)</th><td id="enu4-tc5"></td><td><form id="tcs1-set-weight-v65" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v65" id="tcs1-weight-v65"></form></td></tr>
+            <tr><th class="row">Fiber Unit Bench Level (6)</th><td id="enu4-tc6"></td><td><form id="tcs1-set-weight-v66" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v66" id="tcs1-weight-v66"></form></td></tr>
+            <tr><th class="row">Fiber Unit Hexapod Top (7)</th><td id="enu4-tc7"></td><td><form id="tcs1-set-weight-v67" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v67" id="tcs1-weight-v67"></form></td></tr>
+            <tr><th class="row">Fiber Unit Fiber Frame Top (8)</th><td id="enu4-tc8"></td><td><form id="tcs1-set-weight-v68" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v68" id="tcs1-weight-v68"></form></td></tr>
+            <tr><th class="row">Collimator Frame Bench Level (9)</th><td id="enu4-tc9"></td><td><form id="tcs1-set-weight-v69" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v69" id="tcs1-weight-v69"></form></td></tr>
+            <tr><th class="row">Collimator Frame Top (10)</th><td id="enu4-tc10"></td><td><form id="tcs1-set-weight-v70" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v70" id="tcs1-weight-v70"></form></td></tr>
+            <tr><th class="row">Bench Left Top (11)</th><td id="enu4-tc11"></td><td><form id="tcs1-set-weight-v71" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v71" id="tcs1-weight-v71"></form></td></tr>
+            <tr><th class="row">Bench Left Bottom (12)</th><td id="enu4-tc12"></td><td><form id="tcs1-set-weight-v72" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v72" id="tcs1-weight-v72"></form></td></tr>
+            <tr><th class="row">Bench Right Top (13)</th><td id="enu4-tc13"></td><td><form id="tcs1-set-weight-v73" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v73" id="tcs1-weight-v73"></form></td></tr>
+            <tr><th class="row">Bench Right Bottom (14)</th><td id="enu4-tc14"></td><td><form id="tcs1-set-weight-v74" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v74" id="tcs1-weight-v74"></form></td></tr>
+            <tr><th class="row">Bench Far Top (15)</th><td id="enu4-tc15"></td><td><form id="tcs1-set-weight-v75" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v75" id="tcs1-weight-v75"></form></td></tr>
+            <tr><th class="row">Bench Far Bottom (16)</th><td id="enu4-tc16"></td><td><form id="tcs1-set-weight-v76" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v76" id="tcs1-weight-v76"></form></td></tr>
+            <tr><th class="row">Bench Near Top (17)</th><td id="enu4-tc17"></td><td><form id="tcs1-set-weight-v77" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v77" id="tcs1-weight-v77"></form></td></tr>
+            <tr><th class="row">Bench Near Bottom (18)</th><td id="enu4-tc18"></td><td><form id="tcs1-set-weight-v78" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v78" id="tcs1-weight-v78"></form></td></tr>
+            <tr><th class="row">Bench Central Bottom (19)</th><td id="enu4-tc19"></td><td><form id="tcs1-set-weight-v79" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v79" id="tcs1-weight-v79"></form></td></tr>
             <tr><th class="row">TC 20</th><td id="enu4-tc20"></td><td><form id="tcs1-set-weight-v80" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v80" id="tcs1-weight-v80"></form></td></tr>
           </table>
         </div>
+-->
       </div>
     </div>
     <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
@@ -414,11 +409,13 @@
       const smc1_svg = create_chart("svg#smc1-chart", ["SV (℃)", "PV (℃)"]);
       const smc2_svg = create_chart("svg#smc2-chart", ["SV (℃)", "PV (℃)"]);
       const tcs_svg = create_chart("svg#tcs-chart", ["CV (℃)", "PV (℃)"]);
+      const tcs1_svg = create_chart("svg#tcs1-chart", ["CV (℃)", "PV (℃)"]);
       //
       const data_size = 360;
       let smc1_data = [];
       let smc2_data = [];
       let tcs_data = [];
+      let tcs1_data = [];
       //
       function create_chart(selector, legends, size=10) {
           const svg = d3.select(selector).attr("width", canvas.width).attr("height", canvas.height);
@@ -1052,6 +1049,10 @@
               }
           }
           d3.select("#tcs1-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
+
+          tcs1_data.push({x: new Date(1e3 * (message.timestamp.tv_sec + 1e-9 * message.timestamp.tv_nsec)), y: [message.control_value, message.process_value]});
+          tcs1_data = tcs1_data.slice(- data_size);
+          update_chart(tcs1_svg, tcs1_data);
       });
       d3.select("#tcs1-run").on("change", function() {
           d3.event.preventDefault();
