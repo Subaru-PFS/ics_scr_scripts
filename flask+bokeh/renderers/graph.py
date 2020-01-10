@@ -2,6 +2,7 @@ from datetime import datetime
 from glob import glob
 from flask import url_for
 from bokeh.embed import components
+from bokeh.models.tools import HoverTool
 from bokeh.plotting import figure
 from datetime_range import datetime_range
 from device_config import DEVICES
@@ -15,7 +16,15 @@ def render_graph(logdir=None, metrics=None, start=None, end=None, options={}):
         from bokeh.palettes import Category20
         yield from cycle(Category20[20])
 
-    tools = 'pan, box_zoom, wheel_zoom, save, reset, hover'
+    hover = HoverTool(
+        tooltips=[
+            ('index', '$index'),
+            ('data (x, y)', '(@x{%F %T.%3N}, $y)'),
+            ('screen (x, y)', '($sx, $sy)')
+        ],
+        formatters={'x': 'datetime'}
+    )
+    tools = ('pan, box_zoom, wheel_zoom, save, reset', hover)
     p = figure(tools=tools, x_axis_type='datetime', **options)
     color = color_palette()
     ts_start = start.timestamp()
