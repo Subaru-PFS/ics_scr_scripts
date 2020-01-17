@@ -3,7 +3,7 @@ CPPFLAGS = -I$(CIT_INCLUDE) -I$(PYTHON_INCLUDE) -I$(PYBIND11_INCLUDE) -I$(YAML_C
 CFLAGS = -pedantic -O3 -fPIC -pthread -Wall -Wextra
 CXX = c++
 CXXFLAGS = -pedantic -std=c++17 -O3 -fPIC -pthread -Wall -Wextra
-LDFLAGS = -L$(YAML_CPP_LIB) -Xlinker -rpath -Xlinker $(YAML_CPP_LIB) -lyaml-cpp
+LDFLAGS =
 
 COMPILE.cc = $(CXX) $(CXXFLAGS) $(CPPFLAGS) -c
 LINK.cc = $(CXX) $(CXXFLAGS) $(LDFLAGS)
@@ -26,6 +26,7 @@ CIT_SRC = $(CIT_ROOT)
 PYTHON_ROOT = $(HOME)/miniconda3
 PYTHON_INCLUDE = $(PYTHON_ROOT)/include/python3.7m
 PYTHON_LIB = $(PYTHON_ROOT)/lib
+PYTHON_LDFLAGS = -L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m
 
 PYBIND11_ROOT = $(HOME)/src/pybind11
 PYBIND11_INCLUDE = $(PYBIND11_ROOT)/include
@@ -36,10 +37,12 @@ SPDLOG_INCLUDE = $(SPDLOG_ROOT)/include
 YAML_CPP_ROOT = $(HOME)/src/yaml-cpp
 YAML_CPP_INCLUDE = $(YAML_CPP_ROOT)/include
 YAML_CPP_LIB = $(YAML_CPP_ROOT)
+YAML_CPP_LDFLAGS = -L$(YAML_CPP_LIB) -Xlinker -rpath -Xlinker $(YAML_CPP_LIB) -lyaml-cpp
 
 BOOST_ROOT = /opt/boost/1.72.0
 BOOST_INCLUDE = $(BOOST_ROOT)/include
 BOOST_LIB = $(BOOST_ROOT)/lib
+BOOST_PYTHON_LDFLAGS = -L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python37
 
 all:	$(TARGETS)
 
@@ -63,31 +66,31 @@ dependencies:
 ### Class/device tests
 
 keys_scpi_tester:	keys_scpi_tester.o signal_exception.o
-	$(LINK.cc) -o $@ keys_scpi_tester.o signal_exception.o
+	$(LINK.cc) -o $@ keys_scpi_tester.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 keys_alarm_tester:	keys_alarm_tester.o signal_exception.o
-	$(LINK.cc) -o $@ keys_alarm_tester.o signal_exception.o
+	$(LINK.cc) -o $@ keys_alarm_tester.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 keys_34972a_34901a_tester:	keys_34972a_34901a_tester.o signal_exception.o
-	$(LINK.cc) -o $@ keys_34972a_34901a_tester.o signal_exception.o
+	$(LINK.cc) -o $@ keys_34972a_34901a_tester.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 smc_modbus_tester:	smc_modbus_tester.o smc_modbus.o signal_exception.o
-	$(LINK.cc) -o $@ smc_modbus_tester.o smc_modbus.o signal_exception.o
+	$(LINK.cc) -o $@ smc_modbus_tester.o smc_modbus.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 smc_hrs_tester:	smc_hrs_tester.o smc_modbus.o signal_exception.o
-	$(LINK.cc) -o $@ smc_hrs_tester.o smc_modbus.o signal_exception.o
+	$(LINK.cc) -o $@ smc_hrs_tester.o smc_modbus.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 smc_hrz_tester:	smc_hrz_tester.o smc_modbus.o signal_exception.o
-	$(LINK.cc) -o $@ smc_hrz_tester.o smc_modbus.o signal_exception.o
+	$(LINK.cc) -o $@ smc_hrz_tester.o smc_modbus.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 digi_client_tester:	digi_client_tester.o smc_modbus.o signal_exception.o
-	$(LINK.cc) -o $@ digi_client_tester.o smc_modbus.o signal_exception.o
+	$(LINK.cc) -o $@ digi_client_tester.o smc_modbus.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 etn_pdu_tester:	etn_pdu_tester.o
-	$(LINK.cc) -o $@ etn_pdu_tester.o
+	$(LINK.cc) -o $@ etn_pdu_tester.o $(YAML_CPP_LDFLAGS)
 
 aa_actuated_valve_tester:	aa_actuated_valve_tester.o
-	$(LINK.cc) -o $@ aa_actuated_valve_tester.o
+	$(LINK.cc) -o $@ aa_actuated_valve_tester.o $(YAML_CPP_LDFLAGS)
 
 sensatronics_tester:	sensatronics_tester.o
 	$(LINK.cc) -o $@ sensatronics_tester.o
@@ -98,30 +101,30 @@ edgetech_htpb_tester:	edgetech_htpb_tester.o
 ### Measurements
 
 closed_loop_tester:	closed_loop_tester.o pid_controller.o smc_modbus.o signal_exception.o
-	$(LINK.cc) -o $@ closed_loop_tester.o pid_controller.o smc_modbus.o signal_exception.o
+	$(LINK.cc) -o $@ closed_loop_tester.o pid_controller.o smc_modbus.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 open_loop_logger:	open_loop_logger.o smc_modbus.o signal_exception.o
-	$(LINK.cc) -o $@ open_loop_logger.o smc_modbus.o signal_exception.o
+	$(LINK.cc) -o $@ open_loop_logger.o smc_modbus.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 step_response_logger:	step_response_logger.o smc_modbus.o signal_exception.o
-	$(LINK.cc) -o $@ step_response_logger.o smc_modbus.o signal_exception.o
+	$(LINK.cc) -o $@ step_response_logger.o smc_modbus.o signal_exception.o $(YAML_CPP_LDFLAGS)
 
 ### Simulators
 
 keys_34972a_34901a_simulator:	keys_34972a_34901a_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ keys_34972a_34901a_simulator.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ keys_34972a_34901a_simulator.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 smc_hrz_simulator:	smc_hrz_simulator.o smc_modbus_master.o signal_exception.o
-	$(LINK.cc) -o $@ smc_hrz_simulator.o smc_modbus_master.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ smc_hrz_simulator.o smc_modbus_master.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 aa_actuated_valve_simulator:	aa_actuated_valve_simulator.o signal_exception.o
 	$(LINK.cc) -o $@ aa_actuated_valve_simulator.o signal_exception.o -lrt
 
 etn_pdu_simulator:	etn_pdu_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ etn_pdu_simulator.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ etn_pdu_simulator.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 etn_pdu8_simulator:	etn_pdu8_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ etn_pdu8_simulator.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ etn_pdu8_simulator.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 etn_pdu8_simulator.o:	etn_pdu8_simulator.cc
 
@@ -129,21 +132,21 @@ etn_pdu8_simulator.cc:	etn_pdu_simulator.cc
 	sed -e 's/"etn1"/"etn2"/g' -e 's/server<16>/server<8>/g' < $< > $@
 
 scr_simulator:	scr_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ scr_simulator.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ scr_simulator.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 enu_simulator:	enu_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ enu_simulator.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ enu_simulator.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 edgetech_htpb_simulator:	edgetech_htpb_simulator.o signal_exception.o
-	$(LINK.cc) -o $@ edgetech_htpb_simulator.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ edgetech_htpb_simulator.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 ### Boost IPC
 
 keys_34972a_34901a_ipc_server:	keys_34972a_34901a_ipc_server.o signal_exception.o
-	$(LINK.cc) -o $@ keys_34972a_34901a_ipc_server.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ keys_34972a_34901a_ipc_server.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 smc_hrz_ipc_server:	smc_hrz_ipc_server.o smc_modbus.o signal_exception.o
-	$(LINK.cc) -o $@ smc_hrz_ipc_server.o smc_modbus.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ smc_hrz_ipc_server.o smc_modbus.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 scr_tcs1_ipc_server:	scr_tcs1_ipc_server.o pid_controller.o signal_exception.o
 	$(LINK.cc) -o $@ scr_tcs1_ipc_server.o pid_controller.o signal_exception.o -lrt
@@ -155,10 +158,10 @@ scr_rhc_ipc_server:	scr_rhc_ipc_server.o signal_exception.o
 	$(LINK.cc) -o $@ scr_rhc_ipc_server.o signal_exception.o -lrt
 
 etn_pdu_ipc_server:	etn_pdu_ipc_server.o signal_exception.o
-	$(LINK.cc) -o $@ etn_pdu_ipc_server.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ etn_pdu_ipc_server.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 etn_pdu8_ipc_server:	etn_pdu8_ipc_server.o signal_exception.o
-	$(LINK.cc) -o $@ etn_pdu8_ipc_server.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ etn_pdu8_ipc_server.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 etn_pdu8_ipc_server.o:	etn_pdu8_ipc_server.cc
 
@@ -166,7 +169,7 @@ etn_pdu8_ipc_server.cc:	etn_pdu_ipc_server.cc
 	sed -e 's/"etn1"/"etn2"/g' -e 's/ETN::PDU<16>/ETN::PDU<8>/g' < $< > $@
 
 aa_actuated_valve_ipc_server:	aa_actuated_valve_ipc_server.o signal_exception.o
-	$(LINK.cc) -o $@ aa_actuated_valve_ipc_server.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ aa_actuated_valve_ipc_server.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 aa_actuated_valve_ipc_overlay_tester:	aa_actuated_valve_ipc_overlay_tester.o
 	$(LINK.cc) -o $@ aa_actuated_valve_ipc_overlay_tester.o -lrt
@@ -175,7 +178,7 @@ mhs_enu_ipc_logger:	mhs_enu_ipc_logger.o signal_exception.o
 	$(LINK.cc) -o $@ mhs_enu_ipc_logger.o signal_exception.o -lrt
 
 edgetech_htpb_ipc_server:	edgetech_htpb_ipc_server.o signal_exception.o
-	$(LINK.cc) -o $@ edgetech_htpb_ipc_server.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ edgetech_htpb_ipc_server.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 ipc_resource_allocator:	ipc_resource_allocator.o
 	$(LINK.cc) -o $@ ipc_resource_allocator.o -lrt
@@ -190,117 +193,102 @@ ipc_resource_checker:	ipc_resource_checker.o
 	$(LINK.cc) -o $@ ipc_resource_checker.o -lrt
 
 scr_supervisor:	scr_supervisor.o signal_exception.o
-	$(LINK.cc) -o $@ scr_supervisor.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ scr_supervisor.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 sps_supervisor:	sps_supervisor.o signal_exception.o
-	$(LINK.cc) -o $@ sps_supervisor.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ sps_supervisor.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 sps_supervisor_2:	sps_supervisor_2.o signal_exception.o
-	$(LINK.cc) -o $@ sps_supervisor_2.o signal_exception.o -lrt
+	$(LINK.cc) -o $@ sps_supervisor_2.o signal_exception.o $(YAML_CPP_LDFLAGS) -lrt
 
 ### pybind11 (default)
 
 keys_34972a_34901a_ipc.so:	keys_34972a_34901a_ipc_py.o
-	$(LINK.cc) -shared -o $@ keys_34972a_34901a_ipc_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ keys_34972a_34901a_ipc_py.o $(PYTHON_LDFLAGS) -lrt
 
 keys_34972a_34901a_ipc_py.o:	keys_34972a_34901a_ipc_py.cc keys_34972a_34901a_ipc.hh keys_34972a_34901a_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ keys_34972a_34901a_ipc_py.cc
 
 smc_modbus.so:	smc_modbus_py.o smc_modbus.o
-	$(LINK.cc) -shared -o $@ smc_modbus_py.o smc_modbus.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m
+	$(LINK.cc) -shared -o $@ smc_modbus_py.o smc_modbus.o $(PYTHON_LDFLAGS)
 
 smc_modbus_py.o:	smc_modbus_py.cc smc_modbus.hh smc_modbus.icc smc_modbus.cc
 	$(COMPILE.cc) -o $@ smc_modbus_py.cc
 
 smc_hrs.so:	smc_hrs_py.o smc_modbus.o
-	$(LINK.cc) -shared -o $@ smc_hrs_py.o smc_modbus.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m
+	$(LINK.cc) -shared -o $@ smc_hrs_py.o smc_modbus.o $(PYTHON_LDFLAGS)
 
 smc_hrs_py.o:	smc_hrs_py.cc smc_hrs.hh smc_hrs.icc
 	$(COMPILE.cc) -o $@ smc_hrs_py.cc
 
 smc_hrz.so:	smc_hrz_py.o smc_modbus.o
-	$(LINK.cc) -shared -o $@ smc_hrz_py.o smc_modbus.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m
+	$(LINK.cc) -shared -o $@ smc_hrz_py.o smc_modbus.o $(PYTHON_LDFLAGS)
 
 smc_hrz_py.o:	smc_hrz_py.cc smc_hrz.hh smc_hrz.icc
 	$(COMPILE.cc) -o $@ smc_hrz_py.cc
 
 smc_hrz_ipc.so:	smc_hrz_ipc_py.o
-	$(LINK.cc) -shared -o $@ smc_hrz_ipc_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ smc_hrz_ipc_py.o $(PYTHON_LDFLAGS) -lrt
 
 smc_hrz_ipc_py.o:	smc_hrz_ipc_py.cc smc_hrz_ipc.hh smc_hrz_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ smc_hrz_ipc_py.cc
 
 scr_tcs1_ipc.so:	scr_tcs1_ipc_py.o
-	$(LINK.cc) -shared -o $@ scr_tcs1_ipc_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ scr_tcs1_ipc_py.o $(PYTHON_LDFLAGS) -lrt
 
 scr_tcs1_ipc_py.o:	scr_tcs1_ipc_py.cc scr_tcs1_ipc.hh scr_tcs1_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ scr_tcs1_ipc_py.cc
 
 scr_tcs_ipc.so:	scr_tcs_ipc_py.o
-	$(LINK.cc) -shared -o $@ scr_tcs_ipc_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ scr_tcs_ipc_py.o $(PYTHON_LDFLAGS) -lrt
 
 scr_tcs_ipc_py.o:	scr_tcs_ipc_py.cc scr_tcs_ipc.hh scr_tcs_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ scr_tcs_ipc_py.cc
 
 scr_rhc_ipc.so:	scr_rhc_ipc_py.o
-	$(LINK.cc) -shared -o $@ scr_rhc_ipc_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ scr_rhc_ipc_py.o $(PYTHON_LDFLAGS) -lrt
 
 scr_rhc_ipc_py.o:	scr_rhc_ipc_py.cc scr_rhc_ipc.hh scr_rhc_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ scr_rhc_ipc_py.cc
 
 etn_pdu_ipc.so:	etn_pdu_ipc_py.o
-	$(LINK.cc) -shared -o $@ etn_pdu_ipc_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ etn_pdu_ipc_py.o $(PYTHON_LDFLAGS) -lrt
 
 etn_pdu_ipc_py.o:	etn_pdu_ipc_py.cc etn_pdu_ipc.hh etn_pdu_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ etn_pdu_ipc_py.cc
 
 mhs_enu_ipc.so:	mhs_enu_ipc_py.o
-	$(LINK.cc) -shared -o $@ mhs_enu_ipc_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ mhs_enu_ipc_py.o $(PYTHON_LDFLAGS) -lrt
 
 mhs_enu_ipc_py.o:	mhs_enu_ipc_py.cc mhs_enu_ipc.hh mhs_enu_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ mhs_enu_ipc_py.cc
 
 std_array.so:	std_array_py.o
-	$(LINK.cc) -shared -o $@ std_array_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ std_array_py.o $(PYTHON_LDFLAGS) -lrt
 
 std_array_py.o:	std_array_py.cc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ std_array_py.cc
 
 std_ctime.so:	std_ctime_py.o
-	$(LINK.cc) -shared -o $@ std_ctime_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ std_ctime_py.o $(PYTHON_LDFLAGS) -lrt
 
 std_ctime_py.o:	std_ctime_py.cc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ std_ctime_py.cc
 
 sensatronics.so:	sensatronics_py.o
-	$(LINK.cc) -shared -o $@ sensatronics_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ sensatronics_py.o $(PYTHON_LDFLAGS) -lrt
 
 sensatronics_py.o:	sensatronics_py.cc
 	$(COMPILE.cc) -o $@ sensatronics_py.cc
 
 edgetech_htpb_ipc.so:	edgetech_htpb_ipc_py.o
-	$(LINK.cc) -shared -o $@ edgetech_htpb_ipc_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ edgetech_htpb_ipc_py.o $(PYTHON_LDFLAGS) -lrt
 
 edgetech_htpb_ipc_py.o:	edgetech_htpb_ipc_py.cc edgetech_htpb_ipc.hh edgetech_htpb_ipc.icc
 	$(COMPILE.cc) -DPYTHON_BINDING -o $@ edgetech_htpb_ipc_py.cc
 
 edgetech_htpb.so:	edgetech_htpb_py.o
-	$(LINK.cc) -shared -o $@ edgetech_htpb_py.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m -lrt
+	$(LINK.cc) -shared -o $@ edgetech_htpb_py.o $(PYTHON_LDFLAGS) -lrt
 
 edgetech_htpb_py.o:	edgetech_htpb_py.cc
 	$(COMPILE.cc) -o $@ edgetech_htpb_py.cc
@@ -308,25 +296,19 @@ edgetech_htpb_py.o:	edgetech_htpb_py.cc
 ### Boost.Python (legacy)
 
 smc_modbus_boost.so:	smc_modbus_boost_py.o smc_modbus.o
-	$(LINK.cc) -shared -o $@ smc_modbus_boost_py.o smc_modbus.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python37
+	$(LINK.cc) -shared -o $@ smc_modbus_boost_py.o smc_modbus.o $(BOOST_PYTHON_LDFLAGS) $(PYTHON_LDFLAGS)
 
 smc_modbus_boost_py.o:	smc_modbus_boost_py.cc smc_modbus.hh smc_modbus.icc smc_modbus.cc
 	$(COMPILE.cc) -o $@ smc_modbus_boost_py.cc
 
 smc_hrs_boost.so:	smc_hrs_boost_py.o smc_modbus.o
-	$(LINK.cc) -shared -o $@ smc_hrs_boost_py.o smc_modbus.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python37
+	$(LINK.cc) -shared -o $@ smc_hrs_boost_py.o smc_modbus.o $(BOOST_PYTHON_LDFLAGS) $(PYTHON_LDFLAGS)
 
 smc_hrs_boost_py.o:	smc_hrs_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrs.hh smc_hrs.icc
 	$(COMPILE.cc) -o $@ smc_hrs_boost_py.cc
 
 smc_hrz_boost.so:	smc_hrz_boost_py.o smc_modbus.o
-	$(LINK.cc) -shared -o $@ smc_hrz_boost_py.o smc_modbus.o \
-		-L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.7m \
-		-L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python37
+	$(LINK.cc) -shared -o $@ smc_hrz_boost_py.o smc_modbus.o $(BOOST_PYTHON_LDFLAGS) $(PYTHON_LDFLAGS)
 
 smc_hrz_boost_py.o:	smc_hrz_boost_py.cc boost_python_type_converter.hh boost_python_type_converter.icc smc_hrz.hh smc_hrz.icc
 	$(COMPILE.cc) -o $@ smc_hrz_boost_py.cc
