@@ -126,4 +126,8 @@ DEVICES = {
     'tcs': {
         1: 'SCR Weighted Temp.',
     },
+    'rhc': {
+        2: 'SCR Relative Humidity Upper Threshold',
+        3: 'SCR Relative Humidity Lower Threshold',
+    },
 }
