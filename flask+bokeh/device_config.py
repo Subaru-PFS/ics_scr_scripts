@@ -122,6 +122,7 @@ DEVICES = {
         3: 'SCR Relative Humidity Inside',
     },
     'tcs1': {
+        1: 'SMs Weighted Temp.',
     },
     'tcs': {
         1: 'SCR Weighted Temp.',
