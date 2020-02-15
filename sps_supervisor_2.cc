@@ -125,6 +125,11 @@ main(int argc, char** argv)
                                 logger->warn("heat_exchanger_state: OFF --> ON");
                                 heat_exchanger_state = heat_exchanger_state::ON;
                             }
+                            else
+                            {
+                                logger->info("system_state: ENGAGED --> TERMINATED");
+                                return 0;
+                            }
                         }
                     }
                     const struct ::timespec delay = {period, 0};
