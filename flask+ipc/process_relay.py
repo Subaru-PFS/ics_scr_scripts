@@ -24,7 +24,11 @@ class ProcessRelay(object):
         rhc=('scr_rhc_ipc_server', ('/home/hiro/src/pfs-sbr-id/scr_rhc_ipc_server', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/rhc.log', '--period=60')),
         scrsupv=('scr_supervisor', ('/home/hiro/src/pfs-sbr-id/scr_supervisor', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/scr_supervisor.log')),
         spssupv=('sps_supervisor', ('/home/hiro/src/pfs-sbr-id/sps_supervisor', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/sps_supervisor.log')),
-        spssupv2=('sps_supervisor_2', ('/home/hiro/src/pfs-sbr-id/sps_supervisor_2', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/sps_supervisor_2.log'))
+        spssupv2=('sps_supervisor_2', ('/home/hiro/src/pfs-sbr-id/sps_supervisor_2', '--config-file=/home/hiro/src/pfs-sbr-id/system_config.yml', '--log-file=/home/hiro/src/pfs-sbr-id/log/sps_supervisor_2.log')),
+        enu1=('mhs_enu_ipc_logger .*--device=enu1', ('/home/hiro/src/pfs-sbr-id/mhs_enu_ipc_logger', '--device=enu1', '--log-file=/home/hiro/src/pfs-sbr-id/log/enu1.log', '--period=60')),
+        enu2=('mhs_enu_ipc_logger .*--device=enu2', ('/home/hiro/src/pfs-sbr-id/mhs_enu_ipc_logger', '--device=enu2', '--log-file=/home/hiro/src/pfs-sbr-id/log/enu2.log', '--period=60')),
+        enu3=('mhs_enu_ipc_logger .*--device=enu3', ('/home/hiro/src/pfs-sbr-id/mhs_enu_ipc_logger', '--device=enu3', '--log-file=/home/hiro/src/pfs-sbr-id/log/enu3.log', '--period=60')),
+        enu4=('mhs_enu_ipc_logger .*--device=enu4', ('/home/hiro/src/pfs-sbr-id/mhs_enu_ipc_logger', '--device=enu4', '--log-file=/home/hiro/src/pfs-sbr-id/log/enu4.log', '--period=60'))
     )
 
     def __init__(self, period=5):

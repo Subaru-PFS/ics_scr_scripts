@@ -45,6 +45,12 @@
             <tr><th class="row">Keysight (IR4-1)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys2-timestamp"></td></tr>
             <tr><th class="row">Keysight (IR4-2)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys3-timestamp"></td></tr>
             <tr><th class="row">Edgetech (SCR)</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="htpb1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="htpb1-timestamp"></td></tr>
+            <tr><th class="row">ENU 1 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu1-timestamp"></td></tr>
+<!--
+            <tr><th class="row">ENU 2 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu2-timestamp"></td></tr>
+            <tr><th class="row">ENU 3 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu3-timestamp"></td></tr>
+            <tr><th class="row">ENU 4 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu4-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu4-timestamp"></td></tr>
+-->
             <tr><th class="row"></th><th colspan="2">Round-trip Delay<br>(ms)</th></tr>
             <tr><th class="row">UI Server</th><td colspan="2" id="ping-pong"></td></tr>
           </table>
@@ -996,21 +1002,25 @@
           for (let n = 1; n <= 20; ++n) {
               d3.select("#enu1-tc" + n).text((message.data[n - 1]).toFixed(2));
           }
+          d3.select("#enu1-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("enu2", function(message) {
           for (let n = 1; n <= 20; ++n) {
               d3.select("#enu2-tc" + n).text((message.data[n - 1]).toFixed(2));
           }
+          d3.select("#enu2-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("enu3", function(message) {
           for (let n = 1; n <= 20; ++n) {
               d3.select("#enu3-tc" + n).text((message.data[n - 1]).toFixed(2));
           }
+          d3.select("#enu3-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("enu4", function(message) {
           for (let n = 1; n <= 20; ++n) {
               d3.select("#enu4-tc" + n).text((message.data[n - 1]).toFixed(2));
           }
+          d3.select("#enu4-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("tcs1", function(message) {
           d3.select("#tcs1-run").property("checked", (message.system_state == 2)).property("indeterminate", false);
@@ -1162,6 +1172,10 @@
           d3.select("#scrsupv-proc").property("checked", message.scrsupv).property("indeterminate", false);
           d3.select("#spssupv-proc").property("checked", message.spssupv).property("indeterminate", false);
           d3.select("#spssupv2-proc").property("checked", message.spssupv2).property("indeterminate", false);
+          d3.select("#enu1-proc").property("checked", message.enu1).property("indeterminate", false);
+          d3.select("#enu2-proc").property("checked", message.enu2).property("indeterminate", false);
+          d3.select("#enu3-proc").property("checked", message.enu3).property("indeterminate", false);
+          d3.select("#enu4-proc").property("checked", message.enu4).property("indeterminate", false);
           d3.select("#proc-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       d3.select("#keys1-proc").on("change", function() {
@@ -1238,6 +1252,26 @@
           d3.event.preventDefault();
           d3.select("#spssupv2-proc").property("indeterminate", true)
           socket.emit("proc-rc", {key: "spssupv2", value: d3.select("#spssupv2-proc").property("checked")});
+      });
+      d3.select("#enu1-proc").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#enu1-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "enu1", value: d3.select("#enu1-proc").property("checked")});
+      });
+      d3.select("#enu2-proc").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#enu2-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "enu2", value: d3.select("#enu2-proc").property("checked")});
+      });
+      d3.select("#enu3-proc").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#enu3-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "enu3", value: d3.select("#enu3-proc").property("checked")});
+      });
+      d3.select("#enu4-proc").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#enu4-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "enu4", value: d3.select("#enu4-proc").property("checked")});
       });
     </script>
   </body>
