@@ -1000,25 +1000,33 @@
       }
       socket.on("enu1", function(message) {
           for (let n = 1; n <= 20; ++n) {
-              d3.select("#enu1-tc" + n).text((message.data[n - 1]).toFixed(2));
+              if (message.data[n - 1] != null) {
+                  d3.select("#enu1-tc" + n).text((message.data[n - 1]).toFixed(2));
+              }
           }
           d3.select("#enu1-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("enu2", function(message) {
           for (let n = 1; n <= 20; ++n) {
-              d3.select("#enu2-tc" + n).text((message.data[n - 1]).toFixed(2));
+              if (message.data[n - 1] != null) {
+                  d3.select("#enu2-tc" + n).text((message.data[n - 1]).toFixed(2));
+              }
           }
           d3.select("#enu2-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("enu3", function(message) {
           for (let n = 1; n <= 20; ++n) {
-              d3.select("#enu3-tc" + n).text((message.data[n - 1]).toFixed(2));
+              if (message.data[n - 1] != null) {
+                  d3.select("#enu3-tc" + n).text((message.data[n - 1]).toFixed(2));
+              }
           }
           d3.select("#enu3-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("enu4", function(message) {
           for (let n = 1; n <= 20; ++n) {
-              d3.select("#enu4-tc" + n).text((message.data[n - 1]).toFixed(2));
+              if (message.data[n - 1] != null) {
+                  d3.select("#enu4-tc" + n).text((message.data[n - 1]).toFixed(2));
+              }
           }
           d3.select("#enu4-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
