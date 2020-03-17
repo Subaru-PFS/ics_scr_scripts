@@ -58,7 +58,7 @@ main(int argc, char** argv)
                         logger->info("data = {}", ipc.ref_data());
                     }
                     ++quantum;
-                    if (quantum == nquanta)
+                    if (quantum >= nquanta)
                         quantum = 0;
                     AA::ActuatedValveCommand command;
                     unsigned int priority;
