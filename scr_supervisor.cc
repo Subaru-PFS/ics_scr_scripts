@@ -97,7 +97,7 @@ main(int argc, char** argv)
                         }
                     }
                     const struct ::timespec delay = {period, 0};
-                    ::nanosleep(&delay, 0);
+                    ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }
             }
             catch (const Signal::Interrupt& e)
@@ -110,7 +110,7 @@ main(int argc, char** argv)
                 logger->error(e.what());
             }
             const struct ::timespec restart_delay = {period, 0};
-            ::nanosleep(&restart_delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &restart_delay, 0);
         }
     }
     catch (const std::exception& e)

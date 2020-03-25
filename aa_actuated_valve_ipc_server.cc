@@ -72,7 +72,7 @@ main(int argc, char** argv)
                         else if (command.id == AA::ActuatedValveCommandId::SET_STATE)
                             av.set_state(command.data1, { !!command.data2, !!command.data3 });
                     }
-                    ::nanosleep(&delay, 0);
+                    ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }
             }
             catch (const ETN::Exception& e)
@@ -93,7 +93,7 @@ main(int argc, char** argv)
                 break;
             }
             const struct ::timespec restart_delay = { period, 0 };
-            ::nanosleep(&restart_delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &restart_delay, 0);
         }
     }
     catch (const std::exception& e)

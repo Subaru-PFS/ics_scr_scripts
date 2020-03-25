@@ -170,7 +170,7 @@ main(int argc, char** argv)
                 }
                 break;
             }
-            ::nanosleep(&tcycle, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &tcycle, 0);
         }
     }
     catch (const Signal::Interrupt& e)

@@ -40,7 +40,7 @@ main(int argc, char** argv)
                       << ' ' << smc_register[0x0007] << ' ' << smc_register[0x0009]
                       << ' ' << smc_register[0x000b] << std::endl;
             const struct ::timespec delay = { period - 1, 900000000 };
-            ::nanosleep(&delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
         }
     }
     catch (const SMC::Exception& e)

@@ -33,7 +33,7 @@ main(int argc, char** argv)
                 std::cerr << ',' << data[i];
             std::cerr << std::endl;
             const struct ::timespec delay = { 5, 0 };      // 5 seconds
-            ::nanosleep(&delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
         }
     }
     catch (const KEYS::Exception& e)

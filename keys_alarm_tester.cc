@@ -67,7 +67,7 @@ main(int argc, char** argv)
                     break;
                 }
                 const struct ::timespec delay = { 0, 50000000 };      // 50 ms
-                ::nanosleep(&delay, 0);
+                ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
             }
             const auto value = scpi.query<std::string>("DATA:REMOVE? 1");
             //const auto value = scpi.query<std::string>("R? 1");

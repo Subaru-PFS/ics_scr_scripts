@@ -43,7 +43,7 @@ main(int argc, char** argv)
                     {
                         std::cerr << "discharging_temperature = " << (smc.discharge_temperature() / 10.0) << " C" << std::endl;
                         const struct ::timespec delay = { period - 1, 900000000 };
-                        ::nanosleep(&delay, 0);
+                        ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                     }
                 }
                 catch (const Signal::Interrupt&)
@@ -63,7 +63,7 @@ main(int argc, char** argv)
                     {
                         std::cerr << "discharging_flow_rate = " << (smc.discharge_flow_rate() / 10.0) << (smc.status_flag() & 0x8 ? " GPM" : " LPM") << std::endl;
                         const struct ::timespec delay = { period - 1, 900000000 };
-                        ::nanosleep(&delay, 0);
+                        ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                     }
                 }
                 catch (const Signal::Interrupt&)

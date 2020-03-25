@@ -292,7 +292,7 @@ main(int argc, char** argv)
 
             previous_time = current_time;
             const struct ::timespec delay = { period, 0 };
-            ::nanosleep(&delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
         }
     }
     catch (const Signal::Interrupt& e)

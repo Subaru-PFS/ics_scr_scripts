@@ -67,7 +67,7 @@ main(int argc, char** argv)
                       << ' ' << smc_registers[0x000b]
                       << ' ' << process_temperature << " 0" << std::endl;
             const struct ::timespec delay = { period > 0 ? period - 1 : 0, period > 0 ? 800000000 : 0 };
-            ::nanosleep(&delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
         }
     }
     catch (const KEYS::Exception& e)

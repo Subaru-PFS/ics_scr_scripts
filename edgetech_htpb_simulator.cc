@@ -23,7 +23,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
         {
             const struct ::timespec delay = { std::rand() / ((RAND_MAX + 1L) / 6), 0 };
             std::cerr << "server: delay = " << delay.tv_sec << std::endl;
-            ::nanosleep(&delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
             const char* format = "\n\rDP\370C=%.2f,AT\370C=%.2f,%%RH=%.2f";
             const auto dp = ipc.ref_data().readings[0];
             const auto at = ipc.ref_data().readings[1];

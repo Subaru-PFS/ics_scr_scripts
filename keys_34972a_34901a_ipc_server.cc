@@ -102,7 +102,7 @@ main(int argc, char** argv)
                         if (command.id == KEYS::DAQCommandId::TRIGGER)
                             sample_now = true;
                     }
-                    ::nanosleep(&delay, 0);
+                    ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }
             }
             catch (const KEYS::Exception& e)
@@ -119,7 +119,7 @@ main(int argc, char** argv)
                 break;
             }
             const struct ::timespec restart_delay = { period, 0 };
-            ::nanosleep(&restart_delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &restart_delay, 0);
         }
     }
     catch (const std::exception& e)

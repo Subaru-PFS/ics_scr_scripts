@@ -105,7 +105,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
                     if (delay == 0)
                         f();
                     else if (delay > 0)
-                        std::thread([&]{ const struct ::timespec t = { delay, 0 }; ::nanosleep(&t, 0); f(); }).detach();
+                        std::thread([&]{ const struct ::timespec t = { delay, 0 }; ::clock_nanosleep(CLOCK_REALTIME, 0, &t, 0); f(); }).detach();
                 }
                 else if (std::regex_search(
                         message, w, std::regex(
@@ -128,7 +128,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
                     if (delay == 0)
                         f();
                     else if (delay > 0)
-                        std::thread([&]{ const struct ::timespec t = { delay, 0 }; ::nanosleep(&t, 0); f(); }).detach();
+                        std::thread([&]{ const struct ::timespec t = { delay, 0 }; ::clock_nanosleep(CLOCK_REALTIME, 0, &t, 0); f(); }).detach();
                 }
             }
         }

@@ -43,7 +43,7 @@ main(int argc, char** argv)
                     {
                         std::cerr << "discharge_temperature = " << (smc.discharge_temperature() / 10.0) << (smc.status_flag_1() & 0x400 ? " F" : " C") << std::endl;
                         const struct ::timespec delay = { period - 1, 900000000 };
-                        ::nanosleep(&delay, 0);
+                        ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                     }
                 }
                 catch (const Signal::Interrupt&)

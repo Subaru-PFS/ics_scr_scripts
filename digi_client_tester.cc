@@ -50,7 +50,7 @@ main(int argc, char** argv)
                           << ' ' << smc_register[0x0007] << ' ' << smc_register[0x0009]
                           << ' ' << smc_register[0x000b] << std::endl;
                 const struct ::timespec delay = { 5, 0 };
-                ::nanosleep(&delay, 0);
+                ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
             }
         }
         catch (const SMC::Exception& e)
@@ -76,7 +76,7 @@ main(int argc, char** argv)
         }
         std::cerr << "*******************************************************************************" << std::endl;
         const struct ::timespec restart_delay = { 30, 0 };
-        ::nanosleep(&restart_delay, 0);
+        ::clock_nanosleep(CLOCK_REALTIME, 0, &restart_delay, 0);
     }
 #ifdef USE_EXECV
     if (do_exec)
@@ -84,7 +84,7 @@ main(int argc, char** argv)
         // This is another way to recover from a power failure.
         std::cerr << "* exec ************************************************************************" << std::endl;
         const struct ::timespec restart_delay = { 30, 0 };
-        ::nanosleep(&restart_delay, 0);
+        ::clock_nanosleep(CLOCK_REALTIME, 0, &restart_delay, 0);
         ::execv("/home/hiro/src/pfs-sbr-id/digi_client_tester", argv);
     }
 #endif

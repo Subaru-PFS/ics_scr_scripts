@@ -208,7 +208,7 @@ main(int argc, char** argv)
                             process_value_weights[command.idata - 1] = command.data;
                         }
                     }
-                    ::nanosleep(&delay, 0);
+                    ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }
             }
             catch (const Signal::Interrupt& e)
@@ -217,7 +217,7 @@ main(int argc, char** argv)
                 break;
             }
             const struct ::timespec restart_delay = { sampling_interval, 0 };
-            ::nanosleep(&restart_delay, 0);
+            ::clock_nanosleep(CLOCK_REALTIME, 0, &restart_delay, 0);
         }
     }
     catch (const std::exception& e)
