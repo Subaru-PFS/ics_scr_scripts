@@ -67,11 +67,9 @@ def render_graph(logdir=None, metrics=None, start=None, end=None, options={}):
         p.legend.spacing = 0 # 3
     script, div = components(p)
     head = '''
-<link rel="stylesheet" href="{}">
 <script src="{}"></script>
 <script>Bokeh.set_log_level("info");</script>
 '''.format(
-        url_for('static', filename='css/bokeh.min.css'),
         url_for('static', filename='js/bokeh.min.js')
     )
     return head, script, div
