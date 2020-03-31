@@ -57,8 +57,9 @@ def render_graph(logdir=None, metrics=None, start=None, end=None, options={}):
                                     for channel in devices[device]:
                                         data[channel].append(float(columns[channel + 1]))
         for channel in devices[device]:
-            p.line(x=timestamp, y=data[channel], color=next(color), line_width=2, legend=DEVICES[device][channel])
+            p.line(x=timestamp, y=data[channel], color=next(color), line_width=2, legend_label=DEVICES[device][channel])
     if p.legend:
+        p.legend.location = 'top_left'
         p.legend.background_fill_alpha = 0.5
         p.legend.click_policy = 'hide'
         # p.legend.label_text_font_size = '10pt'
