@@ -78,6 +78,7 @@ start_srv() {
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/keys_34972a_34901a_telemetry.py --config-file=$TLMCONFIG --device=keys1 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/keys_34972a_34901a_telemetry.py --config-file=$TLMCONFIG --device=keys2 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/etn_pdu_telemetry.py --config-file=$TLMCONFIG --device=etn2 1>/dev/null 2>&1 &
+    PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/smc_hrz_telemetry.py --config-file=$TLMCONFIG --device=smc1 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/smc_hrz_telemetry.py --config-file=$TLMCONFIG --device=smc2 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/edgetech_htpb_telemetry.py --config-file=$TLMCONFIG --device=htpb1 1>/dev/null 2>&1 &
 }
