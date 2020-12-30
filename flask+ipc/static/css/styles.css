@@ -1,5 +1,20 @@
 /* styles.css */
 
+:root {
+    --background-color: #dfdfdf; /* themed */
+}
+
+div.color1 {
+}
+
+div.color2 {
+    --background-color: #c7c7c7;
+}
+
+div.color3 {
+    --background-color: #afafaf;
+}
+
 body {
     font-family: Arial, Helvetica, san-serif;
     font-size: 100%;
@@ -23,7 +38,7 @@ th, td {
 
 th {
     font-size: 0.83em;
-    background-color: #dfdfdf;
+    background-color: var(--background-color);
 }
 
 td {
@@ -36,7 +51,7 @@ th.row {
 }
 
 td.disabled {
-    background-color: #dfdfdf;
+    background-color: var(--background-color);
 }
 
 .left {

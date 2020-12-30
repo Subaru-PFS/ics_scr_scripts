@@ -14,7 +14,7 @@
     <div style="display: inline-block;">
       <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
         <div>
-          <div>
+          <div class="color1">
             <table>
               <caption>ER Coolant Temps. &amp; Flow Rates</caption>
               <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
@@ -27,7 +27,7 @@
             </table>
           </div>
           <br>
-          <div>
+          <div class="color2">
             <table>
               <caption>Services</caption>
               <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
@@ -57,7 +57,7 @@
             </table>
           </div>
           <br>
-          <div>
+          <div class="color1">
             <table>
               <caption>Misc. Main Powers</caption>
               <tr><th class="row">IR3 Sensors</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="ir3-sensor-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
@@ -75,7 +75,7 @@
             </table>
           </div>
         </div>
-        <div>
+        <div class="color3">
           <div>
             <table>
               <caption>SM SMC Chiller</caption>
@@ -148,7 +148,7 @@
             </table>
           </div>
         </div>
-        <div>
+        <div class="color1">
           <div>
             <table>
               <caption>SCR SMC Chiller</caption>
@@ -205,7 +205,7 @@
             </table>
           </div>
         </div>
-        <div>
+        <div class="color1">
           <div>
             <table>
               <caption>SCR Temp. Controller</caption>
@@ -276,7 +276,7 @@
           </div>
         </div>
         <div>
-          <div>
+          <div class="color3">
             <table>
               <caption>SM Temp. Controller</caption>
               <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
@@ -294,7 +294,7 @@
             </table>
           </div>
           <br>
-          <div>
+          <div class="color2">
             <table>
               <caption>ENU 1 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
@@ -322,7 +322,7 @@
           </div>
 <!--
           <br>
-          <div>
+          <div class="color3">
             <table>
               <caption>ENU 2 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
@@ -349,7 +349,7 @@
             </table>
           </div>
           <br>
-          <div>
+          <div class="color2">
             <table>
               <caption>ENU 3 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
@@ -376,7 +376,7 @@
             </table>
           </div>
           <br>
-          <div>
+          <div class="color3">
             <table>
               <caption>ENU 4 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
