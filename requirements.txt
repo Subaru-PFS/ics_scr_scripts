@@ -29,5 +29,5 @@ tornado
 typing-extensions
 validators
 Werkzeug
-WTForms==2.2.1
+WTForms
 WTForms-Components
