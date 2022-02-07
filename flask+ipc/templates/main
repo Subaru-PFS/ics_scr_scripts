@@ -19,11 +19,11 @@
               <caption>ER Coolant Temps. &amp; Flow Rates</caption>
               <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
               <tr><th class="row">Manf. Inl.</th><td id="keys2-v29"></td><td id="keys2-v30"></td></tr>
-              <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v39"></td><td id="keys2-v40"></td></tr>
-              <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v33"></td><td id="keys2-v34"></td></tr>
-              <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v31"></td><td id="keys2-v32"></td></tr>
-              <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v37"></td><td id="keys2-v38"></td></tr>
-              <tr><th class="row">Manf. Rtn. 5</th><td id="keys2-v35"></td><td id="keys2-v36"></td></tr>
+              <tr><th class="row">SM1 Rack Rtn.</th><td id="keys2-v39"></td><td id="keys2-v40"></td></tr>
+              <tr><th class="row">SM2 Rack Rtn.</th><td id="keys2-v33"></td><td id="keys2-v34"></td></tr>
+              <tr><th class="row">SM3 Rack Rtn.</th><td id="keys2-v31"></td><td id="keys2-v32"></td></tr>
+              <tr><th class="row">SM4 Rack Rtn.</th><td id="keys2-v37"></td><td id="keys2-v38"></td></tr>
+              <tr><th class="row">5th Rack Rtn.</th><td id="keys2-v35"></td><td id="keys2-v36"></td></tr>
             </table>
           </div>
           <br>
@@ -31,7 +31,7 @@
             <table>
               <caption>Services</caption>
               <tr><th class="row"></th><th>Process</th><th>Telemetry</th></tr>
-              <tr><th class="row">SM Backup Hex. Supv.</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv2-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
+              <tr><th class="row">SM Backup Hex. Supv.</th><td id="spssupv2-proc-td">stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv2-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
               <tr><th class="row">SM Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
               <tr><th class="row">SCR Supervisor</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="scrsupv-proc"><span class="slider round"></span></label>&nbsp;run</td><td class="disabled"></td></tr>
               <tr><th class="row">SM Temp. Controller</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="tcs1-timestamp"></td></tr>
@@ -79,7 +79,7 @@
           <div>
             <table>
               <caption>SM SMC Chiller</caption>
-              <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
+              <tr><th class="row"></th><td id="smc1-run-td">stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
               <tr><th class="row">PV (&#8451;)</th><td id="smc1-pv"></td></tr>
               <tr><th class="row">SV (&#8451;)</th>
                 <td>
@@ -102,14 +102,14 @@
               <tr><th class="row">Lytron Fac. Inl.</th><td id="keys1-v1"></td><td id="keys1-v2"></td></tr>
               <tr><th class="row">Lytron Sup.</th><td class="disabled"></td><td id="keys1-v3"></td></tr>
               <tr><th class="row">SMC Fac. Inl.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
-              <tr><th class="row">Manf. Sup. 1</th><td id="keys2-v2"></td><td id="keys2-v3"></td></tr>
-              <tr><th class="row">Manf. Sup. 2</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
-              <tr><th class="row">Manf. Sup. 3</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
-              <tr><th class="row">Manf. Sup. 4</th><td id="keys2-v8"></td><td id="keys2-v9"></td></tr>
-              <tr><th class="row">Manf. Rtn. 1</th><td id="keys2-v10"></td><td id="keys2-v11"></td></tr>
-              <tr><th class="row">Manf. Rtn. 2</th><td id="keys2-v13"></td><td id="keys2-v14"></td></tr>
-              <tr><th class="row">Manf. Rtn. 3</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
-              <tr><th class="row">Manf. Rtn. 4</th><td id="keys2-v17"></td><td id="keys2-v18"></td></tr>
+              <tr><th class="row">SM1 Sup.</th><td id="keys2-v2"></td><td id="keys2-v3"></td></tr>
+              <tr><th class="row">SM1 Rtn.</th><td id="keys2-v10"></td><td id="keys2-v11"></td></tr>
+              <tr><th class="row">SM2 Sup.</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
+              <tr><th class="row">SM2 Rtn.</th><td id="keys2-v13"></td><td id="keys2-v14"></td></tr>
+              <tr><th class="row">SM3 Sup.</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
+              <tr><th class="row">SM3 Rtn.</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
+              <tr><th class="row">SM4 Sup.</th><td id="keys2-v8"></td><td id="keys2-v9"></td></tr>
+              <tr><th class="row">SM4 Rtn.</th><td id="keys2-v17"></td><td id="keys2-v18"></td></tr>
               <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
               <tr><th class="row">Manf. Inl.</th><td colspan="2" id="keys2-v1"></td></tr>
             </table>
@@ -120,12 +120,12 @@
               <caption>SM Coolant Valves</caption>
               <tr><th class="row">Chiller Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-supply-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
               <tr><th class="row">Chiller Rtn.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-return-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-              <tr><th class="row">Manf. Inl.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
-              <tr><th class="row">Manf. Out.</th><td class="left">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;norm.</td></tr>
-              <tr><th class="row">Manf. Sup. 1</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-              <tr><th class="row">Manf. Sup. 2</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-              <tr><th class="row">Manf. Sup. 3</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-              <tr><th class="row">Manf. Sup. 4</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+              <tr><th class="row">Sup. 3-way Valve</th><td id="sps-manf-intake-valve-state-td">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;main</td></tr>
+              <tr><th class="row">Rtn. 3-way Valve</th><td id="sps-manf-output-valve-state-td">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;main</td></tr>
+              <tr><th class="row">SM1 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+              <tr><th class="row">SM2 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+              <tr><th class="row">SM3 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+              <tr><th class="row">SM4 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
             </table>
           </div>
           <br>
@@ -134,9 +134,9 @@
               <caption>SM Main Powers</caption>
               <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
               <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-              <tr><th class="row">Backup Pump</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-pump-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-              <tr><th class="row">Backup Hex. 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-              <tr><th class="row">Backup Hex. 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Backup Pump</th><td id="sps-pump-power-td">off&nbsp;<label class="switch"><input type="checkbox" id="sps-pump-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Backup Fans 1</th><td id="sps-hex-1-power-td">off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Backup Fans 2</th><td id="sps-hex-2-power-td">off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
             </table>
           </div>
           <br>
@@ -198,10 +198,23 @@
               <caption>SCR Main Powers</caption>
               <tr><th class="row">Lytron</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-lytron-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
               <tr><th class="row">SMC</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-smc-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-              <tr><th class="row">Hex. 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-              <tr><th class="row">Hex. 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-              <tr><th class="row">Hex. 3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
-              <tr><th class="row">Hex. 4</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-4-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Fans 1</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-1-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Fans 2</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-2-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Fans 3</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-3-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Fans 4</th><td>off&nbsp;<label class="switch"><input type="checkbox" id="scr-hex-4-power"><span class="slider round"></span></label>&nbsp;on</td></tr>
+            </table>
+          </div>
+          <br>
+          <div class="color3">
+            <table>
+              <caption>SM Backup Cooling System Group</caption>
+              <tr><th class="row">Backup Pump</th><td id="sps-pump-power-2-td">off&nbsp;<label class="switch"><input type="checkbox" id="sps-pump-power-2"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Backup Fans 1</th><td id="sps-hex-1-power-2-td">off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-1-power-2"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Backup Fans 2</th><td id="sps-hex-2-power-2-td">off&nbsp;<label class="switch"><input type="checkbox" id="sps-hex-2-power-2"><span class="slider round"></span></label>&nbsp;on</td></tr>
+              <tr><th class="row">Sup. 3-way Valve</th><td id="sps-manf-intake-valve-state-2-td">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state-2"><span class="slider round"></span></label>&nbsp;main</td></tr>
+              <tr><th class="row">Rtn. 3-way Valve</th><td id="sps-manf-output-valve-state-2-td">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state-2"><span class="slider round"></span></label>&nbsp;main</td></tr>
+              <tr><th class="row">Main Chiller</th><td id="smc1-run-2-td">stop&nbsp;<label class="switch"><input type="checkbox" id="smc1-run-2"><span class="slider round"></span></label>&nbsp;run</td></tr>
+              <tr><th class="row">Supervisor</th><td id="spssupv2-proc-2-td">stop&nbsp;<label class="switch"><input type="checkbox" id="spssupv2-proc-2"><span class="slider round"></span></label>&nbsp;run</td></tr>
             </table>
           </div>
         </div>
@@ -498,6 +511,9 @@
       //
       socket.on("smc1", function(message) {
           d3.select("#smc1-run").property("checked", !!(message.data[4] & 1)).property("indeterminate", false);
+          d3.select("#smc1-run-td").style("border", !!(message.data[4] & 1) ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#smc1-run-2").property("checked", !!(message.data[4] & 1)).property("indeterminate", false);
+          d3.select("#smc1-run-2-td").style("border", !!(message.data[4] & 1) ? "1px solid #000000" : "5px solid #b4b52e");
           if (d3.select("#smc1-sv").node() != document.activeElement) {
               d3.select("#smc1-sv").property("value", (message.data[11] / 10.0).toFixed(1));
           }
@@ -627,7 +643,14 @@
       d3.select("#smc1-run").on("change", function() {
           d3.event.preventDefault();
           d3.select("#smc1-run").property("indeterminate", true)
+          d3.select("#smc1-run-2").property("indeterminate", true)
           socket.emit("smc1-run", {value: d3.select("#smc1-run").property("checked")});
+      });
+      d3.select("#smc1-run-2").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#smc1-run-2").property("indeterminate", true)
+          d3.select("#smc1-run").property("indeterminate", true)
+          socket.emit("smc1-run", {value: d3.select("#smc1-run-2").property("checked")});
       });
       d3.select("form#smc1-set-sv").on("submit", function() {
           d3.event.preventDefault();
@@ -647,7 +670,13 @@
               d3.select("#keys1-v" + n).text((message.data[n - 1]).toFixed(2));
           }
           set_valve_state(message.data[40], message.data[41], "#sps-manf-intake-valve-state");
+          d3.select("#sps-manf-intake-valve-state-td").style("border", !message.data[41] ? "1px solid #000000" : "5px solid #b4b52e");
+          set_valve_state(message.data[40], message.data[41], "#sps-manf-intake-valve-state-2");
+          d3.select("#sps-manf-intake-valve-state-2-td").style("border", !message.data[41] ? "1px solid #000000" : "5px solid #b4b52e");
           set_valve_state(message.data[42], message.data[43], "#sps-manf-output-valve-state");
+          d3.select("#sps-manf-output-valve-state-td").style("border", !message.data[43] ? "1px solid #000000" : "5px solid #b4b52e");
+          set_valve_state(message.data[42], message.data[43], "#sps-manf-output-valve-state-2");
+          d3.select("#sps-manf-output-valve-state-2-td").style("border", !message.data[43] ? "1px solid #000000" : "5px solid #b4b52e");
           d3.select("#keys1-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("keys2", function(message) {
@@ -674,9 +703,18 @@
       });
       socket.on("etn1", function(message) {
           d3.select("#sps-pump-power").property("checked", !!(message.data[4])).property("indeterminate", false);
+          d3.select("#sps-pump-power-td").style("border", !(message.data[4]) ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#sps-pump-power-2").property("checked", !!(message.data[4])).property("indeterminate", false);
+          d3.select("#sps-pump-power-2-td").style("border", !(message.data[4]) ? "1px solid #000000" : "5px solid #b4b52e");
           d3.select("#ir3-sensor-power").property("checked", !!(message.data[5])).property("indeterminate", false);
           d3.select("#sps-hex-1-power").property("checked", !!(message.data[6])).property("indeterminate", false);
+          d3.select("#sps-hex-1-power-td").style("border", !(message.data[6]) ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#sps-hex-1-power-2").property("checked", !!(message.data[6])).property("indeterminate", false);
+          d3.select("#sps-hex-1-power-2-td").style("border", !(message.data[6]) ? "1px solid #000000" : "5px solid #b4b52e");
           d3.select("#sps-hex-2-power").property("checked", !!(message.data[7])).property("indeterminate", false);
+          d3.select("#sps-hex-2-power-td").style("border", !(message.data[7]) ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#sps-hex-2-power-2").property("checked", !!(message.data[7])).property("indeterminate", false);
+          d3.select("#sps-hex-2-power-2-td").style("border", !(message.data[7]) ? "1px solid #000000" : "5px solid #b4b52e");
           d3.select("#etn1-b1-power").property("checked", !!(message.data[8])).property("indeterminate", false);
           d3.select("#etn1-b2-power").property("checked", !!(message.data[9])).property("indeterminate", false);
           d3.select("#etn1-b3-power").property("checked", !!(message.data[10])).property("indeterminate", false);
@@ -690,21 +728,46 @@
       d3.select("#sps-manf-intake-valve-state").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-intake-valve-state").property("indeterminate", true)
+          d3.select("#sps-manf-intake-valve-state-2").property("indeterminate", true)
           const state = !d3.select("#sps-manf-intake-valve-state").property("checked");
+          socket.emit("etn1-set", {index: 1, value: state});
+          socket.emit("etn1-set", {index: 2, value: true});
+      });
+      d3.select("#sps-manf-intake-valve-state-2").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#sps-manf-intake-valve-state-2").property("indeterminate", true)
+          d3.select("#sps-manf-intake-valve-state").property("indeterminate", true)
+          const state = !d3.select("#sps-manf-intake-valve-state-2").property("checked");
           socket.emit("etn1-set", {index: 1, value: state});
           socket.emit("etn1-set", {index: 2, value: true});
       });
       d3.select("#sps-manf-output-valve-state").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-manf-output-valve-state").property("indeterminate", true)
+          d3.select("#sps-manf-output-valve-state-2").property("indeterminate", true)
           const state = !d3.select("#sps-manf-output-valve-state").property("checked");
+          socket.emit("etn1-set", {index: 3, value: state});
+          socket.emit("etn1-set", {index: 4, value: true});
+      });
+      d3.select("#sps-manf-output-valve-state-2").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#sps-manf-output-valve-state-2").property("indeterminate", true)
+          d3.select("#sps-manf-output-valve-state").property("indeterminate", true)
+          const state = !d3.select("#sps-manf-output-valve-state-2").property("checked");
           socket.emit("etn1-set", {index: 3, value: state});
           socket.emit("etn1-set", {index: 4, value: true});
       });
       d3.select("#sps-pump-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-pump-power").property("indeterminate", true)
+          d3.select("#sps-pump-power-2").property("indeterminate", true)
           socket.emit("etn1-set", {index: 5, value: d3.select("#sps-pump-power").property("checked")});
+      });
+      d3.select("#sps-pump-power-2").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#sps-pump-power-2").property("indeterminate", true)
+          d3.select("#sps-pump-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 5, value: d3.select("#sps-pump-power-2").property("checked")});
       });
       d3.select("#ir3-sensor-power").on("change", function() {
           d3.event.preventDefault();
@@ -714,12 +777,26 @@
       d3.select("#sps-hex-1-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-hex-1-power").property("indeterminate", true)
+          d3.select("#sps-hex-1-power-2").property("indeterminate", true)
           socket.emit("etn1-set", {index: 7, value: d3.select("#sps-hex-1-power").property("checked")});
+      });
+      d3.select("#sps-hex-1-power-2").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#sps-hex-1-power-2").property("indeterminate", true)
+          d3.select("#sps-hex-1-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 7, value: d3.select("#sps-hex-1-power-2").property("checked")});
       });
       d3.select("#sps-hex-2-power").on("change", function() {
           d3.event.preventDefault();
           d3.select("#sps-hex-2-power").property("indeterminate", true)
+          d3.select("#sps-hex-2-power-2").property("indeterminate", true)
           socket.emit("etn1-set", {index: 8, value: d3.select("#sps-hex-2-power").property("checked")});
+      });
+      d3.select("#sps-hex-2-power-2").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#sps-hex-2-power-2").property("indeterminate", true)
+          d3.select("#sps-hex-2-power").property("indeterminate", true)
+          socket.emit("etn1-set", {index: 8, value: d3.select("#sps-hex-2-power-2").property("checked")});
       });
       d3.select("#etn1-b1-power").on("change", function() {
           d3.event.preventDefault();
@@ -1182,6 +1259,9 @@
           d3.select("#scrsupv-proc").property("checked", message.scrsupv).property("indeterminate", false);
           d3.select("#spssupv-proc").property("checked", message.spssupv).property("indeterminate", false);
           d3.select("#spssupv2-proc").property("checked", message.spssupv2).property("indeterminate", false);
+          d3.select("#spssupv2-proc-td").style("border", message.spssupv2 ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#spssupv2-proc-2").property("checked", message.spssupv2).property("indeterminate", false);
+          d3.select("#spssupv2-proc-2-td").style("border", message.spssupv2 ? "1px solid #000000" : "5px solid #b4b52e");
           d3.select("#enu1-proc").property("checked", message.enu1).property("indeterminate", false);
           d3.select("#enu2-proc").property("checked", message.enu2).property("indeterminate", false);
           d3.select("#enu3-proc").property("checked", message.enu3).property("indeterminate", false);
@@ -1261,7 +1341,14 @@
       d3.select("#spssupv2-proc").on("change", function() {
           d3.event.preventDefault();
           d3.select("#spssupv2-proc").property("indeterminate", true)
+          d3.select("#spssupv2-proc-2").property("indeterminate", true)
           socket.emit("proc-rc", {key: "spssupv2", value: d3.select("#spssupv2-proc").property("checked")});
+      });
+      d3.select("#spssupv2-proc-2").on("change", function() {
+          d3.event.preventDefault();
+          d3.select("#spssupv2-proc-2").property("indeterminate", true)
+          d3.select("#spssupv2-proc").property("indeterminate", true)
+          socket.emit("proc-rc", {key: "spssupv2", value: d3.select("#spssupv2-proc-2").property("checked")});
       });
       d3.select("#enu1-proc").on("change", function() {
           d3.event.preventDefault();
