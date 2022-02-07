@@ -314,8 +314,8 @@ sps:
         supply_1_flow_rate:
             device: keys2
             channel: 2
-            gain: 10
-            offset: -10
+            gain: 4
+            offset: -4
             unit: LPM
         supply_1_temperature:
             device: keys2
@@ -326,8 +326,8 @@ sps:
         supply_2_flow_rate:
             device: keys2
             channel: 4
-            gain: 10
-            offset: -10
+            gain: 4
+            offset: -4
             unit: LPM
         supply_2_temperature:
             device: keys2
@@ -362,8 +362,8 @@ sps:
         return_1_flow_rate:
             device: keys2
             channel: 10
-            gain: 10
-            offset: -10
+            gain: 4
+            offset: -4
             unit: LPM
         return_1_temperature:
             device: keys2
@@ -374,8 +374,8 @@ sps:
         return_2_flow_rate:
             device: keys2
             channel: 13
-            gain: 10
-            offset: -10
+            gain: 4
+            offset: -4
             unit: LPM
         return_2_temperature:
             device: keys2
