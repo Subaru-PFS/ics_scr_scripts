@@ -10,7 +10,7 @@ greenlet
 infinity
 intervals
 itsdangerous
-Jinja2
+Jinja2<3.1.0
 MarkupSafe
 monotonic
 munch
@@ -28,6 +28,6 @@ six
 tornado
 typing-extensions
 validators
-Werkzeug
-WTForms
+Werkzeug<2.1.0
+WTForms<3.0.0
 WTForms-Components
