@@ -16,6 +16,18 @@
         <div>
           <div class="color1">
             <table>
+              <caption>ER Temps.</caption>
+              <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th></tr>
+              <tr><th class="row">SM1 Rack (1A)</th><td id="keys3-v1"></td></tr>
+              <tr><th class="row">SM2 Rack (2A)</th><td id="keys3-v2"></td></tr>
+              <tr><th class="row">SM3 Rack (3A)</th><td id="keys3-v3"></td></tr>
+              <tr><th class="row">SM4 Rack (4A)</th><td id="keys3-v4"></td></tr>
+              <tr><th class="row">5th Rack (2E)</th><td id="keys3-v18"></td></tr>
+            </table>
+          </div>
+          <br>
+          <div class="color1">
+            <table>
               <caption>ER Coolant Temps. &amp; Flow Rates</caption>
               <tr><th class="row"></th><th>Flow Rate<br>(&#8467;/min)</th><th>Temp.<br>(&#8451;)</th></tr>
               <tr><th class="row">Manf. Inl.</th><td id="keys2-v29"></td><td id="keys2-v30"></td></tr>
@@ -243,10 +255,12 @@
             <table>
               <caption>SCR Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
+              <!--
               <tr><th class="row">Bench 1 (1A)</th><td id="keys3-v1"></td><td><form id="tcs-set-weight-v1" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v1" id="tcs-weight-v1"></form></td></tr>
               <tr><th class="row">Bench 2 (2A)</th><td id="keys3-v2"></td><td><form id="tcs-set-weight-v2" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v2" id="tcs-weight-v2"></form></td></tr>
               <tr><th class="row">Bench 3 (3A)</th><td id="keys3-v3"></td><td><form id="tcs-set-weight-v3" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v3" id="tcs-weight-v3"></form></td></tr>
               <tr><th class="row">Bench 4 (4A)</th><td id="keys3-v4"></td><td><form id="tcs-set-weight-v4" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v4" id="tcs-weight-v4"></form></td></tr>
+              -->
               <tr><th class="row">Hex. 1 Inl. (1B)</th><td id="keys3-v5"></td><td><form id="tcs-set-weight-v5" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v5" id="tcs-weight-v5"></form></td></tr>
               <tr><th class="row">Hex. 2 Inl. (2B)</th><td id="keys3-v6"></td><td><form id="tcs-set-weight-v6" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v6" id="tcs-weight-v6"></form></td></tr>
               <tr><th class="row">Hex. 3 Exh. (3B)</th><td id="keys3-v7"></td><td><form id="tcs-set-weight-v7" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v7" id="tcs-weight-v7"></form></td></tr>
@@ -267,11 +281,13 @@
               <caption>Outside Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
               <tr><th class="row">Bottom (1E)</th><td id="keys3-v17"></td><td><form id="tcs-set-weight-v17" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v17" id="tcs-weight-v17"></form></td></tr>
+              <!--
               <tr><th class="row">Top Rack-side (2E)</th><td id="keys3-v18"></td><td><form id="tcs-set-weight-v18" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v18" id="tcs-weight-v18"></form></td></tr>
+              -->
               <tr><th class="row">Top Entrance-side (3E)</th><td id="keys3-v19"></td><td><form id="tcs-set-weight-v19" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v19" id="tcs-weight-v19"></form></td></tr>
               <!--
-                  <tr><th class="row">Spare (4E)</th><td id="keys3-v20"></td><td><form id="tcs-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v20" id="tcs-weight-v20"></form></td></tr>
-                  -->
+              <tr><th class="row">Spare (4E)</th><td id="keys3-v20"></td><td><form id="tcs-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs-weight-v20" id="tcs-weight-v20"></form></td></tr>
+              -->
             </table>
           </div>
           <br>

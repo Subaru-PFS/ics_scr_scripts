@@ -66,10 +66,10 @@ DEVICES = {
         40: 'Rack Manf. Rtn. 1 Temp.',
     },
     'keys3': {
-        1: 'SCR Bench 1 Temp. (TC 1A)',
-        2: 'SCR Bench 2 Temp. (TC 2A)',
-        3: 'SCR Bench 3 Temp. (TC 3A)',
-        4: 'SCR Bench 4 Temp. (TC 4A)',
+        1: 'ER SM1 Rack Temp. (TC 1A)',
+        2: 'ER SM2 Rack Temp. (TC 2A)',
+        3: 'ER SM3 Rack Temp. (TC 3A)',
+        4: 'ER SM4 Rack Temp. (TC 4A)',
         5: 'SCR Hex. 1 Inlet Temp. (TC 1B)',
         6: 'SCR Hex. 2 Inlet Temp. (TC 2B)',
         7: 'SCR Hex. 3 Exhaust Temp. (TC 3B)',
@@ -83,7 +83,7 @@ DEVICES = {
         15: 'SCR Ceiling 3 Temp. (TC 3D)',
         16: 'SCR Ceiling 4 Temp. (TC 4D)',
         17: 'SCR Bottom Temp. (TC 1E)',
-        18: 'SCR Top Rack-side Temp. (TC 2E)',
+        18: 'ER 5th Rack Temp. (TC 2E)',
         19: 'SCR Top Entrance-side Temp. (TC 3E)',
     },
     'smc1': {
