@@ -39,10 +39,10 @@ YAML_CPP_INCLUDE = $(YAML_CPP_ROOT)/include
 YAML_CPP_LIB = $(YAML_CPP_ROOT)
 YAML_CPP_LDFLAGS = -L$(YAML_CPP_LIB) -Xlinker -rpath -Xlinker $(YAML_CPP_LIB) -lyaml-cpp
 
-BOOST_ROOT = /opt/boost/1.76.0
+BOOST_ROOT = /opt/boost/1.79.0
 BOOST_INCLUDE = $(BOOST_ROOT)/include
 BOOST_LIB = $(BOOST_ROOT)/lib
-BOOST_PYTHON_LDFLAGS = -L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python37
+BOOST_PYTHON_LDFLAGS = -L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python39
 
 all:	$(TARGETS)
 
