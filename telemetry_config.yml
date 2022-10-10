@@ -36,6 +36,10 @@ keys2:
 - id: 1128
   type: float
   channel: 20
+keys3:
+- id: 2293
+  type: float
+  channel: 21
 etn2:
 - id: 2291
   type: integer
