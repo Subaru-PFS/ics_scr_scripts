@@ -64,6 +64,7 @@ DEVICES = {
         38: 'Rack Manf. Rtn. 4 Temp.',
         39: 'Rack Manf. Rtn. 1 Flow Rate',
         40: 'Rack Manf. Rtn. 1 Temp.',
+        49: 'SCR Lights',
     },
     'keys3': {
         1: 'ER SM1 Rack Temp. (TC 1A)',
