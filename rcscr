@@ -73,7 +73,7 @@ start_srv() {
     #$BINDIR/sps_supervisor_2 --config-file=$SYSCONFIG --log-file=$LOGDIR/sps_supervisor_2.log 1>/dev/null 2>&1 &
     $BINDIR/mhs_enu_ipc_logger --device=enu1 --log-file=$LOGDIR/enu1.log --period=60 1>/dev/null 2>&1 &
     #$BINDIR/mhs_enu_ipc_logger --device=enu2 --log-file=$LOGDIR/enu2.log --period=60 1>/dev/null 2>&1 &
-    #$BINDIR/mhs_enu_ipc_logger --device=enu3 --log-file=$LOGDIR/enu3.log --period=60 1>/dev/null 2>&1 &
+    $BINDIR/mhs_enu_ipc_logger --device=enu3 --log-file=$LOGDIR/enu3.log --period=60 1>/dev/null 2>&1 &
     #$BINDIR/mhs_enu_ipc_logger --device=enu4 --log-file=$LOGDIR/enu4.log --period=60 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/keys_34972a_34901a_telemetry.py --config-file=$TLMCONFIG --device=keys1 1>/dev/null 2>&1 &
     PYTHONPATH=$PYTHONPATH:$PFSHOME/../STSpy python $PYLIBDIR/keys_34972a_34901a_telemetry.py --config-file=$TLMCONFIG --device=keys2 1>/dev/null 2>&1 &

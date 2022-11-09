@@ -60,8 +60,10 @@
               <tr><th class="row">SCR Edgetech</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="htpb1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="htpb1-timestamp"></td></tr>
               <tr><th class="row">ENU 1 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu1-timestamp"></td></tr>
               <!--
-                  <tr><th class="row">ENU 2 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu2-timestamp"></td></tr>
+              <tr><th class="row">ENU 2 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu2-timestamp"></td></tr>
+              -->
               <tr><th class="row">ENU 3 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu3-timestamp"></td></tr>
+              <!--
               <tr><th class="row">ENU 4 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu4-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu4-timestamp"></td></tr>
               -->
               <tr><th class="row"></th><th colspan="2">Round-trip Delay<br>(ms)</th></tr>
@@ -377,6 +379,7 @@
               <tr><th class="row">TC 20</th><td id="enu2-tc20"></td><td><form id="tcs1-set-weight-v40" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v40" id="tcs1-weight-v40"></form></td></tr>
             </table>
           </div>
+-->
           <br>
           <div class="color2">
             <table>
@@ -404,6 +407,7 @@
               <tr><th class="row">TC 20</th><td id="enu3-tc20"></td><td><form id="tcs1-set-weight-v60" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v60" id="tcs1-weight-v60"></form></td></tr>
             </table>
           </div>
+<!--
           <br>
           <div class="color3">
             <table>
