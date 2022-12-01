@@ -118,10 +118,11 @@
               <tr><th class="row">SMC Fac. Inl.</th><td id="keys1-v6"></td><td id="keys1-v7"></td></tr>
               <tr><th class="row">SM1 Sup.</th><td id="keys2-v2"></td><td id="keys2-v3"></td></tr>
               <tr><th class="row">SM1 Rtn.</th><td id="keys2-v10"></td><td id="keys2-v11"></td></tr>
-              <tr><th class="row">SM2 Sup.</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
-              <tr><th class="row">SM2 Rtn.</th><td id="keys2-v13"></td><td id="keys2-v14"></td></tr>
-              <tr><th class="row">SM3 Sup.</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
-              <tr><th class="row">SM3 Rtn.</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
+              <!-- SM3 and SM2 swapped (SM3 installed in SM2's location)!!! -->
+              <tr><th class="row">SM2 Sup.</th><td id="keys2-v6"></td><td id="keys2-v7"></td></tr>
+              <tr><th class="row">SM2 Rtn.</th><td id="keys2-v15"></td><td id="keys2-v16"></td></tr>
+              <tr><th class="row">SM3 Sup.</th><td id="keys2-v4"></td><td id="keys2-v5"></td></tr>
+              <tr><th class="row">SM3 Rtn.</th><td id="keys2-v13"></td><td id="keys2-v14"></td></tr>
               <tr><th class="row">SM4 Sup.</th><td id="keys2-v8"></td><td id="keys2-v9"></td></tr>
               <tr><th class="row">SM4 Rtn.</th><td id="keys2-v17"></td><td id="keys2-v18"></td></tr>
               <tr><th class="row"></th><th colspan="2">Press.<br>(MPa)</th></tr>
@@ -137,8 +138,9 @@
               <tr><th class="row">Sup. 3-way Valve</th><td id="sps-manf-intake-valve-state-td">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-intake-valve-state"><span class="slider round"></span></label>&nbsp;main</td></tr>
               <tr><th class="row">Rtn. 3-way Valve</th><td id="sps-manf-output-valve-state-td">backup&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-output-valve-state"><span class="slider round"></span></label>&nbsp;main</td></tr>
               <tr><th class="row">SM1 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-1-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-              <tr><th class="row">SM2 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
-              <tr><th class="row">SM3 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+              <!-- SM3 and SM2 swapped (SM3 installed in SM2's location)!!! -->
+              <tr><th class="row">SM2 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-3-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
+              <tr><th class="row">SM3 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-2-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
               <tr><th class="row">SM4 Sup.</th><td>close&nbsp;<label class="switch"><input type="checkbox" id="sps-manf-supply-4-valve-state"><span class="slider round"></span></label>&nbsp;open</td></tr>
             </table>
           </div>
