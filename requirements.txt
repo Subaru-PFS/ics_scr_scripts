@@ -4,7 +4,7 @@ decorator
 dnspython
 eventlet
 Flask
-Flask-SocketIO<5.0.0
+Flask-SocketIO
 Flask-WTF
 greenlet
 infinity
@@ -19,8 +19,8 @@ packaging
 Pillow
 pyparsing
 python-dateutil
-python-engineio<4.0.0
-python-socketio<5.0.0
+python-engineio
+python-socketio
 PyYAML
 ruamel.yaml
 ruamel.yaml.clib

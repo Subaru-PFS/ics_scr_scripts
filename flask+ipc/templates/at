@@ -15,7 +15,7 @@
       <div><p>Hex. 4 Temps. (TC 8 &amp; TC 12)</p><svg id="hex-4-temps-chart"></svg></div>
       <div><p>Outside Temps. (TC 17 - TC 19)</p><svg id="outside-temps-chart"></svg></div>
     </div>
-    <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
     <script>
       //

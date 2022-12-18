@@ -19,7 +19,7 @@
       <div><p>Facility Coolant Flow Rates (IR4)</p><svg id="facility-rates-ir4-chart"></svg></div>
       <div><p>Facility Coolant Flow Rates (IR3)</p><svg id="facility-rates-ir3-chart"></svg></div>
     </div>
-    <script src="{{ url_for('static', filename='js/socket.io.slim.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
     <script>
       //
