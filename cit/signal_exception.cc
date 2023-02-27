@@ -1,4 +1,4 @@
-// 
+//
 // Copyright 2017 California Institute of Technology. For questions or
 // comments about this software, please contact the author, Hiroshige Yoshida
 // at <hyoshida@caltech.edu>.
@@ -41,8 +41,7 @@ namespace Signal
 void
 __SignalHandler(int sig)
 {
-    ::siglongjmp(
-        __ExceptionGenerator::context_[__ExceptionGenerator::ndepth_ - 1], sig);
+    ::siglongjmp(__ExceptionGenerator::context_[__ExceptionGenerator::ndepth_ - 1], sig);
 }
 
 ::sigjmp_buf __ExceptionGenerator::context_[mdepth_];

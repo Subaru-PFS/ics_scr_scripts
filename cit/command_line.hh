@@ -1,4 +1,4 @@
-// 
+//
 // Copyright 2017 California Institute of Technology. For questions or
 // comments about this software, please contact the author, Hiroshige Yoshida
 // at <hyoshida@caltech.edu>.
@@ -173,4 +173,4 @@ CommandLine::get(const std::string& key, const char* val) const
     return val;
 }
 
-#endif  //COMMAND_LINE_HH_
+#endif  // !COMMAND_LINE_HH_

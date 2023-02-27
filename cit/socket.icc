@@ -1,4 +1,4 @@
-// 
+//
 // Copyright 2017 California Institute of Technology. For questions or
 // comments about this software, please contact the author, Hiroshige Yoshida
 // at <hyoshida@caltech.edu>.
@@ -87,7 +87,7 @@ socket<PROTOCOL>::operator=(socket&& s)
     }
     return *this;
 }
-    
+
 template<class PROTOCOL>
 inline
 socket<PROTOCOL>::~socket()
@@ -112,8 +112,7 @@ socket<PROTOCOL>::open()
 
 template<class PROTOCOL>
 inline void
-socket<PROTOCOL>::getsockopt(
-    int level, int optname, void* optval, int* optlen) const
+socket<PROTOCOL>::getsockopt(int level, int optname, void* optval, int* optlen) const
 {
     if (::getsockopt(s_, level, optname, optval, optlen) != 0)
         throw exception(errno);
@@ -121,8 +120,7 @@ socket<PROTOCOL>::getsockopt(
 
 template<class PROTOCOL>
 inline void
-socket<PROTOCOL>::setsockopt(
-    int level, int optname, const void* optval, int optlen)
+socket<PROTOCOL>::setsockopt(int level, int optname, const void* optval, int optlen)
 {
     if (::setsockopt(s_, level, optname, optval, optlen) != 0)
         throw exception(errno);
@@ -236,13 +234,11 @@ socket<PROTOCOL>::send(const void* buffer, std::size_t size, int flags)
 
 template<class PROTOCOL>
 inline std::size_t
-socket<PROTOCOL>::recvfrom(
-    void* buffer, std::size_t size, int flags, socket_address<PROTOCOL>& a)
+socket<PROTOCOL>::recvfrom(void* buffer, std::size_t size, int flags, socket_address<PROTOCOL>& a)
 {
     typename PROTOCOL::sockaddr_t& sa = a;
     ::socklen_t len = sizeof (sa);
-    const ::ssize_t n = ::recvfrom(
-        s_, buffer, size, flags, (struct ::sockaddr*) &sa, &len);
+    const ::ssize_t n = ::recvfrom(s_, buffer, size, flags, (struct ::sockaddr*) &sa, &len);
     if (n < 0)
         errno == EINTR ? throw interrupted_system_call()
             : errno == EAGAIN || errno == EWOULDBLOCK
@@ -253,13 +249,10 @@ socket<PROTOCOL>::recvfrom(
 
 template<class PROTOCOL>
 inline std::size_t
-socket<PROTOCOL>::sendto(
-    const void* buffer, std::size_t size, int flags,
-    const socket_address<PROTOCOL>& a)
+socket<PROTOCOL>::sendto(const void* buffer, std::size_t size, int flags, const socket_address<PROTOCOL>& a)
 {
     const typename PROTOCOL::sockaddr_t& sa = a;
-    const ::ssize_t n = ::sendto(
-        s_, buffer, size, flags, (const struct ::sockaddr*) &sa, sizeof (sa));
+    const ::ssize_t n = ::sendto(s_, buffer, size, flags, (const struct ::sockaddr*) &sa, sizeof (sa));
     if (n < 0)
         errno == EINTR ? throw interrupted_system_call()
             : errno == EAGAIN || errno == EWOULDBLOCK

@@ -1,4 +1,4 @@
-// 
+//
 // Copyright 2017 California Institute of Technology. For questions or
 // comments about this software, please contact the author, Hiroshige Yoshida
 // at <hyoshida@caltech.edu>.
@@ -73,11 +73,8 @@ public:
     std::size_t write(const void* buffer, std::size_t size);
     std::size_t recv(void* buffer, std::size_t size, int flags = 0);
     std::size_t send(const void* buffer, std::size_t size, int flags = 0);
-    std::size_t recvfrom(
-        void* buffer, std::size_t size, int flags, socket_address<PROTOCOL>& a);
-    std::size_t sendto(
-        const void* buffer, std::size_t size, int flags,
-        const socket_address<PROTOCOL>& a);
+    std::size_t recvfrom(void* buffer, std::size_t size, int flags, socket_address<PROTOCOL>& a);
+    std::size_t sendto(const void* buffer, std::size_t size, int flags, const socket_address<PROTOCOL>& a);
     void readn(void* buffer, std::size_t size);
     void writen(const void* buffer, std::size_t size);
     void recvn(void* buffer, std::size_t size, int flags = 0);

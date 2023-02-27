@@ -1,4 +1,4 @@
-// 
+//
 // Copyright 2017 California Institute of Technology. For questions or
 // comments about this software, please contact the author, Hiroshige Yoshida
 // at <hyoshida@caltech.edu>.
@@ -307,7 +307,7 @@ private:
 
 // This can be embedded inside the member function trap() on Solaris/Sun C++.
 #define __ExceptionGeneratorImpl(f) \
-    switch (::sigsetjmp(f.context_[f.ndepth_ - 1], 1))  \
+    switch (::sigsetjmp(f.context_[f.ndepth_ - 1], 1)) \
     { \
     case SIGHUP: throw Signal::Hangup(); \
     case SIGINT: throw Signal::Interrupt(); \

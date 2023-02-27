@@ -1,4 +1,4 @@
-// 
+//
 // Copyright 2017 California Institute of Technology. For questions or
 // comments about this software, please contact the author, Hiroshige Yoshida
 // at <hyoshida@caltech.edu>.
@@ -57,16 +57,14 @@ socket_address<PROTOCOL>::socket_address()
 
 template<class PROTOCOL>
 inline
-socket_address<PROTOCOL>::socket_address(
-    const typename PROTOCOL::sockaddr_t& sa)
+socket_address<PROTOCOL>::socket_address(const typename PROTOCOL::sockaddr_t& sa)
     : sa_(sa)
 {
 }
 
 template<class PROTOCOL>
 inline
-socket_address<PROTOCOL>::socket_address(
-    const char* node, const char* serv, int flags)
+socket_address<PROTOCOL>::socket_address(const char* node, const char* serv, int flags)
 {
     makeipaddr_(node, serv, flags);
     // Provide compile-time assertion (prevent this constructor from being
@@ -84,8 +82,7 @@ socket_address<PROTOCOL>::socket_address(const char* auth, int flags)
 #if 0
 template<class PROTOCOL>
 inline
-socket_address<PROTOCOL>::socket_address(
-    const char* node, ::uint16_t port, int flags)
+socket_address<PROTOCOL>::socket_address(const char* node, ::uint16_t port, int flags)
 {
     makeipaddr_(node, NULL, flags);
     PROTOCOL::port_of(sa_) = (typename PROTOCOL::port_t) htons(port);
@@ -108,8 +105,7 @@ socket_address<PROTOCOL>::operator const typename PROTOCOL::sockaddr_t&() const
 
 template<class PROTOCOL>
 inline void
-socket_address<PROTOCOL>::makeipaddr_(
-    const char* node, const char* serv, int flags)
+socket_address<PROTOCOL>::makeipaddr_(const char* node, const char* serv, int flags)
 {
     std::memset(&sa_, 0, sizeof (sa_));
     struct ::addrinfo h;
