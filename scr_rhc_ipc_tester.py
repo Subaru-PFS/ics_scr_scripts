@@ -12,7 +12,7 @@ def main():
     arguments = parser.parse_args()
     ipc = scr_rhc_ipc.RHCIPC(arguments.device[0])
     if not arguments.attribute:
-        print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+        print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
         print('process_variable={}'.format(ipc.ref_data().process_variable))
         print('upper_threshold={}'.format(ipc.ref_data().upper_threshold))
         print('lower_threshold={}'.format(ipc.ref_data().lower_threshold))
@@ -25,7 +25,7 @@ def main():
             ipc.ref_data().timestamp.tv_sec = tv_sec
             ipc.ref_data().timestamp.tv_nsec = tv_nsec
         else:
-            print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+            print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
     elif arguments.attribute.startswith('process_variable'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')

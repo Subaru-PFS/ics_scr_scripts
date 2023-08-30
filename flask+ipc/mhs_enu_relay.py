@@ -47,7 +47,7 @@ class ENURelay(ENUIPC):
             if self._timestamp < data.timestamp:
                 self._timestamp.tv_sec = data.timestamp.tv_sec
                 self._timestamp.tv_nsec = data.timestamp.tv_nsec
-                socketio.emit(self._device, {'timestamp': data.timestamp.json(), 'data': [self._to_json_value(v) for v in data.temps]})
+                socketio.emit(self._device, {'timestamp': data.timestamp.to_dict(), 'data': [self._to_json_value(v) for v in data.temps]})
             socketio.sleep(0.1)
 
     def start_background_task(self):

@@ -14,7 +14,7 @@ def main():
     ipc = smc_hrz_ipc.HRZIPC(arguments.device[0])
     if not arguments.attribute:
         if arguments.verbose:
-            print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+            print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
             print('circulating_fluid_discharging_temperature={}'.format(ipc.ref_data().registers[0]))
             print('circulating_fluid_discharging_flow_rate={}'.format(ipc.ref_data().registers[1]))
             print('circulating_fluid_discharging_pressure={}'.format(ipc.ref_data().registers[2]))
@@ -26,7 +26,7 @@ def main():
             print('reserved={}'.format(ipc.ref_data().registers[12]))
             print('circulating_fluid_set_flow_rate={}'.format(ipc.ref_data().registers[13]))
         else:
-            print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+            print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
             print('registers={}'.format([x for x in ipc.ref_data().registers]))
     elif arguments.attribute.startswith('timestamp'):
         if '=' in arguments.attribute:
@@ -35,7 +35,7 @@ def main():
             ipc.ref_data().timestamp.tv_sec = tv_sec
             ipc.ref_data().timestamp.tv_nsec = tv_nsec
         else:
-            print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+            print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
     elif arguments.attribute.startswith('registers'):
         if '=' in arguments.attribute:
             attribute, values = arguments.attribute.split('=')

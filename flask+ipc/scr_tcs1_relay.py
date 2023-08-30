@@ -41,7 +41,7 @@ class TCS1Relay(TCS1IPC):
                 self._timestamp.tv_sec = data.timestamp.tv_sec
                 self._timestamp.tv_nsec = data.timestamp.tv_nsec
                 socketio.emit(self._device, {
-                    'timestamp': data.timestamp.json(),
+                    'timestamp': data.timestamp.to_dict(),
                     'process_value': data.process_value,
                     'setpoint_value': data.setpoint_value,
                     'offset_value': data.offset_value,
@@ -54,7 +54,7 @@ class TCS1Relay(TCS1IPC):
                     'control_upper_limit': data.control_upper_limit,
                     'sampling_interval': data.sampling_interval,
                     'system_state': data.system_state,
-                    'process_value_weights': data.process_value_weights.json()
+                    'process_value_weights': list(data.process_value_weights)
                 })
             socketio.sleep(0.1)
 

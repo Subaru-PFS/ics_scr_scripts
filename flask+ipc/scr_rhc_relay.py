@@ -41,7 +41,7 @@ class RHCRelay(RHCIPC):
                 self._timestamp.tv_sec = data.timestamp.tv_sec
                 self._timestamp.tv_nsec = data.timestamp.tv_nsec
                 socketio.emit(self._device, {
-                    'timestamp': data.timestamp.json(),
+                    'timestamp': data.timestamp.to_dict(),
                     'process_variable': data.process_variable,
                     'upper_threshold': data.upper_threshold,
                     'lower_threshold': data.lower_threshold,

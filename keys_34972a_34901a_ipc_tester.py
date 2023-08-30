@@ -12,7 +12,7 @@ def main():
     arguments = parser.parse_args()
     ipc = keys_34972a_34901a_ipc.DAQIPC(arguments.device[0])
     if not arguments.attribute:
-        print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+        print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
         print('readings={}'.format([x for x in ipc.ref_data().readings]))
     elif arguments.attribute.startswith('timestamp'):
         if '=' in arguments.attribute:
@@ -21,7 +21,7 @@ def main():
             ipc.ref_data().timestamp.tv_sec = tv_sec
             ipc.ref_data().timestamp.tv_nsec = tv_nsec
         else:
-            print('timestamp={},{}'.format(ipc.ref_data().timestamp.tv_sec, ipc.ref_data().timestamp.tv_nsec))
+            print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
     elif arguments.attribute.startswith('readings'):
         if '=' in arguments.attribute:
             attribute, values = arguments.attribute.split('=')

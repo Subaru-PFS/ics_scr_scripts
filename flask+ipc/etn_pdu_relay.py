@@ -40,7 +40,7 @@ class PDURelay(PDUIPC):
             if self._timestamp < data.timestamp:
                 self._timestamp.tv_sec = data.timestamp.tv_sec
                 self._timestamp.tv_nsec = data.timestamp.tv_nsec
-                socketio.emit(self._device, {'timestamp': data.timestamp.json(), 'data': data.states.json()})
+                socketio.emit(self._device, {'timestamp': data.timestamp.to_dict(), 'data': list(data.states)})
             socketio.sleep(0.1)
 
     def start_background_task(self):
