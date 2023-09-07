@@ -1,4 +1,3 @@
-from datetime import datetime
 from time import sleep
 from smc_hrz_ipc import HRZIPC
 from STSpy import Datum, Radio
@@ -11,86 +10,81 @@ class Telemetry(object):
 
         self._config = config[device]
         self._period = period
-        self._timestamp = datetime.now().timestamp() - period
+        self._timestamp = 0.0
         self._ipc = HRZIPC(device)
         self._radio = Radio()
+
+        for metric in self._config:
+            if 'period' not in metric:
+                metric.period = self._period
+            metric._prev_timestamp = 0.0
+            metric._prev_value = None
+        self._min_period = min(metric.period for metric in self._config)
 
     def run(self):
 
         while True:
             ipc_data = self._ipc.ref_data()
-            if ipc_data.timestamp.tv_sec >= self._timestamp + self._period:
-                self._timestamp = ipc_data.timestamp.tv_sec
+            if (timestamp := ipc_data.timestamp.to_timestamp()) > self._timestamp:
+                self._timestamp = timestamp
                 tlm_data = []
-                for config in self._config:
-                    if config.type == 'integer':
-                        tlm_data.append(
-                            Datum.Integer(
-                                id=config.id,
-                                timestamp=ipc_data.timestamp.tv_sec,
-                                value=ipc_data.registers[config.address]
-                            )
-                        )
-                    elif config.type == 'float':
-                        number = ipc_data.registers[config.address]
-                        status = ipc_data.registers[4]
-                        if config.address in (0, 1, 11):
-                            # temp. or flow rate
-                            number *= 1e-1
-                        elif config.address == 2:
-                            if not status & 0x10:
-                                # press. (MPa)
-                                number *= 1e-2
-                        tlm_data.append(
-                            Datum.Float(
-                                id=config.id,
-                                timestamp=ipc_data.timestamp.tv_sec,
-                                value=number
-                            )
-                        )
-                    elif config.type == 'integer+text':
-                        number = ipc_data.registers[config.address]
-                        text = ''
-                        if config.address == 4:
-                            # status flags
-                            if number & 0x2:
-                                text = 'FAULT'
-                            elif number & 0x4:
-                                text = 'WARNING'
-                            elif number & 0x100:
-                                text = 'TIMEOUT'
-                            elif number & 0x1:
-                                text = 'RUN'
-                            elif number & 0x20:
-                                text = 'REMOTE'
-                        elif config.address == 5:
-                            # alarm flags 1
-                            if number & 0xe99f:
-                                text = 'FAULT'
-                            elif number:
-                                text = 'WARNING'
-                        elif config.address == 6:
-                            # alarm flags 2
-                            if number & 0x0d31:
-                                text = 'FAULT'
-                            elif number:
-                                text = 'WARNING'
-                        elif config.address == 12:
-                            # run flag
-                            if number & 0x1:
-                                text = 'RUN'
-                        tlm_data.append(
-                            Datum.IntegerWithText(
-                                id=config.id,
-                                timestamp=ipc_data.timestamp.tv_sec,
-                                value=(number, text)
-                            )
-                        )
-                print('tlm_data={}'.format(tlm_data))
-                # self._radio.transmit(tlm_data)
-                sleep(self._period)
-            else:
-                sleep(1)
+                for metric in self._config:
+                    if timestamp >= metric._prev_timestamp + metric.period:
+                        value = None
+                        if metric.type == 'integer':
+                            value = ipc_data.registers[metric.address]
+                            tlm_data.append(Datum.Integer(id=metric.id, timestamp=int(timestamp), value=value))
+                        elif metric.type == 'float':
+                            number = ipc_data.registers[metric.address]
+                            status = ipc_data.registers[4]
+                            if metric.address in (0, 1, 11):
+                                # temp. or flow rate
+                                number *= 1e-1
+                            elif metric.address == 2:
+                                if not status & 0x10:
+                                    # press. (MPa)
+                                    number *= 1e-2
+                            value = number
+                            tlm_data.append(Datum.Float(id=metric.id, timestamp=int(timestamp), value=value))
+                        elif metric.type == 'integer+text':
+                            number = ipc_data.registers[metric.address]
+                            text = ''
+                            if metric.address == 4:
+                                # status flags
+                                if number & 0x2:
+                                    text = 'FAULT'
+                                elif number & 0x4:
+                                    text = 'WARNING'
+                                elif number & 0x100:
+                                    text = 'TIMEOUT'
+                                elif number & 0x1:
+                                    text = 'RUN'
+                                elif number & 0x20:
+                                    text = 'REMOTE'
+                            elif metric.address == 5:
+                                # alarm flags 1
+                                if number & 0xe99f:
+                                    text = 'FAULT'
+                                elif number:
+                                    text = 'WARNING'
+                            elif metric.address == 6:
+                                # alarm flags 2
+                                if number & 0x0d31:
+                                    text = 'FAULT'
+                                elif number:
+                                    text = 'WARNING'
+                            elif metric.address == 12:
+                                # run flag
+                                if number & 0x1:
+                                    text = 'RUN'
+                            value = (number, text)
+                            tlm_data.append(Datum.IntegerWithText(id=metric.id, timestamp=int(timestamp), value=value))
+                        metric._prev_timestamp = timestamp
+                        metric._prev_value = value
+                if tlm_data:
+                    print('tlm_data={}'.format(tlm_data))
+                    #self._radio.transmit(tlm_data)
+            sleep(self._min_period / 10)
 
 
 if __name__ == '__main__':

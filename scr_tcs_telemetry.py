@@ -1,4 +1,3 @@
-from datetime import datetime
 from time import sleep
 from scr_tcs_ipc import TCSIPC
 from STSpy import Datum, Radio
@@ -11,39 +10,39 @@ class Telemetry(object):
 
         self._config = config[device]
         self._period = period
-        self._timestamp = datetime.now().timestamp() - period
+        self._timestamp = 0.0
         self._ipc = TCSIPC(device)
         self._radio = Radio()
+
+        for metric in self._config:
+            if 'period' not in metric:
+                metric.period = self._period
+            metric._prev_timestamp = 0.0
+            metric._prev_value = None
+        self._min_period = min(metric.period for metric in self._config)
 
     def run(self):
 
         while True:
             ipc_data = self._ipc.ref_data()
-            if ipc_data.timestamp.tv_sec >= self._timestamp + self._period:
-                self._timestamp = ipc_data.timestamp.tv_sec
+            if (timestamp := ipc_data.timestamp.to_timestamp()) > self._timestamp:
+                self._timestamp = timestamp
                 tlm_data = []
-                for config in self._config:
-                    if config.type == 'integer':
-                        tlm_data.append(
-                            Datum.Integer(
-                                id=config.id,
-                                timestamp=ipc_data.timestamp.tv_sec,
-                                value=getattr(ipc_data, config.attribute)
-                            )
-                        )
-                    elif config.type == 'float':
-                        tlm_data.append(
-                            Datum.Float(
-                                id=config.id,
-                                timestamp=ipc_data.timestamp.tv_sec,
-                                value=getattr(ipc_data, config.attribute)
-                            )
-                        )
-                print('tlm_data={}'.format(tlm_data))
-                # self._radio.transmit(tlm_data)
-                sleep(self._period)
-            else:
-                sleep(1)
+                for metric in self._config:
+                    if timestamp >= metric._prev_timestamp + metric.period:
+                        value = None
+                        if metric.type == 'integer':
+                            value = getattr(ipc_data, metric.attribute)
+                            tlm_data.append(Datum.Integer(id=metric.id, timestamp=int(timestamp), value=value))
+                        elif metric.type == 'float':
+                            value = getattr(ipc_data, metric.attribute)
+                            tlm_data.append(Datum.Float(id=metric.id, timestamp=int(timestamp), value=value))
+                        metric._prev_timestamp = timestamp
+                        metric._prev_value = value
+                if tlm_data:
+                    print('tlm_data={}'.format(tlm_data))
+                    #self._radio.transmit(tlm_data)
+            sleep(self._min_period / 10)
 
 
 if __name__ == '__main__':
