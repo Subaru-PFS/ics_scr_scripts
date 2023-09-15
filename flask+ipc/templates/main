@@ -689,14 +689,15 @@
           for (let n = 1; n <= 10; ++n) {
               d3.select("#keys1-v" + n).text((message.data[n - 1]).toFixed(2));
           }
+          const v_thold = 60.0;
           set_valve_state(message.data[40], message.data[41], "#sps-manf-intake-valve-state");
-          d3.select("#sps-manf-intake-valve-state-td").style("border", !message.data[41] ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#sps-manf-intake-valve-state-td").style("border", !(message.data[41] > v_thold) ? "1px solid #000000" : "5px solid #b4b52e");
           set_valve_state(message.data[40], message.data[41], "#sps-manf-intake-valve-state-2");
-          d3.select("#sps-manf-intake-valve-state-2-td").style("border", !message.data[41] ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#sps-manf-intake-valve-state-2-td").style("border", !(message.data[41] > v_thold) ? "1px solid #000000" : "5px solid #b4b52e");
           set_valve_state(message.data[42], message.data[43], "#sps-manf-output-valve-state");
-          d3.select("#sps-manf-output-valve-state-td").style("border", !message.data[43] ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#sps-manf-output-valve-state-td").style("border", !(message.data[43] > v_thold) ? "1px solid #000000" : "5px solid #b4b52e");
           set_valve_state(message.data[42], message.data[43], "#sps-manf-output-valve-state-2");
-          d3.select("#sps-manf-output-valve-state-2-td").style("border", !message.data[43] ? "1px solid #000000" : "5px solid #b4b52e");
+          d3.select("#sps-manf-output-valve-state-2-td").style("border", !(message.data[43] > v_thold) ? "1px solid #000000" : "5px solid #b4b52e");
           d3.select("#keys1-timestamp").text(new Date(1e3 * message.timestamp.tv_sec).toTimeString().slice(0, 8));
       });
       socket.on("keys2", function(message) {
