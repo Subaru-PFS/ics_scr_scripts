@@ -5,14 +5,15 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
-    <div style="display: grid; grid-template-columns: auto auto auto auto; gap: 8px;">
+    <div style="display: grid; grid-template-columns: auto auto auto auto 1fr; gap: 8px;">
       <div><p>SM SMC Chiller</p><svg id="smc1-chart"></svg></div>
       <div><p>SCR SMC Chiller</p><svg id="smc2-chart"></svg></div>
       <div><p>SCR Temp. Controller</p><svg id="tcs-chart"></svg></div>
       <div><p>SM Temp. Controller</p><svg id="tcs1-chart"></svg></div>
+      <div></div>
     </div>
     <div style="display: inline-block;">
-      <div style="display: grid; grid-template-columns: auto auto auto auto auto; gap: 8px;">
+      <div style="display: grid; grid-template-columns: auto auto auto auto auto auto; gap: 8px;">
         <div>
           <div class="color1">
             <table>
@@ -59,9 +60,7 @@
               <tr><th class="row">IR4 Keysight 2</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="keys3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="keys3-timestamp"></td></tr>
               <tr><th class="row">SCR Edgetech</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="htpb1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="htpb1-timestamp"></td></tr>
               <tr><th class="row">ENU 1 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu1-timestamp"></td></tr>
-              <!--
               <tr><th class="row">ENU 2 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu2-timestamp"></td></tr>
-              -->
               <tr><th class="row">ENU 3 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu3-timestamp"></td></tr>
               <!--
               <tr><th class="row">ENU 4 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu4-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu4-timestamp"></td></tr>
@@ -353,9 +352,9 @@
               <tr><th class="row">TC 20</th><td id="enu1-tc20"></td><td><form id="tcs1-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v20" id="tcs1-weight-v20"></form></td></tr>
             </table>
           </div>
-<!--
-          <br>
-          <div class="color3">
+        </div>
+        <div>
+          <div class="color1">
             <table>
               <caption>ENU 2 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
@@ -381,9 +380,8 @@
               <tr><th class="row">TC 20</th><td id="enu2-tc20"></td><td><form id="tcs1-set-weight-v40" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v40" id="tcs1-weight-v40"></form></td></tr>
             </table>
           </div>
--->
           <br>
-          <div class="color2">
+          <div class="color3">
             <table>
               <caption>ENU 3 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
@@ -411,7 +409,7 @@
           </div>
 <!--
           <br>
-          <div class="color3">
+          <div class="color2">
             <table>
               <caption>ENU 4 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
