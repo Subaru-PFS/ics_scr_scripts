@@ -40,6 +40,7 @@ keys3:
 - id: 2293
   type: float
   channel: 21
+  period: 60
 etn2:
 - id: 2291
   type: integer
