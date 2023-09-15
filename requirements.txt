@@ -28,6 +28,6 @@ six
 tornado
 typing-extensions
 validators
-Werkzeug<2.1.0
+Werkzeug
 WTForms<3.0.0
 WTForms-Components
