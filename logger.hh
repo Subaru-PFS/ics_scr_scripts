@@ -23,7 +23,7 @@ constexpr spdlog::level::level_enum CRITICAL = spdlog::level::critical;
 
 using Logger = spdlog::logger;
 
-std::shared_ptr<Logger> get_logger(const std::string& logger_name, const std::string& file_name);
+std::shared_ptr<Logger> get_logger(const std::string& logger_name, const std::string& filename);
 
 }       // namespace Logger
 

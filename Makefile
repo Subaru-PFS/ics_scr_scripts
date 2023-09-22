@@ -31,7 +31,7 @@ PYTHON_LDFLAGS = -L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython
 PYBIND11_ROOT = $(HOME)/src/pybind11
 PYBIND11_INCLUDE = $(PYBIND11_ROOT)/include
 
-SPDLOG_ROOT = $(HOME)/src/spdlog-1.8.5
+SPDLOG_ROOT = $(HOME)/src/spdlog-1.12.0
 SPDLOG_INCLUDE = $(SPDLOG_ROOT)/include
 
 YAML_CPP_ROOT = $(HOME)/src/yaml-cpp-yaml-cpp-0.7.0
@@ -39,7 +39,7 @@ YAML_CPP_INCLUDE = $(YAML_CPP_ROOT)/include
 YAML_CPP_LIB = $(YAML_CPP_ROOT)
 YAML_CPP_LDFLAGS = -L$(YAML_CPP_LIB) -Xlinker -rpath -Xlinker $(YAML_CPP_LIB) -lyaml-cpp
 
-BOOST_ROOT = /opt/boost/1.81.0
+BOOST_ROOT = /opt/boost/1.83.0
 BOOST_INCLUDE = $(BOOST_ROOT)/include
 BOOST_LIB = $(BOOST_ROOT)/lib
 BOOST_PYTHON_LDFLAGS = -L$(BOOST_LIB) -Xlinker -rpath -Xlinker $(BOOST_LIB) -lboost_python39
