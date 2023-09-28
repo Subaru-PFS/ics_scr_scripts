@@ -52,7 +52,7 @@ main(int argc, char** argv)
         MHS::ENUIPC enu2(enu2_device);
         MHS::ENUIPC enu3(enu3_device);
         MHS::ENUIPC enu4(enu4_device);
-        KEYS::DAQIPC keys3(keys3_device);
+        KEYS::IPC::DAQ keys3(keys3_device);
         auto& tc1 = keys3.ref_data().readings[config["scr"]["thermometer_1"]["channel"].as<std::size_t>() - 1];
         auto& tc2 = keys3.ref_data().readings[config["scr"]["thermometer_2"]["channel"].as<std::size_t>() - 1];
         auto& tc3 = keys3.ref_data().readings[config["scr"]["thermometer_3"]["channel"].as<std::size_t>() - 1];

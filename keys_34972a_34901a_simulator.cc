@@ -20,7 +20,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
 {
     try
     {
-        KEYS::DAQIPC ipc("sim_" + device);
+        KEYS::IPC::DAQ ipc("sim_" + device);
         std::vector<std::size_t> scan_list;
         for (;;)
         {

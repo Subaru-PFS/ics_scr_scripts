@@ -4,69 +4,62 @@
 #ifdef PYTHON_BINDING
 #  include <array>
 #endif
+#include <atomic>
 #include <iostream>
 #include <string>
+#include <variant>
 #include <ctime>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 
 namespace KEYS
 {
-#if 0
-}
-#endif
 
-enum struct DAQCommandId
-    : long
+namespace IPC
 {
-    TRIGGER = 1
-};
 
-std::ostream& operator<<(std::ostream& os, DAQCommandId id);
-
-struct DAQCommand
-{
-    DAQCommandId id;
-    long data;
-};
-
-std::ostream& operator<<(std::ostream& os, const DAQCommand& command);
-
-struct DAQData
-{
-    struct ::timespec timestamp;
-    double readings[60];
-};
-
-std::ostream& operator<<(std::ostream& os, const DAQData& data);
-
-#ifdef PYTHON_BINDING
-
-struct PyDAQData
-{
-    struct ::timespec timestamp;
-    std::array<double, 60> readings;
-};
-
-#endif
-
-class DAQIPC
+class DAQ
 {
 public:
-    explicit DAQIPC(const std::string& name);
-    DAQIPC(const DAQIPC&) = delete;
-    DAQIPC& operator=(const DAQIPC&) = delete;
-    DAQIPC(DAQIPC&&) = delete;
-    DAQIPC& operator=(DAQIPC&&) = delete;
-    //~DAQIPC() = default;
-    bool enqueue_command(const DAQCommand& command, unsigned int priority = 0);
-    bool dequeue_command(DAQCommand& command, unsigned int& priority);
+    struct NoOperation
+    {
+    };
+    struct Acquire
+    {
+    };
+    using Command =
+        std::variant<
+            NoOperation,
+            Acquire
+        >;
+    struct Data
+    {
+        double readings[60];
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
 #ifdef PYTHON_BINDING
-    PyDAQData* ref_data();
-    const PyDAQData* ref_data() const;
+    struct PyData
+    {
+        std::array<double, 60> readings;
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
+#endif
+    explicit DAQ(const std::string& name);
+    DAQ(const DAQ&) = delete;
+    DAQ& operator=(const DAQ&) = delete;
+    DAQ(DAQ&&) = delete;
+    DAQ& operator=(DAQ&&) = delete;
+    //~DAQ() = default;
+    bool enqueue_command(const Command& command, unsigned int priority = 0);
+    bool dequeue_command(Command& command, unsigned int& priority);
+#ifdef PYTHON_BINDING
+    PyData* ref_data();
+    const PyData* ref_data() const;
 #else
-    DAQData& ref_data();
-    const DAQData& ref_data() const;
+    Data& ref_data();
+    const Data& ref_data() const;
 #endif
 private:
     static constexpr const char* SHARED_MEMORY_NAME = "PFS_IPC";
@@ -74,8 +67,15 @@ private:
     static constexpr boost::interprocess::message_queue::size_type MESSAGE_QUEUE_SIZE = 64; // number of messages
     boost::interprocess::managed_shared_memory m_;
     boost::interprocess::message_queue q_;
-    DAQData* p_;
+    Data* p_;
 };
+
+std::ostream& operator<<(std::ostream& os, const DAQ::NoOperation&);
+std::ostream& operator<<(std::ostream& os, const DAQ::Acquire&);
+std::ostream& operator<<(std::ostream& os, const DAQ::Command& command);
+std::ostream& operator<<(std::ostream& os, const DAQ::Data& data);
+
+}       // namespace IPC
 
 }       // namespace KEYS
 

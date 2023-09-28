@@ -42,8 +42,8 @@ main(int argc, char** argv)
         const auto sps_manifold_supply_4_flow_rate_channel = config["sps"]["manifold"]["supply_4_flow_rate"]["channel"].as<std::size_t>();
         ETN::PDUIPC etn1(etn1_device);
         ETN::PDUIPC etn2(etn2_device);
-        KEYS::DAQIPC keys1(keys1_device);
-        KEYS::DAQIPC keys2(keys2_device);
+        KEYS::IPC::DAQ keys1(keys1_device);
+        KEYS::IPC::DAQ keys2(keys2_device);
         for (;;)
         {
             try
@@ -104,8 +104,7 @@ main(int argc, char** argv)
                             }
                             else
                             {
-                                const unsigned int priority = 0;
-                                keys1.enqueue_command(KEYS::DAQCommand{KEYS::DAQCommandId::TRIGGER, 0}, priority);
+                                keys1.enqueue_command(KEYS::IPC::DAQ::Acquire());
                             }
                         }
                         if (valve_state == valve_state::BACKUP)

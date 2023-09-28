@@ -1,5 +1,5 @@
 from time import sleep
-from keys_34972a_34901a_ipc import DAQIPC
+from keys_34972a_34901a_ipc import DAQ
 from STSpy import Datum, Radio
 from telemetry_config import config
 
@@ -11,7 +11,7 @@ class Telemetry(object):
         self._config = config[device]
         self._period = period
         self._timestamp = 0.0
-        self._ipc = DAQIPC(device)
+        self._ipc = DAQ(device)
         self._radio = Radio()
 
         for metric in self._config:

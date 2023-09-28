@@ -47,7 +47,7 @@ main(int argc, char** argv)
         const auto outlets = cl.get<std::tuple<std::size_t, std::size_t> >("--outlets", {1, 9});
         const auto channels = cl.get<std::tuple<std::size_t, std::size_t> >("--channels", {41, 42});
         ETN::PDUIPC etn("sim_" + std::get<0>(devices));
-        KEYS::DAQIPC keys("sim_" + std::get<1>(devices));
+        KEYS::IPC::DAQ keys("sim_" + std::get<1>(devices));
         // simple state machine (no error state)
         enum FState { INITIAL, CLOSED, OPEN, CLOSING, OPENING };
         FState fstate = INITIAL;

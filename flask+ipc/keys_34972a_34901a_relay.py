@@ -1,14 +1,14 @@
 from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
-from keys_34972a_34901a_ipc import DAQIPC, DAQCommand, DAQCommandId
+from keys_34972a_34901a_ipc import DAQ
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class DAQRelay(DAQIPC):
+class DAQRelay(DAQ):
 
     def __init__(self, device=None):
 

@@ -73,9 +73,9 @@ main(int argc, char** argv)
         std::default_random_engine e;
         SMC::HRZIPC smc1("sim_" + smc1_device);
         SMC::HRZIPC smc2("sim_" + smc2_device);
-        KEYS::DAQIPC keys1("sim_" + keys1_device);
-        KEYS::DAQIPC keys2("sim_" + keys2_device);
-        KEYS::DAQIPC keys3("sim_" + keys3_device);
+        KEYS::IPC::DAQ keys1("sim_" + keys1_device);
+        KEYS::IPC::DAQ keys2("sim_" + keys2_device);
+        KEYS::IPC::DAQ keys3("sim_" + keys3_device);
         auto& tc1 = keys3.ref_data().readings[config["scr"]["thermometer_1"]["channel"].as<std::size_t>() - 1];
         auto& tc2 = keys3.ref_data().readings[config["scr"]["thermometer_2"]["channel"].as<std::size_t>() - 1];
         auto& tc3 = keys3.ref_data().readings[config["scr"]["thermometer_3"]["channel"].as<std::size_t>() - 1];

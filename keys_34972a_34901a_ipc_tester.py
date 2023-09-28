@@ -1,16 +1,16 @@
 #!/usr/bin/python3
 
 import argparse
-import keys_34972a_34901a_ipc
+from keys_34972a_34901a_ipc import DAQ
 
 
 def main():
-    '''Function to test C++ class KEYS::DAQIPC from Python via pybind11'''
-    parser = argparse.ArgumentParser(description='Test C++ class KEYS::DAQIPC from Python via pybind11')
+    '''Function to test C++ class KEYS::IPC::DAQ from Python via pybind11'''
+    parser = argparse.ArgumentParser(description='Test C++ class KEYS::IPC::DAQ from Python via pybind11')
     parser.add_argument('-d', '--device', metavar='<device>', nargs=1, default=['keys1'], help='device')
     parser.add_argument('attribute', metavar='<attribute>', nargs='?', default='', help='attribute')
     arguments = parser.parse_args()
-    ipc = keys_34972a_34901a_ipc.DAQIPC(arguments.device[0])
+    ipc = DAQ(arguments.device[0])
     if not arguments.attribute:
         print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
         print('readings={}'.format([x for x in ipc.ref_data().readings]))
@@ -31,8 +31,7 @@ def main():
         else:
             print('readings={}'.format([x for x in ipc.ref_data().readings]))
     elif arguments.attribute == 'trigger':
-        command = keys_34972a_34901a_ipc.DAQCommand(keys_34972a_34901a_ipc.DAQCommandId.TRIGGER, 0)
-        ipc.enqueue_command(command)
+        ipc.enqueue_command(DAQ.Acquire())
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 

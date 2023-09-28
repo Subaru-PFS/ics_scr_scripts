@@ -43,7 +43,7 @@ public:
     std::future<boost::tribool> open();
 private:
     ETN::PDUIPC etn_;
-    KEYS::DAQIPC keys_;
+    KEYS::IPC::DAQ keys_;
     std::size_t i_valve_;
     std::size_t i_power_;
     std::size_t i_cw_;

@@ -15,7 +15,7 @@ main(int argc, char** argv)
     const CommandLine cl(argc, argv);
     if (cl.find("--keys1") != -1)
     {
-        KEYS::DAQIPC ipc("keys1");
+        KEYS::IPC::DAQ ipc("keys1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
@@ -24,7 +24,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--keys2") != -1)
     {
-        KEYS::DAQIPC ipc("keys2");
+        KEYS::IPC::DAQ ipc("keys2");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
@@ -33,7 +33,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--keys3") != -1)
     {
-        KEYS::DAQIPC ipc("keys3");
+        KEYS::IPC::DAQ ipc("keys3");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
@@ -42,7 +42,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-keys1") != -1)
     {
-        KEYS::DAQIPC ipc("sim_keys1");
+        KEYS::IPC::DAQ ipc("sim_keys1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
@@ -51,7 +51,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-keys2") != -1)
     {
-        KEYS::DAQIPC ipc("sim_keys2");
+        KEYS::IPC::DAQ ipc("sim_keys2");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
@@ -60,7 +60,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-keys3") != -1)
     {
-        KEYS::DAQIPC ipc("sim_keys3");
+        KEYS::IPC::DAQ ipc("sim_keys3");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)

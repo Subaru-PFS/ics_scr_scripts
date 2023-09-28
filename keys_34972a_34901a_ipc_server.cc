@@ -3,21 +3,21 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <variant>
 #include <vector>
 #include <cstddef>
 #include <ctime>
 #include "yaml-cpp/yaml.h"
-
-#include "keys_34972a_34901a_ipc.hh"
-
-#include "timespec.hh"
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "logger.hh"
+#include "timespec.hh"
+#include "overload.hh"
 #include "keys_exception.hh"
 #include "keys_scpi.hh"
 #include "keys_34972a_34901a_utility.hh"
+#include "keys_34972a_34901a_ipc.hh"
 
 namespace
 {
@@ -55,7 +55,7 @@ main(int argc, char** argv)
         const auto command_file = cl.get("--command-file", config[device]["command_file"].as<std::string>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
-        KEYS::DAQIPC ipc(device);
+        KEYS::IPC::DAQ ipc(device);
         for (;;)
         {
             try
@@ -94,13 +94,25 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum >= nquanta)
                         quantum = 0;
-                    KEYS::DAQCommand command;
+                    KEYS::IPC::DAQ::Command command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
                         logger->info("command = {}", command);
-                        if (command.id == KEYS::DAQCommandId::TRIGGER)
-                            sample_now = true;
+                        std::visit(
+                            ext::overload
+                            {
+                                [](const KEYS::IPC::DAQ::NoOperation&)
+                                {
+                                    // no-op
+                                },
+                                [&sample_now](const KEYS::IPC::DAQ::Acquire&)
+                                {
+                                    sample_now = true;
+                                }
+                            },
+                            command
+                        );
                     }
                     ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }
