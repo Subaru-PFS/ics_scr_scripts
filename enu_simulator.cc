@@ -48,10 +48,10 @@ main(int argc, char** argv)
         const auto enu4_time_constant = cl.get("--enu4-time-constant", 14400.0);
         std::normal_distribution<> r(0.0, 1.0);
         std::default_random_engine e;
-        MHS::ENUIPC enu1(enu1_device);
-        MHS::ENUIPC enu2(enu2_device);
-        MHS::ENUIPC enu3(enu3_device);
-        MHS::ENUIPC enu4(enu4_device);
+        MHS::IPC::ENU enu1(enu1_device);
+        MHS::IPC::ENU enu2(enu2_device);
+        MHS::IPC::ENU enu3(enu3_device);
+        MHS::IPC::ENU enu4(enu4_device);
         KEYS::IPC::DAQ keys3(keys3_device);
         auto& tc1 = keys3.ref_data().readings[config["scr"]["thermometer_1"]["channel"].as<std::size_t>() - 1];
         auto& tc2 = keys3.ref_data().readings[config["scr"]["thermometer_2"]["channel"].as<std::size_t>() - 1];

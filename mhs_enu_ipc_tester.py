@@ -1,16 +1,16 @@
 #!/usr/bin/python3
 
 import argparse
-import mhs_enu_ipc
+from mhs_enu_ipc import ENU
 
 
 def main():
-    '''Function to test C++ class MHS::ENUIPC from Python via pybind11'''
-    parser = argparse.ArgumentParser(description='Test C++ class MHS::ENUIPC from Python via pybind11')
+    '''Function to test C++ class MHS::IPC::ENU from Python via pybind11'''
+    parser = argparse.ArgumentParser(description='Test C++ class MHS::IPC::ENU from Python via pybind11')
     parser.add_argument('-d', '--device', metavar='<device>', nargs=1, default=['enu1'], help='device')
     parser.add_argument('attribute', metavar='<attribute>', nargs='?', default='', help='attribute')
     arguments = parser.parse_args()
-    ipc = mhs_enu_ipc.ENUIPC(arguments.device[0])
+    ipc = ENU(arguments.device[0])
     if not arguments.attribute:
         print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
         print('temps={}'.format([x for x in ipc.ref_data().temps]))
@@ -30,9 +30,6 @@ def main():
                 ipc.ref_data().temps[i] = temps[i]
         else:
             print('temps={}'.format([x for x in ipc.ref_data().temps]))
-    elif arguments.attribute == 'nop':
-        command = mhs_enu_ipc.ENUCommand(mhs_enu_ipc.ENUCommandId.NOP, 0)
-        ipc.enqueue_command(command)
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 

@@ -2,29 +2,20 @@
 #include "pybind11/pybind11.h"
 #include "mhs_enu_ipc.hh"
 
+using namespace MHS::IPC;
+
 PYBIND11_MODULE(mhs_enu_ipc, m)
 {
     pybind11::module::import("std_array");
     pybind11::module::import("std_ctime");
-    pybind11::enum_<MHS::ENUCommandId>(m, "ENUCommandId")
-        .value("NOP", MHS::ENUCommandId::NOP)
-        .export_values()
-        ;
-    pybind11::class_<MHS::ENUCommand>(m, "ENUCommand")
-        .def(pybind11::init<enum MHS::ENUCommandId, long>())
-        .def_readwrite("id", &MHS::ENUCommand::id)
-        .def_readwrite("data", &MHS::ENUCommand::data)
-        ;
-    pybind11::class_<MHS::PyENUData>(m, "ENUData")
-        .def(pybind11::init<>())
-        .def_readwrite("timestamp", &MHS::PyENUData::timestamp)
-        .def_readwrite("temps", &MHS::PyENUData::temps)
-        ;
-    pybind11::class_<MHS::ENUIPC>(m, "ENUIPC")
+    auto p = pybind11::class_<ENU>(m, "ENU")
         .def(pybind11::init<const std::string&>())
-        .def("enqueue_command", &MHS::ENUIPC::enqueue_command, pybind11::arg("command"), pybind11::arg("priority") = 0)
-        .def("dequeue_command", &MHS::ENUIPC::dequeue_command)
-        .def("ref_data", pybind11::overload_cast<>(&MHS::ENUIPC::ref_data), pybind11::return_value_policy::reference)
-        .def("cref_data", pybind11::overload_cast<>(&MHS::ENUIPC::ref_data, pybind11::const_), pybind11::return_value_policy::reference)
+        .def("ref_data", pybind11::overload_cast<>(&ENU::ref_data), pybind11::return_value_policy::reference)
+        .def("cref_data", pybind11::overload_cast<>(&ENU::ref_data, pybind11::const_), pybind11::return_value_policy::reference)
+        ;
+    pybind11::class_<ENU::PyData>(p, "Data")
+        .def(pybind11::init<>())
+        .def_readwrite("temps", &ENU::PyData::temps)
+        .def_readwrite("timestamp", &ENU::PyData::timestamp)
         ;
 }

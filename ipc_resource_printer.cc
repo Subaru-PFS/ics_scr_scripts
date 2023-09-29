@@ -203,7 +203,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--enu1") != -1)
     {
-        MHS::ENUIPC ipc("enu1");
+        MHS::IPC::ENU ipc("enu1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "temps =";
         for (const auto& temp: ipc.ref_data().temps)
@@ -212,7 +212,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--enu2") != -1)
     {
-        MHS::ENUIPC ipc("enu2");
+        MHS::IPC::ENU ipc("enu2");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "temps =";
         for (const auto& temp: ipc.ref_data().temps)
@@ -221,7 +221,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--enu3") != -1)
     {
-        MHS::ENUIPC ipc("enu3");
+        MHS::IPC::ENU ipc("enu3");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "temps =";
         for (const auto& temp: ipc.ref_data().temps)
@@ -230,7 +230,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--enu4") != -1)
     {
-        MHS::ENUIPC ipc("enu4");
+        MHS::IPC::ENU ipc("enu4");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "temps =";
         for (const auto& temp: ipc.ref_data().temps)

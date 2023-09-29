@@ -28,10 +28,10 @@ main()
     SMC::IPC::HRZ sim_smc2("sim_smc2");
     SCR::TCS1IPC tcs1("tcs1");
     SCR::TCSIPC tcs2("tcs");
-    MHS::ENUIPC enu1("enu1");
-    MHS::ENUIPC enu2("enu2");
-    MHS::ENUIPC enu3("enu3");
-    MHS::ENUIPC enu4("enu4");
+    MHS::IPC::ENU enu1("enu1");
+    MHS::IPC::ENU enu2("enu2");
+    MHS::IPC::ENU enu3("enu3");
+    MHS::IPC::ENU enu4("enu4");
     Edgetech::IPC::HTPB htpb1("htpb1");
     SCR::RHCIPC rhc("rhc");
     return 0;

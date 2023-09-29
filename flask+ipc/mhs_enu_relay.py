@@ -3,14 +3,14 @@ from numbers import Number
 from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
-from mhs_enu_ipc import ENUIPC
+from mhs_enu_ipc import ENU
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class ENURelay(ENUIPC):
+class ENURelay(ENU):
 
     def __init__(self, device=None):
 

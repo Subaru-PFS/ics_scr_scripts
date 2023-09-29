@@ -3,39 +3,54 @@
 
 #include <iostream>
 #include <string>
-#include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 #include "mhs_enu_ipc.hh"
 
 namespace MHS
 {
-#if 0
+
+namespace IPC
+{
+
+inline
+ENU::ENU(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      p_(m_.find_or_construct<Data>(name.c_str())())
+{
 }
+
+#ifdef PYTHON_BINDING
+
+inline ENU::PyData*
+ENU::ref_data()
+{
+    return reinterpret_cast<PyData*>(p_);
+}
+
+inline const ENU::PyData*
+ENU::ref_data() const
+{
+    return reinterpret_cast<PyData*>(p_);
+}
+
+#else
+
+inline ENU::Data&
+ENU::ref_data()
+{
+    return *p_;
+}
+
+inline const ENU::Data&
+ENU::ref_data() const
+{
+    return *p_;
+}
+
 #endif
 
 inline std::ostream&
-operator<<(std::ostream& os, ENUCommandId id)
-{
-    switch (id)
-    {
-    case ENUCommandId::NOP:
-        os << "nop";
-        break;
-    default:
-        os.setstate(std::ios_base::failbit);
-    }
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const ENUCommand& command)
-{
-    os << command.id << ' ' << command.data;
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const ENUData& data)
+operator<<(std::ostream& os, const ENU::Data& data)
 {
     os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
     for (const auto& temp: data.temps)
@@ -43,56 +58,7 @@ operator<<(std::ostream& os, const ENUData& data)
     return os;
 }
 
-inline
-ENUIPC::ENUIPC(const std::string& name)
-    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
-      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (ENUCommand)),
-      p_(m_.find_or_construct<ENUData>(name.c_str())())
-{
-}
-
-inline bool
-ENUIPC::enqueue_command(const ENUCommand& command, unsigned int priority /* = 0 */)
-{
-    return q_.try_send(&command, sizeof (command), priority);
-}
-
-inline bool
-ENUIPC::dequeue_command(ENUCommand& command, unsigned int& priority)
-{
-    boost::interprocess::message_queue::size_type size;
-    return q_.try_receive(&command, sizeof (command), size, priority);
-}
-
-#ifdef PYTHON_BINDING
-
-inline PyENUData*
-ENUIPC::ref_data()
-{
-    return reinterpret_cast<PyENUData*>(p_);
-}
-
-inline const PyENUData*
-ENUIPC::ref_data() const
-{
-    return reinterpret_cast<PyENUData*>(p_);
-}
-
-#else
-
-inline ENUData&
-ENUIPC::ref_data()
-{
-    return *p_;
-}
-
-inline const ENUData&
-ENUIPC::ref_data() const
-{
-    return *p_;
-}
-
-#endif
+}       // namespace IPC
 
 }       // namespace MHS
 

@@ -4,78 +4,58 @@
 #ifdef PYTHON_BINDING
 #  include <array>
 #endif
+#include <atomic>
 #include <iostream>
 #include <string>
 #include <ctime>
-#include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 
 namespace MHS
 {
-#if 0
-}
-#endif
 
-enum struct ENUCommandId
-    : long
+namespace IPC
 {
-    NOP = 1
-};
 
-std::ostream& operator<<(std::ostream& os, ENUCommandId id);
-
-struct ENUCommand
-{
-    ENUCommandId id;
-    long data;
-};
-
-std::ostream& operator<<(std::ostream& os, const ENUCommand& command);
-
-struct ENUData
-{
-    struct ::timespec timestamp;
-    double temps[20];
-};
-
-std::ostream& operator<<(std::ostream& os, const ENUData& data);
-
-#ifdef PYTHON_BINDING
-
-struct PyENUData
-{
-    struct ::timespec timestamp;
-    std::array<double, 20> temps;
-};
-
-#endif
-
-class ENUIPC
+class ENU
 {
 public:
-    explicit ENUIPC(const std::string& name);
-    ENUIPC(const ENUIPC&) = delete;
-    ENUIPC& operator=(const ENUIPC&) = delete;
-    ENUIPC(ENUIPC&&) = delete;
-    ENUIPC& operator=(ENUIPC&&) = delete;
-    //~ENUIPC() = default;
-    bool enqueue_command(const ENUCommand& command, unsigned int priority = 0);
-    bool dequeue_command(ENUCommand& command, unsigned int& priority);
+    struct Data
+    {
+        double temps[20];
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
 #ifdef PYTHON_BINDING
-    PyENUData* ref_data();
-    const PyENUData* ref_data() const;
+    struct PyData
+    {
+        std::array<double, 20> temps;
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
+#endif
+    explicit ENU(const std::string& name);
+    ENU(const ENU&) = delete;
+    ENU& operator=(const ENU&) = delete;
+    ENU(ENU&&) = delete;
+    ENU& operator=(ENU&&) = delete;
+    //~ENU() = default;
+#ifdef PYTHON_BINDING
+    PyData* ref_data();
+    const PyData* ref_data() const;
 #else
-    ENUData& ref_data();
-    const ENUData& ref_data() const;
+    Data& ref_data();
+    const Data& ref_data() const;
 #endif
 private:
     static constexpr const char* SHARED_MEMORY_NAME = "PFS_IPC";
     static constexpr boost::interprocess::managed_shared_memory::size_type SHARED_MEMORY_SIZE = 1 << 13;    // bytes
-    static constexpr boost::interprocess::message_queue::size_type MESSAGE_QUEUE_SIZE = 64; // number of messages
     boost::interprocess::managed_shared_memory m_;
-    boost::interprocess::message_queue q_;
-    ENUData* p_;
+    Data* p_;
 };
+
+std::ostream& operator<<(std::ostream& os, const ENU::Data& data);
+
+}       // namespace IPC
 
 }       // namespace MHS
 

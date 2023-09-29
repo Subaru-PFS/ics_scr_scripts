@@ -16,7 +16,7 @@ main(int argc, char** argv)
         const auto period = cl.get<std::time_t>("--period", 5);
         const auto device = cl.get("--device", "enu1");
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
-        MHS::ENUIPC ipc(device);
+        MHS::IPC::ENU ipc(device);
         for (;;)
         {
             try
