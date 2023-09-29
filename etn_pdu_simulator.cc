@@ -20,7 +20,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
 {
     try
     {
-        ETN::PDUIPC ipc("sim_" + device);
+        ETN::IPC::PDU ipc("sim_" + device);
         auto send = [&s](const std::string& m){
             std::cerr << m;
             s->sendn(m.c_str(), m.size(), MSG_NOSIGNAL);
@@ -58,7 +58,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
                 {
                     if (w[1] == "x" || w[1] == "X")
                     {
-                        const auto data = ipc.ref_data();
+                        const auto& data = ipc.ref_data();
                         std::string response;
                         response.reserve(2 * N - 1);
                         response += data.states[1 - 1] ? "1" : "0";     // outlet 1

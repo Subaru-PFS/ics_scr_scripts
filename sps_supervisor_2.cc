@@ -40,8 +40,8 @@ main(int argc, char** argv)
         const auto sps_manifold_supply_2_flow_rate_channel = config["sps"]["manifold"]["supply_2_flow_rate"]["channel"].as<std::size_t>();
         const auto sps_manifold_supply_3_flow_rate_channel = config["sps"]["manifold"]["supply_3_flow_rate"]["channel"].as<std::size_t>();
         const auto sps_manifold_supply_4_flow_rate_channel = config["sps"]["manifold"]["supply_4_flow_rate"]["channel"].as<std::size_t>();
-        ETN::PDUIPC etn1(etn1_device);
-        ETN::PDUIPC etn2(etn2_device);
+        ETN::IPC::PDU etn1(etn1_device);
+        ETN::IPC::PDU etn2(etn2_device);
         KEYS::IPC::DAQ keys1(keys1_device);
         KEYS::IPC::DAQ keys2(keys2_device);
         for (;;)
@@ -83,11 +83,10 @@ main(int argc, char** argv)
                     {
                         if (valve_state == valve_state::NORMAL)
                         {
-                            const unsigned int priority = 0;
-                            etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_manifold_intake_valve_direction_channel, 0}, priority);
-                            etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_manifold_intake_valve_power_channel, 0}, priority);
-                            etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_manifold_output_valve_direction_channel, 0}, priority);
-                            etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_manifold_output_valve_power_channel, 0}, priority);
+                            etn1.enqueue_command(ETN::IPC::PDU::TurnOn(sps_manifold_intake_valve_direction_channel));
+                            etn1.enqueue_command(ETN::IPC::PDU::TurnOn(sps_manifold_intake_valve_power_channel));
+                            etn1.enqueue_command(ETN::IPC::PDU::TurnOn(sps_manifold_output_valve_direction_channel));
+                            etn1.enqueue_command(ETN::IPC::PDU::TurnOn(sps_manifold_output_valve_power_channel));
                             logger->warn("valve_state: NORMAL --> INDETERMINATE");
                             valve_state = valve_state::INDETERMINATE;
                         }
@@ -111,16 +110,14 @@ main(int argc, char** argv)
                         {
                             if (pump_state == pump_state::OFF)
                             {
-                                const unsigned int priority = 0;
-                                etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_pump_power_channel, 0}, priority);
+                                etn1.enqueue_command(ETN::IPC::PDU::TurnOn(sps_backup_pump_power_channel));
                                 logger->warn("pump_state: OFF --> ON");
                                 pump_state = pump_state::ON;
                             }
                             if (heat_exchanger_state == heat_exchanger_state::OFF)
                             {
-                                const unsigned int priority = 0;
-                                etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_heat_exchanger_1_power_channel, 0}, priority);
-                                etn1.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, sps_backup_heat_exchanger_2_power_channel, 0}, priority);
+                                etn1.enqueue_command(ETN::IPC::PDU::TurnOn(sps_backup_heat_exchanger_1_power_channel));
+                                etn1.enqueue_command(ETN::IPC::PDU::TurnOn(sps_backup_heat_exchanger_2_power_channel));
                                 logger->warn("heat_exchanger_state: OFF --> ON");
                                 heat_exchanger_state = heat_exchanger_state::ON;
                             }

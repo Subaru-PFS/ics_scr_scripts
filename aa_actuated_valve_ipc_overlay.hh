@@ -12,9 +12,6 @@
 
 namespace AA
 {
-#if 0
-}
-#endif
 
 class ActuatedValve
 {
@@ -42,7 +39,7 @@ public:
     std::future<boost::tribool> close();
     std::future<boost::tribool> open();
 private:
-    ETN::PDUIPC etn_;
+    ETN::IPC::PDU etn_;
     KEYS::IPC::DAQ keys_;
     std::size_t i_valve_;
     std::size_t i_power_;

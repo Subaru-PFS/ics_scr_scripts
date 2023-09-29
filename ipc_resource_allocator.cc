@@ -16,12 +16,12 @@ main()
     KEYS::IPC::DAQ sim_keys1("sim_keys1");
     KEYS::IPC::DAQ sim_keys2("sim_keys2");
     KEYS::IPC::DAQ sim_keys3("sim_keys3");
-    ETN::PDUIPC etn1("etn1");
-    ETN::PDUIPC etn2("etn2");
-    ETN::PDUIPC etn3("etn3");
-    ETN::PDUIPC sim_etn1("sim_etn1");
-    ETN::PDUIPC sim_etn2("sim_etn2");
-    ETN::PDUIPC sim_etn3("sim_etn3");
+    ETN::IPC::PDU etn1("etn1");
+    ETN::IPC::PDU etn2("etn2");
+    ETN::IPC::PDU etn3("etn3");
+    ETN::IPC::PDU sim_etn1("sim_etn1");
+    ETN::IPC::PDU sim_etn2("sim_etn2");
+    ETN::IPC::PDU sim_etn3("sim_etn3");
     SMC::IPC::HRZ smc1("smc1");
     SMC::IPC::HRZ smc2("smc2");
     SMC::IPC::HRZ sim_smc1("sim_smc1");

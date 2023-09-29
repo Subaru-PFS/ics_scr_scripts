@@ -3,68 +3,51 @@
 
 #include <iostream>
 #include <string>
+#include <variant>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 #include "etn_pdu_ipc.hh"
 
 namespace ETN
 {
-#if 0
-}
-#endif
 
-inline std::ostream&
-operator<<(std::ostream& os, PDUCommandId id)
+namespace IPC
 {
-    switch (id)
-    {
-    case PDUCommandId::SET_STATE:
-        os << "set_state";
-        break;
-    case PDUCommandId::TURN_ON:
-        os << "turn_on";
-        break;
-    case PDUCommandId::TURN_OFF:
-        os << "turn_off";
-        break;
-    default:
-        os.setstate(std::ios_base::failbit);
-    }
-    return os;
-}
 
-inline std::ostream&
-operator<<(std::ostream& os, const PDUCommand& command)
+inline
+PDU::SetState::SetState(int outlet_, bool state_)
+    : outlet(outlet_), state(state_)
 {
-    os << command.id << ' ' << command.data1 << ' ' << command.data2;
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const PDUData& data)
-{
-    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
-    for (const auto& state: data.states)
-        os << ' ' << state;
-    return os;
 }
 
 inline
-PDUIPC::PDUIPC(const std::string& name)
+PDU::TurnOn::TurnOn(int outlet_)
+    : outlet(outlet_)
+{
+}
+
+inline
+PDU::TurnOff::TurnOff(int outlet_)
+    : outlet(outlet_)
+{
+}
+
+inline
+PDU::PDU(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
-      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (PDUCommand)),
-      p_(m_.find_or_construct<PDUData>(name.c_str())())
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (Command)),
+      p_(m_.find_or_construct<Data>(name.c_str())())
 {
 }
 
 inline bool
-PDUIPC::enqueue_command(const PDUCommand& command, unsigned int priority /* = 0 */)
+PDU::enqueue_command(const Command& command, unsigned int priority /* = 0 */)
 {
     return q_.try_send(&command, sizeof (command), priority);
 }
 
 inline bool
-PDUIPC::dequeue_command(PDUCommand& command, unsigned int& priority)
+PDU::dequeue_command(Command& command, unsigned int& priority)
 {
     boost::interprocess::message_queue::size_type size;
     return q_.try_receive(&command, sizeof (command), size, priority);
@@ -72,33 +55,75 @@ PDUIPC::dequeue_command(PDUCommand& command, unsigned int& priority)
 
 #ifdef PYTHON_BINDING
 
-inline PyPDUData*
-PDUIPC::ref_data()
+inline PDU::PyData*
+PDU::ref_data()
 {
-    return reinterpret_cast<PyPDUData*>(p_);
+    return reinterpret_cast<PyData*>(p_);
 }
 
-inline const PyPDUData*
-PDUIPC::ref_data() const
+inline const PDU::PyData*
+PDU::ref_data() const
 {
-    return reinterpret_cast<PyPDUData*>(p_);
+    return reinterpret_cast<PyData*>(p_);
 }
 
 #else
 
-inline PDUData&
-PDUIPC::ref_data()
+inline PDU::Data&
+PDU::ref_data()
 {
     return *p_;
 }
 
-inline const PDUData&
-PDUIPC::ref_data() const
+inline const PDU::Data&
+PDU::ref_data() const
 {
     return *p_;
 }
 
 #endif
+
+inline std::ostream&
+operator<<(std::ostream& os, const PDU::NoOperation&)
+{
+    return os << "PDU::NoOperation";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const PDU::SetState& command)
+{
+    return os << "PDU::SetState " << command.outlet << ' ' << command.state;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const PDU::TurnOn& command)
+{
+    return os << "PDU::TurnOn " << command.outlet;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const PDU::TurnOff& command)
+{
+    return os << "PDU::TurnOff " << command.outlet;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const PDU::Command& command)
+{
+    std::visit([&](const auto& argument) {os << argument;}, command);
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const PDU::Data& data)
+{
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
+    for (const auto& state: data.states)
+        os << ' ' << state;
+    return os;
+}
+
+}       // namespace IPC
 
 }       // namespace ETN
 

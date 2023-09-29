@@ -1,5 +1,5 @@
 from time import sleep
-from etn_pdu_ipc import PDUIPC
+from etn_pdu_ipc import PDU
 from STSpy import Datum, Radio
 from telemetry_config import config
 
@@ -11,7 +11,7 @@ class Telemetry(object):
         self._config = config[device]
         self._period = period
         self._timestamp = 0.0
-        self._ipc = PDUIPC(device)
+        self._ipc = PDU(device)
         self._radio = Radio()
 
         for metric in self._config:

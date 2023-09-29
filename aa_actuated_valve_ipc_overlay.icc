@@ -67,23 +67,13 @@ ActuatedValve::get_state() const
 inline void
 ActuatedValve::set_valve_state(bool state)
 {
-    etn_.enqueue_command(
-        {
-            ETN::PDUCommandId::SET_STATE,
-            static_cast<long>(i_valve_),
-            static_cast<long>(state)
-        }, 0);
+    etn_.enqueue_command(ETN::IPC::PDU::SetState(i_valve_, state));
 }
 
 inline void
 ActuatedValve::set_power_state(bool state)
 {
-    etn_.enqueue_command(
-        {
-            ETN::PDUCommandId::SET_STATE,
-            static_cast<long>(i_power_),
-            static_cast<long>(state)
-        }, 0);
+    etn_.enqueue_command(ETN::IPC::PDU::SetState(i_power_, state));
 }
 
 inline void

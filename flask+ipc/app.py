@@ -12,7 +12,7 @@ socketio = SocketIO(app, async_mode='eventlet')
 
 from process_relay import ProcessRelay
 from keys_34972a_34901a_relay import DAQRelay
-from etn_pdu_relay import PDURelay, PDUCommand, PDUCommandId
+from etn_pdu_relay import PDURelay
 from smc_hrz_relay import HRZRelay
 from edgetech_htpb_relay import HTPBRelay
 from scr_tcs_relay import TCSRelay, TCSCommand, TCSCommandId
@@ -71,7 +71,7 @@ def etn1_set(message):
 
     index = int(message['index'])
     value = int(message['value'])
-    etn1.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, index, value))
+    etn1.enqueue_command(PDURelay.SetState(index, value))
 
 
 @socketio.on('etn2-set')
@@ -79,7 +79,7 @@ def etn2_set(message):
 
     index = int(message['index'])
     value = int(message['value'])
-    etn2.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, index, value))
+    etn2.enqueue_command(PDURelay.SetState(index, value))
 
 
 @socketio.on('etn3-set')
@@ -87,7 +87,7 @@ def etn3_set(message):
 
     index = int(message['index'])
     value = int(message['value'])
-    etn3.enqueue_command(PDUCommand(PDUCommandId.SET_STATE, index, value))
+    etn3.enqueue_command(PDURelay.SetState(index, value))
 
 
 @socketio.on('smc1-run')

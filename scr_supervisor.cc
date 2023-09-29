@@ -26,7 +26,7 @@ main(int argc, char** argv)
         auto logger = Logger::get_logger("scr_supervisor", cl.get("--log-file", "scr_supervisor.log"));
         const auto smc2_supply_valve_power_channel = config["scr"]["smc"]["supply_valve_power"]["channel"].as<std::size_t>();
         const auto smc2_return_valve_power_channel = config["scr"]["smc"]["return_valve_power"]["channel"].as<std::size_t>();
-        ETN::PDUIPC etn2(etn2_device);
+        ETN::IPC::PDU etn2(etn2_device);
         SMC::IPC::HRZ smc2(smc2_device);
         for (;;)
         {
@@ -66,8 +66,7 @@ main(int argc, char** argv)
                                 if (etn2.ref_data().states[channel - 1])
                                 {
                                     logger->info("SMC2: {}, ETN2 outlet #{}: on --> off", smc2_run_state[0] == smc_run_state::STOP ? "stop" : "unavailable", channel);
-                                    const unsigned int priority = 0;
-                                    etn2.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_OFF, channel, 0}, priority);
+                                    etn2.enqueue_command(ETN::IPC::PDU::TurnOff(channel));
                                 }
                         }
                         else
@@ -85,8 +84,7 @@ main(int argc, char** argv)
                                 if (!etn2.ref_data().states[channel - 1])
                                 {
                                     logger->info("SMC2: run, ETN2 outlet #{}: off --> on", channel);
-                                    const unsigned int priority = 0;
-                                    etn2.enqueue_command(ETN::PDUCommand{ETN::PDUCommandId::TURN_ON, channel, 0}, priority);
+                                    etn2.enqueue_command(ETN::IPC::PDU::TurnOn(channel));
                                 }
                         }
                         else

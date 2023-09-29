@@ -4,8 +4,10 @@
 #ifdef PYTHON_BINDING
 #  include <array>
 #endif
+#include <atomic>
 #include <iostream>
 #include <string>
+#include <variant>
 #include <cstdint>
 #include <ctime>
 #include "boost/interprocess/ipc/message_queue.hpp"
@@ -13,64 +15,70 @@
 
 namespace ETN
 {
-#if 0
-}
-#endif
 
-enum struct PDUCommandId
-    : long
+namespace IPC
 {
-    SET_STATE = 1,
-    TURN_ON = 2,
-    TURN_OFF = 3
-};
 
-std::ostream& operator<<(std::ostream& os, PDUCommandId id);
-
-struct PDUCommand
-{
-    PDUCommandId id;
-    long data1;
-    long data2;
-};
-
-std::ostream& operator<<(std::ostream& os, const PDUCommand& command);
-
-struct PDUData
-{
-    struct ::timespec timestamp;
-    std::int32_t states[16];
-};
-
-std::ostream& operator<<(std::ostream& os, const PDUData& data);
-
-#ifdef PYTHON_BINDING
-
-struct PyPDUData
-{
-    struct ::timespec timestamp;
-    std::array<std::int32_t, 16> states;
-};
-
-#endif
-
-class PDUIPC
+class PDU
 {
 public:
-    explicit PDUIPC(const std::string& name);
-    PDUIPC(const PDUIPC&) = delete;
-    PDUIPC& operator=(const PDUIPC&) = delete;
-    PDUIPC(PDUIPC&&) = delete;
-    PDUIPC& operator=(PDUIPC&&) = delete;
-    //~PDUIPC() = default;
-    bool enqueue_command(const PDUCommand& command, unsigned int priority = 0);
-    bool dequeue_command(PDUCommand& command, unsigned int& priority);
+    struct NoOperation
+    {
+    };
+    struct SetState
+    {
+        int outlet;
+        bool state;
+
+        SetState(int outlet_, bool state_);
+    };
+    struct TurnOn
+    {
+        int outlet;
+
+        explicit TurnOn(int outlet_);
+    };
+    struct TurnOff
+    {
+        int outlet;
+
+        explicit TurnOff(int outlet_);
+    };
+    using Command =
+        std::variant<
+            NoOperation,
+            SetState,
+            TurnOn,
+            TurnOff
+        >;
+    struct Data
+    {
+        std::int32_t states[16];
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
 #ifdef PYTHON_BINDING
-    PyPDUData* ref_data();
-    const PyPDUData* ref_data() const;
+    struct PyData
+    {
+        std::array<std::int32_t, 16> states;
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
+#endif
+    explicit PDU(const std::string& name);
+    PDU(const PDU&) = delete;
+    PDU& operator=(const PDU&) = delete;
+    PDU(PDU&&) = delete;
+    PDU& operator=(PDU&&) = delete;
+    //~PDU() = default;
+    bool enqueue_command(const Command& command, unsigned int priority = 0);
+    bool dequeue_command(Command& command, unsigned int& priority);
+#ifdef PYTHON_BINDING
+    PyData* ref_data();
+    const PyData* ref_data() const;
 #else
-    PDUData& ref_data();
-    const PDUData& ref_data() const;
+    Data& ref_data();
+    const Data& ref_data() const;
 #endif
 private:
     static constexpr const char* SHARED_MEMORY_NAME = "PFS_IPC";
@@ -78,8 +86,17 @@ private:
     static constexpr boost::interprocess::message_queue::size_type MESSAGE_QUEUE_SIZE = 64; // number of messages
     boost::interprocess::managed_shared_memory m_;
     boost::interprocess::message_queue q_;
-    PDUData* p_;
+    Data* p_;
 };
+
+std::ostream& operator<<(std::ostream& os, const PDU::NoOperation&);
+std::ostream& operator<<(std::ostream& os, const PDU::SetState& command);
+std::ostream& operator<<(std::ostream& os, const PDU::TurnOn& command);
+std::ostream& operator<<(std::ostream& os, const PDU::TurnOff& command);
+std::ostream& operator<<(std::ostream& os, const PDU::Command& command);
+std::ostream& operator<<(std::ostream& os, const PDU::Data& data);
+
+}       // namespace IPC
 
 }       // namespace ETN
 

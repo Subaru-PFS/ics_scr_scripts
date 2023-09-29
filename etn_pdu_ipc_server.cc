@@ -2,18 +2,18 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <variant>
 #include <cstddef>
 #include <ctime>
 #include "yaml-cpp/yaml.h"
-
-#include "etn_pdu_ipc.hh"
-
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "logger.hh"
+#include "overload.hh"
 #include "etn_exception.hh"
 #include "etn_pdu.hh"
+#include "etn_pdu_ipc.hh"
 
 int
 main(int argc, char** argv)
@@ -29,7 +29,7 @@ main(int argc, char** argv)
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
-        ETN::PDUIPC ipc(device);
+        ETN::IPC::PDU ipc(device);
         for (;;)
         {
             try
@@ -57,17 +57,33 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum >= nquanta)
                         quantum = 0;
-                    ETN::PDUCommand command;
+                    ETN::IPC::PDU::Command command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
                         logger->info("command = {}", command);
-                        if (command.id == ETN::PDUCommandId::SET_STATE)
-                            pdu.set_state(command.data1, !!command.data2);
-                        else if (command.id == ETN::PDUCommandId::TURN_ON)
-                            pdu.turn_on(command.data1);
-                        else if (command.id == ETN::PDUCommandId::TURN_OFF)
-                            pdu.turn_off(command.data1);
+                        std::visit(
+                            ext::overload
+                            {
+                                [](const ETN::IPC::PDU::NoOperation&)
+                                {
+                                    // no-op
+                                },
+                                [&pdu](const ETN::IPC::PDU::SetState& command)
+                                {
+                                    pdu.set_state(command.outlet, command.state);
+                                },
+                                [&pdu](const ETN::IPC::PDU::TurnOn& command)
+                                {
+                                    pdu.turn_on(command.outlet);
+                                },
+                                [&pdu](const ETN::IPC::PDU::TurnOff& command)
+                                {
+                                    pdu.turn_off(command.outlet);
+                                }
+                            },
+                            command
+                        );
                     }
                     ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }

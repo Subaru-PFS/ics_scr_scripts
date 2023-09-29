@@ -1,14 +1,14 @@
 from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
-from etn_pdu_ipc import PDUIPC, PDUCommand, PDUCommandId
+from etn_pdu_ipc import PDU
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class PDURelay(PDUIPC):
+class PDURelay(PDU):
 
     def __init__(self, device=None):
 

@@ -24,7 +24,7 @@ main(int argc, char** argv)
         auto lower_threshold = cl.get("--lower-threshold", 20.0);
         auto system_state = SCR::RHCStateId::OPEN_LOOP;
         auto logger = Logger::get_logger(rhc_device, cl.get("--log-file", rhc_device + ".log"));
-        ETN::PDUIPC etn(etn_device);
+        ETN::IPC::PDU etn(etn_device);
         Edgetech::HTPBIPC htpb(htpb_device);
         SCR::RHCIPC rhc(rhc_device);
         rhc.ref_data().upper_threshold = upper_threshold;
@@ -52,14 +52,12 @@ main(int argc, char** argv)
                             {
                                 if (process_variable >= upper_threshold && valve_state == SCR::RHCValveStateId::VALVE_CLOSED)
                                 {
-                                    const ETN::PDUCommand command = {ETN::PDUCommandId::SET_STATE, 16, 1};
-                                    etn.enqueue_command(command);
+                                    etn.enqueue_command(ETN::IPC::PDU::SetState(16, true));
                                     logger->info("valve_state = closed -> open");
                                 }
                                 else if (process_variable <= lower_threshold && valve_state == SCR::RHCValveStateId::VALVE_OPEN)
                                 {
-                                    const ETN::PDUCommand command = {ETN::PDUCommandId::SET_STATE, 16, 0};
-                                    etn.enqueue_command(command);
+                                    etn.enqueue_command(ETN::IPC::PDU::SetState(16, false));
                                     logger->info("valve_state = open -> closed");
                                 }
                             }
@@ -88,15 +86,13 @@ main(int argc, char** argv)
                         else if (command.id == SCR::RHCCommandId::DRY_AIR_ON)
                         {
                             rhc.ref_data().system_state = system_state = SCR::RHCStateId::OPEN_LOOP;
-                            const ETN::PDUCommand command = {ETN::PDUCommandId::SET_STATE, 16, 1};
-                            etn.enqueue_command(command);
+                            etn.enqueue_command(ETN::IPC::PDU::SetState(16, true));
                             logger->info("valve_state = open");
                         }
                         else if (command.id == SCR::RHCCommandId::DRY_AIR_OFF)
                         {
                             rhc.ref_data().system_state = system_state = SCR::RHCStateId::OPEN_LOOP;
-                            const ETN::PDUCommand command = {ETN::PDUCommandId::SET_STATE, 16, 0};
-                            etn.enqueue_command(command);
+                            etn.enqueue_command(ETN::IPC::PDU::SetState(16, false));
                             logger->info("valve_state = closed");
                         }
                     }

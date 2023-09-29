@@ -69,7 +69,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--etn1") != -1)
     {
-        ETN::PDUIPC ipc("etn1");
+        ETN::IPC::PDU ipc("etn1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
@@ -78,7 +78,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--etn2") != -1)
     {
-        ETN::PDUIPC ipc("etn2");
+        ETN::IPC::PDU ipc("etn2");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
@@ -87,7 +87,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--etn3") != -1)
     {
-        ETN::PDUIPC ipc("etn3");
+        ETN::IPC::PDU ipc("etn3");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
@@ -96,7 +96,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-etn1") != -1)
     {
-        ETN::PDUIPC ipc("sim_etn1");
+        ETN::IPC::PDU ipc("sim_etn1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
@@ -105,7 +105,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-etn2") != -1)
     {
-        ETN::PDUIPC ipc("sim_etn2");
+        ETN::IPC::PDU ipc("sim_etn2");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
@@ -114,7 +114,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-etn3") != -1)
     {
-        ETN::PDUIPC ipc("sim_etn3");
+        ETN::IPC::PDU ipc("sim_etn3");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "states =";
         for (const auto& state: ipc.ref_data().states)
