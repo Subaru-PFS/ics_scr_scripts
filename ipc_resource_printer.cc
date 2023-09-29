@@ -239,7 +239,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--htpb1") != -1)
     {
-        Edgetech::HTPBIPC ipc("htpb1");
+        Edgetech::IPC::HTPB ipc("htpb1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)
@@ -248,7 +248,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-htpb1") != -1)
     {
-        Edgetech::HTPBIPC ipc("sim_htpb1");
+        Edgetech::IPC::HTPB ipc("sim_htpb1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "readings =";
         for (const auto& reading: ipc.ref_data().readings)

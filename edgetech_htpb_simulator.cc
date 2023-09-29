@@ -18,7 +18,7 @@ server(std::unique_ptr<net::socket<net::TCPIPv6> >&& s, const std::string& devic
 {
     try
     {
-        Edgetech::HTPBIPC ipc("sim_" + device);
+        Edgetech::IPC::HTPB ipc("sim_" + device);
         for (;;)
         {
             const struct ::timespec delay = { std::rand() / ((RAND_MAX + 1L) / 6), 0 };

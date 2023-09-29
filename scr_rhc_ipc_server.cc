@@ -25,7 +25,7 @@ main(int argc, char** argv)
         auto system_state = SCR::RHCStateId::OPEN_LOOP;
         auto logger = Logger::get_logger(rhc_device, cl.get("--log-file", rhc_device + ".log"));
         ETN::IPC::PDU etn(etn_device);
-        Edgetech::HTPBIPC htpb(htpb_device);
+        Edgetech::IPC::HTPB htpb(htpb_device);
         SCR::RHCIPC rhc(rhc_device);
         rhc.ref_data().upper_threshold = upper_threshold;
         rhc.ref_data().lower_threshold = lower_threshold;

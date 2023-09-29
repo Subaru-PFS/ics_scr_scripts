@@ -3,19 +3,19 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <variant>
 #include <vector>
 #include <cstddef>
 #include <ctime>
 #include "yaml-cpp/yaml.h"
-
-#include "edgetech_htpb_ipc.hh"
-
-#include "timespec.hh"
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "logger.hh"
+#include "timespec.hh"
+#include "overload.hh"
 #include "edgetech_htpb.hh"
+#include "edgetech_htpb_ipc.hh"
 
 namespace
 {
@@ -51,7 +51,7 @@ main(int argc, char** argv)
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
-        Edgetech::HTPBIPC ipc(device);
+        Edgetech::IPC::HTPB ipc(device);
         for (;;)
         {
             try
@@ -81,13 +81,25 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum >= nquanta)
                         quantum = 0;
-                    Edgetech::HTPBCommand command;
+                    Edgetech::IPC::HTPB::Command command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
                         logger->info("command = {}", command);
-                        if (command.id == Edgetech::HTPBCommandId::MEASURE)
-                            sample_now = true;
+                        std::visit(
+                            ext::overload
+                            {
+                                [](const Edgetech::IPC::HTPB::NoOperation&)
+                                {
+                                    // no-op
+                                },
+                                [&sample_now](const Edgetech::IPC::HTPB::Acquire&)
+                                {
+                                    sample_now = true;
+                                }
+                            },
+                            command
+                        );
                     }
                     ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }

@@ -3,62 +3,33 @@
 
 #include <iostream>
 #include <string>
+#include <variant>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 #include "edgetech_htpb_ipc.hh"
 
 namespace Edgetech
 {
-#if 0
-}
-#endif
 
-inline std::ostream&
-operator<<(std::ostream& os, HTPBCommandId id)
+namespace IPC
 {
-    switch (id)
-    {
-    case HTPBCommandId::MEASURE:
-        os << "measure";
-        break;
-    default:
-        os.setstate(std::ios_base::failbit);
-    }
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const HTPBCommand& command)
-{
-    os << command.id << ' ' << command.data;
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const HTPBData& data)
-{
-    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
-    for (const auto& reading: data.readings)
-        os << ' ' << reading;
-    return os;
-}
 
 inline
-HTPBIPC::HTPBIPC(const std::string& name)
+HTPB::HTPB(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
-      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (HTPBCommand)),
-      p_(m_.find_or_construct<HTPBData>(name.c_str())())
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (Command)),
+      p_(m_.find_or_construct<Data>(name.c_str())())
 {
 }
 
 inline bool
-HTPBIPC::enqueue_command(const HTPBCommand& command, unsigned int priority /* = 0 */)
+HTPB::enqueue_command(const Command& command, unsigned int priority /* = 0 */)
 {
     return q_.try_send(&command, sizeof (command), priority);
 }
 
 inline bool
-HTPBIPC::dequeue_command(HTPBCommand& command, unsigned int& priority)
+HTPB::dequeue_command(Command& command, unsigned int& priority)
 {
     boost::interprocess::message_queue::size_type size;
     return q_.try_receive(&command, sizeof (command), size, priority);
@@ -66,33 +37,63 @@ HTPBIPC::dequeue_command(HTPBCommand& command, unsigned int& priority)
 
 #ifdef PYTHON_BINDING
 
-inline PyHTPBData*
-HTPBIPC::ref_data()
+inline HTPB::PyData*
+HTPB::ref_data()
 {
-    return reinterpret_cast<PyHTPBData*>(p_);
+    return reinterpret_cast<PyData*>(p_);
 }
 
-inline const PyHTPBData*
-HTPBIPC::ref_data() const
+inline const HTPB::PyData*
+HTPB::ref_data() const
 {
-    return reinterpret_cast<PyHTPBData*>(p_);
+    return reinterpret_cast<PyData*>(p_);
 }
 
 #else
 
-inline HTPBData&
-HTPBIPC::ref_data()
+inline HTPB::Data&
+HTPB::ref_data()
 {
     return *p_;
 }
 
-inline const HTPBData&
-HTPBIPC::ref_data() const
+inline const HTPB::Data&
+HTPB::ref_data() const
 {
     return *p_;
 }
 
 #endif
+
+inline std::ostream&
+operator<<(std::ostream& os, const HTPB::NoOperation&)
+{
+    return os << "HTPB::NoOperation";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HTPB::Acquire&)
+{
+    return os << "HTPB::Acquire";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HTPB::Command& command)
+{
+    std::visit([&](const auto& argument) {os << argument;}, command);
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HTPB::Data& data)
+{
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
+    for (const auto& reading: data.readings)
+        os << ' ' << reading;
+    return os;
+}
+
+}       // namespace IPC
 
 }       // namespace Edgetech
 

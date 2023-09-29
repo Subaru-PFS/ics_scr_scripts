@@ -4,69 +4,62 @@
 #ifdef PYTHON_BINDING
 #  include <array>
 #endif
+#include <atomic>
 #include <iostream>
 #include <string>
+#include <variant>
 #include <ctime>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 
 namespace Edgetech
 {
-#if 0
-}
-#endif
 
-enum struct HTPBCommandId
-    : long
+namespace IPC
 {
-    MEASURE = 1
-};
 
-std::ostream& operator<<(std::ostream& os, HTPBCommandId id);
-
-struct HTPBCommand
-{
-    HTPBCommandId id;
-    long data;
-};
-
-std::ostream& operator<<(std::ostream& os, const HTPBCommand& command);
-
-struct HTPBData
-{
-    struct ::timespec timestamp;
-    double readings[3];
-};
-
-std::ostream& operator<<(std::ostream& os, const HTPBData& data);
-
-#ifdef PYTHON_BINDING
-
-struct PyHTPBData
-{
-    struct ::timespec timestamp;
-    std::array<double, 3> readings;
-};
-
-#endif
-
-class HTPBIPC
+class HTPB
 {
 public:
-    explicit HTPBIPC(const std::string& name);
-    HTPBIPC(const HTPBIPC&) = delete;
-    HTPBIPC& operator=(const HTPBIPC&) = delete;
-    HTPBIPC(HTPBIPC&&) = delete;
-    HTPBIPC& operator=(HTPBIPC&&) = delete;
-    //~HTPBIPC() = default;
-    bool enqueue_command(const HTPBCommand& command, unsigned int priority = 0);
-    bool dequeue_command(HTPBCommand& command, unsigned int& priority);
+    struct NoOperation
+    {
+    };
+    struct Acquire
+    {
+    };
+    using Command =
+        std::variant<
+            NoOperation,
+            Acquire
+        >;
+    struct Data
+    {
+        double readings[3];
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
 #ifdef PYTHON_BINDING
-    PyHTPBData* ref_data();
-    const PyHTPBData* ref_data() const;
+    struct PyData
+    {
+        std::array<double, 3> readings;
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
+#endif
+    explicit HTPB(const std::string& name);
+    HTPB(const HTPB&) = delete;
+    HTPB& operator=(const HTPB&) = delete;
+    HTPB(HTPB&&) = delete;
+    HTPB& operator=(HTPB&&) = delete;
+    //~HTPB() = default;
+    bool enqueue_command(const Command& command, unsigned int priority = 0);
+    bool dequeue_command(Command& command, unsigned int& priority);
+#ifdef PYTHON_BINDING
+    PyData* ref_data();
+    const PyData* ref_data() const;
 #else
-    HTPBData& ref_data();
-    const HTPBData& ref_data() const;
+    Data& ref_data();
+    const Data& ref_data() const;
 #endif
 private:
     static constexpr const char* SHARED_MEMORY_NAME = "PFS_IPC";
@@ -74,8 +67,15 @@ private:
     static constexpr boost::interprocess::message_queue::size_type MESSAGE_QUEUE_SIZE = 64; // number of messages
     boost::interprocess::managed_shared_memory m_;
     boost::interprocess::message_queue q_;
-    HTPBData* p_;
+    Data* p_;
 };
+
+std::ostream& operator<<(std::ostream& os, const HTPB::NoOperation&);
+std::ostream& operator<<(std::ostream& os, const HTPB::Acquire&);
+std::ostream& operator<<(std::ostream& os, const HTPB::Command& command);
+std::ostream& operator<<(std::ostream& os, const HTPB::Data& data);
+
+}       // namespace IPC
 
 }       // namespace Edgetech
 

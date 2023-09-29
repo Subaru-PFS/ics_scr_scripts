@@ -1,14 +1,14 @@
 from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
-from edgetech_htpb_ipc import HTPBIPC
+from edgetech_htpb_ipc import HTPB
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class HTPBRelay(HTPBIPC):
+class HTPBRelay(HTPB):
 
     def __init__(self, device=None):
 

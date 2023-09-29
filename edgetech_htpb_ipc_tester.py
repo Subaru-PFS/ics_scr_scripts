@@ -1,16 +1,16 @@
 #!/usr/bin/python3
 
 import argparse
-import edgetech_htpb_ipc
+from edgetech_htpb_ipc import HTPB
 
 
 def main():
-    '''Function to test C++ class Edgetech::HTPBIPC from Python via pybind11'''
-    parser = argparse.ArgumentParser(description='Test C++ class Edgetech::HTPBIPC from Python via pybind11')
+    '''Function to test C++ class Edgetech::IPC::HTPB from Python via pybind11'''
+    parser = argparse.ArgumentParser(description='Test C++ class Edgetech::IPC::HTPB from Python via pybind11')
     parser.add_argument('-d', '--device', metavar='<device>', nargs=1, default=['htpb1'], help='device')
     parser.add_argument('attribute', metavar='<attribute>', nargs='?', default='', help='attribute')
     arguments = parser.parse_args()
-    ipc = edgetech_htpb_ipc.HTPBIPC(arguments.device[0])
+    ipc = HTPB(arguments.device[0])
     if not arguments.attribute:
         print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
         print('readings={}'.format([x for x in ipc.ref_data().readings]))
@@ -30,9 +30,8 @@ def main():
                 ipc.ref_data().readings[i] = readings[i]
         else:
             print('readings={}'.format([x for x in ipc.ref_data().readings]))
-    elif arguments.attribute == 'measure':
-        command = edgetech_htpb_ipc.HTPBCommand(edgetech_htpb_ipc.HTPBCommandId.MEASURE, 0)
-        ipc.enqueue_command(command)
+    elif arguments.attribute == 'acquire':
+        ipc.enqueue_command(HTPB.Acquire())
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 
