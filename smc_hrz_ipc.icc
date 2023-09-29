@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <string>
+#include <variant>
 #include <cstdint>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
@@ -10,42 +11,112 @@
 
 namespace SMC
 {
-#if 0
+
+namespace IPC
+{
+
+inline
+HRZ::SetTemperature::SetTemperature(std::uint16_t data_ /* = 0 */)
+    : data(data_)
+{
 }
+
+inline
+HRZ::SetFlowRate::SetFlowRate(std::uint16_t data_ /* = 0 */)
+    : data(data_)
+{
+}
+
+inline
+HRZ::HRZ(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (Command)),
+      p_(m_.find_or_construct<Data>(name.c_str())())
+{
+}
+
+inline bool
+HRZ::enqueue_command(const Command& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+HRZ::dequeue_command(Command& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline HRZ::PyData*
+HRZ::ref_data()
+{
+    return reinterpret_cast<PyData*>(p_);
+}
+
+inline const HRZ::PyData*
+HRZ::ref_data() const
+{
+    return reinterpret_cast<PyData*>(p_);
+}
+
+#else
+
+inline HRZ::Data&
+HRZ::ref_data()
+{
+    return *p_;
+}
+
+inline const HRZ::Data&
+HRZ::ref_data() const
+{
+    return *p_;
+}
+
 #endif
 
 inline std::ostream&
-operator<<(std::ostream& os, HRZCommandId id)
+operator<<(std::ostream& os, const HRZ::NoOperation&)
 {
-    switch (id)
-    {
-    case HRZCommandId::SET_TEMPERATURE:
-        os << "set_temperature";
-        break;
-    case HRZCommandId::SET_FLOW_RATE:
-        os << "set_flow_rate";
-        break;
-    case HRZCommandId::RUN_START:
-        os << "run_start";
-        break;
-    case HRZCommandId::RUN_STOP:
-        os << "run_stop";
-        break;
-    default:
-        os.setstate(std::ios_base::failbit);
-    }
+    return os << "HRZ::NoOperation";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HRZ::SetTemperature& command)
+{
+    return os << "HRZ::SetTemperature " << command.data;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HRZ::SetFlowRate& command)
+{
+    return os << "HRZ::SetFlowRate " << command.data;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HRZ::RunStart&)
+{
+    return os << "HRZ::RunStart";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HRZ::RunStop&)
+{
+    return os << "HRZ::RunStop";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const HRZ::Command& command)
+{
+    std::visit([&](const auto& argument) {os << argument;}, command);
     return os;
 }
 
 inline std::ostream&
-operator<<(std::ostream& os, const HRZCommand& command)
-{
-    os << command.id << ' ' << command.data;
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const HRZData& data)
+operator<<(std::ostream& os, const HRZ::Data& data)
 {
     os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
     for (const auto& register_: data.registers)
@@ -56,56 +127,7 @@ operator<<(std::ostream& os, const HRZData& data)
     return os;
 }
 
-inline
-HRZIPC::HRZIPC(const std::string& name)
-    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
-      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (HRZCommand)),
-      p_(m_.find_or_construct<HRZData>(name.c_str())())
-{
-}
-
-inline bool
-HRZIPC::enqueue_command(const HRZCommand& command, unsigned int priority /* = 0 */)
-{
-    return q_.try_send(&command, sizeof (command), priority);
-}
-
-inline bool
-HRZIPC::dequeue_command(HRZCommand& command, unsigned int& priority)
-{
-    boost::interprocess::message_queue::size_type size;
-    return q_.try_receive(&command, sizeof (command), size, priority);
-}
-
-#ifdef PYTHON_BINDING
-
-inline PyHRZData*
-HRZIPC::ref_data()
-{
-    return reinterpret_cast<PyHRZData*>(p_);
-}
-
-inline const PyHRZData*
-HRZIPC::ref_data() const
-{
-    return reinterpret_cast<PyHRZData*>(p_);
-}
-
-#else
-
-inline HRZData&
-HRZIPC::ref_data()
-{
-    return *p_;
-}
-
-inline const HRZData&
-HRZIPC::ref_data() const
-{
-    return *p_;
-}
-
-#endif
+}       // namespace IPC
 
 }       // namespace SMC
 

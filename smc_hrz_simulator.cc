@@ -27,7 +27,7 @@ public:
     std::uint16_t read(std::uint16_t addr) const;
     void write(std::uint16_t addr, std::uint16_t data);
 private:
-    mutable SMC::HRZIPC ipc_;
+    mutable SMC::IPC::HRZ ipc_;
 };
 
 inline

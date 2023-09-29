@@ -3,19 +3,19 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <variant>
 #include <cstddef>
 #include <cstdint>
 #include <ctime>
 #include "yaml-cpp/yaml.h"
-
-#include "smc_hrz_ipc.hh"
-
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "logger.hh"
+#include "overload.hh"
 #include "smc_exception.hh"
 #include "smc_hrz.hh"
+#include "smc_hrz_ipc.hh"
 
 int
 main(int argc, char** argv)
@@ -32,7 +32,7 @@ main(int argc, char** argv)
         const auto slave = cl.get("--slave", config[device]["slave"].as<std::size_t>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
-        SMC::HRZIPC ipc(device);
+        SMC::IPC::HRZ ipc(device);
         for (;;)
         {
             try
@@ -56,19 +56,37 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum >= nquanta)
                         quantum = 0;
-                    SMC::HRZCommand command;
+                    SMC::IPC::HRZ::Command command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
                         logger->info("command = {}", command);
-                        if (command.id == SMC::HRZCommandId::SET_TEMPERATURE)
-                            smc.set_temperature(static_cast<std::int16_t>(command.data));
-                        else if (command.id == SMC::HRZCommandId::SET_FLOW_RATE)
-                            smc.set_flow_rate(static_cast<std::int16_t>(command.data));
-                        else if (command.id == SMC::HRZCommandId::RUN_START)
-                            smc.run_start();
-                        else if (command.id == SMC::HRZCommandId::RUN_STOP)
-                            smc.run_stop();
+                        std::visit(
+                            ext::overload
+                            {
+                                [](const SMC::IPC::HRZ::NoOperation&)
+                                {
+                                    // no-op
+                                },
+                                [&smc](const SMC::IPC::HRZ::SetTemperature& command)
+                                {
+                                    smc.set_temperature(static_cast<std::int16_t>(command.data));
+                                },
+                                [&smc](const SMC::IPC::HRZ::SetFlowRate& command)
+                                {
+                                    smc.set_flow_rate(static_cast<std::int16_t>(command.data));
+                                },
+                                [&smc](const SMC::IPC::HRZ::RunStart&)
+                                {
+                                    smc.run_start();
+                                },
+                                [&smc](const SMC::IPC::HRZ::RunStop&)
+                                {
+                                    smc.run_stop();
+                                }
+                            },
+                            command
+                        );
                     }
                     ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }

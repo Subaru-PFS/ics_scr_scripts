@@ -13,7 +13,7 @@ socketio = SocketIO(app, async_mode='eventlet')
 from process_relay import ProcessRelay
 from keys_34972a_34901a_relay import DAQRelay
 from etn_pdu_relay import PDURelay, PDUCommand, PDUCommandId
-from smc_hrz_relay import HRZRelay, HRZCommand, HRZCommandId
+from smc_hrz_relay import HRZRelay
 from edgetech_htpb_relay import HTPBRelay
 from scr_tcs_relay import TCSRelay, TCSCommand, TCSCommandId
 from mhs_enu_relay import ENURelay
@@ -94,28 +94,28 @@ def etn3_set(message):
 def smc1_run(message):
 
     value = bool(message['value'])
-    smc1.enqueue_command(HRZCommand(HRZCommandId.RUN_START if value else HRZCommandId.RUN_STOP, 0))
+    smc1.enqueue_command(HRZRelay.RunStart() if value else HRZRelay.RunStop())
 
 
 @socketio.on('smc1-set-sv')
 def smc1_set_sv(message):
 
     value = float(message['value'])
-    smc1.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * value)))
+    smc1.enqueue_command(HRZRelay.SetTemperature(round(1e1 * value)))
 
 
 @socketio.on('smc2-run')
 def smc2_run(message):
 
     value = bool(message['value'])
-    smc2.enqueue_command(HRZCommand(HRZCommandId.RUN_START if value else HRZCommandId.RUN_STOP, 0))
+    smc2.enqueue_command(HRZRelay.RunStart() if value else HRZRelay.RunStop())
 
 
 @socketio.on('smc2-set-sv')
 def smc2_set_sv(message):
 
     value = float(message['value'])
-    smc2.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * value)))
+    smc2.enqueue_command(HRZRelay.SetTemperature(round(1e1 * value)))
 
 
 @socketio.on('tcs-run')

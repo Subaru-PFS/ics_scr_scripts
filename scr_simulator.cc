@@ -71,8 +71,8 @@ main(int argc, char** argv)
         const auto smc_time_constant = cl.get("--smc-time-constant", 120.0);
         std::normal_distribution<> r(0.0, 1.0);
         std::default_random_engine e;
-        SMC::HRZIPC smc1("sim_" + smc1_device);
-        SMC::HRZIPC smc2("sim_" + smc2_device);
+        SMC::IPC::HRZ smc1("sim_" + smc1_device);
+        SMC::IPC::HRZ smc2("sim_" + smc2_device);
         KEYS::IPC::DAQ keys1("sim_" + keys1_device);
         KEYS::IPC::DAQ keys2("sim_" + keys2_device);
         KEYS::IPC::DAQ keys3("sim_" + keys3_device);

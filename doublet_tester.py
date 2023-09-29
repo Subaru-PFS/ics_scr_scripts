@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from datetime import datetime, timedelta
 from time import sleep
-from smc_hrz_ipc import HRZIPC, HRZCommand, HRZCommandId
+from smc_hrz_ipc import HRZ
 
 
 def wait(until):
@@ -32,7 +32,7 @@ def main():
     after = args.after
     hour, minute = [int(x) for x in args.start.split(':')]
     epoch = datetime.now().replace(hour=hour, minute=minute, second=0, microsecond=0)
-    smc = HRZIPC('smc2')
+    smc = HRZ('smc2')
     setpoint = 1e-1 * smc.ref_data().registers[11]
     print('start {} C'.format(setpoint))
     wait(epoch)
@@ -41,17 +41,17 @@ def main():
     wait(epoch)
     setpoint += step
     print('bump {} C'.format(setpoint))
-    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)))
+    smc.enqueue_command(HRZ.SetTemperature(round(1e1 * setpoint)))
     epoch += timedelta(seconds=duration)
     wait(epoch)
     setpoint -= 2 * step
     print('bump {} C'.format(setpoint))
-    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)))
+    smc.enqueue_command(HRZ.SetTemperature(round(1e1 * setpoint)))
     epoch += timedelta(seconds=duration)
     wait(epoch)
     setpoint += step
     print('bump {} C'.format(setpoint))
-    smc.enqueue_command(HRZCommand(HRZCommandId.SET_TEMPERATURE, round(1e1 * setpoint)))
+    smc.enqueue_command(HRZ.SetTemperature(round(1e1 * setpoint)))
     epoch += timedelta(seconds=duration)
     wait(epoch)
     print('after {} s'.format(after))

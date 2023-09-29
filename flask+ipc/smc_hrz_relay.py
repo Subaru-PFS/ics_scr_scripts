@@ -1,14 +1,14 @@
 from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
-from smc_hrz_ipc import HRZIPC, HRZCommand, HRZCommandId
+from smc_hrz_ipc import HRZ
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class HRZRelay(HRZIPC):
+class HRZRelay(HRZ):
 
     def __init__(self, device=None):
 

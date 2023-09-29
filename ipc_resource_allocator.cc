@@ -22,10 +22,10 @@ main()
     ETN::PDUIPC sim_etn1("sim_etn1");
     ETN::PDUIPC sim_etn2("sim_etn2");
     ETN::PDUIPC sim_etn3("sim_etn3");
-    SMC::HRZIPC smc1("smc1");
-    SMC::HRZIPC smc2("smc2");
-    SMC::HRZIPC sim_smc1("sim_smc1");
-    SMC::HRZIPC sim_smc2("sim_smc2");
+    SMC::IPC::HRZ smc1("smc1");
+    SMC::IPC::HRZ smc2("smc2");
+    SMC::IPC::HRZ sim_smc1("sim_smc1");
+    SMC::IPC::HRZ sim_smc2("sim_smc2");
     SCR::TCS1IPC tcs1("tcs1");
     SCR::TCSIPC tcs2("tcs");
     MHS::ENUIPC enu1("enu1");

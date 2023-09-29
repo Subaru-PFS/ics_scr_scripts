@@ -27,7 +27,7 @@ main(int argc, char** argv)
         const auto smc1_supply_valve_power_channel = config["sps"]["smc"]["supply_valve_power"]["channel"].as<std::size_t>();
         const auto smc1_return_valve_power_channel = config["sps"]["smc"]["return_valve_power"]["channel"].as<std::size_t>();
         ETN::PDUIPC etn2(etn2_device);
-        SMC::HRZIPC smc1(smc1_device);
+        SMC::IPC::HRZ smc1(smc1_device);
         for (;;)
         {
             try

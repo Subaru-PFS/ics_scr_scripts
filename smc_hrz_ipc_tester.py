@@ -1,17 +1,17 @@
 #!/usr/bin/python3
 
 import argparse
-import smc_hrz_ipc
+from smc_hrz_ipc import HRZ
 
 
 def main():
-    '''Function to test C++ class SMC::HRZIPC from Python via pybind11'''
-    parser = argparse.ArgumentParser(description='Test C++ class SMC::HRZIPC from Python via pybind11')
+    '''Function to test C++ class SMC::IPC::HRZ from Python via pybind11'''
+    parser = argparse.ArgumentParser(description='Test C++ class SMC::IPC::HRZ from Python via pybind11')
     parser.add_argument('-v', '--verbose', action='store_true', help='verbose')
     parser.add_argument('-d', '--device', metavar='<device>', nargs=1, default=['smc1'], help='device')
     parser.add_argument('attribute', metavar='<attribute>', nargs='?', default='', help='attribute')
     arguments = parser.parse_args()
-    ipc = smc_hrz_ipc.HRZIPC(arguments.device[0])
+    ipc = HRZ(arguments.device[0])
     if not arguments.attribute:
         if arguments.verbose:
             print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
@@ -47,23 +47,19 @@ def main():
     elif arguments.attribute.startswith('set_temperature'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
-            command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.SET_TEMPERATURE, int(value))
-            ipc.enqueue_command(command)
+            ipc.enqueue_command(HRZ.SetTemperature(int(value)))
         else:
             print('set_temperature={}'.format(ipc.ref_data().registers[11]))
     elif arguments.attribute.startswith('set_flow_rate'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
-            command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.SET_FLOW_RATE, int(value))
-            ipc.enqueue_command(command)
+            ipc.enqueue_command(HRZ.SetFlowRate(int(value)))
         else:
             print('set_flow_rate={}'.format(ipc.ref_data().registers[13]))
     elif arguments.attribute == 'run_start':
-        command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.RUN_START, 0)
-        ipc.enqueue_command(command)
+        ipc.enqueue_command(HRZ.RunStart())
     elif arguments.attribute == 'run_stop':
-        command = smc_hrz_ipc.HRZCommand(smc_hrz_ipc.HRZCommandId.RUN_STOP, 0)
-        ipc.enqueue_command(command)
+        ipc.enqueue_command(HRZ.RunStop())
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 

@@ -123,7 +123,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--smc1") != -1)
     {
-        SMC::HRZIPC ipc("smc1");
+        SMC::IPC::HRZ ipc("smc1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "registerss =";
         for (const auto& register_: ipc.ref_data().registers)
@@ -132,7 +132,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--smc2") != -1)
     {
-        SMC::HRZIPC ipc("smc2");
+        SMC::IPC::HRZ ipc("smc2");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "registerss =";
         for (const auto& register_: ipc.ref_data().registers)
@@ -141,7 +141,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-smc1") != -1)
     {
-        SMC::HRZIPC ipc("sim_smc1");
+        SMC::IPC::HRZ ipc("sim_smc1");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "registerss =";
         for (const auto& register_: ipc.ref_data().registers)
@@ -150,7 +150,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--sim-smc2") != -1)
     {
-        SMC::HRZIPC ipc("sim_smc2");
+        SMC::IPC::HRZ ipc("sim_smc2");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "registerss =";
         for (const auto& register_: ipc.ref_data().registers)
