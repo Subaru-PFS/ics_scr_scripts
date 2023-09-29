@@ -3,68 +3,51 @@
 
 #include <iostream>
 #include <string>
+#include <variant>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 #include "aa_actuated_valve_ipc.hh"
 
 namespace AA
 {
-#if 0
-}
-#endif
 
-inline std::ostream&
-operator<<(std::ostream& os, ActuatedValveCommandId id)
+namespace IPC
 {
-    switch (id)
-    {
-    case ActuatedValveCommandId::SET_VALVE_STATE:
-        os << "set_valve_state";
-        break;
-    case ActuatedValveCommandId::SET_POWER_STATE:
-        os << "set_power_state";
-        break;
-    case ActuatedValveCommandId::SET_STATE:
-        os << "set_state";
-        break;
-    default:
-        os.setstate(std::ios_base::failbit);
-    }
-    return os;
-}
 
-inline std::ostream&
-operator<<(std::ostream& os, const ActuatedValveCommand& command)
+inline
+ActuatedValve::SetValveState::SetValveState(int valve_, bool state_)
+    : valve(valve_), state(state_)
 {
-    os << command.id << ' ' << command.data1 << ' ' << command.data2 << ' ' << command.data3;
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const ActuatedValveData& data)
-{
-    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
-    for (const auto& state: data.states)
-        os << ' ' << state;
-    return os;
 }
 
 inline
-ActuatedValveIPC::ActuatedValveIPC(const std::string& name)
+ActuatedValve::SetPowerState::SetPowerState(int valve_, bool state_)
+    : valve(valve_), state(state_)
+{
+}
+
+inline
+ActuatedValve::SetState::SetState(int valve_, bool valve_state_, bool power_state_)
+    : valve(valve_), valve_state(valve_state_), power_state(power_state_)
+{
+}
+
+inline
+ActuatedValve::ActuatedValve(const std::string& name)
     : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
-      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (ActuatedValveCommand)),
-      p_(m_.find_or_construct<ActuatedValveData>(name.c_str())())
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (Command)),
+      p_(m_.find_or_construct<Data>(name.c_str())())
 {
 }
 
 inline bool
-ActuatedValveIPC::enqueue_command(const ActuatedValveCommand& command, unsigned int priority /* = 0 */)
+ActuatedValve::enqueue_command(const Command& command, unsigned int priority /* = 0 */)
 {
     return q_.try_send(&command, sizeof (command), priority);
 }
 
 inline bool
-ActuatedValveIPC::dequeue_command(ActuatedValveCommand& command, unsigned int& priority)
+ActuatedValve::dequeue_command(Command& command, unsigned int& priority)
 {
     boost::interprocess::message_queue::size_type size;
     return q_.try_receive(&command, sizeof (command), size, priority);
@@ -72,33 +55,75 @@ ActuatedValveIPC::dequeue_command(ActuatedValveCommand& command, unsigned int& p
 
 #ifdef PYTHON_BINDING
 
-inline PyActuatedValveData*
-ActuatedValveIPC::ref_data()
+inline ActuatedValve::PyData*
+ActuatedValve::ref_data()
 {
-    return reinterpret_cast<PyActuatedValveData*>(p_);
+    return reinterpret_cast<PyData*>(p_);
 }
 
-inline const PyActuatedValveData*
-ActuatedValveIPC::ref_data() const
+inline const ActuatedValve::PyData*
+ActuatedValve::ref_data() const
 {
-    return reinterpret_cast<PyActuatedValveData*>(p_);
+    return reinterpret_cast<PyData*>(p_);
 }
 
 #else
 
-inline ActuatedValveData&
-ActuatedValveIPC::ref_data()
+inline ActuatedValve::Data&
+ActuatedValve::ref_data()
 {
     return *p_;
 }
 
-inline const ActuatedValveData&
-ActuatedValveIPC::ref_data() const
+inline const ActuatedValve::Data&
+ActuatedValve::ref_data() const
 {
     return *p_;
 }
 
 #endif
+
+inline std::ostream&
+operator<<(std::ostream& os, const ActuatedValve::NoOperation&)
+{
+    return os << "ActuatedValve::NoOperation";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const ActuatedValve::SetValveState& command)
+{
+    return os << "ActuatedValve::SetValveState " << command.valve << ' ' << command.state;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const ActuatedValve::SetPowerState& command)
+{
+    return os << "ActuatedValve::SetPowerState " << command.valve << ' ' << command.state;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const ActuatedValve::SetState& command)
+{
+    return os << "ActuatedValve::SetState " << command.valve << ' ' << command.valve_state << ' ' << command.power_state;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const ActuatedValve::Command& command)
+{
+    std::visit([&](const auto& argument) {os << argument;}, command);
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const ActuatedValve::Data& data)
+{
+    os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
+    for (const auto& state: data.states)
+        os << ' ' << state;
+    return os;
+}
+
+}       // namespace IPC
 
 }       // namespace AA
 

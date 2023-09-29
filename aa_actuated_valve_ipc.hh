@@ -4,8 +4,10 @@
 #ifdef PYTHON_BINDING
 #  include <array>
 #endif
+#include <atomic>
 #include <iostream>
 #include <string>
+#include <variant>
 #include <cstdint>
 #include <ctime>
 #include "boost/interprocess/ipc/message_queue.hpp"
@@ -13,65 +15,73 @@
 
 namespace AA
 {
-#if 0
-}
-#endif
 
-enum struct ActuatedValveCommandId
-    : long
+namespace IPC
 {
-    SET_VALVE_STATE = 1,
-    SET_POWER_STATE = 2,
-    SET_STATE = 3
-};
 
-std::ostream& operator<<(std::ostream& os, ActuatedValveCommandId id);
-
-struct ActuatedValveCommand
-{
-    ActuatedValveCommandId id;
-    long data1; // valve id
-    long data2; // valve state
-    long data3; // power state
-};
-
-std::ostream& operator<<(std::ostream& os, const ActuatedValveCommand& command);
-
-struct ActuatedValveData
-{
-    struct ::timespec timestamp;
-    std::int32_t states[8];     // (power << 1) | valve
-};
-
-std::ostream& operator<<(std::ostream& os, const ActuatedValveData& data);
-
-#ifdef PYTHON_BINDING
-
-struct PyActuatedValveData
-{
-    struct ::timespec timestamp;
-    std::array<std::int32_t, 8> states; // (power << 1) | valve
-};
-
-#endif
-
-class ActuatedValveIPC
+class ActuatedValve
 {
 public:
-    explicit ActuatedValveIPC(const std::string& name);
-    ActuatedValveIPC(const ActuatedValveIPC&) = delete;
-    ActuatedValveIPC& operator=(const ActuatedValveIPC&) = delete;
-    ActuatedValveIPC(ActuatedValveIPC&&) = delete;
-    ActuatedValveIPC& operator=(ActuatedValveIPC&&) = delete;
-    //~ActuatedValveIPC() = default;
-    bool enqueue_command(const ActuatedValveCommand& command, unsigned int priority = 0);
-    bool dequeue_command(ActuatedValveCommand& command, unsigned int& priority);
+    struct NoOperation
+    {
+    };
+    struct SetValveState
+    {
+        int valve;
+        bool state;
+
+        SetValveState(int valve_, bool state_);
+    };
+    struct SetPowerState
+    {
+        int valve;
+        bool state;
+
+        SetPowerState(int valve_, bool state_);
+    };
+    struct SetState
+    {
+        int valve;
+        bool valve_state;
+        bool power_state;
+
+        SetState(int valve_, bool valve_state_, bool power_state_);
+    };
+    using Command =
+        std::variant<
+            NoOperation,
+            SetValveState,
+            SetPowerState,
+            SetState
+        >;
+    struct Data
+    {
+        std::int32_t states[8]; // (power << 1) | valve
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
 #ifdef PYTHON_BINDING
-    PyActuatedValveData* ref_data();
-    const PyActuatedValveData* ref_data() const;
+    struct PyData
+    {
+        std::array<std::int32_t, 8> states;     // (power << 1) | valve
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
+#endif
+    explicit ActuatedValve(const std::string& name);
+    ActuatedValve(const ActuatedValve&) = delete;
+    ActuatedValve& operator=(const ActuatedValve&) = delete;
+    ActuatedValve(ActuatedValve&&) = delete;
+    ActuatedValve& operator=(ActuatedValve&&) = delete;
+    //~ActuatedValve() = default;
+    bool enqueue_command(const Command& command, unsigned int priority = 0);
+    bool dequeue_command(Command& command, unsigned int& priority);
+#ifdef PYTHON_BINDING
+    PyData* ref_data();
+    const PyData* ref_data() const;
 #else
-    ActuatedValveData& ref_data();
-    const ActuatedValveData& ref_data() const;
+    Data& ref_data();
+    const Data& ref_data() const;
 #endif
 private:
     static constexpr const char* SHARED_MEMORY_NAME = "PFS_IPC";
@@ -79,8 +89,17 @@ private:
     static constexpr boost::interprocess::message_queue::size_type MESSAGE_QUEUE_SIZE = 64; // number of messages
     boost::interprocess::managed_shared_memory m_;
     boost::interprocess::message_queue q_;
-    ActuatedValveData* p_;
+    Data* p_;
 };
+
+std::ostream& operator<<(std::ostream& os, const ActuatedValve::NoOperation&);
+std::ostream& operator<<(std::ostream& os, const ActuatedValve::SetValveState& command);
+std::ostream& operator<<(std::ostream& os, const ActuatedValve::SetPowerState& command);
+std::ostream& operator<<(std::ostream& os, const ActuatedValve::SetState& command);
+std::ostream& operator<<(std::ostream& os, const ActuatedValve::Command& command);
+std::ostream& operator<<(std::ostream& os, const ActuatedValve::Data& data);
+
+}       // namespace IPC
 
 }       // namespace AA
 

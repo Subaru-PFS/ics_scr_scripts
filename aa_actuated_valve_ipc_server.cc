@@ -3,20 +3,20 @@
 #include <memory>
 #include <string>
 #include <tuple>
+#include <variant>
 #include <vector>
 #include <cstddef>
 #include <ctime>
 #include "yaml-cpp/yaml.h"
-
-#include "aa_actuated_valve_ipc.hh"
-
 #include "signal_exception.hh"
 #include "socket_exception.hh"
 #include "command_line.hh"
 #include "logger.hh"
+#include "overload.hh"
 #include "etn_exception.hh"
 #include "keys_exception.hh"
 #include "aa_actuated_valve.hh"
+#include "aa_actuated_valve_ipc.hh"
 
 int
 main(int argc, char** argv)
@@ -32,7 +32,7 @@ main(int argc, char** argv)
         const auto port = cl.get("--port", config[device]["port"].as<std::string>());
         auto logger = Logger::get_logger(device, cl.get("--log-file", device + ".log"));
         // System configuration file is no longer needed
-        AA::ActuatedValveIPC ipc(device);
+        AA::IPC::ActuatedValve ipc(device);
         for (;;)
         {
             try
@@ -60,17 +60,33 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum >= nquanta)
                         quantum = 0;
-                    AA::ActuatedValveCommand command;
+                    AA::IPC::ActuatedValve::Command command;
                     unsigned int priority;
                     while (ipc.dequeue_command(command, priority))
                     {
                         logger->info("command = {}", command);
-                        if (command.id == AA::ActuatedValveCommandId::SET_VALVE_STATE)
-                            av.set_valve_state(command.data1, !!command.data2);
-                        else if (command.id == AA::ActuatedValveCommandId::SET_POWER_STATE)
-                            av.set_power_state(command.data1, !!command.data3);
-                        else if (command.id == AA::ActuatedValveCommandId::SET_STATE)
-                            av.set_state(command.data1, { !!command.data2, !!command.data3 });
+                        std::visit(
+                            ext::overload
+                            {
+                                [](const AA::IPC::ActuatedValve::NoOperation&)
+                                {
+                                    // no-op
+                                },
+                                [&av](const AA::IPC::ActuatedValve::SetValveState& command)
+                                {
+                                    av.set_valve_state(command.valve, command.state);
+                                },
+                                [&av](const AA::IPC::ActuatedValve::SetPowerState& command)
+                                {
+                                    av.set_power_state(command.valve, command.state);
+                                },
+                                [&av](const AA::IPC::ActuatedValve::SetState& command)
+                                {
+                                    av.set_state(command.valve, {command.valve_state, command.power_state});
+                                }
+                            },
+                            command
+                        );
                     }
                     ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }
