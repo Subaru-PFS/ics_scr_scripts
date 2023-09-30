@@ -3,88 +3,155 @@
 
 #include <iostream>
 #include <string>
+#include <variant>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 #include "scr_rhc_ipc.hh"
 
 namespace SCR
 {
-#if 0
+
+namespace IPC
+{
+
+inline
+RHC::UpperThreshold::UpperThreshold(double threshold_)
+    : threshold(threshold_)
+{
 }
+
+inline
+RHC::LowerThreshold::LowerThreshold(double threshold_)
+    : threshold(threshold_)
+{
+}
+
+inline
+RHC::RHC(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (Command)),
+      p_(m_.find_or_construct<Data>(name.c_str())())
+{
+}
+
+inline bool
+RHC::enqueue_command(const Command& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+RHC::dequeue_command(Command& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline RHC::PyData*
+RHC::ref_data()
+{
+    return reinterpret_cast<PyData*>(p_);
+}
+
+inline const RHC::PyData*
+RHC::ref_data() const
+{
+    return reinterpret_cast<PyData*>(p_);
+}
+
+#else
+
+inline RHC::Data&
+RHC::ref_data()
+{
+    return *p_;
+}
+
+inline const RHC::Data&
+RHC::ref_data() const
+{
+    return *p_;
+}
+
 #endif
 
 inline std::ostream&
-operator<<(std::ostream& os, RHCStateId id)
+operator<<(std::ostream& os, const RHC::NoOperation&)
 {
-    switch (id)
-    {
-    case RHCStateId::OPEN_LOOP:
-        os << "open_loop";
-        break;
-    case RHCStateId::CLOSED_LOOP:
-        os << "closed_loop";
-        break;
-    default:
+    return os << "RHC::NoOperation";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHC::RunStart&)
+{
+    return os << "RHC::RunStart";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHC::RunStop&)
+{
+    return os << "RHC::RunStop";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHC::UpperThreshold& command)
+{
+    return os << "RHC::UpperThreshold " << command.threshold;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHC::LowerThreshold& command)
+{
+    return os << "RHC::LowerThreshold " << command.threshold;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHC::DryAirOn&)
+{
+    return os << "RHC::DryAirOn";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHC::DryAirOff&)
+{
+    return os << "RHC::DryAirOff";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHC::Command& command)
+{
+    std::visit([&](const auto& argument) {os << argument;}, command);
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const RHC::ValveState& state)
+{
+    if (state == RHC::ValveState::VALVE_CLOSED)
+        os << "RHC::ValveState::VALVE_CLOSED";
+    else if (state == RHC::ValveState::VALVE_OPEN)
+        os << "RHC::ValveState::VALVE_OPEN";
+    else
         os.setstate(std::ios_base::failbit);
-    }
     return os;
 }
 
 inline std::ostream&
-operator<<(std::ostream& os, RHCValveStateId id)
+operator<<(std::ostream& os, const RHC::SystemState& state)
 {
-    switch (id)
-    {
-    case RHCValveStateId::VALVE_CLOSED:
-        os << "valve_closed";
-        break;
-    case RHCValveStateId::VALVE_OPEN:
-        os << "valve_open";
-        break;
-    default:
+    if (state == RHC::SystemState::OPEN_LOOP)
+        os << "RHC::SystemState::OPEN_LOOP";
+    else if (state == RHC::SystemState::CLOSED_LOOP)
+        os << "RHC::SystemState::CLOSED_LOOP";
+    else
         os.setstate(std::ios_base::failbit);
-    }
     return os;
 }
 
 inline std::ostream&
-operator<<(std::ostream& os, RHCCommandId id)
-{
-    switch (id)
-    {
-    case RHCCommandId::RUN_START:
-        os << "run_start";
-        break;
-    case RHCCommandId::RUN_STOP:
-        os << "run_stop";
-        break;
-    case RHCCommandId::UPPER_THRESHOLD:
-        os << "upper_threshold";
-        break;
-    case RHCCommandId::LOWER_THRESHOLD:
-        os << "lower_threshold";
-        break;
-    case RHCCommandId::DRY_AIR_ON:
-        os << "dry_air_on";
-        break;
-    case RHCCommandId::DRY_AIR_OFF:
-        os << "dry_air_off";
-        break;
-    default:
-        os.setstate(std::ios_base::failbit);
-    }
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const RHCCommand& command)
-{
-    os << command.id << ' ' << command.data;
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const RHCData& data)
+operator<<(std::ostream& os, const RHC::Data& data)
 {
     os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec
        << ' ' << data.process_variable
@@ -95,56 +162,7 @@ operator<<(std::ostream& os, const RHCData& data)
     return os;
 }
 
-inline
-RHCIPC::RHCIPC(const std::string& name)
-    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
-      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (RHCCommand)),
-      p_(m_.find_or_construct<RHCData>(name.c_str())())
-{
-}
-
-inline bool
-RHCIPC::enqueue_command(const RHCCommand& command, unsigned int priority /* = 0 */)
-{
-    return q_.try_send(&command, sizeof (command), priority);
-}
-
-inline bool
-RHCIPC::dequeue_command(RHCCommand& command, unsigned int& priority)
-{
-    boost::interprocess::message_queue::size_type size;
-    return q_.try_receive(&command, sizeof (command), size, priority);
-}
-
-#ifdef PYTHON_BINDING
-
-inline PyRHCData*
-RHCIPC::ref_data()
-{
-    return reinterpret_cast<PyRHCData*>(p_);
-}
-
-inline const PyRHCData*
-RHCIPC::ref_data() const
-{
-    return reinterpret_cast<PyRHCData*>(p_);
-}
-
-#else
-
-inline RHCData&
-RHCIPC::ref_data()
-{
-    return *p_;
-}
-
-inline const RHCData&
-RHCIPC::ref_data() const
-{
-    return *p_;
-}
-
-#endif
+}       // namespace IPC
 
 }       // namespace SCR
 

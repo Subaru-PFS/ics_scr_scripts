@@ -1,14 +1,14 @@
 from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
-from scr_rhc_ipc import RHCIPC, RHCCommand, RHCCommandId
+from scr_rhc_ipc import RHC
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class RHCRelay(RHCIPC):
+class RHCRelay(RHC):
 
     def __init__(self, device=None):
 

@@ -1,5 +1,5 @@
 from time import sleep
-from scr_rhc_ipc import RHCIPC
+from scr_rhc_ipc import RHC
 from STSpy import Datum, Radio
 from telemetry_config import config
 
@@ -11,7 +11,7 @@ class Telemetry(object):
         self._config = config[device]
         self._period = period
         self._timestamp = 0.0
-        self._ipc = RHCIPC(device)
+        self._ipc = RHC(device)
         self._radio = Radio()
 
         for metric in self._config:

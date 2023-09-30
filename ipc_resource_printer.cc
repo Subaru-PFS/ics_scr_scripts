@@ -257,7 +257,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--rhc") != -1)
     {
-        SCR::RHCIPC ipc("rhc");
+        SCR::IPC::RHC ipc("rhc");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "process_variable = " << ipc.ref_data().process_variable << std::endl
                   << "upper_threshold = " << ipc.ref_data().upper_threshold << std::endl

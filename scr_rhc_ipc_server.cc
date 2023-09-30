@@ -1,11 +1,12 @@
 #include <exception>
 #include <iostream>
+#include <variant>
 #include <cstddef>
 #include <ctime>
-#include "command_line.hh"
 #include "signal_exception.hh"
+#include "command_line.hh"
 #include "logger.hh"
-
+#include "overload.hh"
 #include "etn_pdu_ipc.hh"
 #include "edgetech_htpb_ipc.hh"
 #include "scr_rhc_ipc.hh"
@@ -22,11 +23,11 @@ main(int argc, char** argv)
         const auto period = cl.get<std::time_t>("--period", 5);
         auto upper_threshold = cl.get("--upper-threshold", 40.0);
         auto lower_threshold = cl.get("--lower-threshold", 20.0);
-        auto system_state = SCR::RHCStateId::OPEN_LOOP;
+        auto system_state = SCR::IPC::RHC::SystemState::OPEN_LOOP;
         auto logger = Logger::get_logger(rhc_device, cl.get("--log-file", rhc_device + ".log"));
         ETN::IPC::PDU etn(etn_device);
         Edgetech::IPC::HTPB htpb(htpb_device);
-        SCR::RHCIPC rhc(rhc_device);
+        SCR::IPC::RHC rhc(rhc_device);
         rhc.ref_data().upper_threshold = upper_threshold;
         rhc.ref_data().lower_threshold = lower_threshold;
         rhc.ref_data().system_state = system_state;
@@ -45,17 +46,17 @@ main(int argc, char** argv)
                         struct ::timespec timestamp;
                         ::clock_gettime(CLOCK_REALTIME, &timestamp);
                         const auto process_variable = htpb.ref_data().readings[2]; // relative humidity (%)
-                        const auto valve_state = etn.ref_data().states[15] ? SCR::RHCValveStateId::VALVE_OPEN : SCR::RHCValveStateId::VALVE_CLOSED;
+                        const auto valve_state = etn.ref_data().states[15] ? SCR::IPC::RHC::ValveState::VALVE_OPEN : SCR::IPC::RHC::ValveState::VALVE_CLOSED;
                         if (quantum == 0)
                         {
-                            if (system_state == SCR::RHCStateId::CLOSED_LOOP)
+                            if (system_state == SCR::IPC::RHC::SystemState::CLOSED_LOOP)
                             {
-                                if (process_variable >= upper_threshold && valve_state == SCR::RHCValveStateId::VALVE_CLOSED)
+                                if (process_variable >= upper_threshold && valve_state == SCR::IPC::RHC::ValveState::VALVE_CLOSED)
                                 {
                                     etn.enqueue_command(ETN::IPC::PDU::SetState(16, true));
                                     logger->info("valve_state = closed -> open");
                                 }
-                                else if (process_variable <= lower_threshold && valve_state == SCR::RHCValveStateId::VALVE_OPEN)
+                                else if (process_variable <= lower_threshold && valve_state == SCR::IPC::RHC::ValveState::VALVE_OPEN)
                                 {
                                     etn.enqueue_command(ETN::IPC::PDU::SetState(16, false));
                                     logger->info("valve_state = open -> closed");
@@ -70,31 +71,49 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum >= nquanta)
                         quantum = 0;
-                    SCR::RHCCommand command;
+                    SCR::IPC::RHC::Command command;
                     unsigned int priority;
                     while (rhc.dequeue_command(command, priority))
                     {
                         logger->info("command = {}", command);
-                        if (command.id == SCR::RHCCommandId::RUN_START)
-                            rhc.ref_data().system_state = system_state = SCR::RHCStateId::CLOSED_LOOP;
-                        else if (command.id == SCR::RHCCommandId::RUN_STOP)
-                            rhc.ref_data().system_state = system_state = SCR::RHCStateId::OPEN_LOOP;
-                        else if (command.id == SCR::RHCCommandId::UPPER_THRESHOLD)
-                            rhc.ref_data().upper_threshold = upper_threshold = command.data;
-                        else if (command.id == SCR::RHCCommandId::LOWER_THRESHOLD)
-                            rhc.ref_data().lower_threshold = lower_threshold = command.data;
-                        else if (command.id == SCR::RHCCommandId::DRY_AIR_ON)
-                        {
-                            rhc.ref_data().system_state = system_state = SCR::RHCStateId::OPEN_LOOP;
-                            etn.enqueue_command(ETN::IPC::PDU::SetState(16, true));
-                            logger->info("valve_state = open");
-                        }
-                        else if (command.id == SCR::RHCCommandId::DRY_AIR_OFF)
-                        {
-                            rhc.ref_data().system_state = system_state = SCR::RHCStateId::OPEN_LOOP;
-                            etn.enqueue_command(ETN::IPC::PDU::SetState(16, false));
-                            logger->info("valve_state = closed");
-                        }
+                        std::visit(
+                            ext::overload
+                            {
+                                [](const SCR::IPC::RHC::NoOperation&)
+                                {
+                                    // no-op
+                                },
+                                [&](const SCR::IPC::RHC::RunStart&)
+                                {
+                                    rhc.ref_data().system_state = system_state = SCR::IPC::RHC::SystemState::CLOSED_LOOP;
+                                },
+                                [&](const SCR::IPC::RHC::RunStop&)
+                                {
+                                    rhc.ref_data().system_state = system_state = SCR::IPC::RHC::SystemState::OPEN_LOOP;
+                                },
+                                [&](const SCR::IPC::RHC::UpperThreshold& command)
+                                {
+                                    rhc.ref_data().upper_threshold = upper_threshold = command.threshold;
+                                },
+                                [&](const SCR::IPC::RHC::LowerThreshold& command)
+                                {
+                                    rhc.ref_data().lower_threshold = lower_threshold = command.threshold;
+                                },
+                                [&](const SCR::IPC::RHC::DryAirOn&)
+                                {
+                                    rhc.ref_data().system_state = system_state = SCR::IPC::RHC::SystemState::OPEN_LOOP;
+                                    etn.enqueue_command(ETN::IPC::PDU::TurnOn(16));
+                                    logger->info("valve_state = open");
+                                },
+                                [&](const SCR::IPC::RHC::DryAirOff&)
+                                {
+                                    rhc.ref_data().system_state = system_state = SCR::IPC::RHC::SystemState::OPEN_LOOP;
+                                    etn.enqueue_command(ETN::IPC::PDU::TurnOff(16));
+                                    logger->info("valve_state = closed");
+                                }
+                            },
+                            command
+                        );
                     }
                     ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }

@@ -1,16 +1,16 @@
 #!/usr/bin/python3
 
 import argparse
-import scr_rhc_ipc
+from scr_rhc_ipc import RHC
 
 
 def main():
-    '''Function to test C++ class SCR::RHCIPC from Python via pybind11'''
-    parser = argparse.ArgumentParser(description='Test C++ class SCR::RHCIPC from Python via pybind11')
+    '''Function to test C++ class SCR::IPC::RHC from Python via pybind11'''
+    parser = argparse.ArgumentParser(description='Test C++ class SCR::IPC::RHC from Python via pybind11')
     parser.add_argument('-d', '--device', metavar='<device>', nargs=1, default=['rhc'], help='device')
     parser.add_argument('attribute', metavar='<attribute>', nargs='?', default='', help='attribute')
     arguments = parser.parse_args()
-    ipc = scr_rhc_ipc.RHCIPC(arguments.device[0])
+    ipc = RHC(arguments.device[0])
     if not arguments.attribute:
         print('timestamp={}'.format(ipc.ref_data().timestamp.to_dict()))
         print('process_variable={}'.format(ipc.ref_data().process_variable))
@@ -35,15 +35,13 @@ def main():
     elif arguments.attribute.startswith('upper_threshold'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
-            command = scr_rhc_ipc.RHCCommand(scr_rhc_ipc.RHCCommandId.UPPER_THRESHOLD, float(value))
-            ipc.enqueue_command(command)
+            ipc.enqueue_command(RHC.UpperThreshold(float(value)))
         else:
             print('upper_threshold={}'.format(ipc.ref_data().upper_threshold))
     elif arguments.attribute.startswith('lower_threshold'):
         if '=' in arguments.attribute:
             attribute, value = arguments.attribute.split('=')
-            command = scr_rhc_ipc.RHCCommand(scr_rhc_ipc.RHCCommandId.LOWER_THRESHOLD, float(value))
-            ipc.enqueue_command(command)
+            ipc.enqueue_command(RHC.LowerThreshold(float(value)))
         else:
             print('lower_threshold={}'.format(ipc.ref_data().lower_threshold))
     elif arguments.attribute.startswith('valve_state'):
@@ -59,17 +57,13 @@ def main():
         else:
             print('system_state={}'.format(ipc.ref_data().system_state))
     elif arguments.attribute == 'run_start':
-        command = scr_rhc_ipc.RHCCommand(scr_rhc_ipc.RHCCommandId.RUN_START, 0.0)
-        ipc.enqueue_command(command)
+        ipc.enqueue_command(RHC.RunStart())
     elif arguments.attribute == 'run_stop':
-        command = scr_rhc_ipc.RHCCommand(scr_rhc_ipc.RHCCommandId.RUN_STOP, 0.0)
-        ipc.enqueue_command(command)
+        ipc.enqueue_command(RHC.RunStop())
     elif arguments.attribute == 'dry_air_on':
-        command = scr_rhc_ipc.RHCCommand(scr_rhc_ipc.RHCCommandId.DRY_AIR_ON, 0.0)
-        ipc.enqueue_command(command)
+        ipc.enqueue_command(RHC.DryAirOn())
     elif arguments.attribute == 'dry_air_off':
-        command = scr_rhc_ipc.RHCCommand(scr_rhc_ipc.RHCCommandId.DRY_AIR_OFF, 0.0)
-        ipc.enqueue_command(command)
+        ipc.enqueue_command(RHC.DryAirOff())
     else:
         print(arguments.attribute, '=', getattr(ipc, arguments.attribute))
 

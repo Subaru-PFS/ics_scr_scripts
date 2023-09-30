@@ -33,6 +33,6 @@ main()
     MHS::IPC::ENU enu3("enu3");
     MHS::IPC::ENU enu4("enu4");
     Edgetech::IPC::HTPB htpb1("htpb1");
-    SCR::RHCIPC rhc("rhc");
+    SCR::IPC::RHC rhc("rhc");
     return 0;
 }

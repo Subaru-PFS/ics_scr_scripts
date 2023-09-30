@@ -18,7 +18,7 @@ from edgetech_htpb_relay import HTPBRelay
 from scr_tcs_relay import TCSRelay, TCSCommand, TCSCommandId
 from mhs_enu_relay import ENURelay
 from scr_tcs1_relay import TCS1Relay, TCS1Command, TCS1CommandId
-from scr_rhc_relay import RHCRelay, RHCCommand, RHCCommandId
+from scr_rhc_relay import RHCRelay
 
 
 proc = ProcessRelay()
@@ -292,28 +292,28 @@ def tcs1_set_weight(message):
 def rhc_run(message):
 
     value = bool(message['value'])
-    rhc.enqueue_command(RHCCommand(RHCCommandId.RUN_START if value else RHCCommandId.RUN_STOP, 0.0))
+    rhc.enqueue_command(RHCRelay.RunStart() if value else RHCRelay.RunStop())
 
 
 @socketio.on('rhc-dry-air')
 def rhc_dry_air(message):
 
     value = bool(message['value'])
-    rhc.enqueue_command(RHCCommand(RHCCommandId.DRY_AIR_ON if value else RHCCommandId.DRY_AIR_OFF, 0.0))
+    rhc.enqueue_command(RHCRelay.DryAirOn() if value else RHCRelay.DryAirOff())
 
 
 @socketio.on('rhc-set-upper-threshold')
 def rhc_set_upper_threshold(message):
 
     value = float(message['value'])
-    rhc.enqueue_command(RHCCommand(RHCCommandId.UPPER_THRESHOLD, value))
+    rhc.enqueue_command(RHCRelay.UpperThreshold(value))
 
 
 @socketio.on('rhc-set-lower-threshold')
 def rhc_set_lower_threshold(message):
 
     value = float(message['value'])
-    rhc.enqueue_command(RHCCommand(RHCCommandId.LOWER_THRESHOLD, value))
+    rhc.enqueue_command(RHCRelay.LowerThreshold(value))
 
 
 @socketio.on('my_ping')
