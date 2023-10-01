@@ -26,7 +26,7 @@ main()
     SMC::IPC::HRZ smc2("smc2");
     SMC::IPC::HRZ sim_smc1("sim_smc1");
     SMC::IPC::HRZ sim_smc2("sim_smc2");
-    SCR::TCS1IPC tcs1("tcs1");
+    SCR::IPC::TCS1 tcs1("tcs1");
     SCR::IPC::TCS tcs("tcs");
     MHS::IPC::ENU enu1("enu1");
     MHS::IPC::ENU enu2("enu2");

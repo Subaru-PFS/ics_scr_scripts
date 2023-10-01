@@ -4,114 +4,167 @@
 #ifdef PYTHON_BINDING
 #  include <array>
 #endif
+#include <atomic>
 #include <iostream>
 #include <string>
+#include <variant>
 #include <ctime>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 
 namespace SCR
 {
-#if 0
-}
-#endif
 
-enum struct TCS1StateId
-    : long
+namespace IPC
 {
-    OPEN_LOOP = 1,
-    CLOSED_LOOP = 2
-};
 
-std::ostream& operator<<(std::ostream& os, TCS1StateId id);
-
-enum struct TCS1CommandId
-    : long
-{
-    SETPOINT_VALUE = 1,
-    OFFSET_VALUE = 2,
-    PROPORTIONAL_GAIN = 3,
-    INTEGRAL_GAIN = 4,
-    DERIVATIVE_GAIN = 5,
-    INTEGRAL_LIMIT = 6,
-    CONTROL_LOWER_LIMIT = 7,
-    CONTROL_UPPER_LIMIT = 8,
-    SAMPLING_INTERVAL = 10,
-    RUN_START = 11,
-    RUN_STOP = 12,
-    PROCESS_VALUE_WEIGHT = 13
-};
-
-std::ostream& operator<<(std::ostream& os, TCS1CommandId id);
-
-struct TCS1Command
-{
-    TCS1CommandId id;
-    long idata;
-    double data;
-};
-
-std::ostream& operator<<(std::ostream& os, const TCS1Command& command);
-
-struct TCS1Data
-{
-    struct ::timespec timestamp;
-    double process_value;
-    double setpoint_value;
-    double offset_value;
-    double control_value;
-    double proportional_gain;
-    double integral_gain;
-    double derivative_gain;
-    double integral_limit;
-    double control_lower_limit;
-    double control_upper_limit;
-    std::time_t sampling_interval;
-    TCS1StateId system_state;
-    double process_value_weights[80];
-};
-
-std::ostream& operator<<(std::ostream& os, const TCS1Data& data);
-
-#ifdef PYTHON_BINDING
-
-struct PyTCS1Data
-{
-    struct ::timespec timestamp;
-    double process_value;
-    double setpoint_value;
-    double offset_value;
-    double control_value;
-    double proportional_gain;
-    double integral_gain;
-    double derivative_gain;
-    double integral_limit;
-    double control_lower_limit;
-    double control_upper_limit;
-    std::time_t sampling_interval;
-    long system_state;
-    std::array<double, 80> process_value_weights;
-};
-
-#endif
-
-class TCS1IPC
+class TCS1
 {
 public:
-    explicit TCS1IPC(const std::string& name);
-    TCS1IPC(const TCS1IPC&) = delete;
-    TCS1IPC& operator=(const TCS1IPC&) = delete;
-    TCS1IPC(TCS1IPC&&) = delete;
-    TCS1IPC& operator=(TCS1IPC&&) = delete;
-    //~TCS1IPC() = default;
-    bool enqueue_command(const TCS1Command& command, unsigned int priority = 0);
-    bool dequeue_command(TCS1Command& command, unsigned int& priority);
+    struct NoOperation
+    {
+    };
+    struct SetpointValue
+    {
+        double value;
+
+        explicit SetpointValue(double value_);
+    };
+    struct OffsetValue
+    {
+        double value;
+
+        explicit OffsetValue(double value_);
+    };
+    struct ProportionalGain
+    {
+        double value;
+
+        explicit ProportionalGain(double value_);
+    };
+    struct IntegralGain
+    {
+        double value;
+
+        explicit IntegralGain(double value_);
+    };
+    struct DerivativeGain
+    {
+        double value;
+
+        explicit DerivativeGain(double value_);
+    };
+    struct IntegralLimit
+    {
+        double value;
+
+        explicit IntegralLimit(double value_);
+    };
+    struct ControlLowerLimit
+    {
+        double value;
+
+        explicit ControlLowerLimit(double value_);
+    };
+    struct ControlUpperLimit
+    {
+        double value;
+
+        explicit ControlUpperLimit(double value_);
+    };
+    struct SamplingInterval
+    {
+        long value;
+
+        explicit SamplingInterval(long value_);
+    };
+    struct RunStart
+    {
+    };
+    struct RunStop
+    {
+    };
+    struct ProcessValueWeight
+    {
+        long index;
+        double value;
+
+        ProcessValueWeight(long index_, double value_);
+    };
+    using Command =
+        std::variant<
+            NoOperation,
+            SetpointValue,
+            OffsetValue,
+            ProportionalGain,
+            IntegralGain,
+            DerivativeGain,
+            IntegralLimit,
+            ControlLowerLimit,
+            ControlUpperLimit,
+            SamplingInterval,
+            RunStart,
+            RunStop,
+            ProcessValueWeight
+        >;
+    enum struct SystemState
+        : long
+    {
+        OPEN_LOOP = 1,
+        CLOSED_LOOP = 2
+    };
+    struct Data
+    {
+        double process_value;
+        double setpoint_value;
+        double offset_value;
+        double control_value;
+        double proportional_gain;
+        double integral_gain;
+        double derivative_gain;
+        double integral_limit;
+        double control_lower_limit;
+        double control_upper_limit;
+        std::time_t sampling_interval;
+        SystemState system_state;
+        double process_value_weights[80];
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
 #ifdef PYTHON_BINDING
-    PyTCS1Data* ref_data();
-    const PyTCS1Data* ref_data() const;
+    struct PyData
+    {
+        double process_value;
+        double setpoint_value;
+        double offset_value;
+        double control_value;
+        double proportional_gain;
+        double integral_gain;
+        double derivative_gain;
+        double integral_limit;
+        double control_lower_limit;
+        double control_upper_limit;
+        std::time_t sampling_interval;
+        long system_state;
+        std::array<double, 80> process_value_weights;
+        struct ::timespec timestamp;
+        std::atomic<long> mutex;
+    };
+#endif
+    explicit TCS1(const std::string& name);
+    TCS1(const TCS1&) = delete;
+    TCS1& operator=(const TCS1&) = delete;
+    TCS1(TCS1&&) = delete;
+    TCS1& operator=(TCS1&&) = delete;
+    //~TCS1() = default;
+    bool enqueue_command(const Command& command, unsigned int priority = 0);
+    bool dequeue_command(Command& command, unsigned int& priority);
+#ifdef PYTHON_BINDING
+    PyData* ref_data();
+    const PyData* ref_data() const;
 #else
-    TCS1Data& ref_data();
-    const TCS1Data& ref_data() const;
+    Data& ref_data();
+    const Data& ref_data() const;
 #endif
 private:
     static constexpr const char* SHARED_MEMORY_NAME = "PFS_IPC";
@@ -119,8 +172,27 @@ private:
     static constexpr boost::interprocess::message_queue::size_type MESSAGE_QUEUE_SIZE = 64; // number of messages
     boost::interprocess::managed_shared_memory m_;
     boost::interprocess::message_queue q_;
-    TCS1Data* p_;
+    Data* p_;
 };
+
+std::ostream& operator<<(std::ostream& os, const TCS1::NoOperation&);
+std::ostream& operator<<(std::ostream& os, const TCS1::SetpointValue& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::OffsetValue& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::ProportionalGain& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::IntegralGain& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::DerivativeGain& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::IntegralLimit& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::ControlLowerLimit& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::ControlUpperLimit& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::SamplingInterval& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::RunStart&);
+std::ostream& operator<<(std::ostream& os, const TCS1::RunStop&);
+std::ostream& operator<<(std::ostream& os, const TCS1::ProcessValueWeight& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::Command& command);
+std::ostream& operator<<(std::ostream& os, const TCS1::SystemState& state);
+std::ostream& operator<<(std::ostream& os, const TCS1::Data& data);
+
+}       // namespace IPC
 
 }       // namespace SCR
 

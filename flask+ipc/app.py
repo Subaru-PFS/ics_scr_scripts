@@ -17,7 +17,7 @@ from smc_hrz_relay import HRZRelay
 from edgetech_htpb_relay import HTPBRelay
 from scr_tcs_relay import TCSRelay
 from mhs_enu_relay import ENURelay
-from scr_tcs1_relay import TCS1Relay, TCS1Command, TCS1CommandId
+from scr_tcs1_relay import TCS1Relay
 from scr_rhc_relay import RHCRelay
 
 
@@ -214,70 +214,70 @@ def tcs_set_weight(message):
 def tcs1_run(message):
 
     value = bool(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.RUN_START if value else TCS1CommandId.RUN_STOP, 0, 0.0))
+    tcs1.enqueue_command(TCS1Relay.RunStart() if value else TCS1Relay.RunStop())
 
 
 @socketio.on('tcs1-set-sv')
 def tcs1_set_sv(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.SETPOINT_VALUE, 0, value))
+    tcs1.enqueue_command(TCS1Relay.SetpointValue(value))
 
 
 @socketio.on('tcs1-set-sv-offset')
 def tcs1_set_sv_offset(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.OFFSET_VALUE, 0, value))
+    tcs1.enqueue_command(TCS1Relay.OffsetValue(value))
 
 
 @socketio.on('tcs1-set-proportional-gain')
 def tcs1_set_proportional_gain(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.PROPORTIONAL_GAIN, 0, value))
+    tcs1.enqueue_command(TCS1Relay.ProportionalGain(value))
 
 
 @socketio.on('tcs1-set-integral-gain')
 def tcs1_set_integral_gain(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.INTEGRAL_GAIN, 0, value))
+    tcs1.enqueue_command(TCS1Relay.IntegralGain(value))
 
 
 @socketio.on('tcs1-set-derivative-gain')
 def tcs1_set_derivative_gain(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.DERIVATIVE_GAIN, 0, value))
+    tcs1.enqueue_command(TCS1Relay.DerivativeGain(value))
 
 
 @socketio.on('tcs1-set-control-lower-limit')
 def tcs1_set_control_lower_limit(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_LOWER_LIMIT, 0, value))
+    tcs1.enqueue_command(TCS1Relay.ControlLowerLimit(value))
 
 
 @socketio.on('tcs1-set-integral-limit')
 def tcs1_set_integral_limit(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.INTEGRAL_LIMIT, 0, value))
+    tcs1.enqueue_command(TCS1Relay.IntegralLimit(value))
 
 
 @socketio.on('tcs1-set-control-upper-limit')
 def tcs1_set_control_upper_limit(message):
 
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.CONTROL_UPPER_LIMIT, 0, value))
+    tcs1.enqueue_command(TCS1Relay.ControlUpperLimit(value))
 
 
 @socketio.on('tcs1-set-sampling-interval')
 def tcs1_set_sampling_interval(message):
 
     value = int(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.SAMPLING_INTERVAL, value, 0.0))
+    tcs1.enqueue_command(TCS1Relay.SamplingInterval(value))
 
 
 @socketio.on('tcs1-set-weight')
@@ -285,7 +285,7 @@ def tcs1_set_weight(message):
 
     index = int(message['index'])
     value = float(message['value'])
-    tcs1.enqueue_command(TCS1Command(TCS1CommandId.PROCESS_VALUE_WEIGHT, index, value))
+    tcs1.enqueue_command(TCS1Relay.ProcessValueWeight(index, value))
 
 
 @socketio.on('rhc-run')

@@ -5,21 +5,21 @@
 #include <numeric>
 #include <stdexcept>
 #include <string>
+#include <variant>
 #include <vector>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <ctime>
 #include "boost/algorithm/string.hpp"
-#include "command_line.hh"
 #include "signal_exception.hh"
+#include "command_line.hh"
 #include "logger.hh"
-
-#include "mhs_enu_ipc.hh"
-#include "scr_tcs1_ipc.hh"
-#include "scr_tcs_ipc.hh"
-
+#include "overload.hh"
 #include "pid_controller.hh"
+#include "mhs_enu_ipc.hh"
+#include "scr_tcs_ipc.hh"
+#include "scr_tcs1_ipc.hh"
 
 template<>
 inline std::array<double, 80>
@@ -68,7 +68,7 @@ main(int argc, char** argv)
         MHS::IPC::ENU enu2(enu2_device);
         MHS::IPC::ENU enu3(enu3_device);
         MHS::IPC::ENU enu4(enu4_device);
-        SCR::TCS1IPC tcs1(tcs1_device);
+        SCR::IPC::TCS1 tcs1(tcs1_device);
         SCR::IPC::TCS tcs2(tcs2_device);
         PIDController pidc;
         pidc.setpoint_value(cl.get("--target-temperature", 4.0));
@@ -80,7 +80,7 @@ main(int argc, char** argv)
         pidc.control_lower_limit(cl.get("--control-lower-limit", 3.0));
         pidc.control_upper_limit(cl.get("--control-upper-limit", 5.0));
         auto sampling_interval = cl.get<std::time_t>("--period", 5);
-        auto system_state = SCR::TCS1StateId::OPEN_LOOP;
+        auto system_state = SCR::IPC::TCS1::SystemState::OPEN_LOOP;
         tcs1.ref_data().setpoint_value = pidc.setpoint_value();
         tcs1.ref_data().offset_value = pidc.offset_value();
         tcs1.ref_data().proportional_gain = pidc.proportional_gain();
@@ -133,7 +133,7 @@ main(int argc, char** argv)
                         tcs1.ref_data().control_value = pidc.control_value();
                         tcs1.ref_data().timestamp = timestamp;
                         logger->info("data = {}", tcs1.ref_data());
-                        if (system_state == SCR::TCS1StateId::CLOSED_LOOP)
+                        if (system_state == SCR::IPC::TCS1::SystemState::CLOSED_LOOP)
                         {
                             tcs2.enqueue_command(SCR::IPC::TCS::SetpointValue(tcs1.ref_data().control_value));
                             logger->info("setpoint_value = {}", tcs1.ref_data().control_value);
@@ -142,69 +142,79 @@ main(int argc, char** argv)
                     ++quantum;
                     if (quantum >= nquanta)
                         quantum = 0;
-                    SCR::TCS1Command command;
+                    SCR::IPC::TCS1::Command command;
                     unsigned int priority;
                     while (tcs1.dequeue_command(command, priority))
                     {
                         logger->info("command = {}", command);
-                        if (command.id == SCR::TCS1CommandId::SETPOINT_VALUE)
-                        {
-                            tcs1.ref_data().setpoint_value = command.data;
-                            pidc.setpoint_value(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::OFFSET_VALUE)
-                        {
-                            tcs1.ref_data().offset_value = command.data;
-                            pidc.offset_value(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::PROPORTIONAL_GAIN)
-                        {
-                            tcs1.ref_data().proportional_gain = command.data;
-                            pidc.proportional_gain(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::INTEGRAL_GAIN)
-                        {
-                            tcs1.ref_data().integral_gain = command.data;
-                            pidc.integral_gain(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::DERIVATIVE_GAIN)
-                        {
-                            tcs1.ref_data().derivative_gain = command.data;
-                            pidc.derivative_gain(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::INTEGRAL_LIMIT)
-                        {
-                            tcs1.ref_data().integral_limit = command.data;
-                            pidc.integral_limit(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::CONTROL_LOWER_LIMIT)
-                        {
-                            tcs1.ref_data().control_lower_limit = command.data;
-                            pidc.control_lower_limit(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::CONTROL_UPPER_LIMIT)
-                        {
-                            tcs1.ref_data().control_upper_limit = command.data;
-                            pidc.control_upper_limit(command.data);
-                        }
-                        else if (command.id == SCR::TCS1CommandId::SAMPLING_INTERVAL)
-                        {
-                            tcs1.ref_data().sampling_interval = command.idata;
-                            sampling_interval = command.idata;
-                        }
-                        else if (command.id == SCR::TCS1CommandId::RUN_START)
-                        {
-                            tcs1.ref_data().system_state = system_state = SCR::TCS1StateId::CLOSED_LOOP;
-                        }
-                        else if (command.id == SCR::TCS1CommandId::RUN_STOP)
-                        {
-                            tcs1.ref_data().system_state = system_state = SCR::TCS1StateId::OPEN_LOOP;
-                        }
-                        else if (command.id == SCR::TCS1CommandId::PROCESS_VALUE_WEIGHT)
-                        {
-                            tcs1.ref_data().process_value_weights[command.idata - 1] = command.data;
-                            process_value_weights[command.idata - 1] = command.data;
-                        }
+                        std::visit(
+                            ext::overload
+                            {
+                                [](const SCR::IPC::TCS1::NoOperation&)
+                                {
+                                    // no-op
+                                },
+                                [&](const SCR::IPC::TCS1::SetpointValue& command)
+                                {
+                                    tcs1.ref_data().setpoint_value = command.value;
+                                    pidc.setpoint_value(command.value);
+                                },
+                                [&](const SCR::IPC::TCS1::OffsetValue& command)
+                                {
+                                    tcs1.ref_data().offset_value = command.value;
+                                    pidc.offset_value(command.value);
+                                },
+                                [&](const SCR::IPC::TCS1::ProportionalGain& command)
+                                {
+                                    tcs1.ref_data().proportional_gain = command.value;
+                                    pidc.proportional_gain(command.value);
+                                },
+                                [&](const SCR::IPC::TCS1::IntegralGain& command)
+                                {
+                                    tcs1.ref_data().integral_gain = command.value;
+                                    pidc.integral_gain(command.value);
+                                },
+                                [&](const SCR::IPC::TCS1::DerivativeGain& command)
+                                {
+                                    tcs1.ref_data().derivative_gain = command.value;
+                                    pidc.derivative_gain(command.value);
+                                },
+                                [&](const SCR::IPC::TCS1::IntegralLimit& command)
+                                {
+                                    tcs1.ref_data().integral_limit = command.value;
+                                    pidc.integral_limit(command.value);
+                                },
+                                [&](const SCR::IPC::TCS1::ControlLowerLimit& command)
+                                {
+                                    tcs1.ref_data().control_lower_limit = command.value;
+                                    pidc.control_lower_limit(command.value);
+                                },
+                                [&](const SCR::IPC::TCS1::ControlUpperLimit& command)
+                                {
+                                    tcs1.ref_data().control_upper_limit = command.value;
+                                    pidc.control_upper_limit(command.value);
+                                },
+                                [&](const SCR::IPC::TCS1::SamplingInterval& command)
+                                {
+                                    tcs1.ref_data().sampling_interval = command.value;
+                                    sampling_interval = command.value;
+                                },
+                                [&](const SCR::IPC::TCS1::RunStart&)
+                                {
+                                    tcs1.ref_data().system_state = system_state = SCR::IPC::TCS1::SystemState::CLOSED_LOOP;
+                                },
+                                [&](const SCR::IPC::TCS1::RunStop&)
+                                {
+                                    tcs1.ref_data().system_state = system_state = SCR::IPC::TCS1::SystemState::OPEN_LOOP;
+                                },
+                                [&](const SCR::IPC::TCS1::ProcessValueWeight& command)
+                                {
+                                    tcs1.ref_data().process_value_weights[command.index - 1] = command.value;
+                                    process_value_weights[command.index - 1] = command.value;
+                                }
+                            },
+                            command
+                        );
                     }
                     ::clock_nanosleep(CLOCK_REALTIME, 0, &delay, 0);
                 }
