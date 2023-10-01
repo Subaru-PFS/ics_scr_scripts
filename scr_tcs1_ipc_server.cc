@@ -69,7 +69,7 @@ main(int argc, char** argv)
         MHS::IPC::ENU enu3(enu3_device);
         MHS::IPC::ENU enu4(enu4_device);
         SCR::TCS1IPC tcs1(tcs1_device);
-        SCR::TCSIPC tcs2(tcs2_device);
+        SCR::IPC::TCS tcs2(tcs2_device);
         PIDController pidc;
         pidc.setpoint_value(cl.get("--target-temperature", 4.0));
         pidc.offset_value(cl.get("--offset-temperature", 0.0));
@@ -135,9 +135,7 @@ main(int argc, char** argv)
                         logger->info("data = {}", tcs1.ref_data());
                         if (system_state == SCR::TCS1StateId::CLOSED_LOOP)
                         {
-                            const SCR::TCSCommand command = { SCR::TCSCommandId::SETPOINT_VALUE, 0, tcs1.ref_data().control_value };
-                            const unsigned int priority = 0;
-                            tcs2.enqueue_command(command, priority);
+                            tcs2.enqueue_command(SCR::IPC::TCS::SetpointValue(tcs1.ref_data().control_value));
                             logger->info("setpoint_value = {}", tcs1.ref_data().control_value);
                         }
                     }

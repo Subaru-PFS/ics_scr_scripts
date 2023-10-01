@@ -1,14 +1,14 @@
 from time import clock_gettime, CLOCK_REALTIME
 import threading
 from std_ctime import timespec
-from scr_tcs_ipc import TCSIPC, TCSCommand, TCSCommandId
+from scr_tcs_ipc import TCS
 try:
     from __main__ import socketio
 except ImportError:
     from app import socketio
 
 
-class TCSRelay(TCSIPC):
+class TCSRelay(TCS):
 
     def __init__(self, device=None):
 

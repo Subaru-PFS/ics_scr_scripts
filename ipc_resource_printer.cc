@@ -180,7 +180,7 @@ main(int argc, char** argv)
     }
     if (cl.find("--tcs2") != -1 || cl.find("--tcs") != -1)
     {
-        SCR::TCSIPC ipc("tcs");
+        SCR::IPC::TCS ipc("tcs");
         std::cerr << "timestamp = {" << ipc.ref_data().timestamp.tv_sec << ", " << ipc.ref_data().timestamp.tv_nsec << "}" << std::endl
                   << "process_value = " << ipc.ref_data().process_value << std::endl
                   << "setpoint_value = " << ipc.ref_data().setpoint_value << std::endl

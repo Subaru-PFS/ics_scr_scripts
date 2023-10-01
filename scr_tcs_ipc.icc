@@ -3,95 +3,251 @@
 
 #include <iostream>
 #include <string>
+#include <variant>
 #include "boost/interprocess/ipc/message_queue.hpp"
 #include "boost/interprocess/managed_shared_memory.hpp"
 #include "scr_tcs_ipc.hh"
 
 namespace SCR
 {
-#if 0
+
+namespace IPC
+{
+
+inline
+TCS::SetpointValue::SetpointValue(double value_)
+    : value(value_)
+{
 }
+
+inline
+TCS::OffsetValue::OffsetValue(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::ProportionalGain::ProportionalGain(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::IntegralGain::IntegralGain(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::DerivativeGain::DerivativeGain(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::IntegralLimit::IntegralLimit(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::ControlLowerLimit::ControlLowerLimit(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::ControlUpperLimit::ControlUpperLimit(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::ErrorDeadband::ErrorDeadband(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::SamplingInterval::SamplingInterval(long value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::ProcessValueWeight::ProcessValueWeight(long index_, double value_)
+    : index(index_), value(value_)
+{
+}
+
+inline
+TCS::ErrorTransitionBand::ErrorTransitionBand(double value_)
+    : value(value_)
+{
+}
+
+inline
+TCS::TCS(const std::string& name)
+    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
+      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (Command)),
+      p_(m_.find_or_construct<Data>(name.c_str())())
+{
+}
+
+inline bool
+TCS::enqueue_command(const Command& command, unsigned int priority /* = 0 */)
+{
+    return q_.try_send(&command, sizeof (command), priority);
+}
+
+inline bool
+TCS::dequeue_command(Command& command, unsigned int& priority)
+{
+    boost::interprocess::message_queue::size_type size;
+    return q_.try_receive(&command, sizeof (command), size, priority);
+}
+
+#ifdef PYTHON_BINDING
+
+inline TCS::PyData*
+TCS::ref_data()
+{
+    return reinterpret_cast<PyData*>(p_);
+}
+
+inline const TCS::PyData*
+TCS::ref_data() const
+{
+    return reinterpret_cast<PyData*>(p_);
+}
+
+#else
+
+inline TCS::Data&
+TCS::ref_data()
+{
+    return *p_;
+}
+
+inline const TCS::Data&
+TCS::ref_data() const
+{
+    return *p_;
+}
+
 #endif
 
 inline std::ostream&
-operator<<(std::ostream& os, TCSStateId id)
+operator<<(std::ostream& os, const TCS::NoOperation&)
 {
-    switch (id)
-    {
-    case TCSStateId::OPEN_LOOP:
-        os << "open_loop";
-        break;
-    case TCSStateId::CLOSED_LOOP:
-        os << "closed_loop";
-        break;
-    default:
+    return os << "TCS::NoOperation";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::SetpointValue& command)
+{
+    return os << "TCS::SetpointValue " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::OffsetValue& command)
+{
+    return os << "TCS::OffsetValue " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::ProportionalGain& command)
+{
+    return os << "TCS::ProportionalGain " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::IntegralGain& command)
+{
+    return os << "TCS::IntegralGain " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::DerivativeGain& command)
+{
+    return os << "TCS::DerivativeGain " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::IntegralLimit& command)
+{
+    return os << "TCS::IntegralLimit " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::ControlLowerLimit& command)
+{
+    return os << "TCS::ControlLowerLimit " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::ControlUpperLimit& command)
+{
+    return os << "TCS::ControlUpperLimit " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::ErrorDeadband& command)
+{
+    return os << "TCS::ErrorDeadband " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::SamplingInterval& command)
+{
+    return os << "TCS::SamplingInterval " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::RunStart&)
+{
+    return os << "TCS::RunStart";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::RunStop&)
+{
+    return os << "TCS::RunStop";
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::ProcessValueWeight& command)
+{
+    return os << "TCS::ProcessValueWeight " << command.index << ' ' << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::ErrorTransitionBand& command)
+{
+    return os << "TCS::ErrorTransitionBand " << command.value;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::Command& command)
+{
+    std::visit([&](const auto& argument) {os << argument;}, command);
+    return os;
+}
+
+inline std::ostream&
+operator<<(std::ostream& os, const TCS::SystemState& state)
+{
+    if (state == TCS::SystemState::OPEN_LOOP)
+        os << "TCS::SystemState::OPEN_LOOP";
+    else if (state == TCS::SystemState::CLOSED_LOOP)
+        os << "TCS::SystemState::CLOSED_LOOP";
+    else
         os.setstate(std::ios_base::failbit);
-    }
     return os;
 }
 
 inline std::ostream&
-operator<<(std::ostream& os, TCSCommandId id)
-{
-    switch (id)
-    {
-    case TCSCommandId::SETPOINT_VALUE:
-        os << "setpoint_value";
-        break;
-    case TCSCommandId::OFFSET_VALUE:
-        os << "offset_value";
-        break;
-    case TCSCommandId::PROPORTIONAL_GAIN:
-        os << "proportional_gain";
-        break;
-    case TCSCommandId::INTEGRAL_GAIN:
-        os << "integral_gain";
-        break;
-    case TCSCommandId::DERIVATIVE_GAIN:
-        os << "derivative_gain";
-        break;
-    case TCSCommandId::INTEGRAL_LIMIT:
-        os << "integral_limit";
-        break;
-    case TCSCommandId::CONTROL_LOWER_LIMIT:
-        os << "control_lower_limit";
-        break;
-    case TCSCommandId::CONTROL_UPPER_LIMIT:
-        os << "control_upper_limit";
-        break;
-    case TCSCommandId::ERROR_DEADBAND:
-        os << "error_deadband";
-        break;
-    case TCSCommandId::ERROR_TRANSITION_BAND:
-        os << "error_transition_band";
-        break;
-    case TCSCommandId::SAMPLING_INTERVAL:
-        os << "sampling_interval";
-        break;
-    case TCSCommandId::RUN_START:
-        os << "run_start";
-        break;
-    case TCSCommandId::RUN_STOP:
-        os << "run_stop";
-        break;
-    case TCSCommandId::PROCESS_VALUE_WEIGHT:
-        os << "process_value_weight";
-        break;
-    default:
-        os.setstate(std::ios_base::failbit);
-    }
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const TCSCommand& command)
-{
-    os << command.id << ' ' << command.idata << ' ' << command.data;
-    return os;
-}
-
-inline std::ostream&
-operator<<(std::ostream& os, const TCSData& data)
+operator<<(std::ostream& os, const TCS::Data& data)
 {
     os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec
        << ' ' << data.process_value
@@ -113,56 +269,7 @@ operator<<(std::ostream& os, const TCSData& data)
     return os;
 }
 
-inline
-TCSIPC::TCSIPC(const std::string& name)
-    : m_(boost::interprocess::open_or_create, SHARED_MEMORY_NAME, SHARED_MEMORY_SIZE),
-      q_(boost::interprocess::open_or_create, name.c_str(), MESSAGE_QUEUE_SIZE, sizeof (TCSCommand)),
-      p_(m_.find_or_construct<TCSData>(name.c_str())())
-{
-}
-
-inline bool
-TCSIPC::enqueue_command(const TCSCommand& command, unsigned int priority /* = 0 */)
-{
-    return q_.try_send(&command, sizeof (command), priority);
-}
-
-inline bool
-TCSIPC::dequeue_command(TCSCommand& command, unsigned int& priority)
-{
-    boost::interprocess::message_queue::size_type size;
-    return q_.try_receive(&command, sizeof (command), size, priority);
-}
-
-#ifdef PYTHON_BINDING
-
-inline PyTCSData*
-TCSIPC::ref_data()
-{
-    return reinterpret_cast<PyTCSData*>(p_);
-}
-
-inline const PyTCSData*
-TCSIPC::ref_data() const
-{
-    return reinterpret_cast<PyTCSData*>(p_);
-}
-
-#else
-
-inline TCSData&
-TCSIPC::ref_data()
-{
-    return *p_;
-}
-
-inline const TCSData&
-TCSIPC::ref_data() const
-{
-    return *p_;
-}
-
-#endif
+}       // namespace IPC
 
 }       // namespace SCR
 
