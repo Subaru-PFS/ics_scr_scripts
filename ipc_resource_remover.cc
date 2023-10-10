@@ -28,6 +28,7 @@ main()
     boost::interprocess::message_queue::remove("enu3");
     boost::interprocess::message_queue::remove("enu4");
     boost::interprocess::message_queue::remove("htpb1");
+    boost::interprocess::message_queue::remove("sim_htpb1");
     boost::interprocess::message_queue::remove("rhc");
     return 0;
 }
