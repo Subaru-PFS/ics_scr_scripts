@@ -37,6 +37,21 @@ keys2:
   type: float
   channel: 20
 keys3:
+- id: 2702
+  type: float
+  channel: 1
+- id: 2703
+  type: float
+  channel: 2
+- id: 2704
+  type: float
+  channel: 3
+- id: 2705
+  type: float
+  channel: 4
+- id: 2706
+  type: float
+  channel: 18
 - id: 2293
   type: float
   channel: 21
