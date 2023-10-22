@@ -21,7 +21,7 @@ def render_csv(logdir=None, metrics=None, start=None, end=None):
             for filepath in filepaths:
                 with open(filepath, 'r') as file:
                     for line in file:
-                        if '[I] {}: data ='.format(device) in line:
+                        if any(x in line for x in ('[I] data =', '[I] {}: data ='.format(device))):
                             offset = line.find('data = ') + 7
                             columns = line[offset:].strip().split(' ')
                             ts = int(columns[0]) + 1e-9 * int(columns[1])
