@@ -17,7 +17,7 @@ IPC_TARGETS = keys_34972a_34901a_ipc_server keys_34972a_34901a_ipc.so smc_hrz_ip
 
 GENERATED_FILES = etn_pdu8_simulator.cc etn_pdu8_ipc_server.cc
 
-GENERATED_DIRECTORIES = __pycache__ SMC KEYS ETN
+GENERATED_DIRECTORIES = __pycache__ flask+bokeh/__pycache__ flask+bokeh/forms/__pycache__ flask+bokeh/forms/choices/__pycache__ flask+bokeh/renderers/__pycache__ flask+bokeh/routes/__pycache__ flask+ipc/__pycache__
 
 CIT_ROOT = cit
 CIT_INCLUDE = $(CIT_ROOT)
