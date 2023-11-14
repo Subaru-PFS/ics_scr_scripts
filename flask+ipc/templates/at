@@ -5,15 +5,20 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
-    <div style="display: grid; grid-template-columns: auto auto; gap: 8px;">
-      <div><p>Hex. 1 Temps. (TC 5 &amp; TC 9)</p><svg id="hex-1-temps-chart"></svg></div>
-      <div><p>Bench Temps. (TC 1 - TC 4)</p><svg id="bench-temps-chart"></svg></div>
-      <div><p>Hex. 2 Temps. (TC 6 &amp; TC 10)</p><svg id="hex-2-temps-chart"></svg></div>
-      <div><p>Ceiling Temps. (TC 13 - TC 16)</p><svg id="ceiling-temps-chart"></svg></div>
-      <div><p>Hex. 3 Temps. (TC 7 &amp; TC 11)</p><svg id="hex-3-temps-chart"></svg></div>
-      <div><p>Inside Temp. (Weighted)</p><svg id="inside-temp-chart"></svg></div>
-      <div><p>Hex. 4 Temps. (TC 8 &amp; TC 12)</p><svg id="hex-4-temps-chart"></svg></div>
-      <div><p>Outside Temps. (TC 17 - TC 19)</p><svg id="outside-temps-chart"></svg></div>
+    <div style="display: grid; grid-template-columns: auto auto 1fr; gap: 8px;">
+      <div>
+        <div><p>Hex. 1 Temps. (TC 5 &amp; TC 9)</p><svg id="hex-1-temps-chart"></svg></div>
+        <div><p>Hex. 2 Temps. (TC 6 &amp; TC 10)</p><svg id="hex-2-temps-chart"></svg></div>
+        <div><p>Hex. 3 Temps. (TC 7 &amp; TC 11)</p><svg id="hex-3-temps-chart"></svg></div>
+        <div><p>Hex. 4 Temps. (TC 8 &amp; TC 12)</p><svg id="hex-4-temps-chart"></svg></div>
+      </div>
+      <div>
+        <div><p>Bench Temps. (TC 1 - TC 4)</p><svg id="bench-temps-chart"></svg></div>
+        <div><p>Ceiling Temps. (TC 13 - TC 16)</p><svg id="ceiling-temps-chart"></svg></div>
+        <div><p>Inside Temp. (Weighted)</p><svg id="inside-temp-chart"></svg></div>
+        <div><p>Outside Temps. (TC 17 - TC 19)</p><svg id="outside-temps-chart"></svg></div>
+      </div>
+      <div></div>
     </div>
     <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
@@ -32,7 +37,7 @@
       const inside_temp_svg = create_chart("svg#inside-temp-chart", ["Weighted (℃)"]);
       const outside_temps_svg = create_chart("svg#outside-temps-chart", ["TC 17 - Bottom (℃)", "TC 18 - Top Rack-side (℃)", "TC 19 - Top Entrance-side (℃)"]);
       //
-      const data_size = 360;
+      const data_size = 720;
       let hex_1_temps_data = [];
       let hex_2_temps_data = [];
       let hex_3_temps_data = [];

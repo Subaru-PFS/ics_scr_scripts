@@ -5,12 +5,11 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
-    <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
+    <div style="display: grid; grid-template-columns: auto auto auto 1fr; gap: 8px;">
       <div><p>Edgetech HTPB Channel 1</p><svg id="dp-chart"></svg></div>
       <div><p>Edgetech HTPB Channel 2</p><svg id="at-chart"></svg></div>
       <div><p>Edgetech HTPB Channel 3</p><svg id="rh-chart"></svg></div>
-      <div>
-      </div>
+      <div></div>
       <div>
         <table>
           <caption>Edgetech HTPB</caption>
@@ -19,8 +18,9 @@
           <tr><th class="row">Relative Humidity (%)</th><td id="htpb1-v3"></td></tr>
         </table>
       </div>
-      <div>
-      </div>
+      <div></div>
+      <div></div>
+      <div></div>
     </div>
     <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
@@ -34,7 +34,7 @@
       const at_svg = create_chart("svg#at-chart", ["Air Temperature (℃)"]);
       const rh_svg = create_chart("svg#rh-chart", ["Relative Humidity (%)"]);
       //
-      const data_size = 360;
+      const data_size = 720;
       let dp_data = [];
       let at_data = [];
       let rh_data = [];

@@ -5,19 +5,26 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
-    <div style="display: grid; grid-template-columns: auto auto auto; gap: 8px;">
-      <div><p>Primary Coolant Temps. (SCR)</p><svg id="primary-temps-scr-chart"></svg></div>
-      <div><p>Primary Coolant Temps. (SMs)</p><svg id="primary-temps-sm-chart"></svg></div>
-      <div><p>Secondary Coolant Temps.</p><svg id="secondary-temps-chart"></svg></div>
-      <div><p>Primary Coolant Flow Rates (SCR)</p><svg id="primary-rates-scr-chart"></svg></div>
-      <div><p>Primary Coolant Flow Rates (SMs)</p><svg id="primary-rates-sm-chart"></svg></div>
-      <div><p>Secondary Coolant Flow Rates</p><svg id="secondary-rates-chart"></svg></div>
-      <div><p>Primary Coolant Press. (SCR)</p><svg id="primary-press-scr-chart"></svg></div>
-      <div><p>Facility Coolant Temps. (IR4)</p><svg id="facility-temps-ir4-chart"></svg></div>
-      <div><p>Facility Coolant Temps. (IR3)</p><svg id="facility-temps-ir3-chart"></svg></div>
-      <div><p>Primary Coolant Press. (SMs)</p><svg id="primary-press-sm-chart"></svg></div>
-      <div><p>Facility Coolant Flow Rates (IR4)</p><svg id="facility-rates-ir4-chart"></svg></div>
-      <div><p>Facility Coolant Flow Rates (IR3)</p><svg id="facility-rates-ir3-chart"></svg></div>
+    <div style="display: grid; grid-template-columns: auto auto auto 1fr; gap: 8px;">
+      <div>
+        <div><p>Primary Coolant Temps. (SCR)</p><svg id="primary-temps-scr-chart"></svg></div>
+        <div><p>Primary Coolant Flow Rates (SCR)</p><svg id="primary-rates-scr-chart"></svg></div>
+        <div><p>Primary Coolant Press. (SCR)</p><svg id="primary-press-scr-chart"></svg></div>
+        <div><p>Secondary Coolant Temps.</p><svg id="secondary-temps-chart"></svg></div>
+      </div>
+      <div>
+        <div><p>Primary Coolant Temps. (SMs)</p><svg id="primary-temps-sm-chart"></svg></div>
+        <div><p>Primary Coolant Flow Rates (SMs)</p><svg id="primary-rates-sm-chart"></svg></div>
+        <div><p>Primary Coolant Press. (SMs)</p><svg id="primary-press-sm-chart"></svg></div>
+        <div><p>Secondary Coolant Flow Rates</p><svg id="secondary-rates-chart"></svg></div>
+      </div>
+      <div>
+        <div><p>Facility Coolant Temps. (IR4)</p><svg id="facility-temps-ir4-chart"></svg></div>
+        <div><p>Facility Coolant Flow Rates (IR4)</p><svg id="facility-rates-ir4-chart"></svg></div>
+        <div><p>Facility Coolant Temps. (IR3)</p><svg id="facility-temps-ir3-chart"></svg></div>
+        <div><p>Facility Coolant Flow Rates (IR3)</p><svg id="facility-rates-ir3-chart"></svg></div>
+      </div>
+      <div></div>
     </div>
     <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
@@ -40,7 +47,7 @@
       const facility_temps_ir4_svg = create_chart("svg#facility-temps-ir4-chart", ["Manf. Inl. (℃)", "Manf. Rtn. 1 (℃)", "Manf. Rtn. 2 (℃)", "Manf. Rtn. 3 (℃)", "Manf. Rtn. 4 (℃)", "Manf. Rtn. 5 (℃)"]);
       const facility_rates_ir4_svg = create_chart("svg#facility-rates-ir4-chart", ["Manf. Inl. (ℓ/min)", "Manf. Rtn. 1 (ℓ/min)", "Manf. Rtn. 2 (ℓ/min)", "Manf. Rtn. 3 (ℓ/min)", "Manf. Rtn. 4 (ℓ/min)", "Manf. Rtn. 5 (ℓ/min)"]);
       //
-      const data_size = 360;
+      const data_size = 720;
       let primary_temps_scr_data = [];
       let primary_rates_scr_data = [];
       let primary_press_scr_data = [];

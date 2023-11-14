@@ -5,34 +5,39 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   </head>
   <body>
-    <div style="display: grid; grid-template-columns: auto auto; gap: 8px;">
-      <div><p>AC Voltages (IR3)</p><svg id="keys1-chart"></svg></div>
-      <div><p>AC Voltages (IR4-1)</p><svg id="keys2-chart"></svg></div>
+    <div style="display: grid; grid-template-columns: auto auto 1fr; gap: 8px;">
       <div>
-        <table>
-          <caption>AC Voltages (IR3)</caption>
-          <tr><th>Channel</th><th>Value<br>(V)</th></tr>
-          <tr><th class="row">301</th><td id="keys1-v41"></td></tr>
-          <tr><th class="row">302</th><td id="keys1-v42"></td></tr>
-          <tr><th class="row">303</th><td id="keys1-v43"></td></tr>
-          <tr><th class="row">304</th><td id="keys1-v44"></td></tr>
-        </table>
+        <div><p>AC Voltages (IR3)</p><svg id="keys1-chart"></svg></div>
+        <div>
+          <table>
+            <caption>AC Voltages (IR3)</caption>
+            <tr><th>Channel</th><th>Value<br>(V)</th></tr>
+            <tr><th class="row">301</th><td id="keys1-v41"></td></tr>
+            <tr><th class="row">302</th><td id="keys1-v42"></td></tr>
+            <tr><th class="row">303</th><td id="keys1-v43"></td></tr>
+            <tr><th class="row">304</th><td id="keys1-v44"></td></tr>
+          </table>
+        </div>
       </div>
       <div>
-        <table>
-          <caption>AC Voltages (IR4-1)</caption>
-          <tr><th>Channel</th><th>Value<br>(V)</th></tr>
-          <tr><th class="row">301</th><td id="keys2-v41"></td></tr>
-          <tr><th class="row">302</th><td id="keys2-v42"></td></tr>
-          <tr><th class="row">303</th><td id="keys2-v43"></td></tr>
-          <tr><th class="row">304</th><td id="keys2-v44"></td></tr>
-          <tr><th class="row">305</th><td id="keys2-v45"></td></tr>
-          <tr><th class="row">306</th><td id="keys2-v46"></td></tr>
-          <tr><th class="row">307</th><td id="keys2-v47"></td></tr>
-          <tr><th class="row">308</th><td id="keys2-v48"></td></tr>
-          <tr><th class="row">309</th><td id="keys2-v49"></td></tr>
-        </table>
+        <div><p>AC Voltages (IR4-1)</p><svg id="keys2-chart"></svg></div>
+        <div>
+          <table>
+            <caption>AC Voltages (IR4-1)</caption>
+            <tr><th>Channel</th><th>Value<br>(V)</th></tr>
+            <tr><th class="row">301</th><td id="keys2-v41"></td></tr>
+            <tr><th class="row">302</th><td id="keys2-v42"></td></tr>
+            <tr><th class="row">303</th><td id="keys2-v43"></td></tr>
+            <tr><th class="row">304</th><td id="keys2-v44"></td></tr>
+            <tr><th class="row">305</th><td id="keys2-v45"></td></tr>
+            <tr><th class="row">306</th><td id="keys2-v46"></td></tr>
+            <tr><th class="row">307</th><td id="keys2-v47"></td></tr>
+            <tr><th class="row">308</th><td id="keys2-v48"></td></tr>
+            <tr><th class="row">309</th><td id="keys2-v49"></td></tr>
+          </table>
+        </div>
       </div>
+      <div></div>
     </div>
     <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
     <script src="{{ url_for('static', filename='js/d3.min.js') }}"></script>
@@ -45,7 +50,7 @@
       const keys1_svg = create_chart("svg#keys1-chart", ["301", "302", "303", "304"]);
       const keys2_svg = create_chart("svg#keys2-chart", ["301", "302", "303", "304", "305", "306", "307", "308", "309"]);
       //
-      const data_size = 360;
+      const data_size = 720;
       let keys1_data = [];
       let keys2_data = [];
       //
