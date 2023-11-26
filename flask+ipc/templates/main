@@ -13,7 +13,7 @@
       <div></div>
     </div>
     <div style="display: inline-block;">
-      <div style="display: grid; grid-template-columns: auto auto auto auto auto auto; gap: 8px;">
+      <div style="display: grid; grid-template-columns: auto auto auto auto auto auto auto 1fr; gap: 8px;">
         <div>
           <div class="color1">
             <table>
@@ -62,9 +62,7 @@
               <tr><th class="row">ENU 1 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu1-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu1-timestamp"></td></tr>
               <tr><th class="row">ENU 2 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu2-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu2-timestamp"></td></tr>
               <tr><th class="row">ENU 3 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu3-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu3-timestamp"></td></tr>
-              <!--
               <tr><th class="row">ENU 4 Temp. Logger</th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="enu4-proc"><span class="slider round"></span></label>&nbsp;run</td><td id="enu4-timestamp"></td></tr>
-              -->
               <tr><th class="row"></th><th colspan="2">Round-trip Delay<br>(ms)</th></tr>
               <tr><th class="row">UI Server</th><td colspan="2" id="ping-pong"></td></tr>
             </table>
@@ -308,24 +306,6 @@
           </div>
         </div>
         <div>
-          <div class="color3">
-            <table>
-              <caption>SM Temp. Controller</caption>
-              <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
-              <tr><th class="row">PV (&#8451;)</th><td id="tcs1-pv"></td></tr>
-              <tr><th class="row">CV (&#8451;)</th><td id="tcs1-cv"></td></tr>
-              <tr><th class="row">SV (&#8451;)</th><td><form id="tcs1-set-sv" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv" id="tcs1-sv"></form></td></tr>
-              <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs1-set-sv-offset" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv-offset" id="tcs1-sv-offset"></form></td></tr>
-              <tr><th class="row">Proportional Gain</th><td><form id="tcs1-set-proportional-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-proportional-gain" id="tcs1-proportional-gain"></form></td></tr>
-              <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs1-set-integral-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-gain" id="tcs1-integral-gain"></form></td></tr>
-              <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs1-set-derivative-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-derivative-gain" id="tcs1-derivative-gain"></form></td></tr>
-              <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs1-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-limit" id="tcs1-integral-limit"></form></td></tr>
-              <tr><th class="row">CV Upper Limit (&#8451;)</th><td><form id="tcs1-set-control-upper-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-upper-limit" id="tcs1-control-upper-limit"></form></td></tr>
-              <tr><th class="row">CV Lower Limit (&#8451;)</th><td><form id="tcs1-set-control-lower-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-lower-limit" id="tcs1-control-lower-limit"></form></td></tr>
-              <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs1-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sampling-interval" id="tcs1-sampling-interval"></form></td></tr>
-            </table>
-          </div>
-          <br>
           <div class="color2">
             <table>
               <caption>ENU 1 Temps.</caption>
@@ -352,9 +332,8 @@
               <tr><th class="row">TC 20</th><td id="enu1-tc20"></td><td><form id="tcs1-set-weight-v20" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v20" id="tcs1-weight-v20"></form></td></tr>
             </table>
           </div>
-        </div>
-        <div>
-          <div class="color1">
+          <br>
+          <div class="color2">
             <table>
               <caption>ENU 2 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
@@ -380,8 +359,9 @@
               <tr><th class="row">TC 20</th><td id="enu2-tc20"></td><td><form id="tcs1-set-weight-v40" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v40" id="tcs1-weight-v40"></form></td></tr>
             </table>
           </div>
-          <br>
-          <div class="color3">
+        </div>
+        <div>
+          <div class="color2">
             <table>
               <caption>ENU 3 Temps.</caption>
               <tr><th class="row"></th><th>Temp.<br>(&#8451;)</th><th>Wt.</th></tr>
@@ -407,7 +387,6 @@
               <tr><th class="row">TC 20</th><td id="enu3-tc20"></td><td><form id="tcs1-set-weight-v60" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v60" id="tcs1-weight-v60"></form></td></tr>
             </table>
           </div>
-<!--
           <br>
           <div class="color2">
             <table>
@@ -435,8 +414,27 @@
               <tr><th class="row">TC 20</th><td id="enu4-tc20"></td><td><form id="tcs1-set-weight-v80" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-weight-v80" id="tcs1-weight-v80"></form></td></tr>
             </table>
           </div>
--->
         </div>
+        <div>
+          <div class="color3">
+            <table>
+              <caption>SM Temp. Controller</caption>
+              <tr><th class="row"></th><td>stop&nbsp;<label class="switch"><input type="checkbox" id="tcs1-run"><span class="slider round"></span></label>&nbsp;run</td></tr>
+              <tr><th class="row">PV (&#8451;)</th><td id="tcs1-pv"></td></tr>
+              <tr><th class="row">CV (&#8451;)</th><td id="tcs1-cv"></td></tr>
+              <tr><th class="row">SV (&#8451;)</th><td><form id="tcs1-set-sv" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv" id="tcs1-sv"></form></td></tr>
+              <tr><th class="row">SV Offset (&#8451;)</th><td><form id="tcs1-set-sv-offset" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sv-offset" id="tcs1-sv-offset"></form></td></tr>
+              <tr><th class="row">Proportional Gain</th><td><form id="tcs1-set-proportional-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-proportional-gain" id="tcs1-proportional-gain"></form></td></tr>
+              <tr><th class="row">Integral Gain (1/s)</th><td><form id="tcs1-set-integral-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-gain" id="tcs1-integral-gain"></form></td></tr>
+              <tr><th class="row">Derivative Gain (s)</th><td><form id="tcs1-set-derivative-gain" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-derivative-gain" id="tcs1-derivative-gain"></form></td></tr>
+              <tr><th class="row">Integral Limit (&#8451;)</th><td><form id="tcs1-set-integral-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-integral-limit" id="tcs1-integral-limit"></form></td></tr>
+              <tr><th class="row">CV Upper Limit (&#8451;)</th><td><form id="tcs1-set-control-upper-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-upper-limit" id="tcs1-control-upper-limit"></form></td></tr>
+              <tr><th class="row">CV Lower Limit (&#8451;)</th><td><form id="tcs1-set-control-lower-limit" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-control-lower-limit" id="tcs1-control-lower-limit"></form></td></tr>
+              <tr><th class="row">Sampling Interval (s)</th><td><form id="tcs1-set-sampling-interval" method="post" action="#"><input type="submit" class="hidden"><input type="text" class="value" size="8" name="tcs1-sampling-interval" id="tcs1-sampling-interval"></form></td></tr>
+            </table>
+          </div>
+        </div>
+        <div></div>
       </div>
     </div>
     <script src="{{ url_for('static', filename='js/socket.io.min.js') }}"></script>
