@@ -16,13 +16,13 @@ namespace IPC
 {
 
 inline
-HRZ::SetTemperature::SetTemperature(std::uint16_t data_ /* = 0 */)
+HRZ::SetTemperature::SetTemperature(std::int16_t data_ /* = 0 */)
     : data(data_)
 {
 }
 
 inline
-HRZ::SetFlowRate::SetFlowRate(std::uint16_t data_ /* = 0 */)
+HRZ::SetFlowRate::SetFlowRate(std::int16_t data_ /* = 0 */)
     : data(data_)
 {
 }
@@ -120,7 +120,12 @@ operator<<(std::ostream& os, const HRZ::Data& data)
 {
     os << data.timestamp.tv_sec << ' ' << data.timestamp.tv_nsec;
     for (const auto& register_: data.registers)
-        if (&register_ == &data.registers[0x0] || &register_ == &data.registers[0xb])
+        if (&register_ == &data.registers[0x0]
+            || &register_ == &data.registers[0x1]
+            || &register_ == &data.registers[0x2]
+            || &register_ == &data.registers[0x3]
+            || &register_ == &data.registers[0xb]
+            || &register_ == &data.registers[0xd])
             os << ' ' << static_cast<std::int16_t>(register_);
         else
             os << ' ' << register_;

@@ -27,15 +27,15 @@ public:
     };
     struct SetTemperature
     {
-        std::uint16_t data;
+        std::int16_t data;
 
-        explicit SetTemperature(std::uint16_t data_ = 0);
+        explicit SetTemperature(std::int16_t data_ = 0);
     };
     struct SetFlowRate
     {
-        std::uint16_t data;
+        std::int16_t data;
 
-        explicit SetFlowRate(std::uint16_t data_ = 0);
+        explicit SetFlowRate(std::int16_t data_ = 0);
     };
     struct RunStart
     {

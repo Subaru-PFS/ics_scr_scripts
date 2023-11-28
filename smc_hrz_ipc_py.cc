@@ -21,11 +21,11 @@ PYBIND11_MODULE(smc_hrz_ipc, m)
         .def(pybind11::init<>())
         ;
     pybind11::class_<HRZ::SetTemperature>(p, "SetTemperature")
-        .def(pybind11::init<std::uint16_t>())
+        .def(pybind11::init<std::int16_t>())
         .def_readwrite("data", &HRZ::SetTemperature::data)
         ;
     pybind11::class_<HRZ::SetFlowRate>(p, "SetFlowRate")
-        .def(pybind11::init<std::uint16_t>())
+        .def(pybind11::init<std::int16_t>())
         .def_readwrite("data", &HRZ::SetFlowRate::data)
         ;
     pybind11::class_<HRZ::RunStart>(p, "RunStart")
