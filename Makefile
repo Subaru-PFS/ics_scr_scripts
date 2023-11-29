@@ -23,7 +23,7 @@ CIT_ROOT = cit
 CIT_INCLUDE = $(CIT_ROOT)
 CIT_SRC = $(CIT_ROOT)
 
-PYTHON_ROOT = /opt/intel/oneapi/intelpython/python3.9
+PYTHON_ROOT = /opt/intelpython3
 PYTHON_INCLUDE = $(PYTHON_ROOT)/include/python3.9
 PYTHON_LIB = $(PYTHON_ROOT)/lib
 PYTHON_LDFLAGS = -L$(PYTHON_LIB) -Xlinker -rpath -Xlinker $(PYTHON_LIB) -lpython3.9
