@@ -48,7 +48,7 @@ def graph():
     elif format == 'json':
         content = '', '', ''
     else:
-        options = {'plot_width': 600, 'plot_height': 200, 'sizing_mode': 'scale_width'}
+        options = {'width': 600, 'height': 200, 'sizing_mode': 'scale_width'}
         content = render_graph(logdir=app.config['LOG_DIR'], metrics=metrics, start=start, end=end, options=options) if request.method == 'GET' else ''
     context['format'] = format
     context['content'] = content

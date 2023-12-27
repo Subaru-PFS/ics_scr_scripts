@@ -1,4 +1,4 @@
-bokeh==1.4.0
+bokeh<3.0.0
 click
 decorator
 dnspython

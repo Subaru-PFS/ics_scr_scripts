@@ -22,7 +22,7 @@ def render_graph(logdir=None, metrics=None, start=None, end=None, options={}):
             ('data (x, y)', '(@x{%F %T.%3N}, $y)'),
             ('screen (x, y)', '($sx, $sy)')
         ],
-        formatters={'x': 'datetime'}
+        formatters={'@x': 'datetime'}
     )
     tools = ('pan, box_zoom, wheel_zoom, save, reset', hover)
     p = figure(tools=tools, x_axis_type='datetime', **options)
