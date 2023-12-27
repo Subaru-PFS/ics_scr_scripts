@@ -1,7 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import SubmitField
-from wtforms.fields.html5 import DateField, TimeField
-from wtforms_components import SelectMultipleField
+from wtforms.fields import DateField, SelectMultipleField, TimeField
 from wtforms.validators import DataRequired, Optional
 
 
