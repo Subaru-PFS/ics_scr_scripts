@@ -13,9 +13,9 @@
         <form method="post">
           {{ form.hidden_tag() }}
           <table style="margin: 8px;">
-            <tr><th rowspan=3>Metrics</th><td rowspan=3>{{ form.metrics(size=5) }}</td><th>Start</th><td>{{ form.start_date() }} {{ form.start_time() }}</td></tr>
+            <tr><th rowspan="3">Metrics</th><td rowspan="3" style="text-align: left"><div style="margin-bottom: 4px"><input type="text" placeholder="Filter..." id="filter" onkeyup="filter_metrics()"></div><div>{{ form.metrics(size=5) }}</div></td><th>Start</th><td>{{ form.start_date() }} {{ form.start_time() }}</td></tr>
             <tr><th>End</th><td>{{ form.end_date() }} {{ form.end_time() }}</td></tr>
-            <tr><td colspan=2>{{ form.graph() }} {{ form.csv() }} {{ form.json(disabled=True) }}</td></tr>
+            <tr><td colspan="2">{{ form.graph() }} {{ form.csv() }} {{ form.json(disabled=True) }}</td></tr>
           </table>
         </form>
       </div>
@@ -39,5 +39,15 @@
 {% endif %}
       </div>
     </div>
+    <script>
+      function filter_metrics() {
+          const filter = document.getElementById("filter").value.toUpperCase();
+          let options = document.getElementById("metrics").getElementsByTagName("option");
+          for (let k = 0; k < options.length; ++k) {
+              const text = options[k].textContent || options[k].innerText;
+              options[k].style.display = text.toUpperCase().indexOf(filter) != -1 ? "" : "none";
+          }
+      }
+    </script>
   </body>
 </html>
